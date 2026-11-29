@@ -13,7 +13,7 @@
 
 ## Blog topics
 
-- [iPhone Privacy](https://dudleyapps.com/blog/topics/iphone-privacy/): How iPhone photo access, contacts, location, screenshots, metadata, and app permissions work. 26 articles.
+- [iPhone Privacy](https://dudleyapps.com/blog/topics/iphone-privacy/): How iPhone photo access, contacts, location, screenshots, metadata, and app permissions work. 27 articles.
 - [AI Images & Media](https://dudleyapps.com/blog/topics/ai-media/): How AI-generated media, labels, training controls, watermarks, provenance, and authenticity signals work. 14 articles.
 - [Dudley App Guides](https://dudleyapps.com/blog/topics/dudley-guides/): How Dudley apps work, what they cost, and what to expect before downloading. 5 articles.
 
@@ -21,6 +21,7 @@
 
 The Dudley Blog publishes sourced articles on App Store mechanics, iPhone privacy and AI media. Full index: https://dudleyapps.com/blog/ (RSS: https://dudleyapps.com/blog/rss.xml).
 
+- [Does offloading an iPhone app delete its saved data?](https://dudleyapps.com/blog/does-offloading-an-iphone-app-delete-its-data/): Offloading frees the space used by the app itself. Here’s how to check what you’ll recover and how to reopen the app later.
 - [What Does Offline-First Mean in an iPhone App?](https://dudleyapps.com/blog/what-does-offline-first-mean-iphone-app/): Offline-first means an app can do its main job without a live internet connection. It is useful, but it is not the same thing as no data collection.
 - [What Does Not Enough Ratings Mean on the App Store?](https://dudleyapps.com/blog/what-does-not-enough-ratings-mean-app-store/): Not enough ratings means Apple is not displaying a public ratings overview for the app in that storefront yet. It does not prove an app has no users, no downloads, or low quality.
 - [What Does Ready for Distribution Mean in App Store Connect?](https://dudleyapps.com/blog/what-does-ready-for-distribution-mean-app-store-connect/): Ready for Distribution means Apple has accepted the app version and it can be distributed, but it does not prove downloads, usage, revenue, or crash-free performance.
@@ -32,7 +33,6 @@ The Dudley Blog publishes sourced articles on App Store mechanics, iPhone privac
 - [What Are Content Credentials on AI Photos?](https://dudleyapps.com/blog/what-are-content-credentials-ai-photos/): Content Credentials are provenance metadata that can show how a photo was created or edited.
 - [Can You Remove the Gemini AI Watermark?](https://dudleyapps.com/blog/can-you-remove-gemini-ai-watermark/): Gemini now lets some users turn off visible watermarks on AI-generated media.
 - [What Is Nano Banana AI?](https://dudleyapps.com/blog/what-is-nano-banana-ai/): Nano Banana is Google's nickname for Gemini image generation and editing models.
-- [Can iPhone Apps Tell When You Screen Record?](https://dudleyapps.com/blog/can-iphone-apps-tell-when-you-screen-record/): An iPhone app can often tell when its own screen is being recorded or mirrored, but that does not mean it can read the recording file or browse your old screen recordings.
 
 ## About
 
