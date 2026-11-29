@@ -24,6 +24,8 @@ export const CONTACT_EMAIL = 'hello@dudleyapps.com'; // general / say-hi contact
 // promotion happens in subreddits, not via a profile link.)
 export interface Social { name: string; label: string; url: string; icon: string; }
 export const SOCIALS: Social[] = [
+  { name: 'TikTok', label: 'Follow Dudley Development on TikTok', url: 'https://www.tiktok.com/@dudleyappdev', icon: 'tiktok' },
+  { name: 'Instagram', label: 'Follow Dudley Development on Instagram', url: 'https://www.instagram.com/dudleyappdev/', icon: 'instagram' },
   { name: 'X', label: 'Follow Dudley Development on X', url: 'https://x.com/DudleyAppDev', icon: 'x' },
 ];
 

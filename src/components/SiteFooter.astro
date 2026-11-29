@@ -57,3 +57,21 @@ const legal = [
     </div>
   </div>
 </footer>
+
+<style>
+  footer.site nav.socials { flex-wrap: wrap; gap: .5rem; }
+  footer.site nav.socials a { color: var(--paper); min-height: 44px; }
+  footer.site a:is(:hover, :focus-visible),
+  footer.site nav a:is(:hover, :focus-visible),
+  footer.site .foot-mail a:is(:hover, :focus-visible) {
+    color: #ffdb4d;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  footer.site nav.socials a:is(:hover, :focus-visible) {
+    color: var(--ink);
+    background: #ffdb4d;
+    border-color: #ffdb4d;
+  }
+  footer.site a:focus-visible { outline: 3px solid #ffdb4d; outline-offset: 3px; }
+</style>
