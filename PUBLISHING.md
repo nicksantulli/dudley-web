@@ -1,11 +1,10 @@
 # Publishing to the Dudley Blog
 
 The blog is an [Astro content collection](https://docs.astro.build/en/guides/content-collections/).
-**Adding a post = drop one markdown file in `src/content/blog/` and push.** No layout,
-no HTML, no component edits. The build generates the post page, the blog index, the tag
+Each article is one Markdown file in `src/content/blog/`. The build generates the post page, the blog index, the tag
 pages, the RSS feed, the sitemap entry, and the `llms.txt` listing for you.
 
-Live blog: **https://nicksantulli.github.io/dudley-web/blog/**
+[Live blog](https://dudleyapps.com/blog/) · [Public RSS feed](https://dudleyapps.com/blog/rss.xml)
 
 ---
 
@@ -14,9 +13,8 @@ Live blog: **https://nicksantulli.github.io/dudley-web/blog/**
 1. Create `src/content/blog/your-slug.md`. The filename (minus `.md`) becomes the URL:
    `your-slug` → `/blog/your-slug/`.
 2. Add frontmatter (see the template below), then write the body in plain markdown.
-3. Commit and push. The site rebuilds and deploys — the post is live.
-
-That's it. Drop file → push → live.
+3. Open a pull request, run `npm test`, and verify the built article and its sources. Keep the weekly post in its own pull request.
+4. After the approved merge and publication authorization, follow the release steps below. Record the public URL once the article, index and RSS checks pass.
 
 ### Frontmatter template
 
@@ -74,34 +72,19 @@ Write the post in markdown. `## Headings`, **bold**, _italic_, lists, > blockquo
 
 ## How it deploys
 
-GitHub Pages serves this repo from the **`gh-pages`** branch root. There are two ways
-to publish a build to it:
+GitHub Pages serves the root of the `gh-pages` branch at dudleyapps.com. A merge to `main` changes the source. Publishing builds the site and sends the result to Pages. The sample in `docs/github-actions-deploy.yml` is not installed.
 
-### Option A — manual (works today, no extra setup)
+The existing Grok Chief of Staff routine **Weekly Dudley blog publishing** owns the Tuesday slot. Check its last attempt, open pull requests, the article URL and RSS before retrying. Keep app-specific guides on their app pages under the studio’s editorial decision. Keep private studio material out of the public site.
 
-```bash
-npm run deploy
-```
+### Release a single approved blog post
 
-This builds the site and pushes `dist/` to `gh-pages`. It uses a temporary git worktree
-and needs no special token scopes. Anyone with push access can run it after merging post(s).
+Start in a fresh checkout of the current `main` of `nicksantulli/dudley-web`. Install the locked dependencies with `npm ci` under the Node version in `.nvmrc`. Substitute the approved article filename without its extension for `ARTICLE-SLUG`.
 
-### Option B — automatic on push (GitHub Actions) — recommended, **Owner-gated to install**
+1. Run `node scripts/blog-release.mjs check ARTICLE-SLUG`. It compares the merged source with the source named in the deployed Pages commit. It requires exactly one new Markdown article. A mix of site or content changes needs a separately authorized site release.
+2. Run `npm test`. Once authorized for this publication, run `npm run deploy -- --blog-only ARTICLE-SLUG`. The command repeats the source check, compares a build of the deployed source with the new build, and applies only the article’s changes to that Pages revision. Unrelated live files stay intact. If a shared page differs from its source, the command stops. If another release reaches Pages first, refresh and check the live result before retrying.
+3. When the Pages build finishes, run `node scripts/blog-release.mjs verify ARTICLE-SLUG`. It checks the public article’s canonical URL, the blog index link and the public RSS item. If delivery is still pending, rerun this read-only check. Record either the verified URL or the specific failed stage in the routine record.
 
-A ready-to-use workflow lives at [`docs/github-actions-deploy.yml`](docs/github-actions-deploy.yml).
-Once installed it makes publishing fully hands-off: merge a post to `main` → the site
-rebuilds and deploys to `gh-pages` automatically.
-
-**To activate it (one-time, requires repo admin / a `workflow`-scoped token):**
-
-1. Move the file to `.github/workflows/deploy.yml`.
-2. Commit + push with a token that has the `workflow` scope (the automation box's token
-   intentionally does **not** have this scope, so it can't install workflows itself).
-3. Settings → Pages → Source stays **`gh-pages` / (root)**. No `pages` scope needed —
-   the in-Actions `GITHUB_TOKEN` has the permissions to push `gh-pages`.
-
-After that, the Content Writer's flow is exactly "drop a markdown file + push" with no
-manual deploy step.
+The general site release command remains `npm run deploy` and requires its own authorization. The first deployment of this tooling includes the article “Does offloading an iPhone app delete its saved data?” Before deploying, compare the site changes since the last live source and obtain approval for that exact full deployment, including the article. After the Pages build succeeds, run `node scripts/blog-release.mjs verify does-offloading-an-iphone-app-delete-its-data`. That deployment establishes the source revision for future blog-only runs.
 
 ---
 
