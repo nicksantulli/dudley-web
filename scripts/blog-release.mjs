@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import postcss from 'postcss';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trimEnd();
 
@@ -34,6 +35,32 @@ export function checkBlogRelease(slug) {
   return { base, pages };
 }
 
+// Astro may split, combine, or reorder component sheets between builds. Compare
+// the rules in each adjacent group, then keep the deployed cascade in that group.
+function inspectPage(bytes) {
+  const html = bytes.toString('utf8');
+  const groups = [];
+  const signatures = [];
+  const adjacentSheets = /(?:<style\b[^>]*>[\s\S]*?<\/style>(?:\s*(?=<style\b))?)+/gi;
+  const mapHead = replace => html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,
+    head => head.replace(adjacentSheets, replace));
+  const comparable = mapHead(group => {
+    groups.push(group);
+    const rules = [];
+    for (const [, attrs, css] of group.matchAll(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi)) {
+      for (const rule of postcss.parse(css).nodes) rules.push(JSON.stringify([attrs, rule.toString().trim()]));
+    }
+    const signature = JSON.stringify(rules.sort());
+    signatures.push(signature);
+    return '<!--article-styles:' + signature + '-->';
+  }).replace(/("dateModified":"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\+00:00"/g, '$1Z"');
+  function withStyles(styles) {
+    let index = 0;
+    return Buffer.from(mapHead(() => styles[index++]));
+  }
+  return { comparable, signatures, groups, withStyles };
+}
+
 // Keep any deployed file that the article did not change, including assets from older builds.
 export function stageBlogOutputs(before, after, pages, slug) {
   validateSlug(slug);
@@ -58,16 +85,24 @@ export function stageBlogOutputs(before, after, pages, slug) {
     }
     const live = existsSync(destination) ? readFileSync(destination) : undefined;
     if (live && live.equals(candidate)) continue;
-    // Git versions spell UTC as either Z or +00:00 in the article metadata.
-    const normalizeGitUtc = bytes => bytes.toString('utf8').replace(
-      /("dateModified":"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\+00:00"/g, '$1Z"');
-    const sameBaseline = live && baseline && (live.equals(baseline) ||
-      (path.endsWith('.html') && normalizeGitUtc(live) === normalizeGitUtc(baseline)));
+    let output = candidate;
+    let sameBaseline = live && baseline && live.equals(baseline);
+    if (live && baseline && path.endsWith('.html')) {
+      const original = inspectPage(baseline);
+      const deployed = inspectPage(live);
+      const proposed = inspectPage(candidate);
+      if (proposed.comparable === original.comparable || proposed.comparable === deployed.comparable) continue;
+      sameBaseline = original.comparable === deployed.comparable;
+      if (JSON.stringify(proposed.signatures) !== JSON.stringify(deployed.signatures)) {
+        throw new Error('The article would change an existing page stylesheet: ' + path);
+      }
+      output = proposed.withStyles(deployed.groups);
+    }
     if (existed ? !sameBaseline : live) {
       throw new Error('The deployed version differs from its source build: ' + path);
     }
     mkdirSync(dirname(destination), { recursive: true });
-    cpSync(join(after, path), destination);
+    writeFileSync(destination, output);
   }
   if (old.size) throw new Error('The article would remove existing output: ' + [...old].join(', '));
 }
