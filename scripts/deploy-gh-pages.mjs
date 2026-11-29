@@ -12,12 +12,19 @@
 import { execSync } from 'node:child_process';
 import { existsSync, rmSync } from 'node:fs';
 import { pingIndexNow, pathToUrl } from './indexnow-ping.mjs';
+import { checkBlogRelease } from './blog-release.mjs';
 
 const run = (cmd, opts = {}) => execSync(cmd, { stdio: 'inherit', ...opts });
 const out = (cmd) => execSync(cmd, { encoding: 'utf8' }).trim();
 
 const BRANCH = 'gh-pages';
-const WORKTREE = '.gh-pages-worktree';
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 2 || args[0] !== '--blog-only' || !args[1])) {
+  throw new Error('Expected --blog-only followed by the article slug.');
+}
+const blogSlug = args[1];
+const pagesBase = blogSlug ? checkBlogRelease(blogSlug) : undefined;
+const WORKTREE = blogSlug ? '.gh-pages-worktree-' + process.pid : '.gh-pages-worktree';
 const DIST = 'dist';
 
 // 1. Build
@@ -25,9 +32,15 @@ run('npm run build');
 if (!existsSync(DIST)) throw new Error('dist/ not found after build');
 
 // 2. Fresh worktree on gh-pages
-run('git fetch origin gh-pages');
-if (existsSync(WORKTREE)) run(`git worktree remove --force ${WORKTREE}`);
-run(`git worktree add -B ${BRANCH} ${WORKTREE} origin/${BRANCH}`);
+if (blogSlug) {
+  if (!existsSync(`dist/blog/${blogSlug}/index.html`)) throw new Error('No built article for the approved slug.');
+  // A concurrent Pages push makes our non-forced push fail instead of replacing its work.
+  run(`git worktree add --detach ${WORKTREE} ${pagesBase}`);
+} else {
+  run('git fetch origin gh-pages');
+  if (existsSync(WORKTREE)) run(`git worktree remove --force ${WORKTREE}`);
+  run(`git worktree add -B ${BRANCH} ${WORKTREE} origin/${BRANCH}`);
+}
 
 try {
   // 3. Replace branch contents with dist/ (preserve .git)
@@ -42,7 +55,7 @@ try {
     run(`git -C ${WORKTREE} add -A`);
     const sha = out('git rev-parse --short HEAD');
     run(`git -C ${WORKTREE} commit -m "deploy: build from ${sha}"`);
-    run(`git -C ${WORKTREE} push origin ${BRANCH}`);
+    run(`git -C ${WORKTREE} push origin HEAD:refs/heads/${BRANCH}`);
     console.log('\nDeployed to https://dudleyapps.com/');
 
     // 5. IndexNow: tell Bing & friends exactly which pages changed this deploy.
