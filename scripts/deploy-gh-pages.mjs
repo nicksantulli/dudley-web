@@ -12,7 +12,7 @@
 import { execSync } from 'node:child_process';
 import { existsSync, rmSync } from 'node:fs';
 import { pingIndexNow, pathToUrl } from './indexnow-ping.mjs';
-import { checkBlogRelease } from './blog-release.mjs';
+import { checkBlogRelease, stageBlogRelease } from './blog-release.mjs';
 
 const run = (cmd, opts = {}) => execSync(cmd, { stdio: 'inherit', ...opts });
 const out = (cmd) => execSync(cmd, { encoding: 'utf8' }).trim();
@@ -23,7 +23,7 @@ if (args.length && (args.length !== 2 || args[0] !== '--blog-only' || !args[1]))
   throw new Error('Expected --blog-only followed by the article slug.');
 }
 const blogSlug = args[1];
-const pagesBase = blogSlug ? checkBlogRelease(blogSlug) : undefined;
+const blogRelease = blogSlug ? checkBlogRelease(blogSlug) : undefined;
 const WORKTREE = blogSlug ? '.gh-pages-worktree-' + process.pid : '.gh-pages-worktree';
 const DIST = 'dist';
 
@@ -35,7 +35,7 @@ if (!existsSync(DIST)) throw new Error('dist/ not found after build');
 if (blogSlug) {
   if (!existsSync(`dist/blog/${blogSlug}/index.html`)) throw new Error('No built article for the approved slug.');
   // A concurrent Pages push makes our non-forced push fail instead of replacing its work.
-  run(`git worktree add --detach ${WORKTREE} ${pagesBase}`);
+  run(`git worktree add --detach ${WORKTREE} ${blogRelease.pages}`);
 } else {
   run('git fetch origin gh-pages');
   if (existsSync(WORKTREE)) run(`git worktree remove --force ${WORKTREE}`);
@@ -44,8 +44,12 @@ if (blogSlug) {
 
 try {
   // 3. Replace branch contents with dist/ (preserve .git)
-  run(`find ${WORKTREE} -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +`);
-  run(`cp -R ${DIST}/. ${WORKTREE}/`);
+  if (blogRelease) {
+    stageBlogRelease(blogRelease.base, WORKTREE, blogSlug);
+  } else {
+    run(`find ${WORKTREE} -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +`);
+    run(`cp -R ${DIST}/. ${WORKTREE}/`);
+  }
 
   // 4. Commit + push if there are changes
   const status = out(`git -C ${WORKTREE} status --porcelain`);

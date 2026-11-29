@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { verifyBlog } from './blog-release.mjs';
+import { stageBlogOutputs, verifyBlog } from './blog-release.mjs';
 
 test('release requires one new article on merged main since the deployed source', t => {
   const root = mkdtempSync(join(tmpdir(), 'dudley-blog-release-'));
@@ -64,4 +64,27 @@ test('the blog-only flag never falls back to a full deploy for an empty slug', (
   assert.throws(() => execFileSync(process.execPath, [deploy, '--blog-only', ''], {
     cwd: tmpdir(), stdio: 'pipe',
   }), /Expected --blog-only followed by the article slug/);
+});
+
+test('applying blog build differences preserves unrelated and historical live files', t => {
+  const root = mkdtempSync(join(tmpdir(), 'blog-files-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const [before, after, live] = ['before', 'after', 'live'].map(dir => join(root, dir));
+  for (const dir of [before, after, live]) mkdirSync(join(dir, 'assets/share'), { recursive: true });
+  writeFileSync(join(live, 'assets/share/old.png'), 'historical');
+  writeFileSync(join(live, 'assets/share/existing.png'), 'original art');
+  for (const dir of [before, after]) writeFileSync(join(dir, 'assets/share/existing.png'), 'new renderer');
+  writeFileSync(join(before, 'index.html'), 'old index');
+  writeFileSync(join(after, 'index.html'), 'new index');
+  writeFileSync(join(live, 'index.html'), 'old index');
+  writeFileSync(join(after, 'assets/share/test-post.png'), 'new art');
+  stageBlogOutputs(before, after, live, 'test-post');
+  assert.equal(readFileSync(join(live, 'index.html'), 'utf8'), 'new index');
+  assert.equal(readFileSync(join(live, 'assets/share/test-post.png'), 'utf8'), 'new art');
+  assert.equal(readFileSync(join(live, 'assets/share/old.png'), 'utf8'), 'historical');
+  assert.equal(readFileSync(join(live, 'assets/share/existing.png'), 'utf8'), 'original art');
+  writeFileSync(join(live, 'index.html'), 'independent live change');
+  assert.throws(() => stageBlogOutputs(before, after, live, 'test-post'), /differs from its source/);
+  writeFileSync(join(after, 'CNAME'), 'different-site.invalid');
+  assert.throws(() => stageBlogOutputs(before, after, live, 'test-post'), /outside the article/);
 });
