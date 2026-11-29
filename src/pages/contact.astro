@@ -34,118 +34,41 @@ const schema = {
 };
 ---
 <Base title="Contact" description={description} path="/contact/" schema={schema}>
-  <main class="page">
-    <div class="wrap">
-      <a class="back" href={rel('/')}>← Home</a>
-      <h1>Contact Dudley Development</h1>
-      <p class="updated">Support, client projects, partnerships, or just saying hi.</p>
-
-      <p class="intro">
-        Have a bug, a question about one of our apps, a partnership idea, or an app you want built
-        for your brand? Send it with the form below. The form goes to {SUPPORT_EMAIL}. For anything
-        that isn't app support, you can also email
-        {' '}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{' '}directly. Many common questions are already answered on <a href={rel('/support/')}>Support</a>.
-      </p>
-
-      <div class="contact-layout">
-        <ContactForm />
-
-        <aside class="contact-aside" aria-label="Other ways to reach us">
-          <div class="aside-card">
-            <h2>Direct email</h2>
-            <p>
-              <strong>General, partnerships &amp; press</strong><br />
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-            </p>
-            <p>
-              <strong>App support &amp; bugs</strong><br />
-              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
-            </p>
-          </div>
-
-          <div class="aside-card">
-            <h2>Client work</h2>
-            <p>
-              We also design, build, and release iPhone apps for other companies, branded as
-              theirs and published on the App Store. Pick "Build an app for us" in the form and include what it should do,
-              who it's for, your timeline, and a budget range.
-            </p>
-          </div>
-
-          <div class="aside-card">
-            <h2>Urgent issues</h2>
-            <p>If your message is about an App Store review issue, say so in the subject line.</p>
-          </div>
-
-          <div class="aside-card">
-            <h2>More resources</h2>
-            <ul>
-              <li><a href={rel('/support/')}>Support &amp; FAQs</a></li>
-              <li><a href={rel('/privacy/')}>Privacy policy</a></li>
-              <li><a href={rel('/about/')}>About Dudley Development</a></li>
-            </ul>
-          </div>
-        </aside>
+  <main class="contact-page wrap">
+    <div class="contact-layout">
+      <div class="contact-lead">
+        <h1>Contact Dudley</h1>
+        <p>Have an app question, a project in mind, or a partnership idea? Send us a message.</p>
       </div>
+      <div class="form-panel">
+        <ContactForm heading="Send a message" />
+      </div>
+      <aside aria-label="Other ways to reach us">
+        <h2>App support</h2>
+        <p><a href={rel('/support/')}>Find help for your app</a> or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+        <h2>Projects, partnerships &amp; press</h2>
+        <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </aside>
     </div>
   </main>
 </Base>
 
 <style>
-  .intro {
-    max-width: 720px;
-  }
-
-  .contact-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 28px;
-    align-items: start;
-    margin-top: 20px;
-  }
-  @media (min-width: 900px) {
-    .contact-layout {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 36px;
-    }
-  }
-
-  .contact-aside {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .aside-card {
-    background: var(--surface, #f8f2e4);
-    border-top: 3px solid var(--ink, #0b0b0a);
-    border-radius: 0;
-    padding: 22px;
-  }
-  .aside-card h2 {
-    margin: 0 0 10px;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.2px;
-    color: var(--ink, #2a1208);
-  }
-  .aside-card p {
-    margin: 0 0 10px;
-    font-size: 15px;
-    color: var(--ink-body, #4a2e1a);
-  }
-  .aside-card p:last-child {
-    margin-bottom: 0;
-  }
-  .aside-card ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .aside-card ul li a {
-    font-size: 15px;
+  .contact-page { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+  .contact-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; gap: 2rem clamp(2rem, 7vw, 6rem); align-items: start; }
+  .contact-lead h1 { margin: 0; max-width: 9ch; font-size: clamp(3rem, 7.4vw, 6.8rem); letter-spacing: -.055em; line-height: .98; }
+  .contact-lead p { font-size: var(--step-1); max-width: 28ch; line-height: 1.4; margin: 1.25rem 0 0; }
+  .form-panel { grid-column: 2; grid-row: 1 / span 2; min-width: 0; border-top: .55rem solid #ffd54a; }
+  .form-panel :global(.contact-form) { background: var(--paper-bright); border: 0; border-radius: 0; padding: clamp(1rem, 3vw, 2.25rem); }
+  .form-panel :global(.contact-form h2) { margin: 0 0 1.25rem; font-size: var(--step-1); }
+  aside { width: 100%; max-width: 28rem; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  aside h2 { margin: 0; font-size: 1rem; }
+  aside p { margin: .25rem 0 1.25rem; overflow-wrap: anywhere; }
+  aside a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 740px) {
+    .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .form-panel { grid-column: auto; grid-row: auto; }
+    .contact-lead h1 { max-width: none; }
+    .contact-lead p { max-width: 38ch; }
   }
 </style>

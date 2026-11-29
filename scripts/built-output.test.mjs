@@ -15,7 +15,7 @@
  *   4.  Homepage live apps stay in the approved order, without VibeRater.
  *   5.  No "no paywall" language in built HTML.
  *   6.  No "36 lessons" Beat the Dealer promises in built HTML.
- *   7.  No Dudley Instagram/TikTok profile links in built HTML.
+ *   7.  Site footers link to the confirmed studio social profiles.
  *   8.  Archetype pages: any retained App Store CTA must carry pt+ct+mt.
  *   9.  sitemap-index.xml references page sitemap and image sitemap.
  *   10. sitemap-images.xml is well-formed.
@@ -334,18 +334,23 @@ test('no "36 lessons" Beat the Dealer promises in built HTML', () => {
   assert.deepEqual(failures, [], `"36 lessons" found in:\n${failures.join('\n')}`);
 });
 
-// ── Test 7: No Dudley Instagram/TikTok profile links ─────────────────────
+// ── Test 7: Studio profiles on pages with the shared footer ──────────────────
 
-test('no Dudley Instagram/TikTok profile links in built HTML', () => {
-  const failures = [];
-  const forbidden = ['instagram.com/dudleyappdev', 'tiktok.com/@dudley'];
-  // What must not appear are the studio's own profile hrefs (removed from consts.ts SOCIALS).
-  for (const { html, rel } of pages) {
-    for (const f of forbidden) {
-      if (html.toLowerCase().includes(f.toLowerCase())) failures.push(`${rel} → "${f}"`);
+test('site footers link to the confirmed studio social profiles', () => {
+  const studioProfiles = [
+    'https://www.tiktok.com/@dudleyappdev',
+    'https://www.instagram.com/dudleyappdev/',
+    'https://x.com/DudleyAppDev',
+  ];
+  const withFooter = pages.filter(({ html }) => html.includes('<footer class="site"'));
+  assert.ok(withFooter.length > 0, 'The built site includes its shared footer');
+  for (const { html, rel } of withFooter) {
+    const footer = html.match(/<footer class="site"[\s\S]*?<\/footer>/)[0];
+    for (const url of studioProfiles) {
+      assert.ok(footer.includes(`href="${url}"`), `Missing ${url} on ${rel}`);
     }
+    assert.ok(!footer.includes('tiktok.com/@dudley_apps'), `Retired TikTok handle on ${rel}`);
   }
-  assert.deepEqual(failures, [], `Dudley Instagram/TikTok profile links found:\n${failures.join('\n')}`);
 });
 
 // ── Test 8: Archetype page App Store CTAs are tagged ──────────────────────
