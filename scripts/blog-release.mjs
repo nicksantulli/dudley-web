@@ -1,8 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import postcss from 'postcss';
+import { parse, walkSync } from 'ultrahtml';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trimEnd();
 
@@ -34,6 +36,63 @@ export function checkBlogRelease(slug) {
   return { base, pages };
 }
 
+// Only qualified targets with a positive, terminal Astro scope can be disjoint.
+// Keep every unsupported selector or at-rule in its original source order.
+function requiredScope(node) {
+  if (node.type === 'atrule' && node.name === 'media' && node.nodes?.length) {
+    const scopes = new Set(node.nodes.map(requiredScope));
+    return scopes.size === 1 ? [...scopes][0] : undefined;
+  }
+  if (node.type !== 'rule' || node.nodes?.some(child => child.type !== 'decl')) return;
+  const scopes = node.selectors.map(selector => selector
+    .replaceAll(':is(:hover,:focus-visible)', '')
+    .match(/(?:^|[ >+~])(?:[a-z][\w-]*)?(?:\.[\w-]+)*\[(data-astro-cid-[a-z0-9]+)\](?:\.[\w-]+|:hover|:focus-visible)*$/i)?.[1]);
+  return scopes.every(scope => scope === scopes[0]) ? scopes[0] : undefined;
+}
+
+function orderedRules(rules, html) {
+  const ordered = rules.map(({ text }) => text);
+  if (!rules.length || rules.some(({ scope }) => !scope)) return ordered;
+  const scopes = new Set(rules.map(rule => rule.scope));
+  if (scopes.size === 1) return ordered;
+  let overlap = false;
+  walkSync(parse(html), node => {
+    if (Object.keys(node.attributes ?? {}).filter(attr => scopes.has(attr)).length > 1) overlap = true;
+  });
+  if (overlap) return ordered;
+  // Every rule in a component stays in its original position relative to peers.
+  // Only components whose rules cannot target the same element can exchange slots.
+  return [...scopes].sort().map(scope => rules.filter(rule => rule.scope === scope).map(rule => rule.text));
+}
+
+// Astro may split, combine, or reorder component sheets between builds. Compare
+// the rules in each adjacent group, then keep the deployed cascade in that group.
+function inspectPage(bytes) {
+  const html = bytes.toString('utf8');
+  const groups = [];
+  const signatures = [];
+  const adjacentSheets = /(?:<style\b[^>]*>[\s\S]*?<\/style>(?:\s*(?=<style\b))?)+/gi;
+  const mapHead = replace => html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,
+    head => head.replace(adjacentSheets, replace));
+  const comparable = mapHead(group => {
+    groups.push(group);
+    const rules = [];
+    for (const [, attrs, css] of group.matchAll(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi)) {
+      for (const rule of postcss.parse(css).nodes) {
+        rules.push({ scope: attrs ? undefined : requiredScope(rule), text: [attrs, rule.toString().trim()] });
+      }
+    }
+    const signature = JSON.stringify(orderedRules(rules, html));
+    signatures.push(signature);
+    return '<!--article-styles:' + signature + '-->';
+  }).replace(/("dateModified":"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\+00:00"/g, '$1Z"');
+  function withStyles(styles) {
+    let index = 0;
+    return Buffer.from(mapHead(() => styles[index++]));
+  }
+  return { comparable, signatures, groups, withStyles };
+}
+
 // Keep any deployed file that the article did not change, including assets from older builds.
 export function stageBlogOutputs(before, after, pages, slug) {
   validateSlug(slug);
@@ -58,16 +117,24 @@ export function stageBlogOutputs(before, after, pages, slug) {
     }
     const live = existsSync(destination) ? readFileSync(destination) : undefined;
     if (live && live.equals(candidate)) continue;
-    // Git versions spell UTC as either Z or +00:00 in the article metadata.
-    const normalizeGitUtc = bytes => bytes.toString('utf8').replace(
-      /("dateModified":"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\+00:00"/g, '$1Z"');
-    const sameBaseline = live && baseline && (live.equals(baseline) ||
-      (path.endsWith('.html') && normalizeGitUtc(live) === normalizeGitUtc(baseline)));
+    let output = candidate;
+    let sameBaseline = live && baseline && live.equals(baseline);
+    if (live && baseline && path.endsWith('.html')) {
+      const original = inspectPage(baseline);
+      const deployed = inspectPage(live);
+      const proposed = inspectPage(candidate);
+      if (proposed.comparable === original.comparable || proposed.comparable === deployed.comparable) continue;
+      sameBaseline = original.comparable === deployed.comparable;
+      if (JSON.stringify(proposed.signatures) !== JSON.stringify(deployed.signatures)) {
+        throw new Error('The article would change an existing page stylesheet: ' + path);
+      }
+      output = proposed.withStyles(deployed.groups);
+    }
     if (existed ? !sameBaseline : live) {
       throw new Error('The deployed version differs from its source build: ' + path);
     }
     mkdirSync(dirname(destination), { recursive: true });
-    cpSync(join(after, path), destination);
+    writeFileSync(destination, output);
   }
   if (old.size) throw new Error('The article would remove existing output: ' + [...old].join(', '));
 }
