@@ -94,9 +94,9 @@ test('a new article preserves regrouped live styles while updating the related l
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const [before, after, live] = ['before', 'after', 'live'].map(n => join(root, n));
   for (const dir of [before, after, live]) mkdirSync(dir);
-  const sourceStyles = '<style>.a{color:red}.b{color:blue}</style>';
-  const liveStyles = '<style>.b{color:blue}</style>\n<style>.a{color:red}</style>';
-  const page = (styles, link) => '<head>' + styles + '</head><body>' + link + '</body>';
+  const sourceStyles = '<style>.a[data-astro-cid-top]{color:red}.b[data-astro-cid-bottom]{color:blue}</style>';
+  const liveStyles = '<style>.b[data-astro-cid-bottom]{color:blue}</style>\n<style>.a[data-astro-cid-top]{color:red}</style>';
+  const page = (styles, link) => '<head>' + styles + '</head><body><main data-astro-cid-top>' + link + '</main><footer data-astro-cid-bottom></footer></body>';
   const put = (dir, contents) => writeFileSync(join(dir, 'index.html'), contents);
   put(before, page(sourceStyles, 'old'));
   put(after, page(sourceStyles, 'new'));
@@ -107,4 +107,33 @@ test('a new article preserves regrouped live styles while updating the related l
   assert.throws(() => stageBlogOutputs(before, after, live, 'test-post'), /stylesheet/);
   put(live, page(liveStyles, 'independent content change'));
   assert.throws(() => stageBlogOutputs(before, after, live, 'test-post'), /differs from its source/);
+
+  for (const [first, second] of [
+    ['p{color:red}', 'p{color:blue}'],
+    ['@layer layout;', '@layer theme;'],
+    ['p[data-astro-cid-top]{color:red}', 'p[data-astro-cid-top]{color:blue}'],
+  ]) {
+    const source = '<style>' + first + second + '</style>';
+    const reordered = '<style>' + second + first + '</style>';
+    put(before, page(source, 'old'));
+    put(after, page(source, 'new'));
+    put(live, page(reordered, 'old'));
+    assert.throws(() => stageBlogOutputs(before, after, live, 'test-post'), /stylesheet/);
+    put(after, page(reordered, 'new'));
+    put(live, page(source, 'old'));
+    assert.throws(() => stageBlogOutputs(before, after, live, 'test-post'), /stylesheet/);
+  }
+  const overlapping = (styles, link) => page(styles, link).replace('<main data-astro-cid-top>', '<main data-astro-cid-top data-astro-cid-bottom>');
+  put(before, overlapping(sourceStyles, 'old'));
+  put(after, overlapping(sourceStyles, 'new'));
+  put(live, overlapping(liveStyles, 'old'));
+  assert.throws(() => stageBlogOutputs(before, after, live, 'test-post'), /stylesheet/);
+
+  const divider = '<link rel="stylesheet" href="/existing.css">';
+  const separated = liveStyles.replace('\n', divider);
+  put(before, page(separated, 'old'));
+  put(after, page(separated, 'new'));
+  put(live, page(separated.split(divider).reverse().join(divider), 'old'));
+  assert.throws(() => stageBlogOutputs(before, after, live, 'test-post'), /stylesheet/);
+
 });
