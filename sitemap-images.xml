@@ -319,7 +319,7 @@
     <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mirror.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/moon.svg</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/same-page-share.jpg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/same-invite.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/same-page/game-night/</loc>
@@ -359,6 +359,6 @@
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mountain.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/record.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/recipe.svg</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/rather.jpg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/rather-invite.jpg</image:loc></image:image>
   </url>
 </urlset>
