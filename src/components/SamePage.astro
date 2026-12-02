@@ -1,0 +1,80 @@
+---
+import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../lib/campaignLinks.mjs'
+const path='/assets/table-talk/1.2.0/'
+const pairs=['mirror-moon','door-ticket','umbrella-flower','record-rain','clock-bell']
+---
+<section id="same-page" aria-labelledby="sp-title" data-path={path}>
+  <h2 id="sp-title">Same Page</h2>
+  <p>With a partner, think of one word that connects these two. Say your words at the same time.</p>
+  <div class="sp-hand" aria-live="polite">
+    {pairs[0].split('-').map(word=><div><img width="72" height="60" alt="" src={path+word+'.svg'} /><span>{word}</span></div>)}
+  </div>
+  <div class="sp-actions" hidden>
+    <button type="button" id="sp-go">Count down</button>
+    <button type="button" id="sp-next">New pair</button>
+    <button type="button" id="sp-share">Share pair</button>
+  </div>
+  <output aria-live="assertive"></output>
+  <input aria-label="Link to this pair" readonly hidden />
+  <p>Same word? You win. Different words? Use your two answers as the next clues. Keep going until you match.</p>
+  <p><a href={appStoreCampaignUrl('6780714565',tokens.samePageGame)}>Get Table Talk free on the App Store</a><br/><a href={path+'same-page.pdf'}>Print five rounds for game night (PDF)</a></p>
+</section>
+<style is:inline>
+#same-page{max-width:35rem;scroll-margin-top:5rem;background:#f8eddc;color:#53122f;text-align:center;padding:clamp(.9rem,3vw,2rem);margin:1.5rem auto 3rem;border-radius:18px}
+#same-page h2{font:italic bold clamp(2rem,6vw,3rem) Georgia,serif;margin:0}
+#same-page :is(h2,p,a){color:inherit}
+#same-page p{max-width:38ch;margin:.75rem auto;line-height:1.5}
+#same-page .sp-hand{display:flex;justify-content:center;padding:1rem 0 1.5rem}
+#same-page .sp-hand div{display:grid;place-content:center;justify-items:center;gap:.65rem;width:min(44%,10rem);aspect-ratio:3/4;background:#cad9f1;border-radius:12px;box-shadow:1px 4px 9px #47122525;transform:rotate(-6deg);font:bold clamp(1rem,4vw,1.65rem) Georgia,serif;text-transform:capitalize}
+#same-page img{width:65%;height:auto;margin:0;border:none;background:none;box-shadow:none}
+#same-page .sp-hand div+div{transform:translateY(.5rem) rotate(6deg);background:#53122f;color:#fff4dd}
+#same-page div+div img{filter:invert(1)}
+#same-page button{background:transparent;color:#53122f;font:600 1rem system-ui;border:0;padding:.5rem .7rem;min-height:44px;cursor:pointer}
+#same-page button:first-child{background:#53122f;color:white;border-radius:9px;min-width:8rem}
+#same-page output{display:block;font:bold 1.3rem Georgia,serif}
+#same-page a{display:inline-block;text-decoration:underline;padding:.35rem}
+#same-page input{max-width:100%}
+</style>
+<script is:inline define:vars={{pairs}}>
+(() => {
+ const root=document.querySelector('#same-page')
+ const [go,next,share]=root.querySelectorAll('button')
+ const output=root.querySelector('output'), link=root.querySelector('input')
+ let idx=Math.max(0,pairs.indexOf(new URLSearchParams(location.search).get('pair')))
+ function show(){
+   const words=pairs[idx].split('-')
+   root.querySelectorAll('.sp-hand span').forEach((label,i)=>{
+     label.textContent=words[i]
+     label.previousElementSibling.src=root.dataset.path+words[i]+'.svg'
+   })
+   output.textContent=''
+   link.hidden=true
+ }
+ show()
+ root.querySelector('.sp-actions').hidden=false
+ next.onclick=()=>{idx=(idx+1)%pairs.length;show()}
+ go.onclick=()=>{
+   let left=3
+   go.disabled=next.disabled=share.disabled=true
+   link.hidden=true
+   output.textContent=left
+   const timer=setInterval(()=>{
+     output.textContent=--left||'Say it!'
+     if(!left){
+       clearInterval(timer)
+       go.disabled=next.disabled=share.disabled=false
+       go.focus({preventScroll:true})
+     }
+   },1000)
+ }
+ share.onclick=async()=>{
+   const url=location.origin+location.pathname+'?pair='+pairs[idx]+'#same-page'
+   if(navigator.share){
+     try{await navigator.share({title:'Same Page',text:'Can we say the same word?',url});return}
+     catch(e){if(e.name==='AbortError')return}
+   }
+   try{await navigator.clipboard.writeText(url);output.textContent='Link copied'}
+   catch{link.hidden=false;link.value=url;link.focus();link.select()}
+ }
+})()
+</script>

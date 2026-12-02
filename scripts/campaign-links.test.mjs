@@ -2145,3 +2145,14 @@ test('appStoreCampaignUrl rejects a ct longer than 30 characters', () => {
     /30/,
   );
 });
+
+test('Same Page separates the playable and printed links from the existing app page', async () => {
+  const {readFileSync} = await import('node:fs');
+  const {samePageGame, samePagePrint, appDetail} = TABLE_TALK_ASC_TOKENS;
+  assert.equal(new Set([samePageGame, samePagePrint, appDetail]).size, 3);
+  const printURL = appStoreCampaignUrl(TABLE_TALK_APP_ID, samePagePrint);
+  assert.ok(readFileSync('public/assets/table-talk/1.2.0/same-page.pdf').includes(printURL));
+  const game = readFileSync('src/components/SamePage.astro','utf8');
+  assert.ok(game.includes('tokens.samePageGame'));
+  assert.ok(game.includes('same-page.pdf'));
+});
