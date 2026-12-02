@@ -1,0 +1,206 @@
+---
+import Base from '../../layouts/Base.astro'
+import pairs from '../../lib/samePagePairs.json'
+import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../../lib/campaignLinks.mjs'
+
+const asset='/assets/table-talk/1.2.0/'
+const gameURL='https://dudleyapps.com/same-page/game-night/'
+const rounds=['sp-004','sp-023','sp-006','sp-013','sp-020'].map(id=>pairs.find(p=>p.id===id)!)
+---
+<Base title="Same Page Game Night | A Five-Pair Challenge for Two" description="Can two people match five times? Play together on one phone. If you say different words, those become the next clues." path="/same-page/game-night/" appBannerId="6780714565" appArgument={gameURL} ogImage={asset+'game-night.jpg'}>
+  <main class="game">
+    <h1>Same Page <em>Game Night</em></h1>
+    <p id="phase">Challenge weekend · Dec 18–20, 2026 · Mountain time</p>
+    <p id="goal">Think of a word that connects both clues. On three, say your words together.</p>
+    <div id="pairs">
+      {rounds.map(p=>
+        <div class="pair">
+          <div><img src={asset+p.left+'.svg'} width="72" height="60" alt=""/><span>{p.first}</span></div>
+          <div><img src={asset+p.right+'.svg'} width="72" height="60" alt=""/><span>{p.second}</span></div>
+        </div>
+      )}
+    </div>
+    <p id="rules">Different words? Use your answers as the next clues. Keep going until you match, then move to the next pair.</p>
+    <noscript>Count aloud. Turn on JavaScript to save your progress in this browser.</noscript>
+    <div id="play" hidden>
+      <output id="result" aria-live="polite"></output>
+      <button id="action" type="button">Count down</button>
+      <div id="choices">
+        <button id="different" type="button">Different words</button>
+        <button id="matched" type="button">We matched</button>
+      </div>
+      <button id="original" type="button" hidden>Show original pair</button>
+      <label id="favorite" hidden>Send a favorite pair
+        <select>{rounds.map(p=><option value={p.id}>{p.first} + {p.second}</option>)}</select>
+      </label>
+      <div class="tools">
+        <button id="sendPair" type="button">Share pair</button>
+        <button id="invite" type="button">Invite friends</button>
+      </div>
+      <output id="message" aria-live="polite"></output>
+      <input aria-label="Share link" readonly hidden />
+    </div>
+    <p><a href={appStoreCampaignUrl('6780714565', tokens.gameNight)}>Get Table Talk free on the App Store</a></p>
+    <p id="storage"></p>
+    <aside>
+      <h2>One phone, five matches</h2>
+      <p>Say the first connection that comes to mind. If you say “glass” and your partner says “water,” those become your next pair. Try to agree without discussing it first. There’s no limit on guesses.</p>
+      <p>The weekend challenge runs December 18 through 20, 2026, Mountain time. Practice before or after. Practice and weekend scores stay separate. This browser and the app keep their own counts. Neither records your words.</p>
+      <p>Want a single round? <a href="/same-page/">Pick a pair to send.</a> Feeling contrary? <a href="/would-you-rather/">Try Would You Rather.</a></p>
+    </aside>
+  </main>
+</Base>
+<style>
+.game{max-width:37rem;width:92%;text-align:center;margin:1.5rem auto 4rem}
+.game [hidden]{display:none!important}
+h1{font:bold clamp(1.75rem,6vw,2.9rem)/1.14 Georgia,serif;margin:0;text-wrap:balance}
+h1 em{white-space:nowrap}
+.game>p{margin:.7rem auto;max-width:40ch;text-wrap:balance}
+#phase{font-size:.93rem}
+.pair{display:flex;gap:5%;justify-content:center;margin:1.6rem auto}
+.pair>div{box-sizing:border-box;display:grid;align-content:center;justify-items:center;gap:1rem;width:min(43%,12.5rem);aspect-ratio:3/4;min-width:0;padding:1.2rem .3rem;color:#53122f;background:#ffcf75;border-radius:1rem;box-shadow:0 .35rem .7rem #31112624;transform:rotate(-4deg);font:bold clamp(1rem,4.1vw,1.58rem)/1.18 Georgia,serif;overflow-wrap:anywhere}
+.pair>div+div{background:#53122f;color:#fff6e5;transform:rotate(4deg)}
+.pair span{max-width:100%;min-width:0}
+.pair img{width:68%;height:auto}
+.pair>div+div img{filter:invert(1)}
+.pair:nth-child(even)>div:first-child{background:#c8d9f4}
+.pair:nth-child(3)>div+div,.pair:nth-child(4)>div+div{background:#185848}
+button,input,select{color:inherit;font:inherit;min-height:44px;max-width:100%}
+button{cursor:pointer;background:transparent;border:0;padding:.55rem .7rem}
+button:disabled{opacity:.6;cursor:default}
+output,label{display:block}
+#result{font:italic 1.25rem Georgia,serif;min-height:1.4em}
+#action{background:#53122f;color:white;width:min(88%,19rem);border-radius:.65rem;margin:.6rem auto .25rem;font-weight:bold}
+#choices,.tools{display:flex;justify-content:center;flex-wrap:wrap}
+#choices button{font-weight:600}
+.tools{margin-top:.4rem}
+.tools button,#original{text-decoration:underline;text-underline-offset:.2em}
+#favorite{margin-top:1rem}
+select,input{background:#fff;color:#53122f}
+select{display:block;margin:.4rem auto}
+aside{text-align:left;margin-top:2.2rem}
+#storage{font-size:.9rem}
+</style>
+<script is:inline define:vars={{rounds,gameURL}}>
+(()=>{
+  const starts=Date.parse('2026-12-18T07:00:00Z'), ends=Date.parse('2026-12-21T07:00:00Z')
+  const period=()=>Date.now()<starts?'before':Date.now()<ends?'live':'after'
+  const key=phase=>'tt-game-night-'+(phase==='live'?'2026-12':'practice')
+  const get=id=>document.getElementById(id)
+  const cards=[...get('pairs').children]
+  const status=get('result'), action=get('action'), input=document.querySelector('#play input')
+  const initial=get('goal').textContent
+  const fallback=new Map()
+  let phase, score, stage, timer
+  function read(k){
+    let saved
+    try{saved=JSON.parse(localStorage.getItem(k))}
+    catch{}
+    if(fallback.has(k))return fallback.get(k)
+    const n=saved?.matches
+    return {matches:Number.isInteger(n)&&n>=0&&n<=rounds.length?n:0,finished:saved?.finished===true}
+  }
+  function save(matches){
+    score={matches,finished:score.finished || matches===rounds.length}
+    try{localStorage.setItem(key(phase),JSON.stringify(score));fallback.delete(key(phase))}
+    catch{fallback.set(key(phase),score);get('storage').textContent='This browser can only keep progress while the page stays open.'}
+  }
+  function index(){
+    return Math.min(rounds.length-1,score.matches-(stage==='match'?1:0))
+  }
+  function render(){
+    clearInterval(timer)
+    input.hidden=true
+    get('message').textContent=''
+    const won=stage==='won', matched=stage==='match', repeat=stage==='repeat'
+    const completed=read(key('live')).finished
+    get('phase').textContent=phase==='live' ? (completed?'Weekend challenge complete':'Weekend challenge · Ends Sunday night, Mountain time') :
+      phase==='before'?'Practice · Challenge starts Dec 18, Mountain time':
+      completed?'Practice · Weekend challenge complete':'Practice · Weekend challenge ended'
+    get('goal').textContent=won?'Five for five!':matched?'Same word!':
+      repeat?'Your two answers are the next clues. Say one new word together.':initial
+    cards.forEach((c,n)=>{c.hidden=won||repeat||n!==index()})
+    get('choices').hidden=matched||won
+    get('original').hidden=!repeat
+    get('favorite').hidden=!won
+    action.disabled=get('different').disabled=get('matched').disabled=false
+    action.textContent=won?'Play again':matched?'Next pair':'Count down'
+    status.textContent=won||matched ? score.matches+' of 5 matched' : 'Pair '+(index()+1)+' of 5'
+  }
+  function reload(){
+    phase=period()
+    score=read(key(phase))
+    stage=score.matches===rounds.length?'won':'pair'
+    render()
+  }
+  // Discard a stale interaction if the clock crossed a boundary or another tab changed the count.
+  function changed(){
+    const saved=read(key(phase))
+    if(period()===phase && saved.matches===score.matches && saved.finished===score.finished)return false
+    reload()
+    return true
+  }
+  action.onclick=()=>{
+    if(changed())return
+    if(stage==='won'||stage==='match'){
+      if(stage==='won')save(0)
+      stage='pair'
+      render()
+      return
+    }
+    let left=3
+    action.disabled=get('different').disabled=get('matched').disabled=true
+    status.textContent=left
+    timer=setInterval(()=>{
+      if(changed())return
+      status.textContent=--left||'Say it!'
+      if(!left){
+        clearInterval(timer)
+        action.disabled=get('different').disabled=get('matched').disabled=false
+      }
+    },1000)
+  }
+  get('matched').onclick=()=>{
+    if(changed()||!['pair','repeat'].includes(stage))return
+    save(score.matches+1)
+    stage=score.matches===rounds.length?'won':'match'
+    render()
+    action.focus({preventScroll:true})
+  }
+  get('different').onclick=()=>{
+    if(changed())return
+    stage='repeat';render();action.focus({preventScroll:true})
+  }
+  get('original').onclick=()=>{if(!changed()){stage='pair';render();action.focus({preventScroll:true})}}
+  async function share(url,title){
+    input.hidden=true
+    get('message').textContent=''
+    if(navigator.share){
+      try{await navigator.share({title,url});return}
+      catch(e){if(e.name==='AbortError')return}
+    }
+    try{await navigator.clipboard.writeText(url);get('message').textContent='Link copied'}
+    catch{input.hidden=false;input.value=url;input.focus();input.select()}
+  }
+  get('invite').onclick=()=>share(gameURL,'Can we match five word pairs?')
+  get('sendPair').onclick=()=>{
+    if(changed())return
+    const id=stage==='won'?get('favorite').querySelector('select').value:rounds[index()].id
+    share('https://dudleyapps.com/same-page/?pair='+id+'&via=friend','Can we say the same word?')
+  }
+  get('rules').hidden=true
+  get('play').hidden=false
+  reload()
+  window.addEventListener('storage',changed)
+  window.addEventListener('pageshow',changed)
+  document.addEventListener('visibilitychange',changed)
+  function watchClock(){
+    if(period()!==phase)reload()
+    if(phase!=='after'){
+      const until=(phase==='before'?starts:ends)-Date.now()
+      setTimeout(watchClock,Math.max(1,Math.min(until,3600000)))
+    }
+  }
+  watchClock()
+})()
+</script>

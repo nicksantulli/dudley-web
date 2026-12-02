@@ -1,15 +1,19 @@
 ---
 import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../lib/campaignLinks.mjs'
 const path='/assets/table-talk/1.2.0/'
-const pairs=['mirror-moon','door-ticket','umbrella-flower','record-rain','clock-bell','door-telescope']
+import allPairs from '../lib/samePagePairs.json'
+const starters=['sp-004','sp-023','sp-011','sp-001','sp-005','sp-033']
+const pairs=starters.map(id=>allPairs.find(p=>p.id===id)!)
+const standalone=Boolean(Astro.props.standalone)
 const arrivals=Astro.props.standalone ? {x: appStoreCampaignUrl('6780714565', tokens.samePageX), friend: appStoreCampaignUrl('6780714565', tokens.samePageFriend)} : {}
 ---
 <section id="same-page" aria-labelledby="sp-title" data-path={path}>
   <h2 id="sp-title">Same Page</h2>
   <p>With a partner, think of one word that connects these two. Say your words at the same time.</p>
   <div class="sp-hand" aria-live="polite">
-    {pairs[0].split('-').map(word=><div><img width="72" height="60" alt="" src={path+word+'.svg'} /><span>{word}</span></div>)}
+    {[pairs[0].left,pairs[0].right].map(word=><div><img width="72" height="60" alt="" src={path+word+'.svg'} /><span>{word}</span></div>)}
   </div>
+  <noscript>To open a shared pair, turn on JavaScript. These are the starter cards.</noscript>
   <div class="sp-actions" hidden>
     <button type="button" id="sp-go">Count down</button>
     <button type="button" id="sp-next">New pair</button>
@@ -26,7 +30,7 @@ const arrivals=Astro.props.standalone ? {x: appStoreCampaignUrl('6780714565', to
 #same-page :is(h2,p,a){color:inherit}
 #same-page p{max-width:38ch;margin:.75rem auto;line-height:1.5}
 #same-page .sp-hand{display:flex;justify-content:center;padding:1rem 0 1.5rem}
-#same-page .sp-hand div{display:grid;place-content:center;justify-items:center;gap:.65rem;width:min(44%,10rem);aspect-ratio:3/4;background:#cad9f1;border-radius:12px;box-shadow:1px 4px 9px #47122525;transform:rotate(-6deg);font:bold clamp(1rem,4vw,1.65rem) Georgia,serif;text-transform:capitalize}
+#same-page .sp-hand div{display:grid;place-content:center;justify-items:center;gap:.65rem;width:min(44%,10rem);aspect-ratio:3/4;background:#cad9f1;border-radius:12px;box-shadow:1px 4px 9px #47122525;transform:rotate(-6deg);font:bold clamp(1rem,4vw,1.65rem) Georgia,serif;text-transform:capitalize;min-width:0;overflow-wrap:anywhere}
 #same-page img{width:65%;height:auto;margin:0;border:none;background:none;box-shadow:none}
 #same-page .sp-hand div+div{transform:translateY(.5rem) rotate(6deg);background:#53122f;color:#fff4dd}
 #same-page div+div img{filter:invert(1)}
@@ -36,30 +40,42 @@ const arrivals=Astro.props.standalone ? {x: appStoreCampaignUrl('6780714565', to
 #same-page a{display:inline-block;text-decoration:underline;padding:.35rem}
 #same-page input{max-width:100%}
 </style>
-<script is:inline define:vars={{pairs,arrivals}}>
+<script is:inline define:vars={{pairs,arrivals,standalone,allPairs:standalone ? allPairs : pairs}}>
 (() => {
  const root=document.querySelector('#same-page')
  const [go,next,share]=root.querySelectorAll('button')
  const output=root.querySelector('output'), link=root.querySelector('input')
  const params=new URLSearchParams(location.search)
- const pair=pairs.indexOf(params.get('pair'))
+ // The first six web links predate stable round IDs. Keep those aliases readable.
+ const key=params.get('pair')
+ const incoming=params.getAll('pair').length===1 &&
+   (allPairs.find(p=>p.id===key) || pairs.find(p=>p.left+'-'+p.right===key))
  const via=params.get('via')
- if(pair>=0 && params.getAll('via').length===1 && params.getAll('pair').length===1 && Object.prototype.hasOwnProperty.call(arrivals,via)){
+ if(incoming && params.getAll('via').length===1 && Object.prototype.hasOwnProperty.call(arrivals,via)){
    root.querySelector('a').href=arrivals[via]
  }
- let idx=Math.max(0,pair)
+ if(incoming && !pairs.some(p=>p.id===incoming.id)) pairs.unshift(incoming)
+ let idx=incoming ? pairs.findIndex(p=>p.id===incoming.id) : 0
+ const shareURL=()=> 'https://dudleyapps.com/same-page/?pair='+pairs[idx].id+'&via=friend'
  function show(){
-   const words=pairs[idx].split('-')
+   const {first,second,left,right}=pairs[idx]
+   const banner=standalone && document.querySelector('meta[name="apple-itunes-app"]')
+   if(banner) banner.content='app-id=6780714565, app-argument=https://dudleyapps.com/same-page/?pair='+pairs[idx].id
    root.querySelectorAll('.sp-hand span').forEach((label,i)=>{
-     label.textContent=words[i]
-     label.previousElementSibling.src=root.dataset.path+words[i]+'.svg'
+     label.textContent=i ? second : first
+     label.previousElementSibling.src=root.dataset.path+(i ? right : left)+'.svg'
    })
    output.textContent=''
    link.hidden=true
  }
  show()
+ if(key!==null && !incoming) output.textContent='Pair not found. Try these two.'
  root.querySelector('.sp-actions').hidden=false
- next.onclick=()=>{idx=(idx+1)%pairs.length;show()}
+ next.onclick=()=>{
+   idx=(idx+1)%pairs.length
+   if(standalone) history.replaceState(null,'','?pair='+pairs[idx].id+'#same-page')
+   show()
+ }
  go.onclick=()=>{
    let left=3
    go.disabled=next.disabled=share.disabled=true
@@ -75,7 +91,7 @@ const arrivals=Astro.props.standalone ? {x: appStoreCampaignUrl('6780714565', to
    },1000)
  }
  share.onclick=async()=>{
-   const url=location.origin+'/same-page/?pair='+pairs[idx]+'&via=friend#same-page'
+   const url=shareURL()
    if(navigator.share){
      try{await navigator.share({title:'Same Page',text:'Can we say the same word?',url});return}
      catch(e){if(e.name==='AbortError')return}
