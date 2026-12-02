@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["Q2DM9FSRL4.com.nsantulli.tabletalk"],
+        "components": [
+          { "/": "/same-page/game-night/" },
+          { "/": "/same-page/", "?": { "pair": "?*" } },
+          { "/": "/would-you-rather/", "?": { "card": "wyr-???*" } },
+          { "/": "/would-you-rather/", "#": "round-?" }
+        ]
+      }
+    ]
+  }
+}
