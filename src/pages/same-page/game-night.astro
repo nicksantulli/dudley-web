@@ -1,4 +1,5 @@
 ---
+import ClipCampaign from '../../components/ClipCampaign.astro'
 import Base from '../../layouts/Base.astro'
 import pairs from '../../lib/samePagePairs.json'
 import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../../lib/campaignLinks.mjs'
@@ -40,7 +41,7 @@ const rounds=['sp-004','sp-023','sp-006','sp-013','sp-020'].map(id=>pairs.find(p
       <output id="message" aria-live="polite"></output>
       <input aria-label="Share link" readonly hidden />
     </div>
-    <p><a href={appStoreCampaignUrl('6780714565', tokens.gameNight)}>Get Table Talk free on the App Store</a></p>
+    <p><a data-game-store referrerpolicy="strict-origin" href={appStoreCampaignUrl('6780714565', tokens.gameNight)}>Get Table Talk free on the App Store</a></p>
     <p id="storage"></p>
     <aside>
       <h2>One phone, five matches</h2>
@@ -81,6 +82,7 @@ select{display:block;margin:.4rem auto}
 aside{text-align:left;margin-top:2.2rem}
 #storage{font-size:.9rem}
 </style>
+<ClipCampaign path="/same-page/game-night/" />
 <script is:inline define:vars={{rounds,gameURL}}>
 (()=>{
   const starts=Date.parse('2026-12-18T07:00:00Z'), ends=Date.parse('2026-12-21T07:00:00Z')

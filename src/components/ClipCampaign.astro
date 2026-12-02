@@ -1,0 +1,21 @@
+---
+import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../lib/campaignLinks.mjs'
+
+// Only publish the fixed campaigns for the current game. No incoming URL data
+// reaches Apple, the share link, or persistent browser storage.
+const campaigns = [
+  {path:'/would-you-rather/', clip:'mews', card:'wyr-050', token:tokens.clipMews},
+  {path:'/would-you-rather/', clip:'witness', card:'wyr-050', token:tokens.clipWitness},
+  {path:'/would-you-rather/', clip:'phone', card:'wyr-019', token:tokens.clipPhone},
+  {path:'/same-page/game-night/', clip:'vampire', card:null, token:tokens.clipVampire},
+].filter(row => row.path === Astro.props.path)
+ .map(({clip, card, token}) => ({clip, card, url:appStoreCampaignUrl('6780714565', token)}))
+---
+<script is:inline define:vars={{campaigns}}>
+(()=>{
+  const query = new URLSearchParams(location.search)
+  if(query.has('pair') || query.getAll('clip').length !== 1 || query.getAll('card').length > 1) return
+  const match = campaigns.find(row => row.clip === query.get('clip') && row.card === query.get('card'))
+  if(match) document.querySelector('a[data-game-store]').href = match.url
+})()
+</script>
