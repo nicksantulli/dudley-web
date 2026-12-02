@@ -322,6 +322,21 @@
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/same-page-share.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://dudleyapps.com/same-page/game-night/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mirror.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/moon.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/door.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/ticket.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mittens.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/chocolate.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/wand.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/dragon.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/rocket.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/sunset.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/game-night.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://dudleyapps.com/terms/catalog-prep/</loc>
     <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
