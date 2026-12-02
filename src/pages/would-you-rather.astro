@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro'
+import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../lib/campaignLinks.mjs'
+const asset='/assets/table-talk/1.2.0/'
+const rounds=[
+  ['pizza','Eat pizza every Friday forever','pancakes','Eat pancakes every Sunday forever','What goes on top the first week?'],
+  ['paw','Be able to talk with any animal','chat','Be able to speak every human language','Who gets your first question?'],
+  ['suitcase','Have unlimited free flights for life','ticket','Have unlimited free concert tickets for life','What would you book tonight?'],
+  ['wave','Live beside the ocean for a year','mountain','Live in the mountains for a year','Describe a Tuesday morning there.'],
+  ['record','Play any instrument instantly','recipe','Cook any dish perfectly','You have an audience of one. Who is it?']
+]
+---
+<Base title="Would You Rather? Five Free Rounds for Two or a Group" description="Pizza every Friday or pancakes every Sunday? Pick together, tap a card and try the follow-up. Play five rounds on one screen or print them for game night." path="/would-you-rather/" appBannerId="6780714565" ogImage={asset+'rather.jpg'}>
+<main class="rounds">
+  <h1>Would you rather…</h1>
+  <p>On three, everyone points. Tap a card for the follow-up.</p>
+  {rounds.map(([a,first,b,second,extra],i)=>
+    <section aria-label={'Round '+(i+1)} id={'round-'+(i+1)}>
+      <div class="choices">{[[a,first],[b,second]].map(([art,word])=>
+        <button type="button" aria-pressed="false"><img width="72" height="60" src={asset+art+'.svg'} alt="" />{word}</button>
+      )}</div>
+      <div class="reply" aria-live="polite"><span>{extra}</span></div>
+    </section>
+  )}
+  <div class="controls" hidden>
+    <button type="button" id="prev">Back</button>
+    <output id="count" aria-live="polite"></output>
+    <button type="button" id="next">Next</button>
+  </div>
+  <div class="tools" hidden>
+    <button type="button" id="share-round">Share this round</button>
+    <button type="button" id="print-all">Print all five</button>
+    <output id="share-result" aria-live="polite"></output>
+    <input aria-label="Round link" readonly hidden/>
+  </div>
+  <p class="store"><a href={appStoreCampaignUrl('6780714565',tokens.wouldYouRatherPlay)}>Get Table Talk free on the App Store</a></p>
+  <aside>
+    <h2>What if everyone picks the same card?</h2>
+    <p>Take the other side for 20 seconds. If everyone went for pizza, make the best case you can for Sunday pancakes. See if anyone switches.</p>
+    <p>These five choices come from <a href="/apps/table-talk/">Table Talk: Conversation Cards</a> for iPhone and iPad. No account or download needed to play here. Your choices stay on this page. Share sends the question without your answer.</p>
+    <p>Prefer to agree? Try <a href="/same-page/">Same Page, a word game for two</a>.</p>
+  </aside>
+</main>
+</Base>
+<style>
+.rounds {margin:1.7rem auto 4rem;width:min(92%,39rem);text-align:center}
+h1 {font:bold clamp(1.7rem,6vw,2.8rem) Georgia,serif;margin:0}
+.rounds>p{margin:.6rem auto;max-width:42ch}
+.rounds section{scroll-margin-top:7rem;padding:0;margin:0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;margin:1.6rem 2% .9rem}
+button{color:inherit;font:inherit;cursor:pointer}
+.choices button {background:#ffcf75;color:#54102f;border-radius:1rem;border:4px double transparent;min-height:clamp(13rem,57vw,20rem);padding:1.5rem 6%;font:bold clamp(1rem,4.1vw,1.65rem)/1.18 Georgia,serif;transform:rotate(-2deg);box-shadow:0 .3rem .6rem #31112624;overflow-wrap:anywhere}
+.choices button+button{background:#54102f;color:#fff5e0;transform:rotate(2deg)}
+.choices button+button img{filter:invert(1)}
+.choices img{display:block;width:55%;height:auto;margin:0 auto 1rem}
+.choices [aria-pressed=true]{transform:translateY(-.35rem);border-color:currentColor}
+.choices [aria-pressed=true]::after{content:'✓';position:absolute;right:7%;top:4%}
+.reply{font:italic clamp(1.125rem,3.5vw,1.5rem) Georgia,serif;min-height:2.5em;display:grid;place-items:center}
+.controls:not([hidden]){display:grid;align-items:center;grid-template-columns:1fr 1fr 1fr;max-width:26rem;margin:auto}
+.controls button,.tools button{min-height:44px;background:none;border:none;font-weight:600}
+.controls button:disabled{opacity:.55;cursor:default}
+#next{background:#ffcf75;color:#54102f;border-radius:.55rem}
+.tools{margin:1rem 0}.tools button{text-decoration:underline;text-underline-offset:.2rem;margin:0 .35rem}
+.tools output{display:block}.tools input{width:94%}
+.store a{font-weight:bold} aside{text-align:left;margin-top:3rem}
+@media print{
+ :global(header),:global(footer),.controls,.tools,aside,.rounds>p:first-of-type{display:none!important}
+ .rounds{margin:auto;width:100%;color:black}
+ section[hidden],.reply span[hidden]{display:block} section{break-inside:avoid}
+ .choices{margin:.5rem 0}
+ .choices button,.choices button+button{color:black!important;transform:none!important;box-shadow:none;background:white;font-size:12pt;border:1px solid black;min-height:0;padding:.4rem}
+ .choices img,.choices button::after{display:none}.reply{font-size:11pt;min-height:0}
+}
+</style>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('main.rounds')
+ const sections=[...root.querySelectorAll('section')]
+ const el=s=>root.querySelector(s)
+ let i=0
+ function show(){
+   i=Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash))
+   sections.forEach((s,n)=>s.hidden=n!==i)
+   el('#prev').disabled=i===0
+   el('#next').textContent=i===sections.length-1?'Play again':'Next'
+   el('#count').textContent=(i+1)+' of '+sections.length
+   el('#share-result').textContent=''
+   el('input').hidden=true
+ }
+ function reset(){
+   sections.forEach(s=>{
+     s.querySelector('.reply span').hidden=true
+     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))
+   })
+ }
+ sections.forEach(s=>{
+   const buttons=[...s.querySelectorAll('button')]
+   buttons.forEach(b=>b.onclick=()=>{
+     buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+     s.querySelector('.reply span').hidden=false
+   })
+ })
+ function move(n){
+   if(n===sections.length){reset();n=0}
+   history.replaceState(null,'','#'+sections[n].id)
+   show()
+ }
+ el('#prev').onclick=()=>move(i-1)
+ el('#next').onclick=()=>move(i+1)
+ el('#print-all').onclick=()=>window.print()
+ el('#share-round').onclick=async()=>{
+   const round=sections[i],url=location.origin+'/would-you-rather/#'+round.id
+   const text=[...round.querySelectorAll('button')].map(b=>b.textContent.trim()).join(' or ')+'?'
+   if(navigator.share){
+     try{await navigator.share({title:'Would you rather?',text,url});return}
+     catch(e){if(e.name==='AbortError')return}
+   }
+   try{await navigator.clipboard.writeText(url);el('#share-result').textContent='Link copied'}
+   catch{const input=el('input');input.hidden=false;input.value=url;input.focus();input.select()}
+ }
+ el('.controls').hidden=el('.tools').hidden=false
+ window.addEventListener('hashchange',show)
+ reset();show()
+})()
+</script>

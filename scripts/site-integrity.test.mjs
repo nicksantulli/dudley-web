@@ -720,3 +720,11 @@ test('Same Page uses fixed campaign links and resets attribution when shared', a
     assert.equal(shared,'https://dudleyapps.com/same-page/?pair=door-telescope&via=friend#same-page');
   }
 });
+
+test('Would You Rather has five readable rounds, its own store link and preview', () => {
+  const html = readFileSync(resolve('dist/would-you-rather/index.html'),'utf8');
+  assert.equal((html.match(/aria-label="Round [1-5]"/g)||[]).length,5);
+  assert.equal((html.match(/aria-pressed="false"/g)||[]).length,10);
+  assert.ok(html.includes('tt-play-rather') && html.includes('rather.jpg'));
+  assert.ok(readFileSync(resolve('dist/sitemap-0.xml'),'utf8').includes('/would-you-rather/'));
+});

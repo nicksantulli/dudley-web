@@ -85,6 +85,18 @@ export const TOKEN_REGISTRY = Object.freeze([
     status: 'proposed',
   },
   {
+    ct: 'tt-play-rather',
+    appId: '6780714565',
+    surface: 'Would You Rather five rounds',
+    path: '/would-you-rather/',
+    channel: 'web',
+    ppid: null,
+    registeredAt: '2026-12-02',
+    activatedAt: null,
+    firstVerifiedAt: null,
+    status: 'proposed',
+  },
+  {
     ct: 'tt-play-same-page',
     appId: '6780714565',
     surface: 'Same Page standalone game',
@@ -1468,6 +1480,7 @@ export const TABLE_TALK_ASC_TOKENS = Object.freeze({
   homeCard:  'tabletalk-web-home',   // homepage app card badge (live, deployed)
   samePageX: 'tt-play-x',
   samePageFriend: 'tt-play-friend',
+  wouldYouRatherPlay: 'tt-play-rather',
   samePagePlay: 'tt-play-same-page',
   samePageGame: 'tt-game-same-page',
   samePagePrint: 'tt-print-same-page',
