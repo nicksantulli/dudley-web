@@ -61,6 +61,18 @@ export const TOKEN_REGISTRY = Object.freeze([
     status: 'maintenance',
   },
   {
+    ct: 'tt-play-same-page',
+    appId: '6780714565',
+    surface: 'Same Page standalone game',
+    path: '/same-page/',
+    channel: 'web',
+    ppid: null,
+    registeredAt: '2026-12-02',
+    activatedAt: null,
+    firstVerifiedAt: null,
+    status: 'proposed',
+  },
+  {
     ct: 'tt-game-same-page',
     appId: '6780714565',
     surface: '/apps/table-talk/ Same Page game',
@@ -68,9 +80,9 @@ export const TOKEN_REGISTRY = Object.freeze([
     channel: 'web',
     ppid: null,
     registeredAt: '2026-12-02',
-    activatedAt: null,
-    firstVerifiedAt: null,
-    status: 'proposed',
+    activatedAt: '2026-12-02',
+    firstVerifiedAt: '2026-12-02',
+    status: 'maintenance',
   },
   {
     ct: 'tt-print-same-page',
@@ -80,9 +92,9 @@ export const TOKEN_REGISTRY = Object.freeze([
     channel: 'print',
     ppid: null,
     registeredAt: '2026-12-02',
-    activatedAt: null,
-    firstVerifiedAt: null,
-    status: 'proposed',
+    activatedAt: '2026-12-02',
+    firstVerifiedAt: '2026-12-02',
+    status: 'maintenance',
   },
   {
     ct: 'tabletalk-web-app',
@@ -1430,6 +1442,7 @@ const APP_STORE_PROVIDER_TOKENS = Object.freeze({
 export const TABLE_TALK_ASC_TOKENS = Object.freeze({
   // Preserve exact live-deployed token values — do not rename or reassign.
   homeCard:  'tabletalk-web-home',   // homepage app card badge (live, deployed)
+  samePagePlay: 'tt-play-same-page',
   samePageGame: 'tt-game-same-page',
   samePagePrint: 'tt-print-same-page',
   appDetail: 'tabletalk-web-app',    // /apps/table-talk/ page CTA (live, deployed)
