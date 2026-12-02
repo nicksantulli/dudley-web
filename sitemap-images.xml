@@ -331,4 +331,19 @@
     <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://dudleyapps.com/would-you-rather/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/pizza.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/pancakes.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/paw.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/chat.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/suitcase.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/ticket.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/wave.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mountain.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/record.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/recipe.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/rather.jpg</image:loc></image:image>
+  </url>
 </urlset>
