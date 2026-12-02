@@ -8,46 +8,50 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
     <div class="wrap" style="max-width:720px;">
       <a class="back" href={rel('/privacy/')}>← All privacy policies</a>
       <h1>Privacy Policy</h1>
-      <p class="updated">EconByte: Daily Economics · Last updated November 27, 2026</p>
-      <p>This policy describes EconByte version 1.1.8 and later.</p>
+      <p class="updated">EconByte: Daily Economics · Last updated December 2, 2026</p>
+      <p>This policy covers version 1.1.8 and the version 1.1.9 release candidate.</p>
 
       <h2>The short version</h2>
       <p>
         {LEGAL_NAME} operates EconByte, a free economics-education app supported by ads, optional one-time
         purchases and an optional Pro subscription. There are no accounts. Your streak, progress and bookmarks
-        stay on your device. When you first open the app, Apple asks whether EconByte may track you: your answer
-        decides whether ads can be personalized and, unless you choose otherwise in Settings, whether usage
-        analytics and crash reports are sent. Neither is linked to your name or contact details.
+        stay on your device. Your iOS tracking choice affects whether ads can be personalized and, unless you choose otherwise
+        in the app’s Settings, whether usage analytics and crash reports are sent. Neither is linked to your name or contact details.
       </p>
 
       <h2>What stays on your device</h2>
       <ul>
-        <li>Your streak, daily-set progress, course progress and bookmarks.</li>
+        <li>Your streak, lesson progress and flashcard bookmarks. In 1.1.9 this also includes progress in practice games and saved Notebook clippings.</li>
         <li>Your reminder time and your analytics and crash-report choices.</li>
-        <li>Recent Daily Briefs you have opened (up to 30), cached for offline reading.</li>
+        <li>Up to 30 recent Daily Briefs downloaded for offline reading.</li>
         <li>Counters the app uses to space out ads and review requests.</li>
       </ul>
       <p>
-        We do not receive any of this. Deleting the app removes its local data; App Store purchase records stay
+        The app keeps these records locally. If you enable analytics, we receive activity events as described below.
+        Deleting the app removes its local data. App Store purchase records stay
         with Apple so purchases can be restored.
       </p>
 
-      <h2>When you first open the app</h2>
+      <h2>When Apple asks for permission</h2>
       <p>
-        After the short studio animation, the app shows Apple's standard prompts, with no screen of our own in
-        front of them:
+        Version 1.1.8 requests tracking and notification permission when you first open the app.
+        In the 1.1.9 release candidate, the tracking request waits until you finish your first lesson,
+        practice activity or set of cards. If you have already finished one, it can ask when you return.
+        If iOS already has your answer or prevents the request, you may never see a prompt.
       </p>
       <ul>
         <li>
-          <strong>Tracking (App Tracking Transparency).</strong> No ad is requested until you answer. If you
-          choose Allow, ads may be personalized (see Advertising) and usage analytics and crash reports are
-          switched on. If you choose Ask App Not to Track, ads stay non-personalized and analytics and crash
-          reports stay off. If you already made an analytics choice in an earlier version, that choice is kept.
-          You can change either switch in Settings at any time.
+          <strong>Tracking.</strong> Ads wait until the app has checked your tracking status. If you
+          allow tracking, ads may be personalized where available. If you decline, ads can still appear
+          where available and are non-personalized. Usage analytics and crash reports start off.
+          Allowing tracking enables them by default, unless you have already set your own preferences.
+          You can change either switch in the app’s Settings. Look under <strong>Privacy</strong> in 1.1.8
+          or <strong>Privacy &amp; data</strong> in 1.1.9.
         </li>
         <li>
-          <strong>Notifications.</strong> Used only for an optional daily reminder (7:00 p.m. by default),
-          scheduled on your device. No push server is involved.
+          <strong>Notifications.</strong> In the 1.1.9 release candidate the app asks for notification permission when
+          you turn on a practice reminder. The reminder is scheduled on your iPhone.
+          You can play without it. There is no push server.
         </li>
       </ul>
 
@@ -55,8 +59,10 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       <p>
         Off unless you allow tracking or turn on <strong>Usage analytics</strong> in Settings. When on, the app
         sends a fixed list of product events, not linked to your name or contact details, such as app opened, a card or lesson completed, a
-        bookmark, a paywall view or a purchase outcome, with counts and durations bucketed. Card content, your
-        bookmarks, exact times, prices and transaction IDs are never sent. Events are tied to PostHog's own random
+        bookmark, a paywall view or a purchase outcome. Events include the time the action happened. Some
+        course and lesson events include a broad course category or whether an answer was correct. The app groups most counts and durations
+        into ranges. Some ad events include a small count. The app does not send card text, the contents of your
+        Notebook or bookmarks, prices paid, or transaction IDs to PostHog. Events are tied to PostHog's own random
         per-install ID, not to a device or advertising identifier. Settings shows that ID so you can quote it in
         a deletion request, and turning analytics off deletes the analytics data stored on your device.
       </p>
@@ -69,36 +75,46 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
         a city) from the connection.
       </p>
 
+      <h2>Lesson search</h2>
+      <p>
+        In the 1.1.9 release candidate, you can search for a lesson on your iPhone. On supported devices,
+        the app can use Apple’s on-device model to match your question to a lesson. EconByte does not
+        send your search text to Dudley, an analytics service or an online AI service.
+      </p>
+
       <h2>Daily Brief</h2>
       <p>
-        When you open or refresh the News tab, the app downloads the day's brief from our server
-        (econbyte-brief-production.up.railway.app). The request carries no account, identifier or other
-        information about you; like any web request, the server sees the connecting IP address.
+        When you open or refresh the Daily Brief, the app downloads the day's brief from our server
+        (econbyte-brief-production.up.railway.app). EconByte sends no account ID or other app identifier
+        with the request. As with any web request, the server sees the connecting IP address.
       </p>
 
       <h2>Advertising (Google AdMob)</h2>
       <p>
-        Without Remove Ads or Pro, a short full-screen ad can appear at a natural break, such as halfway
-        through a longer set or when you finish a set and return to Home. Ads never appear while you are reading
-        a card, and there are no banner ads. You can also choose to watch a short ad to read a topic pack free for
-        24 hours. Ads never appear in the Brief, search,
-        bookmarks, lessons and quizzes, purchase screens or Settings, and never for Remove Ads or Pro members.
+        If you have Remove Ads or an active Pro subscription, the app does not show ads.
+        Otherwise, a short full-screen ad can appear automatically at a break in a longer flashcard set
+        or just after you leave a finished set. An ad never interrupts a card you are reading.
+        No ad starts automatically in the Brief, search, bookmarks, lessons, quizzes, purchase screens or Settings.
+        There are no banner ads.
+      </p>
+      <p>
+        On the purchase screen for a topic pack you do not own, you may see an option to watch an ad.
+        It plays only if you choose it. If you watch to the end, you can read that pack free for 24 hours.
         Ads are served by <strong>Google AdMob</strong> and, through AdMob mediation, partner networks such as Meta
         Audience Network.
       </p>
       <ul>
         <li>
-          Ads are personalized only if you chose Allow at the tracking prompt and your region is known to be
-          outside the EEA, the United Kingdom and Switzerland. Otherwise every request is non-personalized with
-          restricted data processing.
+          We use your App Store region, or your iPhone’s region setting if the App Store region is unavailable.
+          If that region is in the European Economic Area (EEA), the United Kingdom or Switzerland, we request no ads.
+          If we cannot determine the region, we request only non-personalized ads.
         </li>
         <li>
-          No ads are requested at all in the EEA, the United Kingdom or Switzerland. If your region cannot be
-          determined, ads are non-personalized.
+          For other known regions, ads may be personalized only if you allow tracking. Otherwise, ad requests
+          are non-personalized and use restricted data processing.
         </li>
         <li>
-          Change your tracking answer any time with <strong>Settings &gt; Privacy &gt; Manage tracking</strong> in
-          the app, or in iOS Settings &gt; Privacy &amp; Security &gt; Tracking. This is also how to opt out of the
+          To change your tracking choice, open <strong>Settings &gt; Privacy &amp; Security &gt; Tracking</strong> on your iPhone. This is also how to opt out of the
           "sale" or "sharing" of personal information under US state privacy laws.
         </li>
         <li>
@@ -113,11 +129,10 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       <h2>Purchases and Pro</h2>
       <p>
         EconByte offers one-time purchases (Unlock All core topics, Remove Ads, six topic packs and an All Packs
-        bundle) and an auto-renewing Pro subscription, monthly or annual, which unlocks all topics and packs, the
-        full Daily Brief, and removes ads. An eligible first-time subscriber may be offered a free trial on the
-        annual plan; the offer, if any, is shown before you subscribe. Subscriptions renew until canceled in your
-        Apple ID's subscription settings. Apple processes payment through StoreKit; we never see your payment
-        details. Purchases can be restored from Settings on any device signed in to the same Apple ID.
+        bundle) and an optional Pro subscription, billed monthly or annually. Pro includes access to all topics and packs,
+        the full Daily Brief and an ad-free experience. An eligible first-time subscriber may be offered a free trial on the
+        annual plan. The offer, if any, is shown before you subscribe. Subscriptions renew until canceled in your
+        Apple ID's subscription settings. Apple processes payment through StoreKit. We never see your payment details. Purchases can be restored from Settings on any device signed in to the same Apple ID.
       </p>
 
       <h2>Used to track you</h2>
