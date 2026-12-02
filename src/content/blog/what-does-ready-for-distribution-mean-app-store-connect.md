@@ -136,7 +136,7 @@ If one row is missing, call it unmeasured or measurement blocked. Do not turn a 
 
 ## Where Table Talk Fits
 
-[Table Talk: Conversation Cards](/apps/table-talk/) is a live Dudley Development iPhone app. A current U.S. App Store lookup identifies it as `Table Talk: Conversation Cards`, bundle `com.nsantulli.tabletalk`, version 1.1.10, free with in-app purchases, requiring iOS 16.6 or later.
+[Table Talk: Conversation Cards](/apps/table-talk/) is a free Dudley Development app for iPhone and iPad with optional one-time purchases.
 
 That public listing is good availability evidence. It does not, by itself, say how many people downloaded the app, whether a campaign attached correctly, what the crash-free rate is, or what proceeds were earned.
 

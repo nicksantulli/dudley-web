@@ -47,6 +47,7 @@ const appSchema: Record<string, any> = {
   featureList: app.featureList,
 };
 if (url) appSchema.downloadUrl = url;
+if (app.softwareVersion) appSchema.softwareVersion = app.softwareVersion;
 // Reuse the PNG already declared as this page's og:image.
 if (app.ogImage) appSchema.image = abs(app.ogImage);
 

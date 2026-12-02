@@ -136,12 +136,14 @@ test('every JSON-LD block parses', () => {
 
 test('Table Talk money page uses the search title, snippet, and app schema', () => {
   const html = readFileSync(resolve('dist/apps/table-talk/index.html'), 'utf8');
-  assert.match(html, /<title>Table Talk: Conversation Cards for iPhone \| Dudley Development<\/title>/);
-  assert.match(html, /<meta name="description" content="420 free conversation cards for iPhone, plus Would You Rather\. Works offline with no account\. For dinners, dates, friends and teams\."/);
+  assert.match(html, /<title>Table Talk: Conversation Cards for iPhone and iPad \| Dudley Development<\/title>/);
+  assert.match(html, /<meta name="description" content="Try a daily conversation starter, seven free topic decks and four games on iPhone and iPad\. Play offline with friends, family or a date\. No account needed\."/);
   const blocks = jsonLd(html);
   const app = blocks.find((value) => value['@type'] === 'SoftwareApplication');
   assert.equal(app.name, 'Table Talk: Conversation Cards');
-  assert.match(app.description, /420 prompts plus a Would You Rather deck/);
+  assert.match(app.description, /five-question round/);
+  assert.equal(app.softwareVersion, '1.2.0');
+  assert.match(app.image, /table-talk\/1\.2\.0\/share\.png$/);
   assert.equal(app.operatingSystem, 'iOS 16.6 or later');
   assert.equal(app.applicationCategory, 'EntertainmentApplication');
   assert.equal(app.url, 'https://dudleyapps.com/apps/table-talk/');
@@ -153,7 +155,7 @@ test('Table Talk money page uses the search title, snippet, and app schema', () 
   const faq = blocks.find((value) => value['@type'] === 'FAQPage');
   assert.ok(faq.mainEntity.length >= 1);
   assert.equal(faq.mainEntity[0].name, 'What is Table Talk: Conversation Cards?');
-  assert.match(faq.mainEntity[0].acceptedAnswer.text, /free iPhone app/);
+  assert.match(faq.mainEntity[0].acceptedAnswer.text, /free conversation card app for iPhone and iPad/);
 });
 
 test('EconByte and Last Human money pages use short search titles and snippets', () => {
@@ -229,7 +231,7 @@ test('money-page app schema images reuse the page OG png', () => {
     const app = jsonLd(html).find((value) => value['@type'] === 'SoftwareApplication');
     const og = capture(html, /<meta property="og:image" content="([^"]+)"/i);
     assert.equal(app.image, og);
-    assert.match(app.image, new RegExp(`/assets/${slug}-og\\.png$`));
+    assert.equal(new URL(og).pathname, slug === 'table-talk' ? '/assets/table-talk/1.2.0/share.png' : `/assets/${slug}-og.png`);
     assert.equal(app.aggregateRating, undefined);
   }
 });
