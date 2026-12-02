@@ -1,4 +1,5 @@
 ---
+import ClipCampaign from '../components/ClipCampaign.astro'
 import Base from '../layouts/Base.astro'
 import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../lib/campaignLinks.mjs'
 const asset='/assets/table-talk/1.2.0/'
@@ -36,7 +37,7 @@ const rounds=[
     <output id="share-result" aria-live="polite"></output>
     <input aria-label="Round link" readonly hidden/>
   </div>
-  <p class="store"><a href={appStoreCampaignUrl('6780714565',tokens.wouldYouRatherPlay)}>Get Table Talk free on the App Store</a></p>
+  <p class="store"><a data-game-store referrerpolicy="strict-origin" href={appStoreCampaignUrl('6780714565',tokens.wouldYouRatherPlay)}>Get Table Talk free on the App Store</a></p>
   <aside>
     <h2>What if everyone picks the same card?</h2>
     <p>Take the other side for 20 seconds. If everyone went for pizza, make the best case you can for Sunday pancakes. See if anyone switches.</p>
@@ -75,6 +76,7 @@ button{color:inherit;font:inherit;cursor:pointer}
  .choices img,.choices button::after{display:none}.reply{font-size:11pt;min-height:0}
 }
 </style>
+<ClipCampaign path="/would-you-rather/" />
 <script is:inline define:vars={{ids,appCards,asset}}>
 (()=>{
  const root=document.querySelector('main.rounds')

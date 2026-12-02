@@ -801,3 +801,39 @@ test('Weekend challenge switches on Mountain boundaries and keeps practice and c
   assert.equal(node('result').textContent,'Pair 2 of 5');
   assert.match(node('phase').textContent,/Practice .*complete/);
 });
+
+test('Game links attribute only four matching shorts without forwarding query data', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const cases = {
+    'would-you-rather': [
+      ['card=wyr-050&clip=mews&unknown=yes', 'tt-clip-mews'],
+      ['card=wyr-050&clip=witness','tt-clip-witness'],
+      ['card=wyr-019&clip=phone','tt-clip-phone'],
+      ['card=wyr-019&clip=mews'], ['card=wyr-050&clip=phone'],
+      ['card=wyr-050&clip=mews&clip=mews'], ['card=wyr-019&card=wyr-019&clip=phone'],
+      ['card=wyr-050&clip=mews&pair=sp-001'], ['clip=mews'], ['clip=vampire'],
+      ['card=wyr-050&clip=__proto__'], ['card=wyr-050&clip=https://example.org'],
+      ['card=wyr-050'], ['']
+    ],
+    'same-page/game-night': [
+      ['clip=vampire','tt-clip-vampire'], ['clip=mews'], ['clip=phone&card=wyr-019'],
+      ['clip=vampire&clip=mews'], ['card=wyr-019&clip=vampire'], ['pair=sp-001&clip=vampire'],
+      ['clip=Vampire'], ['clip=unknown'], ['']
+    ]
+  };
+  for (const [path,examples] of Object.entries(cases)) {
+    const html = readFileSync(resolve('dist',path,'index.html'),'utf8');
+    const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+      .map(m=>m[1]).find(source=>source.includes('a[data-game-store]'));
+    assert.ok(script);
+    for (const [query,expected] of examples) {
+      const store = {};
+      runInNewContext(script,{document:{querySelector:()=>store}, URLSearchParams, location:{search:'?'+query}});
+      if (!expected) { assert.equal(store.href,undefined); continue; }
+      const url = new URL(store.href);
+      assert.equal(url.origin,'https://apps.apple.com');
+      assert.ok(url.pathname.endsWith('id6780714565'));
+      assert.deepEqual(Object.fromEntries(url.searchParams), {pt:'128970277', ct:expected, mt:'8'});
+    }
+  }
+});
