@@ -89,6 +89,7 @@ const pageDescription = app.seoDescription || app.description;
           <p class="app-detail-headline">{app.posterHeadline}</p>
           <p class="app-answer">{app.description}</p>
           <AppStoreAction appName={app.name} href={taggedStoreUrl} />
+          {app.slug === "table-talk" && <p><a href="/same-page/" style="color:inherit;text-decoration:underline">Play a round of Same Page online</a></p>}
         </div>
         <picture>
           <source srcset={rel(iconWebp)} type="image/webp" />

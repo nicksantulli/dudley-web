@@ -688,3 +688,10 @@ test('VibeRater policy describes how Radar location is stored and shown', () => 
   assert.match(text, /we keep it until you turn Radar off or delete your account/);
   assert.doesNotMatch(text, /shared briefly/);
 });
+
+test('Same Page has its own share image, campaign, and search listing', () => {
+  const html = readFileSync(resolve('dist/same-page/index.html'), 'utf8');
+  assert.ok(html.includes('tt-play-same-page'));
+  assert.ok(html.includes('same-page-share.jpg'));
+  assert.ok(readFileSync(resolve('dist/sitemap-0.xml'),'utf8').includes('/same-page/'));
+});
