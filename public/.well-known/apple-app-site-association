@@ -6,7 +6,7 @@
         "components": [
           { "/": "/same-page/game-night/" },
           { "/": "/same-page/", "?": { "pair": "?*" } },
-          { "/": "/would-you-rather/", "?": { "card": "wyr-???" } },
+          { "/": "/would-you-rather/", "?": { "card": "wyr-???*" } },
           { "/": "/would-you-rather/", "#": "round-?" }
         ]
       }
