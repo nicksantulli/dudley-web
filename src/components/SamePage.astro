@@ -1,7 +1,8 @@
 ---
 import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../lib/campaignLinks.mjs'
 const path='/assets/table-talk/1.2.0/'
-const pairs=['mirror-moon','door-ticket','umbrella-flower','record-rain','clock-bell']
+const pairs=['mirror-moon','door-ticket','umbrella-flower','record-rain','clock-bell','door-telescope']
+const arrivals=Astro.props.standalone ? {x: appStoreCampaignUrl('6780714565', tokens.samePageX), friend: appStoreCampaignUrl('6780714565', tokens.samePageFriend)} : {}
 ---
 <section id="same-page" aria-labelledby="sp-title" data-path={path}>
   <h2 id="sp-title">Same Page</h2>
@@ -35,12 +36,18 @@ const pairs=['mirror-moon','door-ticket','umbrella-flower','record-rain','clock-
 #same-page a{display:inline-block;text-decoration:underline;padding:.35rem}
 #same-page input{max-width:100%}
 </style>
-<script is:inline define:vars={{pairs}}>
+<script is:inline define:vars={{pairs,arrivals}}>
 (() => {
  const root=document.querySelector('#same-page')
  const [go,next,share]=root.querySelectorAll('button')
  const output=root.querySelector('output'), link=root.querySelector('input')
- let idx=Math.max(0,pairs.indexOf(new URLSearchParams(location.search).get('pair')))
+ const params=new URLSearchParams(location.search)
+ const pair=pairs.indexOf(params.get('pair'))
+ const via=params.get('via')
+ if(pair>=0 && params.getAll('via').length===1 && params.getAll('pair').length===1 && Object.prototype.hasOwnProperty.call(arrivals,via)){
+   root.querySelector('a').href=arrivals[via]
+ }
+ let idx=Math.max(0,pair)
  function show(){
    const words=pairs[idx].split('-')
    root.querySelectorAll('.sp-hand span').forEach((label,i)=>{
@@ -68,7 +75,7 @@ const pairs=['mirror-moon','door-ticket','umbrella-flower','record-rain','clock-
    },1000)
  }
  share.onclick=async()=>{
-   const url=location.origin+'/same-page/?pair='+pairs[idx]+'#same-page'
+   const url=location.origin+'/same-page/?pair='+pairs[idx]+'&via=friend#same-page'
    if(navigator.share){
      try{await navigator.share({title:'Same Page',text:'Can we say the same word?',url});return}
      catch(e){if(e.name==='AbortError')return}

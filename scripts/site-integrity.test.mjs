@@ -695,3 +695,28 @@ test('Same Page has its own share image, campaign, and search listing', () => {
   assert.ok(html.includes('same-page-share.jpg'));
   assert.ok(readFileSync(resolve('dist/sitemap-0.xml'),'utf8').includes('/same-page/'));
 });
+
+test('Same Page uses fixed campaign links and resets attribution when shared', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const html = readFileSync(resolve('dist/same-page/index.html'), 'utf8');
+  const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(m => m[1]).find(source => source.includes('const arrivals'));
+  assert.ok(script);
+  for (const [query, expected] of [
+    ['via=x', 'tt-play-x'], ['via=friend','tt-play-friend'],
+    ['via=__proto__',null], ['via=friend&via=x',null],
+    ['via=x&pair=arbitrary',null], ['via=https://example.org',null], ['',null],
+  ]) {
+    const store = {}, buttons = [{},{},{}], words=[{previousElementSibling:{}},{previousElementSibling:{}}];
+    const root = {dataset:{path:'/assets/table-talk/1.2.0/'},
+      querySelector:s=>s==='a'?store:{}, querySelectorAll:s=>s==='button'?buttons:words};
+    let shared;
+    runInNewContext(script, {document:{querySelector:()=>root}, URLSearchParams,
+      location:{origin:'https://dudleyapps.com',search:'?pair=door-telescope&'+query},
+      navigator:{share:async ({url})=>{shared=url;}}});
+    assert.equal(store.href?new URL(store.href).searchParams.get('ct'):null,expected);
+    assert.equal(words[1].textContent,'telescope');
+    await buttons[2].onclick();
+    assert.equal(shared,'https://dudleyapps.com/same-page/?pair=door-telescope&via=friend#same-page');
+  }
+});
