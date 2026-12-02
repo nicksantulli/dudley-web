@@ -23,6 +23,7 @@ const apps = defineCollection({
     privacySummary: z.string().min(3).max(220),
     appStoreId: z.string().optional().default(''),
     bundleId: z.string().optional(),
+    softwareVersion: z.string().optional(),
     icon: z.string(),
     ogImage: z.string().optional(),
     status: z.enum(['live', 'coming_soon', 'in_development']),

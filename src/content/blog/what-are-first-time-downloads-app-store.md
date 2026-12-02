@@ -107,7 +107,7 @@ Apple’s Analytics overview frames this broader job as measuring discovery, eng
 
 ## Where Table Talk Fits
 
-[Table Talk: Conversation Cards](/apps/table-talk/) is a live iPhone app from Dudley Development. The current U.S. App Store lookup identifies it as an Entertainment app, bundle `com.nsantulli.tabletalk`, version 1.1.10, requiring iOS 16.6 or later, with the current version release date listed as October 2, 2026.
+[Table Talk: Conversation Cards](/apps/table-talk/) is a free Dudley Development app for iPhone and iPad with optional one-time purchases.
 
 Table Talk is a useful example because it is a simple consumer app: free conversation cards, no account, offline prompts, optional one-time Remove Ads purchase. For an app like that, First-Time Downloads can tell Dudley whether people are finding the product page. They cannot prove the table actually started talking.
 

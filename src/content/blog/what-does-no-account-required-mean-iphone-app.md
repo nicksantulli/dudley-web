@@ -112,9 +112,9 @@ The best version of no account required is specific: the app says what works wit
 
 ## Where Table Talk Fits
 
-[Table Talk: Conversation Cards](/apps/table-talk/) is a live iPhone app from Dudley Development. The current U.S. App Store lookup identifies it as `Table Talk: Conversation Cards`, bundle `com.nsantulli.tabletalk`, Entertainment, version 1.1.10, free with in-app purchases, requiring iOS 16.6 or later.
+[Table Talk: Conversation Cards](/apps/table-talk/) is a free Dudley Development app for iPhone and iPad with optional one-time purchases.
 
-Table Talk is a useful example because its core promise is simple: open the app, pick a deck, and start talking. The current App Store listing says every card ships inside the app, the app works in airplane mode, and there is no account or sign-in. Dudley's Table Talk page describes 420 conversation cards, an 80-card Would You Rather deck, bookmarks, share cards, offline use, ads, and a one-time Remove Ads purchase.
+In Table Talk, the daily question, built-in decks and games work offline. You can save a favorite or share a card without creating an account.
 
 That does not mean every privacy detail fits into the phrase "no account." Table Talk's privacy policy separately discusses local bookmarks and settings, sharing through the iOS share sheet, usage analytics, crash reporting, Apple Search Ads attribution, advertising, and tracking language. That separation is the point: no account required is the sign-in claim, not the entire privacy policy.
 
