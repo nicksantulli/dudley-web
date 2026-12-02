@@ -715,9 +715,10 @@ test('Same Page uses fixed campaign links and resets attribution when shared', a
       location:{origin:'https://dudleyapps.com',search:'?pair=door-telescope&'+query},
       navigator:{share:async ({url})=>{shared=url;}}});
     assert.equal(store.href?new URL(store.href).searchParams.get('ct'):null,expected);
-    assert.equal(words[1].textContent,'telescope');
+    const invalid = query.includes('pair=');
+    assert.equal(words[1].textContent, invalid ? 'Moon' : 'Telescope');
     await buttons[2].onclick();
-    assert.equal(shared,'https://dudleyapps.com/same-page/?pair=door-telescope&via=friend#same-page');
+    assert.equal(shared,'https://dudleyapps.com/same-page/?pair='+(invalid ? 'sp-004' : 'sp-033')+'&via=friend');
   }
 });
 
@@ -727,4 +728,75 @@ test('Would You Rather has five readable rounds, its own store link and preview'
   assert.equal((html.match(/aria-pressed="false"/g)||[]).length,10);
   assert.ok(html.includes('tt-play-rather') && html.includes('rather.jpg'));
   assert.ok(readFileSync(resolve('dist/sitemap-0.xml'),'utf8').includes('/would-you-rather/'));
+});
+
+test('Apple association only claims links into Table Talk games', () => {
+  const data=JSON.parse(readFileSync(join(DIST,'.well-known/apple-app-site-association')));
+  assert.deepEqual(data.applinks.details,[{
+    appIDs:['Q2DM9FSRL4.com.nsantulli.tabletalk'],
+    components:[
+      {'/':'/same-page/game-night/'},
+      {'/':'/same-page/','?':{pair:'?*'}},
+      {'/':'/would-you-rather/','?':{card:'wyr-???*'}},
+      {'/':'/would-you-rather/','#':'round-?'},
+    ],
+  }]);
+});
+
+test('All shareable app rounds have stable IDs and two illustrations', () => {
+  for (const [file,prefix,count] of [['samePagePairs','sp',33],['wouldYouRatherCards','wyr',80]]) {
+    const rows=JSON.parse(readFileSync('src/lib/'+file+'.json'));
+    assert.equal(rows.length,count);
+    for (const [i,row] of rows.entries()){
+      assert.equal(row.id,prefix+'-'+String(i+1).padStart(3,'0'));
+      assert.ok(row.first && row.second);
+      assert.ok(![row.first,row.second].some(text=>/<\/script/i.test(text)));
+      for (const art of [row.left,row.right]){
+        assert.match(art,/^[a-z]+$/);
+        assert.ok(existsSync(join(DIST,'assets/table-talk/1.2.0', art+'.svg')));
+      }
+    }
+  }
+});
+
+test('Weekend challenge switches on Mountain boundaries and keeps practice and completion separate', async () => {
+  const {runInNewContext}=await import('node:vm');
+  const html=readFileSync(join(DIST,'same-page/game-night/index.html'),'utf8');
+  assert.ok(html.includes('app-argument=https://dudleyapps.com/same-page/game-night/'));
+  assert.ok(html.includes('tt-game-night') && html.includes('game-night.jpg'));
+  const script=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(m=>m[1]).find(src=>src.includes("const starts=Date.parse"));
+  assert.ok(script);
+  const elements=new Map(), scores=new Map();
+  const node=id=>{
+    if(!elements.has(id))elements.set(id,{focus(){}});
+    return elements.get(id);
+  };
+  node('pairs').children=Array.from({length:5},()=>({}));
+  let time=Date.parse('2026-12-18T06:59:59.999Z');
+  const run=()=>runInNewContext(script,{
+    document:{getElementById:node,querySelector:node,addEventListener(){}},
+    window:{addEventListener(){}},clearInterval(){},setTimeout(){},
+    localStorage:{setItem:(k,v)=>scores.set(k,v),getItem:k=>scores.get(k)},
+    Date:{parse:Date.parse,now:()=>time},
+  });
+  run();
+  node('matched').onclick();
+  assert.equal(node('result').textContent,'1 of 5 matched');
+  time++;
+  node('action').onclick();
+  assert.equal(node('result').textContent,'Pair 1 of 5');
+  for(let i=1;i<=5;i++){
+    node('different').onclick();
+    node('matched').onclick();
+    if(i!==5)node('action').onclick();
+  }
+  assert.equal(node('goal').textContent,'Five for five!');
+  node('action').onclick();
+  run();
+  assert.equal(node('phase').textContent,'Weekend challenge complete');
+  time=Date.parse('2026-12-21T07:00:00Z');
+  node('matched').onclick();
+  assert.equal(node('result').textContent,'Pair 2 of 5');
+  assert.match(node('phase').textContent,/Practice .*complete/);
 });

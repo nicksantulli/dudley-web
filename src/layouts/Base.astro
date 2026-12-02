@@ -18,6 +18,7 @@ export interface Props {
   // App Store id for a Safari Smart App Banner. Set only on pages promoting a
   // single live app; omit on multi-app pages like the homepage.
   appBannerId?: string;
+  appArgument?: string;
 }
 
 const { title, description, path, ogImage = '/assets/og-home.png', schema = null, robots, breadcrumbLeaf, appBannerId } = Astro.props;
@@ -102,7 +103,7 @@ const normalized = '/' + segs.join('/');
   {robots && <meta name="robots" content={robots} />}
   {BING_VERIFICATION && <meta name="msvalidate.01" content={BING_VERIFICATION} />}
   <meta name="theme-color" content="#0b0b0a" />
-  {appBannerId && <meta name="apple-itunes-app" content={`app-id=${appBannerId}`} />}
+  {appBannerId && <meta name="apple-itunes-app" content={`app-id=${appBannerId}`+(Astro.props.appArgument ? ', app-argument='+Astro.props.appArgument : '')} />}
   <link rel="icon" href={rel('/favicon.ico')} sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href={rel('/assets/favicon-32x32.png')} />
   <link rel="icon" type="image/png" sizes="16x16" href={rel('/assets/favicon-16x16.png')} />

@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro'
 import {appStoreCampaignUrl, TABLE_TALK_ASC_TOKENS as tokens} from '../lib/campaignLinks.mjs'
 const asset='/assets/table-talk/1.2.0/'
+import appCards from '../lib/wouldYouRatherCards.json'
+const ids=['wyr-web-1','wyr-002','wyr-web-3','wyr-005','wyr-016']
 const rounds=[
   ['pizza','Eat pizza every Friday forever','pancakes','Eat pancakes every Sunday forever','What goes on top the first week?'],
   ['paw','Be able to talk with any animal','chat','Be able to speak every human language','Who gets your first question?'],
@@ -14,6 +16,7 @@ const rounds=[
 <main class="rounds">
   <h1>Would you rather…</h1>
   <p>On three, everyone points. Tap a card for the follow-up.</p>
+  <noscript>To open a shared question, turn on JavaScript. These are the five starter rounds.</noscript>
   {rounds.map(([a,first,b,second,extra],i)=>
     <section aria-label={'Round '+(i+1)} id={'round-'+(i+1)}>
       <div class="choices">{[[a,first],[b,second]].map(([art,word])=>
@@ -37,7 +40,7 @@ const rounds=[
   <aside>
     <h2>What if everyone picks the same card?</h2>
     <p>Take the other side for 20 seconds. If everyone went for pizza, make the best case you can for Sunday pancakes. See if anyone switches.</p>
-    <p>These five choices come from <a href="/apps/table-talk/">Table Talk: Conversation Cards</a> for iPhone and iPad. No account or download needed to play here. Your choices stay on this page. Share sends the question without your answer.</p>
+    <p>For more rounds, play <a href="/apps/table-talk/">Table Talk: Conversation Cards</a> for iPhone and iPad. No account or download needed to play here. Your choices stay on this page. Share sends the question without your answer.</p>
     <p>Prefer to agree? Try <a href="/same-page/">Same Page, a word game for two</a>.</p>
   </aside>
 </main>
@@ -72,14 +75,32 @@ button{color:inherit;font:inherit;cursor:pointer}
  .choices img,.choices button::after{display:none}.reply{font-size:11pt;min-height:0}
 }
 </style>
-<script is:inline>
+<script is:inline define:vars={{ids,appCards,asset}}>
 (()=>{
  const root=document.querySelector('main.rounds')
  const sections=[...root.querySelectorAll('section')]
  const el=s=>root.querySelector(s)
- let i=0
+ const params=new URLSearchParams(location.search)
+ const id=params.get('card')
+ const valid=params.getAll('card').length===1 && (ids.includes(id)||appCards.some(c=>c.id===id))
+ // A shared question outside the original five replaces the first round only.
+ if(valid && !ids.includes(id)){
+   const card=appCards.find(c=>c.id===id)
+   ids[0]=card.id
+   sections[0].querySelectorAll('button').forEach((b,n)=>{
+     const img=b.querySelector('img')
+     img.src=asset+(n ? card.right : card.left)+'.svg'
+     b.replaceChildren(img,document.createTextNode(n ? card.second : card.first))
+   })
+   sections[0].querySelector('.reply span').textContent='What would make you switch sides?'
+   el('aside p').textContent='Take the other side for 20 seconds. See if anyone switches.'
+ }
+ const byHash=()=>Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash))
+ let i=valid ? ids.indexOf(id) : id===null ? byHash() : 0
+ const shareURL=()=> 'https://dudleyapps.com/would-you-rather/?card='+ids[i]
  function show(){
-   i=Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash))
+   const banner=document.querySelector('meta[name="apple-itunes-app"]')
+   if(banner)banner.content='app-id=6780714565, app-argument='+shareURL()
    sections.forEach((s,n)=>s.hidden=n!==i)
    el('#prev').disabled=i===0
    el('#next').textContent=i===sections.length-1?'Play again':'Next'
@@ -102,14 +123,15 @@ button{color:inherit;font:inherit;cursor:pointer}
  })
  function move(n){
    if(n===sections.length){reset();n=0}
-   history.replaceState(null,'','#'+sections[n].id)
+   i=n
+   history.replaceState(null,'','?card='+ids[n])
    show()
  }
  el('#prev').onclick=()=>move(i-1)
  el('#next').onclick=()=>move(i+1)
  el('#print-all').onclick=()=>window.print()
  el('#share-round').onclick=async()=>{
-   const round=sections[i],url=location.origin+'/would-you-rather/#'+round.id
+   const round=sections[i],url=shareURL()
    const text=[...round.querySelectorAll('button')].map(b=>b.textContent.trim()).join(' or ')+'?'
    if(navigator.share){
      try{await navigator.share({title:'Would you rather?',text,url});return}
@@ -119,7 +141,8 @@ button{color:inherit;font:inherit;cursor:pointer}
    catch{const input=el('input');input.hidden=false;input.value=url;input.focus();input.select()}
  }
  el('.controls').hidden=el('.tools').hidden=false
- window.addEventListener('hashchange',show)
+ window.addEventListener('hashchange',()=>{if(!location.search) {i=byHash();show()}})
  reset();show()
+ if(id!==null && !valid)el('#share-result').textContent='Question not found. Try one of these five.'
 })()
 </script>
