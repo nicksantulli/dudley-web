@@ -692,7 +692,7 @@ test('VibeRater policy describes how Radar location is stored and shown', () => 
 test('Same Page has its own share image, campaign, and search listing', () => {
   const html = readFileSync(resolve('dist/same-page/index.html'), 'utf8');
   assert.ok(html.includes('tt-play-same-page'));
-  assert.ok(html.includes('same-page-share.jpg'));
+  assert.ok(html.includes('same-invite.jpg'));
   assert.ok(readFileSync(resolve('dist/sitemap-0.xml'),'utf8').includes('/same-page/'));
 });
 
@@ -726,7 +726,8 @@ test('Would You Rather has five readable rounds, its own store link and preview'
   const html = readFileSync(resolve('dist/would-you-rather/index.html'),'utf8');
   assert.equal((html.match(/aria-label="Round [1-5]"/g)||[]).length,5);
   assert.equal((html.match(/aria-pressed="false"/g)||[]).length,10);
-  assert.ok(html.includes('tt-play-rather') && html.includes('rather.jpg'));
+  assert.ok(html.includes('tt-play-rather') && html.includes('rather-invite.jpg'));
+  assert.doesNotMatch(html.split('</head>')[0], /pizza|pancakes/i);
   assert.ok(readFileSync(resolve('dist/sitemap-0.xml'),'utf8').includes('/would-you-rather/'));
 });
 
