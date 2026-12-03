@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { checkPublished, effectivePolicy, run } from './econbyte-ad-controls.mjs';
+import { checkPublished, checkStagedPolicy, effectivePolicy, run } from './econbyte-ad-controls.mjs';
 
 const open = {schema: 1, globalAds: 'enabled'};
 const stop = {schema: 1, globalAds: 'disabled'};
@@ -44,6 +44,10 @@ test('missing and damaged operator files produce a recoverable local delivery', 
   assert.equal(run(root,'--check').revision,3);
   writeFileSync(state,'corrupt');
   assert.equal(run(root,'--write').revision,3);
+  writeFileSync(state,'{"schema":1,"globalAds":"disabled","globalAds":"enabled"}');
+  assert.equal(run(root,'--write').revision,3);
+  writeFileSync(state,'{"schema":1,"globalAds":"disabled","global\\u0041ds":"enabled"}');
+  assert.equal(run(root,'--write').revision,3);
   writeFileSync(state,JSON.stringify(open));
   assert.equal(run(root,'--write').revision,4);
   assert.deepEqual(JSON.parse(readFileSync(file)).blocked,['personalized']);
@@ -54,4 +58,12 @@ test('compare against the actual published high-water mark before full deploymen
   assert.throws(() => checkPublished(delivered, {...delivered, revision:1}));
   assert.throws(() => checkPublished(delivered, {...delivered, blocked:['ads','personalized']}));
   assert.doesNotThrow(() => checkPublished(delivered, {...delivered, revision:3, blocked:['ads','personalized']}));
+});
+
+test('the actual Pages commit cannot publish a diverging built artifact', () => {
+  const source = Buffer.from(JSON.stringify(delivered));
+  const stale = Buffer.from(JSON.stringify({...delivered, revision: 1}));
+  assert.throws(() => checkStagedPolicy(source, stale, delivered), /differs/);
+  assert.throws(() => checkStagedPolicy(stale, stale, delivered), /behind/);
+  assert.doesNotThrow(() => checkStagedPolicy(source, source, delivered));
 });

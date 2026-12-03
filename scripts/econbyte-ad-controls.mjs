@@ -56,11 +56,32 @@ export function checkPublished(previous, candidate) {
   }
 }
 
+export function checkStagedPolicy(sourceBytes, stagedBytes, published) {
+  if (!sourceBytes.equals(stagedBytes)) throw new Error('Staged EconByte control file differs from the approved source.');
+  checkPublished(published, JSON.parse(stagedBytes));
+}
+
+function readPortfolio(root) {
+  const raw = readFileSync(resolve(root, source + '/portfolio.json'), 'utf8');
+  const parsed = JSON.parse(raw);
+  // Only two scalar members exist in this schema. Count actual key tokens before JSON.parse can
+  // discard duplicates, including escaped keys. No positive decision is accepted from extensions.
+  const keys = [...raw.matchAll(/("(?:\\.|[^"\\])*")\s*:/g)].map((match) => JSON.parse(match[1]));
+  return keys.sort().join(',') === 'globalAds,schema' ? parsed : null;
+}
+
+export function verifyStagedPages(root, worktree) {
+  run(root, '--check');
+  const staged = execFileSync('git', ['show', ':econbyte/controls-v1.json'], {cwd: worktree});
+  const published = JSON.parse(execFileSync('git', ['show', 'HEAD:econbyte/controls-v1.json'], {cwd: worktree}));
+  checkStagedPolicy(readFileSync(resolve(root, target)), staged, published);
+}
+
 export function run(root, command = '--check') {
   if (!['--check', '--write', '--check-pages'].includes(command)) throw new Error('Expected --check, --write or --check-pages.');
   let portfolio;
   try {
-    portfolio = read(root, source + '/portfolio.json');
+    portfolio = readPortfolio(root);
   } catch {
     // The reader web artifact must deny ads if the portfolio input disappears or is malformed.
     // Keep using the app's separate restrictions for its other optional providers.
