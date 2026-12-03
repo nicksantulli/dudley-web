@@ -12,6 +12,10 @@ const campaigns = [
   {path:'/would-you-rather/', clip:'yesterday', card:'wyr-072', token:tokens.clipYesterday},
   {path:'/would-you-rather/', clip:'slowest-race', card:'wyr-004', token:tokens.clipSlowestRace},
   {path:'/same-page/', clip:'departure', pair:'sp-015', card:null, token:tokens.clipDeparture},
+  {path:'/would-you-rather/', clip:'squirrel', card:'wyr-002', token:tokens.clipSquirrel},
+  {path:'/same-page/', clip:'chip-butty', pair:'sp-016', card:null, token:tokens.clipChipButty},
+  {path:'/same-page/', clip:'seconds', pair:'sp-028', card:null, token:tokens.clipSeconds},
+  {path:'/would-you-rather/', clip:'boat', card:'wyr-012', token:tokens.clipBoat},
   {path:'/same-page/game-night/', clip:'vampire', card:null, token:tokens.clipVampire},
 ].filter(row => row.path === Astro.props.path)
  .map(({clip, card, pair, token}) => ({clip, card, pair:pair ?? null, url:appStoreCampaignUrl('6780714565', token)}))
