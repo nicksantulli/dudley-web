@@ -170,3 +170,11 @@ To route the form to a different inbox entirely, change only that same
 `FORMSUBMIT_TARGET` constant in `src/components/ContactForm.astro` — then re-run
 `activate-contact-form.py` (edited for the new address) once, since FormSubmit treats
 each target address as needing its own activation.
+
+## EconByte ad controls
+
+The shared ad gate is an explicit enabled or disabled decision in `operations/ad-controls/portfolio.json`. EconByte 1.1.9 build 56 is the first enrolled client. Only its existing control file is published. A release without the native control reader cannot receive this switch.
+
+For an approved stop, set `globalAds` to `disabled`. For a single-app issue, add the relevant feature to `operations/ad-controls/econbyte.json`. Run `npm run ad-controls:write`, review the changed inputs and `public/econbyte/controls-v1.json` together, and commit them in the same PR. The writer adds one to the delivery revision only when the effective rules change. Keep the file from the latest publication when preparing a recovery. Replace the source decision and regenerate. A missing or malformed portfolio input stops ads and preserves the other app settings.
+
+After source approval, fetch the current `gh-pages` branch and run `node scripts/econbyte-ad-controls.mjs --check-pages` before publishing the approved file. The full-site deploy checks this automatically. Read back the public endpoint and wait for the app to fetch its new revision. An unapplied edit, failed deployment or unavailable publisher cannot change a previously served static file. Stop or recovery never changes a reader's consent, paid access, or the app's contextual-only ad ceiling.

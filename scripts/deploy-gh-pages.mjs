@@ -37,7 +37,8 @@ if (blogSlug) {
   // A concurrent Pages push makes our non-forced push fail instead of replacing its work.
   run(`git worktree add --detach ${WORKTREE} ${blogRelease.pages}`);
 } else {
-  run('git fetch origin gh-pages');
+  run('git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages');
+  run('node scripts/econbyte-ad-controls.mjs --check-pages');
   if (existsSync(WORKTREE)) run(`git worktree remove --force ${WORKTREE}`);
   run(`git worktree add -B ${BRANCH} ${WORKTREE} origin/${BRANCH}`);
 }
