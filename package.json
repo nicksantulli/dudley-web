@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/gen-share-cards.mjs",
+    "prebuild": "node scripts/econbyte-ad-controls.mjs --check && node scripts/gen-share-cards.mjs",
     "build": "astro build",
     "optimize:assets": "node scripts/optimize-assets.mjs",
-    "test": "node --test scripts/content-contract.test.mjs scripts/blog-release.test.mjs && npm run build && node --test scripts/campaign-links.test.mjs && node --test scripts/built-output.test.mjs && node --test scripts/site-integrity.test.mjs",
+    "test": "node --test scripts/content-contract.test.mjs scripts/blog-release.test.mjs scripts/econbyte-ad-controls.test.mjs && npm run build && node --test scripts/campaign-links.test.mjs && node --test scripts/built-output.test.mjs && node --test scripts/site-integrity.test.mjs",
     "postbuild": "node scripts/gen-image-sitemap.mjs",
     "preview": "astro preview",
-    "deploy": "node scripts/deploy-gh-pages.mjs"
+    "deploy": "node scripts/deploy-gh-pages.mjs",
+    "ad-controls:write": "node scripts/econbyte-ad-controls.mjs --write"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.1",

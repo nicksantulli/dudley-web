@@ -10,6 +10,7 @@
 // It uses a temporary git worktree so your working tree is never touched.
 
 import { execSync } from 'node:child_process';
+import { verifyStagedPages } from './econbyte-ad-controls.mjs';
 import { existsSync, rmSync } from 'node:fs';
 import { pingIndexNow, pathToUrl } from './indexnow-ping.mjs';
 import { checkBlogRelease, stageBlogRelease } from './blog-release.mjs';
@@ -37,7 +38,8 @@ if (blogSlug) {
   // A concurrent Pages push makes our non-forced push fail instead of replacing its work.
   run(`git worktree add --detach ${WORKTREE} ${blogRelease.pages}`);
 } else {
-  run('git fetch origin gh-pages');
+  run('git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages');
+  run('node scripts/econbyte-ad-controls.mjs --check-pages');
   if (existsSync(WORKTREE)) run(`git worktree remove --force ${WORKTREE}`);
   run(`git worktree add -B ${BRANCH} ${WORKTREE} origin/${BRANCH}`);
 }
@@ -57,6 +59,7 @@ try {
     console.log('No changes to deploy.');
   } else {
     run(`git -C ${WORKTREE} add -A`);
+    if (!blogRelease) verifyStagedPages(process.cwd(), WORKTREE);
     const sha = out('git rev-parse --short HEAD');
     run(`git -C ${WORKTREE} commit -m "deploy: build from ${sha}"`);
     run(`git -C ${WORKTREE} push origin HEAD:refs/heads/${BRANCH}`);
