@@ -22,7 +22,7 @@ const arrivals=Astro.props.standalone ? {x: appStoreCampaignUrl('6780714565', to
   <output aria-live="assertive"></output>
   <input aria-label="Link to this pair" readonly hidden />
   <p>Same word? You win. Different words? Use your two answers as the next clues. Keep going until you match.</p>
-  <p><a href={appStoreCampaignUrl('6780714565', Astro.props.standalone ? tokens.samePagePlay : tokens.samePageGame)}>Get Table Talk free on the App Store</a><br/><a href={path+'same-page.pdf'}>Print five rounds for game night (PDF)</a></p>
+  <p><a data-game-store={standalone ? '' : undefined} referrerpolicy="strict-origin" href={appStoreCampaignUrl('6780714565', Astro.props.standalone ? tokens.samePagePlay : tokens.samePageGame)}>Get Table Talk free on the App Store</a><br/><a href={path+'same-page.pdf'}>Print five rounds for game night (PDF)</a></p>
 </section>
 <style is:inline>
 #same-page{max-width:35rem;scroll-margin-top:5rem;background:#f8eddc;color:#53122f;text-align:center;padding:clamp(.9rem,3vw,2rem);margin:1.5rem auto 3rem;border-radius:18px}
