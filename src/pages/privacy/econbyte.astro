@@ -15,8 +15,9 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       <p>
         {LEGAL_NAME} operates EconByte, a free economics-education app supported by ads, optional one-time
         purchases and an optional Pro subscription. There are no accounts. Your streak, progress and bookmarks
-        stay on your device. Your iOS tracking choice affects whether ads can be personalized and, unless you choose otherwise
-        in the app’s Settings, whether usage analytics and crash reports are sent. Neither is linked to your name or contact details.
+        stay on your device. Your iOS tracking choice affects whether ads can be personalized.
+        You can control usage analytics and crash reports separately in the app’s Settings.
+        Neither is linked to your name or contact details.
       </p>
 
       <h2>What stays on your device</h2>
@@ -43,10 +44,11 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
         <li>
           <strong>Tracking.</strong> Ads wait until the app has checked your tracking status. If you
           allow tracking, ads may be personalized where available. If you decline, ads can still appear
-          where available and are non-personalized. Usage analytics and crash reports start off.
-          Allowing tracking enables them by default, unless you have already set your own preferences.
-          You can change either switch in the app’s Settings. Look under <strong>Privacy</strong> in 1.1.8
-          or <strong>Privacy &amp; data</strong> in 1.1.9.
+          where available and are non-personalized. In version 1.1.8 and development build 49, allowing
+          tracking also turns usage analytics and crash reports on unless you have already chosen otherwise.
+          In the 1.1.9 release candidate (build 50), the tracking prompt leaves both settings alone. Both are off on a fresh
+          install. Updating the app keeps your current settings. You can change either one under
+          <strong>Privacy</strong> in 1.1.8 or <strong>Privacy &amp; data</strong> in 1.1.9.
         </li>
         <li>
           <strong>Notifications.</strong> In the 1.1.9 release candidate the app asks for notification permission when
@@ -57,7 +59,7 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
 
       <h2>Usage analytics (PostHog)</h2>
       <p>
-        Off unless you allow tracking or turn on <strong>Usage analytics</strong> in Settings. When on, the app
+        Check <strong>Usage analytics</strong> in Settings to see whether this is on. When on, the app
         sends a fixed list of product events, not linked to your name or contact details, such as app opened, a card or lesson completed, a
         bookmark, a paywall view or a purchase outcome. Events include the time the action happened. Some
         course and lesson events include a broad course category or whether an answer was correct. The app groups most counts and durations
@@ -69,7 +71,7 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
 
       <h2>Crash reports (Sentry)</h2>
       <p>
-        Off unless you allow tracking or turn on <strong>Crash reports</strong> in Settings. When on and the app
+        Check <strong>Crash reports</strong> in Settings to see whether this is on. When on and the app
         crashes, Sentry receives the stack trace and a few coarse technical tags. No user profile, screenshots,
         view hierarchy or network breadcrumbs are included. Sentry's servers may derive a coarse location (such as
         a city) from the connection.
@@ -99,7 +101,8 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       </p>
       <p>
         On the purchase screen for a topic pack you do not own, you may see an option to watch an ad.
-        It plays only if you choose it. If you watch to the end, you can read that pack free for 24 hours.
+        In the 1.1.9 release candidate (build 50), opening the offer does not request a rewarded ad. The app requests one
+        when you choose to watch it. If you watch to the end, you can read that pack free for 24 hours.
         Ads are served by <strong>Google AdMob</strong> and, through AdMob mediation, partner networks such as Meta
         Audience Network.
       </p>
