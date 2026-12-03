@@ -15,7 +15,7 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       <p>
         {LEGAL_NAME} operates EconByte, a free economics-education app supported by ads, optional one-time
         purchases and an optional Pro subscription. There are no accounts. Your streak, progress and bookmarks
-        stay on your device. Your iOS tracking choice affects whether ads can be personalized.
+        stay on your device. Version 1.1.9 requests only contextual ads.
         You can control usage analytics and crash reports separately in the app’s Settings.
         Neither is linked to your name or contact details.
       </p>
@@ -42,9 +42,7 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       </p>
       <ul>
         <li>
-          <strong>Tracking.</strong> Ads wait until the app has checked your tracking status. If you
-          allow tracking, ads may be personalized where available. If you decline, ads can still appear
-          where available and are non-personalized. In version 1.1.8, allowing
+          <strong>Tracking.</strong> Ads wait until the app has checked your tracking status. In version 1.1.8, ads may be personalized if you allow tracking. Declining limits ads to contextual placements. In that version, allowing
           tracking also turns usage analytics and crash reports on unless you have already chosen otherwise.
           In version 1.1.9, tracking permission applies only to advertising. Usage analytics and crash reports both start off on a fresh install. Updating the app keeps your current settings. You can change either one under <strong>Privacy</strong> in 1.1.8 or <strong>Privacy &amp; data</strong> in 1.1.9.
         </li>
@@ -94,6 +92,11 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
         with the request. As with any web request, the server sees the connecting IP address.
       </p>
 
+      <h2>Service availability</h2>
+      <p>
+        While version 1.1.9 is open, it periodically checks a small file at dudleyapps.com to find out whether ads, usage analytics or crash reporting have been paused. The request contains no account ID, analytics ID or cookies. The web host receives the connecting IP address. If a fresh response is unavailable, these services stay off. Your lessons remain available.
+      </p>
+
       <h2>Advertising (Google AdMob)</h2>
       <p>
         If you have Remove Ads or an active Pro subscription, the app does not show ads.
@@ -110,13 +113,10 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       </p>
       <ul>
         <li>
-          We use your App Store region, or your iPhone’s region setting if the App Store region is unavailable.
-          If that region is in the European Economic Area (EEA), the United Kingdom or Switzerland, we request no ads.
-          If we cannot determine the region, we request only non-personalized ads.
+          In version 1.1.9, if either your App Store region or your iPhone’s region is in the European Economic Area (EEA), the United Kingdom or Switzerland, we request no ads. Version 1.1.8 checks the App Store region first and uses the iPhone region if that is unavailable. An unknown region can receive only contextual ads.
         </li>
         <li>
-          For other known regions, ads may be personalized only if you allow tracking. Otherwise, ad requests
-          are non-personalized and use restricted data processing.
+          Version 1.1.9 does not collect your age and sends only non-personalized ad requests with restricted data processing. Where an ad partner cannot respect that limit, the app skips the ad. In version 1.1.8, other known regions can receive personalized ads only after you allow tracking.
         </li>
         <li>
           To change your tracking choice, open <strong>Settings &gt; Privacy &amp; Security &gt; Tracking</strong> on your iPhone. This is also how to opt out of the
