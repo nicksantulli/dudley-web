@@ -171,7 +171,7 @@ export const TOKEN_REGISTRY = Object.freeze([
   {
     ct: 'tt-clip-chip-butty',
     appId: '6780714565',
-    surface: 'Chip Butty video to game to App Store',
+    surface: 'Before the Bread Lands video to game to App Store',
     path: '/same-page/',
     channel: 'web',
     ppid: null,
