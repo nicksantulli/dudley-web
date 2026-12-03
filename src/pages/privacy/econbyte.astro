@@ -56,14 +56,20 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
 
       <h2>Usage analytics (PostHog)</h2>
       <p>
-        Check <strong>Usage analytics</strong> in Settings to see whether this is on. When on, the app
-        sends a fixed list of product events, not linked to your name or contact details, such as app opened, a card or lesson completed, a
-        bookmark, a paywall view or a purchase outcome. Events include the time the action happened. Some
-        course and lesson events include a broad course category or whether an answer was correct. The app groups most counts and durations
-        into ranges. Some ad events include a small count. The app does not send card text, the contents of your
-        Notebook or bookmarks, prices paid, or transaction IDs to PostHog. Events are tied to PostHog's own random
-        per-install ID, not to a device or advertising identifier. Settings shows that ID so you can quote it in
-        a deletion request, and turning analytics off deletes the analytics data stored on your device.
+        In version 1.1.9, when usage analytics is on, EconByte sends PostHog four kinds of
+        events. They record whether store products loaded, when a purchase starts, how a purchase ends,
+        and how a restore ends. Purchase events identify the type of product. The events
+        include the time and a random ID for this installation. Reading a lesson, answering a
+        question, or opening a pack does not send a usage event in this version.
+      </p>
+      <p>
+        Version 1.1.8 uses a broader list when analytics is on. It can record opening the app,
+        reading a card, saving a bookmark, viewing an offer, or completing a purchase.
+      </p>
+      <p>
+        Neither version sends your name, contact details, card text, Notebook contents, prices
+        paid, or transaction IDs to PostHog. You can find the random ID in Settings to request
+        deletion. Turning usage analytics off deletes the analytics data stored on your device.
       </p>
 
       <h2>Crash reports (Sentry)</h2>
