@@ -9,14 +9,15 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       <a class="back" href={rel('/privacy/')}>← All privacy policies</a>
       <h1>Privacy Policy</h1>
       <p class="updated">EconByte: Daily Economics · Last updated December 2, 2026</p>
-      <p>This policy covers version 1.1.8 and the version 1.1.9 release candidate.</p>
+      <p>This policy covers versions 1.1.8 and 1.1.9.</p>
 
       <h2>The short version</h2>
       <p>
         {LEGAL_NAME} operates EconByte, a free economics-education app supported by ads, optional one-time
         purchases and an optional Pro subscription. There are no accounts. Your streak, progress and bookmarks
-        stay on your device. Your iOS tracking choice affects whether ads can be personalized and, unless you choose otherwise
-        in the app’s Settings, whether usage analytics and crash reports are sent. Neither is linked to your name or contact details.
+        stay on your device. Your iOS tracking choice affects whether ads can be personalized.
+        You can control usage analytics and crash reports separately in the app’s Settings.
+        Neither is linked to your name or contact details.
       </p>
 
       <h2>What stays on your device</h2>
@@ -35,7 +36,7 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       <h2>When Apple asks for permission</h2>
       <p>
         Version 1.1.8 requests tracking and notification permission when you first open the app.
-        In the 1.1.9 release candidate, the tracking request waits until you finish your first lesson,
+        In version 1.1.9, the tracking request waits until you finish your first lesson,
         practice activity or set of cards. If you have already finished one, it can ask when you return.
         If iOS already has your answer or prevents the request, you may never see a prompt.
       </p>
@@ -43,21 +44,19 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
         <li>
           <strong>Tracking.</strong> Ads wait until the app has checked your tracking status. If you
           allow tracking, ads may be personalized where available. If you decline, ads can still appear
-          where available and are non-personalized. Usage analytics and crash reports start off.
-          Allowing tracking enables them by default, unless you have already set your own preferences.
-          You can change either switch in the app’s Settings. Look under <strong>Privacy</strong> in 1.1.8
-          or <strong>Privacy &amp; data</strong> in 1.1.9.
+          where available and are non-personalized. In version 1.1.8, allowing
+          tracking also turns usage analytics and crash reports on unless you have already chosen otherwise.
+          In version 1.1.9, tracking permission applies only to advertising. Usage analytics and crash reports both start off on a fresh install. Updating the app keeps your current settings. You can change either one under <strong>Privacy</strong> in 1.1.8 or <strong>Privacy &amp; data</strong> in 1.1.9.
         </li>
         <li>
-          <strong>Notifications.</strong> In the 1.1.9 release candidate the app asks for notification permission when
-          you turn on a practice reminder. The reminder is scheduled on your iPhone.
+          <strong>Notifications.</strong> In version 1.1.9, you may see a reminder invitation on a return visit. The app asks for notification permission when you turn on the daily reminder in Settings. The reminder is scheduled on your iPhone.
           You can play without it. There is no push server.
         </li>
       </ul>
 
       <h2>Usage analytics (PostHog)</h2>
       <p>
-        Off unless you allow tracking or turn on <strong>Usage analytics</strong> in Settings. When on, the app
+        Check <strong>Usage analytics</strong> in Settings to see whether this is on. When on, the app
         sends a fixed list of product events, not linked to your name or contact details, such as app opened, a card or lesson completed, a
         bookmark, a paywall view or a purchase outcome. Events include the time the action happened. Some
         course and lesson events include a broad course category or whether an answer was correct. The app groups most counts and durations
@@ -69,7 +68,7 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
 
       <h2>Crash reports (Sentry)</h2>
       <p>
-        Off unless you allow tracking or turn on <strong>Crash reports</strong> in Settings. When on and the app
+        Check <strong>Crash reports</strong> in Settings to see whether this is on. When on and the app
         crashes, Sentry receives the stack trace and a few coarse technical tags. No user profile, screenshots,
         view hierarchy or network breadcrumbs are included. Sentry's servers may derive a coarse location (such as
         a city) from the connection.
@@ -77,7 +76,7 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
 
       <h2>Lesson search</h2>
       <p>
-        In the 1.1.9 release candidate, you can search for a lesson on your iPhone. On supported devices,
+        In version 1.1.9, you can search for a lesson on your iPhone. On supported devices,
         the app can use Apple’s on-device model to match your question to a lesson. EconByte does not
         send your search text to Dudley, an analytics service or an online AI service.
       </p>
@@ -99,7 +98,7 @@ const description = `Privacy policy for EconByte: Daily Economics by ${LEGAL_NAM
       </p>
       <p>
         On the purchase screen for a topic pack you do not own, you may see an option to watch an ad.
-        It plays only if you choose it. If you watch to the end, you can read that pack free for 24 hours.
+        In version 1.1.9 the app requests the ad when you tap <strong>Watch an ad</strong>. If you watch to the end, you can read that pack free for 24 hours.
         Ads are served by <strong>Google AdMob</strong> and, through AdMob mediation, partner networks such as Meta
         Audience Network.
       </p>
