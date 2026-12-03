@@ -802,10 +802,16 @@ test('Weekend challenge switches on Mountain boundaries and keeps practice and c
   assert.match(node('phase').textContent,/Practice .*complete/);
 });
 
-test('Game links attribute only four matching shorts without forwarding query data', async () => {
+test('Game links attribute only matching shorts without forwarding query data', async () => {
   const {runInNewContext} = await import('node:vm');
   const cases = {
     'would-you-rather': [
+      ['card=wyr-031&clip=pepperoni', 'tt-clip-pepperoni'],
+      ['card=wyr-080&clip=pepperoni'], ['clip=pepperoni'],
+      ['card=wyr-072&clip=yesterday', 'tt-clip-yesterday'],
+      ['card=wyr-080&clip=yesterday'], ['clip=yesterday'],
+      ['card=wyr-004&clip=slowest-race', 'tt-clip-slowest-race'],
+      ['card=wyr-080&clip=slowest-race'], ['clip=slowest-race'],
       ['card=wyr-050&clip=mews&unknown=yes', 'tt-clip-mews'],
       ['card=wyr-050&clip=witness','tt-clip-witness'],
       ['card=wyr-019&clip=phone','tt-clip-phone'],
@@ -814,6 +820,12 @@ test('Game links attribute only four matching shorts without forwarding query da
       ['card=wyr-050&clip=mews&pair=sp-001'], ['clip=mews'], ['clip=vampire'],
       ['card=wyr-050&clip=__proto__'], ['card=wyr-050&clip=https://example.org'],
       ['card=wyr-050'], ['']
+    ],
+    'same-page': [
+      ['clip=departure&pair=sp-015','tt-clip-departure'], ['clip=departure&pair=sp-014'],
+      ['clip=departure&card=wyr-015'], ['clip=departure&pair=sp-015&via=friend'],
+      ['clip=departure&pair=sp-015&pair=sp-015'], ['clip=departure&pair=sp-015&card=wyr-001'],
+      ['clip=vampire'], ['clip=departure'], ['']
     ],
     'same-page/game-night': [
       ['clip=vampire','tt-clip-vampire'], ['clip=mews'], ['clip=phone&card=wyr-019'],

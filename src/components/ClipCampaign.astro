@@ -7,15 +7,19 @@ const campaigns = [
   {path:'/would-you-rather/', clip:'mews', card:'wyr-050', token:tokens.clipMews},
   {path:'/would-you-rather/', clip:'witness', card:'wyr-050', token:tokens.clipWitness},
   {path:'/would-you-rather/', clip:'phone', card:'wyr-019', token:tokens.clipPhone},
+  {path:'/would-you-rather/', clip:'pepperoni', card:'wyr-031', token:tokens.clipPepperoni},
+  {path:'/would-you-rather/', clip:'yesterday', card:'wyr-072', token:tokens.clipYesterday},
+  {path:'/would-you-rather/', clip:'slowest-race', card:'wyr-004', token:tokens.clipSlowestRace},
+  {path:'/same-page/', clip:'departure', pair:'sp-015', card:null, token:tokens.clipDeparture},
   {path:'/same-page/game-night/', clip:'vampire', card:null, token:tokens.clipVampire},
 ].filter(row => row.path === Astro.props.path)
- .map(({clip, card, token}) => ({clip, card, url:appStoreCampaignUrl('6780714565', token)}))
+ .map(({clip, card, pair, token}) => ({clip, card, pair:pair ?? null, url:appStoreCampaignUrl('6780714565', token)}))
 ---
 <script is:inline define:vars={{campaigns}}>
 (()=>{
   const query = new URLSearchParams(location.search)
-  if(query.has('pair') || query.getAll('clip').length !== 1 || query.getAll('card').length > 1) return
-  const match = campaigns.find(row => row.clip === query.get('clip') && row.card === query.get('card'))
+  if(query.getAll('pair').length > 1 || query.getAll('clip').length !== 1 || query.getAll('card').length > 1) return
+  const match = campaigns.find(row => row.clip === query.get('clip') && row.card === query.get('card') && row.pair === query.get('pair') && !(row.pair && query.has('via')))
   if(match) document.querySelector('a[data-game-store]').href = match.url
 })()
 </script>
