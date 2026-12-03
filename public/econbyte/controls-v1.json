@@ -1,0 +1,8 @@
+{
+  "app": "econbyte",
+  "schema": 1,
+  "revision": 2,
+  "blocked": [
+    "personalized"
+  ]
+}
