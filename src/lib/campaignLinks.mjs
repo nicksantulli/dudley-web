@@ -934,6 +934,18 @@ export const TOKEN_REGISTRY = Object.freeze([
     status: 'maintenance',
   },
   {
+    ct: 'eb-checkout-dec26',
+    appId: '6780714383',
+    surface: 'Grocery checkout sample App Store link',
+    path: '/play/econbyte-checkout/',
+    channel: 'web',
+    ppid: null,
+    registeredAt: '2026-12-04',
+    activatedAt: null,
+    firstVerifiedAt: null,
+    status: 'proposed',
+  },
+  {
     ct: 'eb-web-app-sep26-v1',
     appId: '6780714383',
     surface: '/apps/econbyte/ AppCTA',
