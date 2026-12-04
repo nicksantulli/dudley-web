@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>The $20 grocery bag | EconByte</title>
+<style>
+:root {color-scheme:light dark; --paper:#fbf6e9;--ink:#143628;--muted:#455b4f;--line:#bdc2ac;--accent:#98351b;--btn-ink:#fffaf0;--light:#f1e9d4;}
+@media(prefers-color-scheme:dark){:root{--paper:#14251d;--ink:#f2ecd9;--muted:#c1cbbd;--line:#617465;--accent:#f3bb8e;--btn-ink:#362414;--light:#21382a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.52 Arial,Helvetica,sans-serif;}
+.wrap{width:min(calc(100% - 40px),940px);margin:0 auto;}
+.skip{position:absolute;left:12px;top:0;padding:8px 14px;transform:translateY(-140%);color:var(--ink);background:var(--paper);z-index:2}.skip:focus{transform:translateY(4px)}
+header{border-bottom:1px solid var(--line);padding:20px 0 16px}
+header strong{font:600 1.65rem/1 Georgia,serif;letter-spacing:-.055em}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start;padding:clamp(36px,7vw,95px) 0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;line-height:1.07;letter-spacing:-.045em;margin:0;font-weight:normal}
+h1{font-size:clamp(2.75rem,5.8vw,4.7rem);max-width:10ch;}
+h2{font-size:clamp(1.65rem,3vw,2.15rem);max-width:20ch;}
+p{margin:15px 0;}
+.lead{max-width:31ch;font-size:1.18rem;margin:18px 0 24px;}
+.scene{aspect-ratio:2.97;background-image:url("/assets/econbyte-checkout-market.webp");background-size:111.5% auto;background-position:50% 35.7%;background-repeat:no-repeat;border-radius:3px;}
+.count{font-variant-numeric:tabular-nums;}
+.play{border-top:2px solid var(--ink);padding:19px 0 0;}
+.amounts{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);}
+.amounts span:last-child{font-weight:bold;}
+button,.primary{font:600 1.02rem/1.25 Arial,sans-serif;display:inline-block;text-align:center;background:var(--accent);color:var(--btn-ink);border:1px solid var(--accent);border-radius:6px;min-height:48px;padding:12px 18px;cursor:pointer;text-decoration:none;}
+button:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;}
+.actions button{flex:1;min-width:64px;color:var(--ink);background:var(--light);border:1px solid var(--line);}
+button:hover,.primary:hover{filter:brightness(.93);}
+#feedback{color:var(--muted);font-weight:600;}
+#feedback:empty{margin:0;}
+#question,#finish{margin-top:24px;}
+.small{color:var(--muted);font-size:.88rem;}
+.restart{background:transparent;border:none;color:var(--ink);font-size:.95rem;text-decoration:underline;text-underline-offset:.2em;padding:10px 0;margin:2px 0;}
+[hidden]{display:none!important;}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:.88rem;}
+footer a{color:inherit;text-underline-offset:.17em;}
+@media(max-width:650px){header{padding:16px 0 13px}main{display:block;padding:25px 0 32px}.lead{margin:12px 0 16px}h1{max-width:none;font-size:clamp(2.25rem,9vw,3.3rem)}.play{margin-top:24px}.scene{max-width:450px}.wrap{width:calc(100% - 36px)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><strong>EconByte</strong></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="title">
+<h1 id="title">The $20 grocery bag</h1>
+<p class="lead">Last week, $20 bought five grocery bundles. You have $20 again.</p>
+<div class="scene" role="img" aria-label="A shopper pays for bread and produce at a market stall."></div>
+</section>
+<section class="play" aria-label="Grocery checkout game">
+<div class="amounts"><span>Your budget</span><span>$20</span></div>
+<div class="amounts"><span>Today’s price for five bundles</span><span id="price">Unscanned</span></div>
+<div id="start" hidden><p>Check today’s price before you pack your bag.</p><button type="button" id="scan">Scan today’s price</button></div>
+<div id="question" hidden>
+<h2 id="prompt" tabindex="-1">How many bundles can you take home?</h2>
+<p>Each bundle costs $5 today. Take as many as you can with your $20.</p>
+<div class="actions" aria-label="Choose bundles"><button type="button" data-count="3">3 bundles</button><button type="button" data-count="4">4 bundles</button><button type="button" data-count="5">5 bundles</button></div>
+<p aria-live="polite" id="feedback"></p>
+</div>
+<div id="finish" hidden>
+<h2 id="result" tabindex="-1">One bundle stays behind.</h2>
+<p>Your $20 buys four bundles today. Last week it bought five. That’s a <strong>20% drop in buying power</strong> for this bag.</p>
+<p>In the iPhone app, save the idea in Notebook and try it again at a sandwich counter on a later visit.</p>
+<a class="primary" id="apple" href="https://apps.apple.com/app/id6780714383?pt=128970277&amp;ct=eb-checkout-dec26&amp;mt=8">Get EconByte on the App Store</a>
+<p class="small">Free to start. The Principles of economics course is free. EconByte Pro is optional.</p>
+<button class="restart" id="restart" type="button">Play again</button>
+</div>
+<noscript><p>With JavaScript off, you can play the lesson in the <a href="https://apps.apple.com/app/id6780714383?pt=128970277&amp;ct=eb-checkout-dec26&amp;mt=8">EconByte iPhone app</a>.</p></noscript>
+</section>
+</main>
+<footer><div class="wrap">An EconByte lesson from <a href="/">Dudley Development</a>.</div></footer>
+<script>
+const start = document.querySelector('#start');
+const question = document.querySelector('#question');
+const finish = document.querySelector('#finish');
+const price = document.querySelector('#price');
+const feedback = document.querySelector('#feedback');
+const scan = document.querySelector('#scan');
+start.hidden = false;
+scan.addEventListener('click', () => {
+  start.hidden = true;
+  price.textContent = '$25';
+  question.hidden = false;
+  document.querySelector('#prompt').focus();
+});
+question.addEventListener('click', event => {
+  const button = event.target.closest('button[data-count]');
+  if (!button) return;
+  const count = Number(button.dataset.count);
+  if (count === 4) {
+    question.hidden = true;
+    finish.hidden = false;
+    document.querySelector('#result').focus();
+    return;
+  }
+  feedback.textContent = count === 3
+    ? 'Three cost $15. You still have $5 for one more bundle.'
+    : 'Five cost $25. You’re $5 short. Try leaving one bundle behind.';
+});
+document.querySelector('#restart').addEventListener('click', () => {
+  finish.hidden = true;
+  start.hidden = false;
+  price.textContent = 'Unscanned';
+  feedback.textContent = '';
+  scan.focus();
+});
+</script>
+</body>
+</html>

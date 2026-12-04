@@ -40,16 +40,24 @@ test('Last Human source facts are live', () => {
   assert.doesNotMatch(data, /180 cards/);
 });
 
-test('EconByte source matches the public App Store 1.1.8 listing', () => {
+test('EconByte explains the 1.1.9 lessons, free options and permissions', () => {
   const source = readFileSync(join(APPS, 'econbyte.mdx'), 'utf8');
-  assert.match(source, /180 cards across 15 topics, 12 each/);
+  assert.match(source, /Set movie ticket prices/);
   assert.match(source, /12 cards each, for 180 cards/);
-  assert.match(source, /180 sourced cards across 15 core topics, 12 cards per topic/);
+  assert.match(source, /full Principles of Economics course are free/i);
+  assert.match(source, /first lesson in each finance elective is free/i);
   assert.match(source, /topic packs/i);
   assert.match(source, /EconByte Pro/);
   assert.match(source, /not trading tips/);
   assert.match(source, /not financial or investment advice/);
-  assert.match(source, /Daily set: 8 cards a day/);
+  assert.match(source, /Save the idea in \*\*Notebook\*\*/);
+  const policy = readFileSync(resolve('src/pages/privacy/econbyte.astro'), 'utf8');
+  assert.match(policy, /tracking request waits until you finish your first lesson/);
+  assert.match(policy, /when you turn on the daily reminder in Settings/);
+  assert.match(source, /usage analytics and crash reports have separate switches/i);
+  assert.match(source, /tracking prompt applies only to advertising/i);
+  assert.match(source, /sandwich counter/);
+  assert.doesNotMatch(source, /turn on if you choose Allow|turn on only if you allow tracking/i);
   assert.doesNotMatch(source, /120 sourced|120 cards|\$0\.99|eight cards per topic|eight cards each|each with 8 cards/);
 });
 

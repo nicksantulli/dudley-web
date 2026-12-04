@@ -169,7 +169,7 @@ test('EconByte and Last Human money pages use short search titles and snippets',
   assert.ok(lastTitle.length <= 60, `Last Human title is ${lastTitle.length}`);
   const econDesc = capture(econ, /<meta name="description" content="([^"]+)"/i);
   const lastDesc = capture(last, /<meta name="description" content="([^"]+)"/i);
-  assert.equal(econDesc, 'Plain-language economics cards, each citing an official source and date. Five-minute daily sets. Education only, not financial advice.');
+  assert.equal(econDesc, 'Scan a grocery bag or price movie tickets. Learn economics with free iPhone games and try a guided course. Education only, not financial advice.');
   assert.equal(lastDesc, 'Satirical iPhone arcade: dodge office bots across 100 floors. Free to play, no account, plays offline.');
   assert.ok(econDesc.length <= 160, `EconByte description is ${econDesc.length}`);
   assert.ok(lastDesc.length <= 160, `Last Human description is ${lastDesc.length}`);
@@ -256,13 +256,13 @@ test('Last Human, Table Talk, and EconByte cross-link without dropping existing 
   assert.match(econ, /href="\/apps\/vibe-rater\/"/);
 });
 
-test('EconByte built pages use the 180-card listing, not the old 120-card prices', () => {
+test('EconByte presents the free lessons and accurately describes its flashcard library', () => {
   const econ = readFileSync(resolve('dist/apps/econbyte/index.html'), 'utf8');
   const support = readFileSync(resolve('dist/support/econbyte/index.html'), 'utf8');
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
   const band = home.match(/data-app="econbyte"[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(band, /180 cards across 15 topics, 12 each/);
-  assert.match(band, /Eight-card daily sessions/);
+  assert.match(band, /Play the everyday lessons free/);
+  assert.match(band, /Study the full Principles of Economics course free/);
   assert.doesNotMatch(band, /120 cards|120 sourced|\$0\.99/);
   assert.match(econ, /180 cards/);
   assert.match(econ, /12 cards each/);
@@ -272,7 +272,7 @@ test('EconByte built pages use the 180-card listing, not the old 120-card prices
   assert.doesNotMatch(econ, /120 cards|120 sourced|\$0\.99|eight cards per topic|eight cards each/);
   assert.doesNotMatch(support, /120 cards|\$0\.99/);
   const app = jsonLd(econ).find((value) => value['@type'] === 'SoftwareApplication');
-  assert.match(app.featureList.join('\n'), /180 sourced cards across 15 core topics, 12 cards per topic/);
+  assert.match(app.featureList.join('\n'), /180 sourced flashcards across 15 core topics/);
   assert.equal(app.aggregateRating, undefined);
   const last = readFileSync(resolve('dist/apps/last-human/index.html'), 'utf8');
   assert.match(last, /100 floors/);
@@ -339,7 +339,7 @@ test('homepage uses the approved product-first message', () => {
   const band = (slug) => home.match(new RegExp(`<section[^>]+data-app="${slug}"[\\s\\S]*?<\\/section>`))?.[0] ?? '';
   assert.match(band('last-human'), /Play free on the App Store/);
   assert.match(band('table-talk'), /Get the deck on the App Store/);
-  assert.match(band('econbyte'), /Read a card on the App Store/);
+  assert.match(band('econbyte'), /Play a lesson on the App Store/);
   assert.match(band('monetary-policy-independence-day'), /Chase it on the App Store/);
   assert.match(band('vibe-rater'), /href="https:\/\/apps\.apple\.com\/us\/app\/viberater-social\/id6780704282\?pt=128970277&amp;ct=vr-web-home-aug26-v1&amp;mt=8"/);
   assert.match(band('packed-yet'), /On the App Store/);
