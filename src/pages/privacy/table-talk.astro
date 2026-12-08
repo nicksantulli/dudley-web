@@ -16,33 +16,39 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
         {LEGAL_NAME} operates Table Talk, a free conversation-card app supported by ads and optional
         one-time purchases. There are no accounts. Your bookmarks and settings stay on your device, and the
         prompts are bundled in the app. When you first open the app, Apple asks whether Table Talk may track
-        you: your answer decides whether ads can be personalized and, unless you choose otherwise in
-        Settings, whether usage analytics and crash reports are sent. Neither is linked to your name or
-        contact details.
+        you. From version 1.3.0 your answer decides one thing: whether ads can be personalized. Usage
+        analytics has its own switch in Settings. On a new install it starts on outside the EEA, the United
+        Kingdom and Switzerland, and off inside them. On a new install, crash reports are off unless you
+        turn them on in Settings. Neither is linked to your name or contact details.
       </p>
 
       <h2>What stays on your device</h2>
       <ul>
-        <li>Your saved cards, recent decks and conversation preferences. In 1.2.0 the app uses cards you play and save to suggest what to try next.</li>
+        <li>Your saved cards, recent decks and conversation preferences. From version 1.2.0 the app uses cards you play and save to suggest what to try next.</li>
         <li>Your settings: haptics, reminder time, analytics and crash-report choices, and purchase state.</li>
         <li>Counters the app uses to space out ads and review requests.</li>
+        <li>
+          If you receive the free decks offer, a note saying so. If iCloud Keychain is on, Apple stores a
+          copy of that note with your other keychain items. We cannot read it.
+        </li>
       </ul>
       <p>
         The app keeps recent activity on your device to suggest questions and resume rounds. We do not receive your spoken answers. Deleting the
-        app removes its local data; App Store purchase records stay with Apple so purchases can be restored.
+        app removes its local data, except the free decks note, which stays in your keychain. App Store
+        purchase records stay with Apple so purchases can be restored.
       </p>
 
       <h2>When you first open the app</h2>
       <p>
-        Version 1.2.0 lets you choose who you are with or skip to the Now tab. Apple manages permission for the following features:
+        From version 1.2.0 you can choose who you are with or skip to the Now tab. Apple manages permission for the following features:
       </p>
       <ul>
         <li>
           <strong>Tracking (App Tracking Transparency).</strong> No ad is requested until you answer. If you
-          choose Allow, ads may be personalized (see Advertising) and usage analytics and crash reports are
-          switched on. If you choose Ask App Not to Track, ads stay non-personalized and analytics and crash
-          reports are switched off. If you already made an analytics choice in an earlier version, that choice
-          is kept. You can change either switch in Settings at any time.
+          choose Allow, ads may be personalized (see Advertising). If you choose Ask App Not to Track, ads
+          stay non-personalized. From version 1.3.0 your answer does not change usage analytics or crash
+          reports. In versions 1.1.6 to 1.2.0 it did, and a choice made then is kept when you update. You
+          can change either switch in Settings at any time.
         </li>
         <li>
           <strong>Notifications.</strong> Used only for an optional weekly "Table Talk night" reminder
@@ -51,18 +57,48 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
       </ul>
 
       <h2>Usage analytics (PostHog)</h2>
-      <p>Table Talk 1.2.0 ships with PostHog disabled. The following describes earlier versions configured to send usage events.</p>
       <p>
-        When analytics is on, the app sends a small allowlisted set of coarse events: for example that the
-        app was opened, a session started or ended, a card was advanced, bookmarked or shared, an ad or purchase
-        happened, or content finished loading. Values are bucketed. Events are tied to a random, app-specific ID,
-        not to you; turning analytics off stops sending and resets that ID, and Settings lets you copy the ID
-        for a deletion request. Events are kept for 90 days as individual records and up to 13 months as
-        aggregated statistics.
+        Version 1.3.0 sends usage analytics to PostHog when the Usage analytics switch in Settings is on.
+        Version 1.2.0 sent none. On a new install the switch starts on when your App Store country and your
+        device region are both outside the EEA, the United Kingdom and Switzerland. Otherwise it starts off.
+        Until you use the switch, it follows those two settings and can change if they change. If you
+        updated from an earlier version, your earlier choice is kept, and the switch stays off if you
+        never made one. You can change it at any time in Settings, under Privacy.
+      </p>
+      <p>
+        When analytics is on, the app sends events from a fixed list. Examples: the app was opened, a session
+        started or ended, a card was advanced, saved or shared, a game or round was started or finished, the
+        QR code page was shown, an ad was loaded or shown, a purchase was started or finished (the kind of
+        product only, never a price or receipt), or the free decks offer was received. Most counts and lengths
+        of time are sent as ranges. The number of ads shown (0 to 9) is sent as it is. Each event carries
+        the time it happened. The app never sends your cards, your answers, player names or anything you
+        type. It does send which free deck a session used (for example Date Night). After an install
+        receives the free decks offer, its later events say so.
+      </p>
+      <p>
+        Events are tied to a random ID used only in this app. It is not your advertising identifier and is
+        not linked to your name or contact details. Turning analytics off stops sending and resets the ID,
+        and Settings lets you copy the ID for a deletion request. Events reach PostHog from your IP address,
+        as any web request does. The app asks PostHog not to look up a location from it. Events are kept for
+        90 days as individual records and up to 13 months as aggregated statistics.
+      </p>
+
+      <h2>The free decks check</h2>
+      <p>
+        From version 1.3.0, when you open Table Talk or come back to it, the app asks PostHog one question:
+        is the free decks offer on? An answer is reused for a minute, and a failed request is tried again a
+        few times. This happens whether usage analytics is on or off. The request
+        carries no ID for you or your device. Every copy of the app sends the same fixed label. Like any web
+        request, it comes from your IP address, and the app asks PostHog not to look up a location from it.
       </p>
 
       <h2>Crash reports (Sentry)</h2>
-      <p>Sentry is also disabled in 1.2.0. The following describes versions configured to send crash reports.</p>
+      <p>
+        From version 1.3.0, a new install sends no crash reports unless you turn them on in Settings, under
+        Privacy. Your answer to the tracking prompt does not change that. If they were on in an earlier
+        version they may still be on after you update, so check that switch. If you do not see the switch,
+        this version sends no crash reports. Version 1.2.0 sent none.
+      </p>
       <p>
         When crash reports are on and the app crashes, Sentry receives the stack trace and a few coarse
         technical details (such as app and iOS version and device class). No user profile, breadcrumbs,
@@ -80,6 +116,10 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
       <p>
         When you share a card, Table Talk draws the image on your device and hands it to the standard iOS share
         sheet. The destination you choose handles it under its own privacy practices.
+      </p>
+      <p>
+        Show QR to Table draws a QR code on your device. The code holds a public link to that round on
+        dudleyapps.com and nothing about you. The app does not use the camera.
       </p>
 
       <h2>Advertising (Google AdMob)</h2>
@@ -101,7 +141,7 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
           determined, ads are non-personalized.
         </li>
         <li>
-          Change your tracking answer any time with <strong>Settings &gt; Manage tracking</strong> in the app, or
+          Change your tracking answer any time with <strong>Settings &gt; Privacy &gt; Manage tracking</strong> in the app, or
           in iOS Settings &gt; Privacy &amp; Security &gt; Tracking. This is also how to opt out of the "sale" or
           "sharing" of personal information under US state privacy laws.
         </li>
@@ -120,7 +160,8 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
         Table Talk offers one-time, non-consumable purchases: Remove Ads, the Road Trip, Holiday Table and Kids'
         Table packs, a bundle of those packs, and the Daily Featured archive. Apple processes payment through
         StoreKit; we never see your payment details. Purchases can be restored from Settings on any device signed
-        in to the same Apple ID.
+        in to the same Apple ID. From version 1.3.0, the paid decks may at times be offered free for a limited
+        period. This page calls that the free decks offer.
       </p>
 
       <h2>Used to track you</h2>
