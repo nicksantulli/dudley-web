@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import { rel, abs, ORIGIN, STUDIO } from '../../consts';
+import { QUESTION_PAGES, QUESTIONS_INDEX_PATH, PRICING_NOTE, TABLE_TALK_APP_ID } from '../../lib/questionPages.mjs';
+
+const title = 'Conversation Questions by Occasion';
+const h1 = 'Conversation questions for dinner, dates and road trips';
+const description = 'Eight lists of conversation questions for family dinner, holidays, work, couples, kids, road trips and first dates. Real cards from the Table Talk app.';
+const listId = abs(QUESTIONS_INDEX_PATH) + '#lists';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': abs(QUESTIONS_INDEX_PATH) + '#webpage',
+    url: abs(QUESTIONS_INDEX_PATH),
+    name: h1,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@type': 'WebSite', '@id': abs('/#website'), url: ORIGIN, name: STUDIO },
+    publisher: { '@id': abs('/#organization') },
+    about: { '@id': abs('/apps/table-talk/#app') },
+    mainEntity: { '@id': listId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': listId,
+    name: h1,
+    numberOfItems: QUESTION_PAGES.length,
+    itemListElement: QUESTION_PAGES.map((page, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: page.h1,
+      url: abs(page.path),
+    })),
+  },
+];
+---
+<Base title={title} description={description} path={QUESTIONS_INDEX_PATH} schema={schema} breadcrumbLeaf="Questions" appBannerId={TABLE_TALK_APP_ID}>
+  <main class="page">
+    <div class="wrap questions">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={rel('/')}>Home</a><span class="sep">/</span>
+        <span>Questions</span>
+      </nav>
+
+      <h1>{h1}</h1>
+      <p class="lead">
+        Eight lists of questions to ask out loud. Every question is a real card from Table Talk, a free conversation card app for iPhone and iPad.
+      </p>
+
+      <ul class="lists">
+        {QUESTION_PAGES.map((page) => (
+          <li>
+            <a href={rel(page.path)}>{page.h1}</a>
+            <span>{page.count} questions</span>
+          </li>
+        ))}
+      </ul>
+
+      <h2>About the app</h2>
+      <p>{PRICING_NOTE}</p>
+      <p><a href={rel('/apps/table-talk/')}>See what is in Table Talk</a></p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page > .questions > h1 {
+    max-width: 22ch;
+    margin: .35rem 0 1rem;
+    font-size: clamp(2rem, 1.35rem + 3vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+  .questions .lead { max-width: var(--measure); margin: 0 0 var(--sp-5); font-size: var(--step-1); line-height: 1.4; color: var(--ink); }
+  .questions h2 { font-weight: 700; margin-top: var(--sp-6); }
+  .questions p { max-width: var(--measure); }
+  .lists { max-width: var(--measure); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .lists li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin: 0; padding: .85rem 0; border-bottom: 2px solid var(--ink); }
+  .lists a { color: var(--ink); font-size: var(--step-0); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .lists span { color: var(--muted); font-size: var(--step--1); white-space: nowrap; }
+</style>

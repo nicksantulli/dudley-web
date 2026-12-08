@@ -22,9 +22,16 @@ export interface Props {
 }
 
 const { title, description, path, ogImage = '/assets/og-home.png', schema = null, robots, breadcrumbLeaf, appBannerId } = Astro.props;
+// Owner call, 2026-12-08: every page carries a Safari Smart App Banner. A page for
+// another live app keeps that app's banner; every other page shows Table Talk.
+const TABLE_TALK_APP_ID = '6780714565';
+const bannerAppId = appBannerId ?? TABLE_TALK_APP_ID;
 const publicPath = normalizePublicPath(path);
 const canonical = abs(publicPath);
-const ogImageUrl = ogImage.startsWith('http') ? ogImage : abs(ogImage);
+// Link previews (iMessage, Slack, X, Facebook) cannot show an SVG, so a page
+// whose only art is an SVG icon shares the studio card instead of a blank box.
+const shareImage = /\.svg(?:[?#]|$)/i.test(ogImage) ? '/assets/og-home.png' : ogImage;
+const ogImageUrl = shareImage.startsWith('http') ? shareImage : abs(shareImage);
 const fullTitle = title.includes(STUDIO) ? title : `${title} | ${STUDIO}`;
 const orgId = abs('/#organization');
 const websiteId = abs('/#website');
@@ -103,7 +110,7 @@ const normalized = '/' + segs.join('/');
   {robots && <meta name="robots" content={robots} />}
   {BING_VERIFICATION && <meta name="msvalidate.01" content={BING_VERIFICATION} />}
   <meta name="theme-color" content="#0b0b0a" />
-  {appBannerId && <meta name="apple-itunes-app" content={`app-id=${appBannerId}`+(Astro.props.appArgument ? ', app-argument='+Astro.props.appArgument : '')} />}
+  <meta name="apple-itunes-app" content={`app-id=${bannerAppId}`+(Astro.props.appArgument ? ', app-argument='+Astro.props.appArgument : '')} />
   <link rel="icon" href={rel('/favicon.ico')} sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href={rel('/assets/favicon-32x32.png')} />
   <link rel="icon" type="image/png" sizes="16x16" href={rel('/assets/favicon-16x16.png')} />
