@@ -19,9 +19,10 @@
  *   8.  Archetype pages: any retained App Store CTA must carry pt+ct+mt.
  *   9.  sitemap-index.xml references page sitemap and image sitemap.
  *   10. sitemap-images.xml is well-formed.
- *   11. Every App Store ct in built output is a registered token (static or
- *       matching a registered blog-token pattern); unregistered/improvised
- *       tokens are a hard failure.
+ *   11. Every App Store ct in built output is a registered token (static,
+ *       matching a registered blog-token pattern, or a comparison-page token
+ *       from tableTalkComparisons.mjs); unregistered/improvised tokens are a
+ *       hard failure.
  *   11b. Blog-dynamic tokens only on /blog/<slug>/ with exact slug+app token
  *       (checked on every HTML page; non-blog placement is a hard failure).
  *   12. Every App Store href pairs its ct with the correct Apple app ID
@@ -41,10 +42,16 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   FIRST_PARTY_APP_IDS,
-  resolveTokenDefinition,
+  resolveTokenDefinition as resolveSiteToken,
   isTemplateClassToken,
   validateBlogDynamicTokenPlacement,
 } from '../src/lib/campaignLinks.mjs';
+import { resolveCompareToken } from '../src/lib/tableTalkComparisons.mjs';
+
+// The Table Talk comparison pages keep their campaign names in their own
+// registry. Resolving both here puts those names through every check below:
+// registered, used only on its own page, and paired with the right app.
+const resolveTokenDefinition = (ct) => resolveSiteToken(ct) ?? resolveCompareToken(ct);
 
 const DIST = resolve(new URL('.', import.meta.url).pathname, '../dist');
 

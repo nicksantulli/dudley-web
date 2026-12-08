@@ -1,0 +1,53 @@
+---
+// The list of Table Talk comparison pages. It also gives the "Compare" step in
+// each page's breadcrumb a real page to point at.
+import Base from '../../layouts/Base.astro';
+import { rel } from '../../consts';
+import { CHECKED, COMPARISONS, TABLE_TALK, comparePath } from '../../lib/tableTalkComparisons.mjs';
+
+const description = "How Table Talk compares with TableTopics, We're Not Really Strangers, Paired, Get Closer and Gottman Card Decks. Checked facts and who each is for.";
+---
+<Base title="Table Talk comparisons" description={description} path="/compare/" breadcrumbLeaf="Compare" appBannerId={TABLE_TALK.appId}>
+  <main class="page">
+    <div class="wrap" style="max-width:760px;">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={rel('/')}>Home</a><span class="sep">/</span>
+        <span>Compare</span>
+      </nav>
+
+      <h1>How Table Talk compares</h1>
+      <p class="updated">Last checked: {CHECKED.label}</p>
+
+      <p class="tldr">
+        Table Talk is a free conversation card app for iPhone and iPad. Each page below sets it next to
+        one other product, with checked facts and a plain answer on who each one is for.
+      </p>
+
+      <ul class="compare-list">
+        {COMPARISONS.map((entry) => (
+          <li>
+            <a href={rel(comparePath(entry.slug))}>{entry.crumb}</a>
+            <span>{entry.hubLine}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p>New to the app? Start on the <a href={rel(TABLE_TALK.appPage)}>Table Talk page</a>.</p>
+
+      <p class="source-note">
+        The other product names belong to their owners. Dudley Development makes Table Talk and is not
+        affiliated with any of them.
+      </p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .compare-list { list-style: none; padding-left: 0; margin: var(--sp-6) 0; }
+  .compare-list li { padding: var(--sp-4) 0; border-top: 2px solid var(--ink); }
+  .compare-list li:last-child { border-bottom: 2px solid var(--ink); }
+  .compare-list li + li { margin-top: 0; }
+  .compare-list a { display: block; color: var(--ink); font-weight: 700; font-size: var(--step-1); text-decoration: underline; text-underline-offset: 4px; }
+  .compare-list span { display: block; margin-top: 4px; color: var(--muted); }
+  .source-note { margin-top: var(--sp-7); color: var(--muted); font-size: var(--step--1); }
+</style>
