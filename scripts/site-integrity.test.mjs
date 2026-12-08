@@ -916,3 +916,11 @@ test('every built page carries exactly one smart app banner', () => {
   }
   assert.deepEqual(missing, [], 'pages without exactly one smart app banner tag');
 });
+
+test('labels inside dark buttons and posters inherit their colour', () => {
+  // Owner report, 2026-12-08: ".page strong" painted "App Store" ink on the ink button on the
+  // question pages. These two overrides keep the label and the breadcrumb slash readable.
+  const css = readFileSync(new URL('../public/assets/style.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('.page .store-action strong{color:inherit}'), 'App Store button label must inherit the button colour inside .page');
+  assert.ok(css.includes('.app-detail-hero .crumbs .sep{color:inherit}'), 'breadcrumb slash must inherit the poster colour');
+});
