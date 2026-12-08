@@ -22,10 +22,17 @@ const campaigns = [
   {path:'/same-page/game-night/', clip:'vampire', card:null, token:tokens.clipVampire},
 ].filter(row => row.path === Astro.props.path)
  .map(({clip, card, pair, token}) => ({clip, card, pair:pair ?? null, url:appStoreCampaignUrl('6780714565', token)}))
+// The app's "Show QR to Table" code opens Game Night with via=qr and nothing else.
+const arrivals = Astro.props.path === '/same-page/game-night/' ? {qr: appStoreCampaignUrl('6780714565', tokens.gameNightQr)} : {}
 ---
-<script is:inline define:vars={{campaigns}}>
+<script is:inline define:vars={{campaigns, arrivals}}>
 (()=>{
   const query = new URLSearchParams(location.search)
+  const via = query.get('via')
+  if([...query.keys()].length === 1 && Object.prototype.hasOwnProperty.call(arrivals, via)){
+    document.querySelector('a[data-game-store]').href = arrivals[via]
+    return
+  }
   if(query.getAll('pair').length > 1 || query.getAll('clip').length !== 1 || query.getAll('card').length > 1) return
   const match = campaigns.find(row => row.clip === query.get('clip') && row.card === query.get('card') && row.pair === query.get('pair') && !(row.pair && query.has('via')))
   if(match) document.querySelector('a[data-game-store]').href = match.url
