@@ -15,7 +15,7 @@ export const LEGAL_NAME = 'Dudley Development, LLC';
 // non-empty, Base.astro renders the verification meta tag site-wide. Leave ''
 // until verified — IndexNow (see public/<key>.txt) already feeds Bing's index
 // independent of this. See vault/growth/dud-209-indexnow-bing-image-sitemap.md.
-export const BING_VERIFICATION = '';
+export const BING_VERIFICATION = 'CE6370D8A604E080BCA78C53C2F4C356';
 export const SUPPORT_EMAIL = 'support@dudleyapps.com';
 export const CONTACT_EMAIL = 'hello@dudleyapps.com'; // general / say-hi contact (Cloudflare Email Routing → Owner inbox)
 // Follow-us socials — the single source of truth for the footer + schema sameAs.
