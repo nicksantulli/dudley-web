@@ -16,8 +16,9 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
         {LEGAL_NAME} operates Table Talk, a free conversation-card app supported by ads and optional
         one-time purchases. There are no accounts. Your bookmarks and settings stay on your device, and the
         prompts are bundled in the app. When you first open the app, Apple asks whether Table Talk may track
-        you. From version 1.3.0 your answer decides one thing: whether ads can be personalized. Usage
-        analytics has its own switch in Settings. On a new install it starts on outside the EEA, the United
+        you. From version 1.3.0 your answer decides one thing: whether ads can be personalized. In the EEA,
+        the United Kingdom and Switzerland the app shows no ads, and from version 1.3.0 it does not show
+        the tracking prompt there. Usage analytics has its own switch in Settings. On a new install it starts on outside the EEA, the United
         Kingdom and Switzerland, and off inside them. On a new install, crash reports are off unless you
         turn them on in Settings. Neither is linked to your name or contact details.
       </p>
@@ -47,8 +48,13 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
           <strong>Tracking (App Tracking Transparency).</strong> No ad is requested until you answer. If you
           choose Allow, ads may be personalized (see Advertising). If you choose Ask App Not to Track, ads
           stay non-personalized. From version 1.3.0 your answer does not change usage analytics or crash
-          reports. In versions 1.1.6 to 1.2.0 it did, and a choice made then is kept when you update. You
-          can change either switch in Settings at any time.
+          reports. In versions 1.1.6 to 1.2.0 it did, and a choice made then is kept when you update, with
+          one exception described under Usage analytics. You can change either switch in Settings at
+          any time. From version 1.3.0 the app does not show this prompt when your App Store country is
+          in the EEA, the United Kingdom or Switzerland, because it shows no ads there. If the app cannot
+          read your App Store country, or has not read it yet, it uses your device region instead. If it can read neither, the
+          prompt is shown. If your country later changes to one where the app shows ads, the app shows
+          the prompt before it requests any ad, unless iOS already has your answer.
         </li>
         <li>
           <strong>Notifications.</strong> Used only for an optional weekly "Table Talk night" reminder
@@ -63,7 +69,14 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
         device region are both outside the EEA, the United Kingdom and Switzerland. Otherwise it starts off.
         Until you use the switch, it follows those two settings and can change if they change. If you
         updated from an earlier version, your earlier choice is kept, and the switch stays off if you
-        never made one. You can change it at any time in Settings, under Privacy.
+        never made one. There is one exception, for analytics that was on before you updated. After you
+        update, version 1.3.0 sends no analytics until it has read both your App Store country and your
+        device region once and found both outside the EEA, the United Kingdom and Switzerland. On later
+        opens analytics starts right away. If the app ever finds either one in the EEA, the United
+        Kingdom or Switzerland, it turns analytics off and resets the ID. Analytics then stays off, even
+        if those settings change later, unless you turn it on yourself. A choice you make in version
+        1.3.0 is kept. You can change the switch at any time in Settings, under
+        Privacy.
       </p>
       <p>
         When analytics is on, the app sends events from a fixed list. Examples: the app was opened, a session
