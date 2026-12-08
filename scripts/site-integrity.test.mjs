@@ -895,6 +895,146 @@ test('Game links attribute only matching shorts without forwarding query data', 
   }
 });
 
+// ── Table Talk comparison pages ────────────────────────────────────────────
+// One page per other product. Sources for every claim about another product
+// are in docs/compare-claims-2026-12-08.md.
+
+const COMPARE_SLUGS = ['tabletopics', 'were-not-really-strangers', 'paired', 'get-closer', 'gottman-card-decks'];
+const COMPARE_CAMPAIGNS = {
+  tabletopics: 'tt-cmp-tabletopics',
+  'were-not-really-strangers': 'tt-cmp-wnrs',
+  paired: 'tt-cmp-paired',
+  'get-closer': 'tt-cmp-get-closer',
+  'gottman-card-decks': 'tt-cmp-gottman',
+};
+const comparePage = (slug) => readFileSync(resolve(`dist/compare/table-talk-vs-${slug}/index.html`), 'utf8');
+const decodeHtml = (text) => text
+  .replace(/&#39;|&#x27;/g, "'")
+  .replace(/&quot;/g, '"')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&amp;/g, '&');
+const visibleText = (html) => decodeHtml(
+  html
+    .replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' '),
+).replace(/\s+/g, ' ');
+
+test('comparison pages are the five in the plan, each with its own registered campaign name', async () => {
+  const { COMPARISONS, COMPARE_TOKEN_REGISTRY, comparePath } = await import('../src/lib/tableTalkComparisons.mjs');
+  const { ALL_REGISTERED_TOKENS } = await import('../src/lib/campaignLinks.mjs');
+  assert.deepEqual(COMPARISONS.map((entry) => entry.slug), COMPARE_SLUGS);
+  assert.deepEqual(Object.fromEntries(COMPARISONS.map((entry) => [entry.slug, entry.ct])), COMPARE_CAMPAIGNS);
+  const names = COMPARE_TOKEN_REGISTRY.map((row) => row.ct);
+  assert.equal(new Set(names).size, names.length);
+  for (const row of COMPARE_TOKEN_REGISTRY) {
+    assert.match(row.ct, /^tt-cmp-[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(row.ct.length <= 30, `${row.ct} is over 30 characters`);
+    assert.equal(row.appId, '6780714565');
+    assert.ok(!ALL_REGISTERED_TOKENS.includes(row.ct), `${row.ct} is already in the site registry`);
+    assert.ok(COMPARE_SLUGS.some((slug) => comparePath(slug) === row.path), `${row.ct} has no page`);
+  }
+});
+
+test('each comparison page has its head tags, app banner, one store link and the other product link', async () => {
+  const { COMPARISONS } = await import('../src/lib/tableTalkComparisons.mjs');
+  const sitemap = readFileSync(resolve('dist/sitemap-0.xml'), 'utf8');
+  for (const entry of COMPARISONS) {
+    const { slug } = entry;
+    const url = `https://dudleyapps.com/compare/table-talk-vs-${slug}/`;
+    const html = comparePage(slug);
+    const title = decodeHtml(capture(html, /<title>([^<]+)<\/title>/i));
+    const description = decodeHtml(capture(html, /<meta name="description" content="([^"]+)"/i));
+    assert.ok(title.length <= 60, `${slug} title is ${title.length} characters`);
+    assert.ok(description.length <= 155, `${slug} description is ${description.length} characters`);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}"`), `${slug} canonical`);
+    assert.doesNotMatch(html, /<meta name="robots"/, `${slug} must be indexable`);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${slug} missing from the sitemap`);
+    assert.ok(html.includes('<meta name="apple-itunes-app" content="app-id=6780714565"'), `${slug} banner`);
+    assert.ok(html.includes('property="og:image" content="https://dudleyapps.com/assets/og-home.png"'), `${slug} share image`);
+
+    const storeLinks = [...html.matchAll(/href="(https:\/\/apps\.apple\.com[^"]*)"/g)].map((match) => decodeHtml(match[1]));
+    assert.deepEqual(storeLinks, [
+      `https://apps.apple.com/app/apple-store/id6780714565?pt=128970277&ct=${COMPARE_CAMPAIGNS[slug]}&mt=8`,
+    ], `${slug} store link`);
+
+    const official = html.match(new RegExp(`<a href="${entry.other.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`))?.[0] ?? '';
+    assert.match(official, /rel="nofollow noopener"/, `${slug} link to the other product`);
+
+    const h1 = decodeHtml(capture(html, /<h1[^>]*>([^<]+)<\/h1>/));
+    assert.equal(h1, `Table Talk and ${entry.other.name}: how they compare`);
+    assert.match(html, /<table class="cmp-table"/);
+    const text = visibleText(html);
+    assert.ok(text.includes('Last checked: December 8, 2026'), `${slug} checked date`);
+    assert.ok(text.includes(`Pick ${entry.other.name} if`), `${slug} says when the other product is the better pick`);
+    assert.ok(text.includes('Pick Table Talk if'));
+    assert.ok(text.includes(`The ${entry.other.name} name belongs to its owner.`), `${slug} ownership line`);
+    assert.ok(text.includes(`is not affiliated with, sponsored by or endorsed by ${entry.other.name}.`), `${slug} not-affiliated line`);
+  }
+});
+
+test('comparison FAQ structured data matches the visible questions and answers', () => {
+  for (const slug of COMPARE_SLUGS) {
+    const html = comparePage(slug);
+    const blocks = jsonLd(html);
+    const faq = blocks.filter((block) => block['@type'] === 'FAQPage');
+    assert.equal(faq.length, 1, `${slug} FAQPage count`);
+    assert.equal(blocks.filter((block) => block['@type'] === 'BreadcrumbList').length, 1, `${slug} breadcrumb`);
+    const marked = faq[0].mainEntity.map((item) => [item.name, item.acceptedAnswer.text]);
+    // Only the questions inside the page body. The site menu is also a <details>.
+    const body = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+    const shown = [...body.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>\s*<\/details>/g)]
+      .map((match) => [decodeHtml(match[1]), decodeHtml(match[2])]);
+    assert.ok(marked.length >= 3 && marked.length <= 5, `${slug} has ${marked.length} questions`);
+    assert.deepEqual(marked, shown, `${slug} FAQ markup and visible text differ`);
+    for (const item of faq[0].mainEntity) {
+      assert.equal(item['@type'], 'Question');
+      assert.equal(item.acceptedAnswer['@type'], 'Answer');
+    }
+    assert.doesNotMatch(JSON.stringify(blocks), /aggregateRating|"Review"|reviewRating|ratingValue/, `${slug} must not mark up ratings or reviews`);
+  }
+});
+
+test('comparison pages stay inside the claims rules', () => {
+  for (const slug of [...COMPARE_SLUGS.map((name) => `table-talk-vs-${name}`), '']) {
+    const html = readFileSync(resolve('dist/compare', slug, 'index.html'), 'utf8');
+    const where = `/compare/${slug}`;
+    // The page's own words: its body, title, description and structured data.
+    const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+    assert.ok(main, `${where} has no main`);
+    const text = [
+      visibleText(main),
+      decodeHtml(capture(html, /<title>([^<]+)<\/title>/i)),
+      decodeHtml(capture(html, /<meta name="description" content="([^"]+)"/i)),
+      JSON.stringify(jsonLd(html).filter((block) => block['@type'] === 'FAQPage')),
+    ].join(' ');
+    // Only what is in Table Talk 1.2.0. Game Night and the table QR code arrive in 1.3.0.
+    assert.doesNotMatch(text, /Game Night|\bQR\b|1\.3\.0/, where);
+    // Table Talk is described for iPhone and iPad only.
+    assert.doesNotMatch(text, /Table Talk[^.?]*\b(?:Android|Google Play|Mac|Vision)\b/, where);
+    // No rankings, ratings, review or user counts, superlatives or dollar prices.
+    assert.doesNotMatch(text, /\bbest\b|#1|\d stars?\b|\bratings?\b|\breviews?\b|\bmillions?\b|\bdownloads\b|\$\d/i, where);
+    assert.doesNotMatch(text, /better than/i, where);
+    assert.doesNotMatch(text, /\u2014|\u2013/, where);
+    assert.doesNotMatch(text, /\b(?:delve|unlock|leverage|seamless|robust|elevate)/i, where);
+    assert.doesNotMatch(main, /<img\b|<picture\b|<svg\b/, `${where} must not show logos or screenshots`);
+  }
+});
+
+test('the compare index lists every comparison page and nothing retired', () => {
+  const html = readFileSync(resolve('dist/compare/index.html'), 'utf8');
+  for (const slug of COMPARE_SLUGS) {
+    assert.ok(html.includes(`href="/compare/table-talk-vs-${slug}/"`), `index is missing ${slug}`);
+    const page = comparePage(slug);
+    assert.ok(page.includes('href="/compare/"'), `${slug} does not link back to the index`);
+    for (const other of COMPARE_SLUGS.filter((name) => name !== slug)) {
+      assert.ok(page.includes(`href="/compare/table-talk-vs-${other}/"`), `${slug} does not link to ${other}`);
+    }
+  }
+  assert.doesNotMatch(html, /apps\.apple\.com/);
+  assert.ok(readFileSync(resolve('dist/sitemap-0.xml'), 'utf8').includes('<loc>https://dudleyapps.com/compare/</loc>'));
+});
+
 test('every built page carries exactly one smart app banner', () => {
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = resolve(dir, entry.name);

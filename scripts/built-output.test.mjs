@@ -55,6 +55,7 @@ import {
   questionPageStoreUrl,
   questionPageTokenDefinition,
 } from '../src/lib/questionPages.mjs';
+import { resolveCompareToken } from '../src/lib/tableTalkComparisons.mjs';
 import samePagePairs from '../src/lib/samePagePairs.json' with { type: 'json' };
 
 const DIST = resolve(new URL('.', import.meta.url).pathname, '../dist');
@@ -63,7 +64,8 @@ const DIST = resolve(new URL('.', import.meta.url).pathname, '../dist');
 // src/lib/questionPages.mjs, one name per page. They are looked up there when
 // the main registry does not know a name, and then get every check a
 // registered name gets: known name, right app, right page, one page only.
-const resolveToken = (ct) => resolveTokenDefinition(ct) ?? questionPageTokenDefinition(ct);
+// The Table Talk comparison pages do the same from src/lib/tableTalkComparisons.mjs.
+const resolveToken = (ct) => resolveTokenDefinition(ct) ?? questionPageTokenDefinition(ct) ?? resolveCompareToken(ct);
 
 if (!existsSync(DIST)) {
   console.error('dist/ not found — run `npm run build` before this test.');

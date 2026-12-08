@@ -1,0 +1,122 @@
+---
+// Shared body for the Table Talk comparison pages. The leading underscore keeps
+// Astro from turning this file into a route. Copy and facts live in
+// src/lib/tableTalkComparisons.mjs; sources are in docs/compare-claims-2026-12-08.md.
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import AppStoreAction from '../../components/AppStoreAction.astro';
+import { rel } from '../../consts';
+import {
+  CHECKED,
+  COMPARISONS,
+  TABLE_TALK,
+  comparePath,
+  compareStoreUrl,
+  faqPageSchema,
+  getComparison,
+} from '../../lib/tableTalkComparisons.mjs';
+
+export interface Props {
+  slug: string;
+}
+const cmp = getComparison(Astro.props.slug);
+const { other } = cmp;
+const path = comparePath(cmp.slug);
+const others = COMPARISONS.filter((entry) => entry.slug !== cmp.slug);
+---
+<Base
+  title={cmp.title}
+  description={cmp.description}
+  path={path}
+  schema={faqPageSchema(cmp.faq)}
+  breadcrumbLeaf={cmp.crumb}
+  appBannerId={TABLE_TALK.appId}
+>
+  <main class="page">
+    <div class="wrap" style="max-width:760px;">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={rel('/')}>Home</a><span class="sep">/</span>
+        <a href={rel('/compare/')}>Compare</a><span class="sep">/</span>
+        <span>{cmp.crumb}</span>
+      </nav>
+
+      <h1>{cmp.h1}</h1>
+      <p class="updated">Last checked: {CHECKED.label}</p>
+
+      <p class="tldr">{cmp.answer}</p>
+
+      <AppStoreAction appName={TABLE_TALK.name} href={compareStoreUrl(cmp.ct)} />
+      <p class="store-note">Table Talk is free to download for iPhone and iPad. It shows ads.</p>
+
+      <h2>Side by side</h2>
+      <div class="table-scroll">
+        <table class="cmp-table">
+          <caption class="sr-only">Table Talk and {other.name} side by side</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Table Talk</th>
+              <th scope="col">{other.name}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cmp.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td>{row.tableTalk}</td>
+                <td>{row.other}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Pick {other.name} if</h2>
+      <ul>
+        {cmp.pickOther.map((line) => <li>{line}</li>)}
+      </ul>
+      <p>{other.linkLead} <a href={other.url} rel="nofollow noopener">{other.linkLabel}</a>.</p>
+
+      <h2>Pick Table Talk if</h2>
+      <ul>
+        {cmp.pickTableTalk.map((line) => <li>{line}</li>)}
+      </ul>
+      <p>Read more on the <a href={rel(TABLE_TALK.appPage)}>Table Talk page</a>.</p>
+
+      <FAQ items={cmp.faq} heading="Questions people ask" />
+
+      <h2>More comparisons</h2>
+      <ul>
+        {others.map((entry) => (
+          <li><a href={rel(comparePath(entry.slug))}>{entry.crumb}</a></li>
+        ))}
+      </ul>
+
+      <p class="source-note">
+        Facts about {other.name} come from its own site and store listing, read on {CHECKED.label}.
+        Things change, so check their site before you buy. The {other.name} name belongs to its owner.
+        Dudley Development makes Table Talk and is not affiliated with, sponsored by or endorsed by {other.name}.
+      </p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  /* Long two-product headlines need the full column, like blog headlines. */
+  .page > .wrap > h1 { max-width: none; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: .96; }
+  /* The site colors every strong inside .page ink, which hides the button label on its ink background. */
+  .wrap :global(.store-action strong) { color: inherit; }
+  /* Keep long questions clear of the plus sign on phones. */
+  .wrap :global(.faq summary) { padding-right: 28px; }
+  .store-note { margin: .6rem 0 0; color: var(--muted); font-size: var(--step--1); }
+  .cmp-table { min-width: 0; }
+  .cmp-table thead th { white-space: normal; }
+  .cmp-table tbody th { width: 7.5rem; }
+  .page li a { text-decoration: underline; text-underline-offset: 3px; }
+  .source-note { margin-top: var(--sp-7); padding-top: var(--sp-4); border-top: 2px solid var(--ink); color: var(--muted); font-size: var(--step--1); }
+  @media (max-width: 480px) {
+    .cmp-table { font-size: .875rem; }
+    .cmp-table th, .cmp-table td { padding: 10px 8px; }
+    .cmp-table tbody th { width: 5.2rem; }
+  }
+</style>
