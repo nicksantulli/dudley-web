@@ -26,7 +26,7 @@ Sources: the live listing at https://apps.apple.com/us/app/table-talk-conversati
 | Seven decks are free. | App Store description | "Topics has seven free decks" |
 | Four games are free: Would You Rather, Truth or Dare, Hot Seat and Same Page. | App Store description | "Four games are included." |
 | It shows ads, and a one-time purchase removes them. | App Store description | "includes ads and offers a separate one-time purchase to remove them" |
-| Five more decks are optional one-time purchases. | App Store description | "You can also buy all five decks together." |
+| Five more decks and the Featured Archive are optional one-time purchases. | App Store description and the in-app purchase list on the listing | "You can also buy all five decks together." The listing also shows the Featured Archive purchase. |
 | No subscription. | App source, 1.2.0 | Every product in the store file is a one-time purchase. No subscription product exists. |
 | No account. Open the app and play. | App Store description | "offline on iPhone and iPad without an account" |
 | The built-in decks, the games and the daily question work offline. | App Store description and app source | "Play the included games offline". The decks and the daily question are read from files inside the app. |
@@ -159,7 +159,7 @@ Wanted but not confirmed, so left out:
 
 - How many decks it has. Their site said 14 and the App Store listing said 22, so no number is given.
 - Whether it works offline and whether it needs an account. Both table cells say this could not be confirmed.
-- Whether there is an Android version. Their page was not seen linking one, so the page says nothing about it.
+- Which phones it runs on. A second look on 2026-12-08 found their apps page also links a Google Play listing, so the page now says only that it is an app from The Gottman Institute and names no platform.
 - The printed Gottman card decks. They were not checked, so the page covers the app only.
 
 ## For a second look

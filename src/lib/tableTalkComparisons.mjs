@@ -23,7 +23,7 @@ export const TABLE_TALK = Object.freeze({
 // What is true of Table Talk 1.2.0, the version on the App Store on the checked date.
 const TT = Object.freeze({
   format: 'App for iPhone and iPad.',
-  cost: `Free to download as of ${CHECKED.label}. Seven decks and four games are free. It shows ads, and a one-time purchase removes them. Five more decks are optional one-time purchases.`,
+  cost: `Free to download as of ${CHECKED.label}. Seven decks and four games are free. It shows ads, and a one-time purchase removes them. Five more decks and the Featured Archive are optional one-time purchases.`,
   who: 'Friends, families, dates, work teams and people who just met.',
   play: 'Pick a deck or a game, read the card out loud and pass the phone.',
   offline: 'Yes. The built-in decks, the games and the daily question work offline.',
@@ -33,7 +33,7 @@ const TT = Object.freeze({
 const ADS_LINE = 'You are fine with ads, or with paying once to remove them.';
 const GAMES = 'Would You Rather, Truth or Dare, Hot Seat and Same Page';
 const NOT_CONFIRMED = 'We could not confirm this from their official pages.';
-const FREE_ANSWER = 'Table Talk is free to download for iPhone and iPad, with seven free decks and four games. It shows ads, and a one-time purchase removes them. Five more decks are optional one-time purchases.';
+const FREE_ANSWER = 'Table Talk is free to download for iPhone and iPad, with seven free decks and four games. It shows ads, and a one-time purchase removes them. Five more decks and the Featured Archive are optional one-time purchases.';
 
 const rows = (other) => [
   { label: 'Format', tableTalk: TT.format, other: other.format },
@@ -59,13 +59,13 @@ export const COMPARISONS = Object.freeze([
     h1: 'Table Talk and TableTopics: how they compare',
     crumb: 'Table Talk and TableTopics',
     hubLine: 'Printed question cards you buy by the deck, next to a free app.',
-    answer: 'TableTopics is a line of printed question cards you buy by the deck, so nobody needs a phone at the table. Table Talk is a free app for iPhone and iPad with seven free decks and four games on one phone. Pick TableTopics for a phone-free table or a gift, and Table Talk to start tonight without buying anything.',
+    answer: 'TableTopics is a line of printed question cards you buy by the deck, so nobody needs a phone at the table. It also has its own app with some free questions. Table Talk is a free app for iPhone and iPad with seven free decks and four games on one phone. Pick TableTopics for a phone-free table or a gift, and Table Talk for free decks and games on one phone.',
     rows: rows({
       format: 'Printed question cards. The tabletop sets come in a cube that holds the cards. TableTopics also has its own app.',
       cost: `You buy each deck. Their app is free to download as of ${CHECKED.label}, with more than 50 free questions and more sold as in-app purchases. See their site for current pricing.`,
       who: 'Friends, family, kids and workmates. Their site lists 40 decks, with editions for families, couples and dinner parties.',
       play: 'The cards are questions that start a conversation. Their FAQ says there are no rules.',
-      offline: 'Yes for the printed cards. They call their tabletop sets device-free.',
+      offline: 'Yes for the printed cards. They call their tabletop sets device-free. We could not confirm this for their app.',
       account: 'None to use the printed cards. We could not confirm this for their app.',
     }),
     pickOther: [
@@ -134,7 +134,7 @@ export const COMPARISONS = Object.freeze([
     pickTableTalk: [
       'You want to start free. Seven decks and four games cost nothing.',
       'You want a mix of light and deep. The free decks include Light & Fun, Icebreakers and Deep Questions.',
-      `You want games for a group: ${GAMES}.`,
+      `You want games as well as questions: ${GAMES}.`,
       ADS_LINE,
     ],
     faq: [
@@ -152,7 +152,7 @@ export const COMPARISONS = Object.freeze([
       },
       {
         q: 'Can a group play Table Talk?',
-        a: 'Yes. Friend Group, Family Dinner, Work Team and Icebreakers are free decks, and the four games work with one phone passed around.',
+        a: 'Yes. Friend Group, Family Dinner, Work Team and Icebreakers are free decks, and the games work with one phone passed around. Same Page is for two players at a time.',
       },
       {
         q: 'Does Table Talk need an account or Wi-Fi?',
@@ -285,7 +285,7 @@ export const COMPARISONS = Object.freeze([
     hubLine: 'A research-based app for couples, next to a card app for any group.',
     answer: 'Gottman Card Decks is a free app for couples from The Gottman Institute, built on its relationship research. Table Talk is a free app for iPhone and iPad with seven free decks and four games for friends, family, dates and work teams. Pick Gottman Card Decks to work on your relationship, and Table Talk for a fun night with any group.',
     rows: rows({
-      format: 'App for iPhone and iPad from The Gottman Institute.',
+      format: 'App from The Gottman Institute.',
       cost: `Free as of ${CHECKED.label}. Its App Store listing shows no in-app purchases.`,
       who: 'Couples.',
       play: 'Browse decks of flashcards with questions, statements and ideas, and star the ones you like.',
