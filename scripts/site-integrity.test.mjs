@@ -526,6 +526,36 @@ test('Packed Yet page has a store link, smart banner, and downloadUrl', () => {
   assert.match(readFileSync(resolve('dist/llms.txt'), 'utf8'), /\/about\/nick-santulli\//);
 });
 
+test('Table Talk pages carry the Table Talk smart banner and studio pages carry none', () => {
+  const banner = (rel) => capture(
+    readFileSync(resolve('dist', rel, 'index.html'), 'utf8'),
+    /<meta name="apple-itunes-app" content="([^"]+)"/,
+  );
+  for (const rel of ['apps/table-talk', 'same-page', 'same-page/game-night', 'would-you-rather']) {
+    assert.match(banner(rel), /^app-id=6780714565(?:,|$)/, `/${rel}/ lost the Table Talk banner`);
+  }
+
+  const tableTalkPosts = blogFrontmatter()
+    .filter((post) => post.relatedApps.find((app) => BLOG_CTA_APPS.includes(app)) === 'table-talk');
+  assert.ok(tableTalkPosts.length > 0, 'expected blog posts that lead with Table Talk');
+  for (const { slug } of tableTalkPosts) {
+    assert.equal(banner(`blog/${slug}`), 'app-id=6780714565', `/blog/${slug}/ lost the Table Talk banner`);
+  }
+
+  for (const rel of ['', 'about', 'about/nick-santulli', 'blog', 'blog/topics', 'support', 'contact']) {
+    assert.equal(banner(rel), '', `/${rel} is a studio page and must not promote one app`);
+  }
+});
+
+test('share images are never SVG, which social previews cannot show', () => {
+  for (const page of htmlPages()) {
+    for (const name of ['og:image', 'twitter:image']) {
+      const image = capture(page.html, new RegExp(`<meta (?:property|name)="${name}" content="([^"]+)"`));
+      assert.doesNotMatch(image, /\.svg(?:[?#]|$)/i, `${page.rel} ${name} is an SVG`);
+    }
+  }
+});
+
 test('blog posts use a generated share card', () => {
   const html = readFileSync(resolve('dist/blog/what-is-ai-slop/index.html'), 'utf8');
   assert.match(html, /property="og:image" content="https:\/\/dudleyapps\.com\/assets\/share\/what-is-ai-slop\.png"/);
