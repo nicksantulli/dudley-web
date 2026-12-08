@@ -24,7 +24,10 @@ export interface Props {
 const { title, description, path, ogImage = '/assets/og-home.png', schema = null, robots, breadcrumbLeaf, appBannerId } = Astro.props;
 const publicPath = normalizePublicPath(path);
 const canonical = abs(publicPath);
-const ogImageUrl = ogImage.startsWith('http') ? ogImage : abs(ogImage);
+// Link previews (iMessage, Slack, X, Facebook) cannot show an SVG, so a page
+// whose only art is an SVG icon shares the studio card instead of a blank box.
+const shareImage = /\.svg(?:[?#]|$)/i.test(ogImage) ? '/assets/og-home.png' : ogImage;
+const ogImageUrl = shareImage.startsWith('http') ? shareImage : abs(shareImage);
 const fullTitle = title.includes(STUDIO) ? title : `${title} | ${STUDIO}`;
 const orgId = abs('/#organization');
 const websiteId = abs('/#website');
