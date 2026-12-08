@@ -91,7 +91,7 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
       <p>
         Events are tied to a random ID used only in this app. It is not your advertising identifier and is
         not linked to your name or contact details. Turning analytics off stops sending and resets the ID,
-        and Settings lets you copy the ID for a deletion request. Events reach PostHog from your IP address,
+        and while analytics is on, Settings lets you copy the ID for a deletion request. Events reach PostHog from your IP address,
         as any web request does. The app asks PostHog not to look up a location from it. Events are kept for
         90 days as individual records and up to 13 months as aggregated statistics.
       </p>
@@ -114,8 +114,9 @@ const description = `Privacy policy for Table Talk: Conversation Cards by ${LEGA
       </p>
       <p>
         When crash reports are on and the app crashes, Sentry receives the stack trace and a few coarse
-        technical details (such as app and iOS version and device class). No user profile, breadcrumbs,
-        screenshots or IP address are included. Crash reports are kept for 30 days.
+        technical details (such as app and iOS version and device class). Reports reach Sentry from your
+        IP address, as any web request does. They carry no user profile, breadcrumbs or screenshots.
+        Crash reports are kept for 30 days.
       </p>
 
       <h2>Apple Search Ads attribution</h2>
