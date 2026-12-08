@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreAction from '../../components/AppStoreAction.astro';
+import { rel, abs, ORIGIN, STUDIO } from '../../consts';
+import samePagePairs from '../../lib/samePagePairs.json';
+import {
+  QUESTION_PAGES,
+  QUESTIONS_INDEX_PATH,
+  PRICING_NOTE,
+  TABLE_TALK_APP_ID,
+  TABLE_TALK_NAME,
+  questionPage,
+  questionPageStoreUrl,
+} from '../../lib/questionPages.mjs';
+
+export function getStaticPaths() {
+  return QUESTION_PAGES.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const storeUrl = questionPageStoreUrl(page);
+const related = page.related.map(questionPage);
+
+// The sample round opens the site's own playable Same Page on a real pair.
+const pair = samePagePairs.find((row) => row.id === page.samePagePair);
+if (!pair) throw new Error(`${page.slug}: Same Page pair ${page.samePagePair} is not in samePagePairs.json`);
+const samePageHref = `${rel('/same-page/')}?pair=${pair.id}`;
+
+const listId = abs(page.path) + '#questions';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': abs(page.path) + '#webpage',
+    url: abs(page.path),
+    name: page.h1,
+    description: page.description,
+    inLanguage: 'en',
+    isPartOf: { '@type': 'WebSite', '@id': abs('/#website'), url: ORIGIN, name: STUDIO },
+    publisher: { '@id': abs('/#organization') },
+    about: { '@id': abs('/apps/table-talk/#app') },
+    mainEntity: { '@id': listId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': listId,
+    name: page.h1,
+    numberOfItems: page.count,
+    itemListOrder: 'https://schema.org/ItemListUnordered',
+    itemListElement: page.questions.map((question) => ({
+      '@type': 'ListItem',
+      position: question.position,
+      name: question.text,
+    })),
+  },
+];
+---
+<Base title={page.title} description={page.description} path={page.path} schema={schema} breadcrumbLeaf={page.name} appBannerId={TABLE_TALK_APP_ID}>
+  <main class="page">
+    <div class="wrap questions">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={rel('/')}>Home</a><span class="sep">/</span>
+        <a href={rel(QUESTIONS_INDEX_PATH)}>Questions</a><span class="sep">/</span>
+        <span>{page.name}</span>
+      </nav>
+
+      <h1>{page.h1}</h1>
+      <p class="lead">{page.intro}</p>
+
+      {page.groups.map((group) => (
+        <>
+          <h2>{group.heading}</h2>
+          {group.note && <p class="note">{group.note}</p>}
+          <ol start={group.start}>
+            {group.questions.map((question) => <li>{question.text}</li>)}
+          </ol>
+        </>
+      ))}
+
+      <h2>{page.howToHeading}</h2>
+      <p>{page.howTo}</p>
+      <p>{PRICING_NOTE}</p>
+      <div class="get"><AppStoreAction appName={TABLE_TALK_NAME} href={storeUrl} /></div>
+
+      <h2>Play one round of Same Page</h2>
+      <p>
+        Same Page is one of the four games. Two people look at two words, here {pair.first} and {pair.second}.
+        On three, you each say one word that connects them. Say the same word and you win. It plays in your browser.
+      </p>
+      <p><a href={samePageHref}>Try one round of Same Page</a></p>
+
+      <h2>More question lists</h2>
+      <ul>
+        {related.map((other) => (
+          <li><a href={rel(other.path)}>{other.h1}</a></li>
+        ))}
+        <li><a href={rel(QUESTIONS_INDEX_PATH)}>All eight question lists</a></li>
+      </ul>
+    </div>
+  </main>
+</Base>
+
+<style>
+  /* The site's page heading is sized for two or three words. These headings are
+     whole questions people type, so they sit smaller and the list starts sooner. */
+  .page > .questions > h1 {
+    max-width: 22ch;
+    margin: .35rem 0 1rem;
+    font-size: clamp(2rem, 1.35rem + 3vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+  .questions .lead { max-width: var(--measure); margin: 0; font-size: var(--step-1); line-height: 1.4; color: var(--ink); }
+  .questions h2 { font-weight: 700; margin-top: var(--sp-6); }
+  .questions :is(p, ol, ul) { max-width: var(--measure); }
+  .questions ol { margin: 0; padding-left: 2.1rem; }
+  .questions ol li { padding-left: .2rem; font-size: var(--step-0); color: var(--ink); }
+  .questions ol li + li { margin-top: .6rem; }
+  .questions ol li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .questions .note { margin: 0 0 var(--sp-3); color: var(--muted); }
+  .questions .get { margin: var(--sp-4) 0 0; }
+  .questions li a { text-decoration: underline; text-underline-offset: 3px; }
+</style>
