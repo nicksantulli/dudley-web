@@ -703,7 +703,8 @@ test('Same Page uses fixed campaign links and resets attribution when shared', a
     .map(m => m[1]).find(source => source.includes('const arrivals'));
   assert.ok(script);
   for (const [query, expected] of [
-    ['via=x', 'tt-play-x'], ['via=friend','tt-play-friend'],
+    ['via=x', 'tt-play-x'], ['via=friend','tt-play-friend'], ['via=qr','tt-play-qr'],
+    ['via=qr&via=friend',null], ['via=QR',null],
     ['via=__proto__',null], ['via=friend&via=x',null],
     ['via=x&pair=arbitrary',null], ['via=https://example.org',null], ['',null],
   ]) {
@@ -842,7 +843,9 @@ test('Game links attribute only matching shorts without forwarding query data', 
     'same-page/game-night': [
       ['clip=vampire','tt-clip-vampire'], ['clip=mews'], ['clip=phone&card=wyr-019'],
       ['clip=vampire&clip=mews'], ['card=wyr-019&clip=vampire'], ['pair=sp-001&clip=vampire'],
-      ['clip=Vampire'], ['clip=unknown'], ['']
+      ['clip=Vampire'], ['clip=unknown'], [''],
+      ['via=qr','tt-game-night-qr'], ['via=qr&via=qr'], ['via=friend'], ['via=__proto__'],
+      ['via=qr&pair=sp-001'], ['via=qr&clip=vampire','tt-clip-vampire'], ['via=QR']
     ]
   };
   for (const [path,examples] of Object.entries(cases)) {
