@@ -526,7 +526,7 @@ test('Packed Yet page has a store link, smart banner, and downloadUrl', () => {
   assert.match(readFileSync(resolve('dist/llms.txt'), 'utf8'), /\/about\/nick-santulli\//);
 });
 
-test('Table Talk pages carry the Table Talk smart banner and studio pages carry none', () => {
+test('Table Talk pages and studio pages carry the Table Talk smart banner', () => {
   const banner = (rel) => capture(
     readFileSync(resolve('dist', rel, 'index.html'), 'utf8'),
     /<meta name="apple-itunes-app" content="([^"]+)"/,
@@ -543,7 +543,7 @@ test('Table Talk pages carry the Table Talk smart banner and studio pages carry 
   }
 
   for (const rel of ['', 'about', 'about/nick-santulli', 'blog', 'blog/topics', 'support', 'contact']) {
-    assert.equal(banner(rel), '', `/${rel} is a studio page and must not promote one app`);
+    assert.equal(banner(rel), 'app-id=6780714565', `/${rel} is a studio page and must carry the Table Talk banner`);
   }
 });
 
@@ -630,13 +630,13 @@ function blogFrontmatter() {
   }).filter((post) => !post.draft);
 }
 
-test('blog posts with no related app get no App Store box or banner, VibeRater included', () => {
+test('blog posts with no related app get no App Store box and the default Table Talk banner', () => {
   const posts = blogFrontmatter();
   const unmatched = posts.filter((post) => !post.relatedApps.some((app) => BLOG_CTA_APPS.includes(app)));
   assert.ok(unmatched.length > 0, 'expected at least one blog post with no CTA app');
   for (const { slug } of unmatched) {
     const html = readFileSync(resolve(`dist/blog/${slug}/index.html`), 'utf8');
-    assert.doesNotMatch(html, /apple-itunes-app/, `${slug} has an app banner`);
+    assert.match(html, /<meta name="apple-itunes-app" content="app-id=6780714565"/, `${slug} lost the default Table Talk banner`);
     assert.doesNotMatch(html, /class="cta-block"|app-promotion-disclosure/, `${slug} has an App Store box`);
   }
 
@@ -893,4 +893,26 @@ test('Game links attribute only matching shorts without forwarding query data', 
       assert.deepEqual(Object.fromEntries(url.searchParams), {pt:'128970277', ct:expected, mt:'8'});
     }
   }
+});
+
+test('every built page carries exactly one smart app banner', () => {
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = resolve(dir, entry.name);
+    if (entry.isDirectory()) return walk(full);
+    return entry.name.endsWith('.html') ? [full] : [];
+  });
+  const pages = walk(resolve('dist'));
+  assert.ok(pages.length > 50, 'expected the full built site');
+  const missing = [];
+  for (const file of pages) {
+    const html = readFileSync(file, 'utf8');
+    if (!/<head[\s>]/i.test(html)) continue;
+    // "Moved" stubs forward at once, so a banner there would never be seen.
+    if (/http-equiv="refresh"/i.test(html)) continue;
+    // The EconByte checkout game is a standalone page with its own store button.
+    if (file.endsWith(join("play", "econbyte-checkout", "index.html"))) continue;
+    const tags = html.match(/<meta name="apple-itunes-app" content="app-id=\d+[^"]*"/g) ?? [];
+    if (tags.length !== 1) missing.push(file + ' has ' + tags.length);
+  }
+  assert.deepEqual(missing, [], 'pages without exactly one smart app banner tag');
 });
