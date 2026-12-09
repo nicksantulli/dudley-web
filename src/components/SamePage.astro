@@ -5,7 +5,7 @@ import allPairs from '../lib/samePagePairs.json'
 const starters=['sp-004','sp-023','sp-011','sp-001','sp-005','sp-033']
 const pairs=starters.map(id=>allPairs.find(p=>p.id===id)!)
 const standalone=Boolean(Astro.props.standalone)
-const arrivals=Astro.props.standalone ? {x: appStoreCampaignUrl('6780714565', tokens.samePageX), friend: appStoreCampaignUrl('6780714565', tokens.samePageFriend)} : {}
+const arrivals=Astro.props.standalone ? {x: appStoreCampaignUrl('6780714565', tokens.samePageX), friend: appStoreCampaignUrl('6780714565', tokens.samePageFriend), qr: appStoreCampaignUrl('6780714565', tokens.samePageQr)} : {}
 ---
 <section id="same-page" aria-labelledby="sp-title" data-path={path}>
   <h2 id="sp-title">Same Page</h2>

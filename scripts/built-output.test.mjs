@@ -45,8 +45,27 @@ import {
   isTemplateClassToken,
   validateBlogDynamicTokenPlacement,
 } from '../src/lib/campaignLinks.mjs';
+import {
+  QUESTION_PAGES,
+  QUESTIONS_INDEX_PATH,
+  MIN_QUESTIONS_PER_PAGE,
+  MAX_PAID_CARDS_PER_PAGE,
+  TABLE_TALK_APP_ID,
+  isPaidCard,
+  questionPageStoreUrl,
+  questionPageTokenDefinition,
+} from '../src/lib/questionPages.mjs';
+import { resolveCompareToken } from '../src/lib/tableTalkComparisons.mjs';
+import samePagePairs from '../src/lib/samePagePairs.json' with { type: 'json' };
 
 const DIST = resolve(new URL('.', import.meta.url).pathname, '../dist');
+
+// The question pages keep their campaign names beside their page data in
+// src/lib/questionPages.mjs, one name per page. They are looked up there when
+// the main registry does not know a name, and then get every check a
+// registered name gets: known name, right app, right page, one page only.
+// The Table Talk comparison pages do the same from src/lib/tableTalkComparisons.mjs.
+const resolveToken = (ct) => resolveTokenDefinition(ct) ?? questionPageTokenDefinition(ct) ?? resolveCompareToken(ct);
 
 if (!existsSync(DIST)) {
   console.error('dist/ not found — run `npm run build` before this test.');
@@ -191,7 +210,7 @@ test('every ct used only on pages matching its registered path pattern', () => {
   }
 
   for (const [ct, usedOnPages] of ctToPages) {
-    const resolved = resolveTokenDefinition(ct);
+    const resolved = resolveToken(ct);
     if (!resolved) continue; // unregistered — caught by test 11
     if (resolved.kind !== 'static') continue;
     const pathPattern = resolved.path;
@@ -403,7 +422,7 @@ test('every App Store ct in built output is a registered token', () => {
       try {
         const ct = new URL(href).searchParams.get('ct');
         if (!ct) continue;
-        if (resolveTokenDefinition(ct) === null) {
+        if (resolveToken(ct) === null) {
           failures.push(`${rel} → unregistered ct="${ct}": ${href}`);
         }
       } catch { /* skip malformed */ }
@@ -445,7 +464,7 @@ test('every App Store ct is paired with the correct app ID', () => {
         const u = new URL(href);
         const ct = u.searchParams.get('ct');
         if (!ct) continue;
-        const resolved = resolveTokenDefinition(ct);
+        const resolved = resolveToken(ct);
         if (!resolved) continue; // caught by test 11
         const hrefAppId = extractAppId(href);
         if (hrefAppId && resolved.appId !== hrefAppId) {
@@ -539,7 +558,7 @@ test('llms.txt App Store links are tagged, registered, and correctly paired', ()
       failures.push(`llms.txt → ppid on: ${url}`);
     }
 
-    const resolved = resolveTokenDefinition(ct);
+    const resolved = resolveToken(ct);
     if (!resolved) {
       failures.push(`llms.txt → unregistered ct="${ct}": ${url}`);
       continue;
@@ -650,4 +669,127 @@ test('the retired vibe-rater tag page redirects to the viberater tag', () => {
   assert.match(page.html, /<meta http-equiv="refresh" content="0; url=\/blog\/tags\/viberater\/">/);
   assert.match(page.html, /<meta name="robots" content="noindex,follow">/);
   assert.ok(existsSync(join(DIST, 'blog/tags/viberater/index.html')), 'viberater tag page missing');
+});
+
+// ── Question pages ─────────────────────────────────────────────────────────
+// /questions/ and one page per topic, built from src/lib/questionPages.mjs.
+// Each page must answer first with real questions, carry one App Store link
+// with its own campaign name, the Smart App Banner, and honest structured data.
+
+const questionHtml = (page) => pages.find((p) => p.rel === `${page.path}index.html`)?.html;
+const pageJsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap(([, json]) => [JSON.parse(json)].flat());
+const headValue = (html, pattern) => decodeText(html.match(pattern)?.[1] ?? '');
+
+test('question page campaign names are unique, short, and not in the main registry', () => {
+  const names = QUESTION_PAGES.map((page) => page.campaign);
+  assert.equal(QUESTION_PAGES.length, 8);
+  assert.equal(new Set(names).size, names.length, 'a campaign name is used twice');
+  assert.equal(new Set(QUESTION_PAGES.map((page) => page.path)).size, QUESTION_PAGES.length, 'an address is used twice');
+  for (const page of QUESTION_PAGES) {
+    assert.match(page.campaign, /^tt-q-[a-z0-9]+(?:-[a-z0-9]+)*$/, `${page.campaign} is not a tt-q- name`);
+    assert.ok(page.campaign.length <= 30, `${page.campaign} is over 30 characters`);
+    assert.equal(resolveTokenDefinition(page.campaign), null, `${page.campaign} is also in campaignLinks.mjs`);
+    assert.deepEqual(
+      { appId: questionPageTokenDefinition(page.campaign).appId, path: questionPageTokenDefinition(page.campaign).path },
+      { appId: TABLE_TALK_APP_ID, path: page.path },
+    );
+    assert.equal(
+      questionPageStoreUrl(page),
+      `https://apps.apple.com/app/apple-store/id6780714565?pt=128970277&ct=${page.campaign}&mt=8`,
+    );
+  }
+});
+
+test('question pages use only real app cards, at least 30 each, at most three from a paid deck', () => {
+  for (const page of QUESTION_PAGES) {
+    assert.ok(page.count >= MIN_QUESTIONS_PER_PAGE, `${page.slug} has ${page.count} questions`);
+    const ids = page.questions.map((question) => question.id);
+    assert.equal(new Set(ids).size, ids.length, `${page.slug} repeats a card`);
+    const paid = ids.filter(isPaidCard);
+    assert.ok(paid.length <= MAX_PAID_CARDS_PER_PAGE, `${page.slug} has ${paid.length} paid cards`);
+    // Paid cards sit together in a group that says the deck is paid.
+    for (const group of page.groups) {
+      const groupPaid = group.questions.filter((question) => isPaidCard(question.id)).length;
+      if (groupPaid === 0) continue;
+      assert.equal(groupPaid, group.questions.length, `${page.slug}: "${group.heading}" mixes paid and free cards`);
+      assert.match(group.note ?? '', /optional paid deck/, `${page.slug}: "${group.heading}" does not say the deck is paid`);
+    }
+  }
+});
+
+test('each question page shows its questions as text with one tagged App Store link and the app banner', () => {
+  for (const page of QUESTION_PAGES) {
+    const html = questionHtml(page);
+    assert.ok(html, `dist${page.path}index.html was not built`);
+
+    // Answer first: the questions come before the App Store link and the how-to.
+    const items = [...html.matchAll(/<ol\b[^>]*>([\s\S]*?)<\/ol>/g)]
+      .flatMap(([, list]) => [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, item]) => decodeText(item)));
+    assert.deepEqual(items, page.questions.map((question) => question.text), `${page.slug} question text`);
+    assert.ok(html.indexOf('<ol') < html.indexOf('apps.apple.com'), `${page.slug} puts the store link before the questions`);
+
+    const storeLinks = extractAppStoreHrefs(html);
+    assert.deepEqual(storeLinks, [questionPageStoreUrl(page)], `${page.slug} App Store links`);
+    assert.match(html, /<meta name="apple-itunes-app" content="app-id=6780714565">/, `${page.slug} banner`);
+
+    const title = headValue(html, /<title>([^<]+)<\/title>/);
+    const description = headValue(html, /<meta name="description" content="([^"]+)"/);
+    assert.ok(title.length <= 60, `${page.slug} title is ${title.length} characters`);
+    assert.ok(description.length <= 155, `${page.slug} description is ${description.length} characters`);
+    assert.match(description, new RegExp(`^${page.count} `), `${page.slug} description count`);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://dudleyapps\\.com${page.path}">`));
+    assert.match(html, /property="og:image" content="https:\/\/dudleyapps\.com\/assets\/og-home\.png"/);
+
+    // Truthful pricing, the index, two related lists, and a real Same Page pair.
+    assert.match(html, /Table Talk is free to download for iPhone and iPad\. Seven decks and four games \(Would You Rather, Truth or Dare, Hot Seat and Same Page\) are free\. The app has ads\. Paid decks and a one-time purchase to remove ads are optional\./);
+    assert.ok(html.includes(`href="${QUESTIONS_INDEX_PATH}"`), `${page.slug} does not link the index`);
+    assert.equal(page.related.length, 2);
+    for (const slug of page.related) {
+      assert.notEqual(slug, page.slug);
+      assert.ok(html.includes(`href="${QUESTIONS_INDEX_PATH}${slug}/"`), `${page.slug} does not link ${slug}`);
+    }
+    assert.ok(samePagePairs.some((pair) => pair.id === page.samePagePair), `${page.slug}: ${page.samePagePair} is not a Same Page pair`);
+    assert.ok(html.includes(`href="/same-page/?pair=${page.samePagePair}"`), `${page.slug} Same Page link`);
+  }
+});
+
+test('question page structured data lists the questions and claims no answers, ratings or reviews', () => {
+  for (const page of QUESTION_PAGES) {
+    const html = questionHtml(page);
+    const blocks = pageJsonLd(html);
+    const types = blocks.map((block) => block['@type']);
+    assert.deepEqual(types, ['Organization', 'BreadcrumbList', 'WebPage', 'ItemList'], `${page.slug} JSON-LD types`);
+
+    const list = blocks.find((block) => block['@type'] === 'ItemList');
+    assert.equal(list.numberOfItems, page.count);
+    assert.deepEqual(list.itemListElement.map((item) => item.position), page.questions.map((_, index) => index + 1));
+    assert.deepEqual(list.itemListElement.map((item) => item.name), page.questions.map((question) => question.text));
+
+    const crumbs = blocks.find((block) => block['@type'] === 'BreadcrumbList').itemListElement;
+    assert.deepEqual(crumbs.map((item) => item.item), [
+      'https://dudleyapps.com/',
+      `https://dudleyapps.com${QUESTIONS_INDEX_PATH}`,
+      `https://dudleyapps.com${page.path}`,
+    ]);
+
+    const raw = JSON.stringify(blocks);
+    assert.doesNotMatch(raw, /FAQPage|acceptedAnswer|aggregateRating|"review"|ratingValue|reviewCount/, `${page.slug} JSON-LD`);
+  }
+});
+
+test('the questions index lists all eight pages and every one is in the sitemap', () => {
+  const index = pages.find((p) => p.rel === `${QUESTIONS_INDEX_PATH}index.html`)?.html;
+  assert.ok(index, 'dist/questions/index.html was not built');
+  assert.deepEqual(extractAppStoreHrefs(index), [], 'the index has no store link of its own');
+  assert.match(index, /<meta name="apple-itunes-app" content="app-id=6780714565">/);
+  const sitemap = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf-8');
+  assert.ok(sitemap.includes(`<loc>https://dudleyapps.com${QUESTIONS_INDEX_PATH}</loc>`), 'index missing from sitemap');
+  for (const page of QUESTION_PAGES) {
+    assert.ok(index.includes(`href="${page.path}"`), `index does not link ${page.slug}`);
+    assert.ok(index.includes(`${page.count} questions`), `index count for ${page.slug}`);
+    assert.ok(sitemap.includes(`<loc>https://dudleyapps.com${page.path}</loc>`), `${page.slug} missing from sitemap`);
+  }
+  const appPage = pages.find((p) => p.rel === '/apps/table-talk/index.html')?.html ?? '';
+  assert.ok(appPage.includes(`href="${QUESTIONS_INDEX_PATH}"`), 'the Table Talk page does not link the question lists');
 });
