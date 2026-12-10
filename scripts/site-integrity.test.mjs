@@ -142,7 +142,7 @@ test('Table Talk money page uses the search title, snippet, and app schema', () 
   const app = blocks.find((value) => value['@type'] === 'SoftwareApplication');
   assert.equal(app.name, 'Table Talk: Conversation Cards');
   assert.match(app.description, /five-question round/);
-  assert.equal(app.softwareVersion, '1.2.0');
+  assert.equal(app.softwareVersion, '1.3.0');
   assert.match(app.image, /table-talk\/1\.2\.0\/share\.png$/);
   assert.equal(app.operatingSystem, 'iOS 16.6 or later');
   assert.equal(app.applicationCategory, 'EntertainmentApplication');
