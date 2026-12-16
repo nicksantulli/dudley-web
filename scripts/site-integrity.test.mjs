@@ -293,24 +293,59 @@ test('Table Talk and EconByte money pages carry their moved guides', () => {
   assert.doesNotMatch(econBody, /returns|beat the market/i);
 });
 
-const workPaths = ['/work/', '/work/meeting-recovery/', '/work/reporting/', '/work/project-handoffs/'];
+const workPaths = ['/work/', '/work/order/', '/work/meeting-recovery/', '/work/reporting/', '/work/project-handoffs/'];
 const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/'];
-const notePaths = ['/field-notes/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/'];
+const notePaths = ['/field-notes/', '/field-notes/company-memory/', '/field-notes/choosing-a-first-project/', '/field-notes/search-to-customer/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/'];
 const studyPaths = ['/case-studies/', '/case-studies/morning-desk/', '/case-studies/commission-statement/'];
-const agencyPaths = [...studyPaths, ...servicePaths, ...notePaths, '/', '/about/', '/about/nick-santulli/', '/approach/', '/contact/', ...workPaths];
+const industryPaths = ['professional-services','construction-and-trades','retail-and-ecommerce','manufacturing-and-distribution','software-and-technology','nonprofits-and-foundations'].map(slug=>'/industries/'+slug+'/');
+const agencyPaths = ['/resources/', '/industries/', ...industryPaths, ...studyPaths, ...servicePaths, ...notePaths, '/', '/about/', '/about/nick-santulli/', '/approach/', '/contact/', ...workPaths];
 
 test('homepage introduces the work and preserves the old app anchor', () => {
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
   const heading = capture(home, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /More time for the human part/);
+  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /AI built for the way you work/);
   assert.match(home, /\sid="apps"/);
-  assert.match(home, /class="watch" href="#quote"/);
-  assert.match(home, /Fictional order/);
-  for (const stop of ['quote', 'delivery', 'reporting']) {
-    assert.ok(home.includes('id="'+stop+'"') && home.includes('href="#'+stop+'"'), stop);
+  assert.match(home, /class="watch" href="#services"/);
+  assert.match(home, /href="#needs"/);
+  const main = home.split('<main id="main">')[1].split('</main>')[0];
+  assert.doesNotMatch(main,/Fictional order|Nick Santulli|60 brackets|Trusted by/i);
+  for (const href of [...industryPaths, ...servicePaths, '/apps/', '/work/', '/resources/', '/about/']) {
+    assert.ok(home.includes('href="'+href+'"'), 'missing homepage route '+href);
   }
-  for (const href of [...workPaths, '/apps/']) {
-    assert.ok(home.includes(`href="${href}"`), `homepage should link to ${href}`);
+  const directory = readFileSync(resolve('dist/resources/index.html'), 'utf8');
+  for (const href of workPaths) assert.ok(directory.includes('href="'+href+'"'),href);
+  const order = readFileSync(resolve('dist/work/order/index.html'), 'utf8');
+  assert.match(order,/Fictional order/);
+  for (const stop of ['quote','delivery','reporting']) {
+    assert.ok(order.includes('id="'+stop+'"') && order.includes('href="#'+stop+'"'),stop);
+  }
+});
+
+test('the local finder selects only known services and leaves unclear needs open', async () => {
+  const { findService } = await import('../src/agency/finder.mjs');
+  for (const [text,expected] of [
+    ['We miss follow-ups','ai-agents'],['We need a portal','custom-software'],
+    ['We enter the same information twice.','systems-integration'],
+    ['Our reports disagree','report-reconciliation'],['We can’t find policies','company-knowledge'],
+    ['Do our ads work?', 'growth-analysis'],['Our workflow keeps breaking','managed-automation'],
+    ['Will this work?',null],['',null]
+  ]) assert.equal(findService(text),expected);
+});
+
+test('industry pages are discoverable and carry the shared navigation', () => {
+  const guide = readFileSync(join(DIST,'llms.txt'),'utf8');
+  const sitemap = readFileSync(join(DIST,'sitemap-0.xml'),'utf8');
+  for (const path of [...industryPaths,'/industries/','/resources/','/work/order/']) {
+    const url='https://dudleyapps.com'+path;
+    assert.ok(sitemap.includes('<loc>'+url+'</loc>'),path);
+    assert.ok(guide.includes('('+url+')'),path);
+  }
+  for (const path of agencyPaths) {
+    const page = readFileSync(join(DIST,path,'index.html'),'utf8');
+    assert.match(page, /<summary>Solutions<\/summary>/);
+    assert.match(page, /<summary>Resources<\/summary>/);
+    assert.ok(page.includes('id="by-service"') && page.includes('id="by-industry"'));
+    assert.ok(page.includes('class="agency-footer"'));
   }
 });
 
@@ -1142,7 +1177,9 @@ test('in-house work stays distinct from commissioned work and invented examples'
     const url='https://dudleyapps.com'+path;
     const html=readFileSync(join(DIST,path,'index.html'),'utf8');
     assert.ok(guide.includes('('+url+')') && sitemap.includes('<loc>'+url+'</loc>'),path);
-    assert.ok(home.includes('href="'+path+'"'),path);
+    const resources = readFileSync(join(DIST,'resources/index.html'),'utf8');
+    assert.ok(home.includes('href="/case-studies/"') && home.includes('href="/resources/"'));
+    assert.ok(resources.includes('href="'+path+'"'),path);
     const main=html.split('<main')[1].split('</main>')[0];
     assert.match(main,/in-house/i);
     if (path===studyPaths[0]) continue;

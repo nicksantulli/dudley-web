@@ -1,0 +1,20 @@
+---
+import {offers,industries,resources,industryUrl,serviceUrl} from '../agency/solutions';
+import {CONTACT_EMAIL} from '../consts';
+---
+<footer class="agency-footer">
+  <div class="footer-intro">
+    <a href="/" class="ranch"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="184" height="40" loading="lazy"/></a>
+    <a href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+  </div>
+  <div class="foot-map">
+    <nav aria-label="Services"><a href="/services/">Services</a>{offers.map(o=><a href={serviceUrl(o.slug)}>{o.label}</a>)}</nav>
+    <nav aria-label="Industries"><a href="/industries/">Industries</a>{industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}</nav>
+    <nav aria-label="Resources"><a href="/resources/">Resources</a>{resources.map(([label,url])=><a href={url}>{label}</a>)}</nav>
+    <nav aria-label="Company"><a href="/about/">Company</a><a href="/about/#story">Our story</a><a href="/about/nick-santulli/">Founder</a><a href="/contact/">Contact</a><a id="apps" href="/apps/">App studio</a></nav>
+  </div>
+  <div class="fine">
+    <span>© {new Date().getFullYear()} Dudley Development<span class="location">Colorado Springs, CO</span></span>
+    <div><a href="/support/">Support</a><a href="/privacy/">Privacy</a></div>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+---
+import Land from '../components/Land.astro';
+import Agency from '../layouts/Agency.astro';
+import {notes} from '../agency/services';
+import {examples} from '../agency/examples';
+---
+<Agency type="CollectionPage" title="Resources for teams using AI | Dudley Development" description="Read practical guides, try interactive examples and see how the founder approached real internal software projects.">
+  <Land shot="archive"><h1>Resources.</h1><p>Deciding where to start with AI? Try a working example or use a guide with your team.</p><a class="plain-action" href="/field-notes/choosing-a-first-project/">Choose a first project</a></Land>
+  <section class="explore-pair">
+    <div><h2>Field notes.</h2><p>Guides for choosing, building and looking after AI systems.</p><a class="plain-action" href="/field-notes/">Read the blog</a></div>
+    <div>{notes.map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
+  </section>
+  <section class="explore-pair">
+    <div><h2>Try it yourself.</h2><p>Change a detail and see what the agent would do next. These examples use fictional records.</p><a class="plain-action" href="/work/">All examples</a></div>
+    <div>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.agent}</a>)}<a class="line" href="/work/order/">Follow one order</a></div>
+  </section>
+  <section class="explore-pair">
+    <div><h2>Behind the work.</h2><p>Two tools Nick helped build in-house before offering this work through Dudley. Each example uses fictional data to show the decisions involved.</p><a class="plain-action" href="/case-studies/">All case studies</a></div>
+    <div><a class="line" href="/case-studies/morning-desk/">A daily sales workspace</a><a class="line" href="/case-studies/commission-statement/">A commission statement people can check</a></div>
+  </section>
+</Agency>

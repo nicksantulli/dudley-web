@@ -1,17 +1,16 @@
 ---
 import Agency from '../layouts/Agency.astro';
-import Departures from '../components/Departures.astro';
-import Studies from '../components/Studies.astro';
-import Directory from '../components/Directory.astro';
-import Scenery from '../components/Scenery.astro';
+import Needs from '../components/Needs.astro';
+import Offers from '../components/Offers.astro';
+import {offers,industries,industryUrl,serviceUrl} from '../agency/solutions';
 import {notes} from '../agency/services';
-import {order} from '../agency/order';
-import {examples} from '../agency/examples';
-import {CONTACT_EMAIL} from '../consts';
 ---
-<Agency title="Dudley Development | Custom AI agents and systems integration"
-  description="Dudley Development designs, deploys and maintains AI agents that work across your existing software. See examples in sales, operations and finance. Based in Colorado Springs.">
-  <script is:inline>if(location.hash==='#apps')location.replace('/apps/'+location.search)</script>
+<Agency title="Dudley Development | AI agents, custom software and integration"
+  description="Dudley builds and manages AI teammates, connects existing systems and creates custom software for businesses across the United States. Based in Colorado Springs.">
+  <script is:inline>
+    if(location.hash==='#apps') location.replace('/apps/'+location.search);
+    if(['#quote','#delivery','#reporting'].includes(location.hash)) location.replace('/work/order/'+location.hash);
+  </script>
   <div class="horizon">
     <section class="vista" aria-labelledby="headline">
       <div class="plate" aria-hidden="true">
@@ -22,10 +21,11 @@ import {CONTACT_EMAIL} from '../consts';
         <canvas></canvas>
       </div>
       <div class="opening">
-        <h1 id="headline">More time for<br/> <i>the human part.</i></h1>
-        <p>While you talk to a customer, an <strong>AI teammate</strong> checks stock and drafts the quote. We build and run it in the tools you already use.</p>
+        <h1 id="headline">AI built for<br/> <i>the way you work.</i></h1>
+        <p>We connect your software and build <strong>AI teammates</strong> that find answers, handle routine tasks and keep projects moving.</p>
+        <a class="main-action" href="#needs">What do you need?</a>
       </div>
-      {order.map(e=><a hidden href={'#'+e.slug} class="waypoint"><span>{e.area}</span></a>)}
+      {offers.map(o=><a hidden href={serviceUrl(o.slug)} class="waypoint"><span>{o.label}</span></a>)}
       <div class="instruments">
         <div>
           <button id="audio" type="button" aria-pressed="false" hidden>
@@ -36,35 +36,28 @@ import {CONTACT_EMAIL} from '../consts';
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
           </button>
         </div>
-        <a class="watch" href="#quote">Follow one order
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7"/></svg>
-        </a>
+        <a class="watch" href="#services">Explore services</a>
       </div>
     </section>
   </div>
-  <Departures root/>
-  <section class="split">
-    <div><h2>How we can help.</h2>
-      <p>Your team knows where the work gets stuck. We connect the systems involved, build the tools and AI agents you need, then look after them as your business changes.</p>
-      <a class="link" href="/approach/">Our approach</a>
+  <Offers/>
+  <Needs/>
+  <section class="explore-pair">
+    <div><h2>In your industry.</h2>
+      <p>A project brief, a service call, a grant renewal. See what your team could hand off and which decisions stay with you.</p>
+      <a class="plain-action" href="/industries/">Explore industries</a>
     </div>
-    <Directory/>
+    <div>{industries.map(i=><a class="line" href={industryUrl(i.slug)}>{i.name}</a>)}</div>
   </section>
-  <Studies/>
-  <section class="coda divide">
-    <Scenery shot="divide"/>
-    <div class="frame">
-      <h2>What would you<br/> hand off?</h2>
-      <p>I’m <a href="/about/">Nick Santulli</a>. I started Dudley after years in revenue operations. Send me the job that eats up your afternoon. I’ll tell you what I’d automate and where I’d keep a person involved.</p>
-      <a class="link" href={'mailto:'+CONTACT_EMAIL}>Email Nick</a>
+  <section class="journal">
+    <div class="section-heading"><h2>Field notes.</h2><a class="plain-action" href="/resources/">All resources</a></div>
+    <div class="journal-grid">
+      {notes.slice(0,3).map(n=><a href={'/field-notes/'+n.slug+'/'}>
+        <img width="760" height="480" loading="lazy" alt="" src={'/assets/road/'+n.art+'.webp'}/>
+        <h3>{n.title}</h3>
+      </a>)}
     </div>
-  </section>
-  <section class="reading">
-    <div><h2><a href="/field-notes/">Field notes</a></h2>
-      <p>Or try another example.</p>
-      <nav class="more-work" aria-label="More examples">{examples.map(e=><a class="link" href={'/work/'+e.slug+'/'}>{e.area}</a>)}</nav>
-    </div>
-    <div>{notes.map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
+    <div class="more-notes">{notes.slice(3).map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
   </section>
   <script>
     import '../agency/highway.js';

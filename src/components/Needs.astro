@@ -1,0 +1,63 @@
+---
+import {offers,serviceUrl} from '../agency/solutions';
+---
+<section id="needs" class="needs" aria-labelledby="need-title">
+  <div>
+    <h2 id="need-title">What do you need?</h2>
+    <p>Describe one thing that slows your team down. Get a starting point you can try today.</p>
+    <noscript><a class="plain-action" href="/services/">Browse services</a></noscript>
+  </div>
+  <div class="lookup" hidden>
+    <div class="prompt-line">
+      <textarea aria-labelledby="need-title" aria-describedby="local-note" rows="2" maxlength="400" autocomplete="off" spellcheck="false" placeholder="We enter the same information twice."></textarea>
+      <button type="button" class="find-action">Find a fit</button>
+    </div>
+    <small id="local-note">Uses keywords on this device. No email needed. Leave out private details.</small>
+    <div class="suggest"><span>Try</span>
+      {['We miss follow-ups','Our reports disagree','We can’t find policies'].map(t=><button type="button">{t}</button>)}
+    </div>
+    <div class="answers" tabindex="-1" hidden>
+      {offers.map(o=><article hidden data-result={o.slug}>
+        <h3>{o.label}</h3><p>{o.start}</p>
+        <a href={serviceUrl(o.slug)} class="plain-action">Explore {o.slug==='ai-agents'?'AI teammates':o.label.toLowerCase()}</a>
+      </article>)}
+      <article hidden data-result="other">
+        <h3>Which step took the longest?</h3>
+        <p>Think of the last time it happened. Was someone looking up a policy, copying information or waiting for approval? Try describing that step.</p>
+        <a class="plain-action" href="/services/">Browse all services</a>
+      </article>
+      <button type="button" class="clear-need">Start over</button>
+    </div>
+  </div>
+</section>
+<script>
+  import {findService} from '../agency/finder.mjs';
+  const box = document.querySelector<HTMLElement>('.lookup')!;
+  const input = box.querySelector('textarea')!;
+  const answers = box.querySelector<HTMLElement>('.answers')!;
+  const examples = box.querySelector<HTMLElement>('.suggest')!;
+  function hide(){
+    answers.hidden = true;
+    examples.hidden = false;
+  }
+  function search(){
+    if(!input.value.trim()){input.focus();input.setCustomValidity('Describe one task or try an example.');input.reportValidity();return;}
+    const key = findService(input.value)||'other';
+    examples.hidden=true;
+    for(const item of answers.querySelectorAll('article'))item.hidden=item.dataset.result!==key;
+    answers.hidden=false;
+    answers.focus({preventScroll:true});
+    answers.scrollIntoView({block:'nearest'});
+  }
+  box.hidden=false;
+  box.querySelector('.find-action')!.addEventListener('click',search);
+  input.addEventListener('input',()=>{input.setCustomValidity('');hide()});
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();search()}
+  });
+  examples.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    input.setCustomValidity('');input.value=b.textContent||'';search();
+  }));
+  box.querySelector('.clear-need')!.addEventListener('click',()=>{input.value='';hide();input.focus()});
+  window.addEventListener('pagehide',()=>{input.value='';hide()});
+</script>

@@ -22,7 +22,7 @@ export const services = [
     ],note:'matching-payments'
   },
   {
-    slug:'report-reconciliation', name:'Data and reporting', short:'Reporting', shot:'divide', demo:2,
+    slug:'report-reconciliation', name:'Data and reporting', short:'Reporting', shot:'plotter', demo:2,
     headline:'A number you can trace.',
     description:'We build reporting systems that reconcile conflicting figures and let your team follow an answer back to the records behind it.',
     scene:'A director asks why sales and finance disagree. The agent can bring the two entries into the same view and explain what changed.',
@@ -44,7 +44,7 @@ export const services = [
     ],note:'before-an-agent-replies'
   },
   {
-    slug:'company-knowledge', name:'Company knowledge', short:'Knowledge', shot:'pass',
+    slug:'company-knowledge', name:'Company knowledge', short:'Knowledge', shot:'archive',
     headline:'Your notes stay yours.',
     description:'We build a shared company knowledge base and personal AI assistants. People choose what to share. Each teammate can find the answers their role allows.',
     scene:'A rep learns that a delivery window has changed. Dispatch needs the new time. A private coaching note from the same call belongs with the rep.',
@@ -55,7 +55,7 @@ export const services = [
     ],note:'before-an-agent-replies'
   },
   {
-    slug:'growth-analysis',name:'Growth analysis',short:'Growth',shot:'divide',
+    slug:'growth-analysis',name:'Growth analysis',short:'Growth',shot:'signal',
     headline:'Which leads became customers?',
     description:'Our AI agents find gaps in search results and AI answers, track leads through to sales and suggest changes to your pages, ads and follow-up.',
     scene:'A campaign can bring in plenty of inquiries and very few sales. Before cutting the budget, check how fast those inquiries reached a rep and which ones got a reply.',
@@ -66,7 +66,7 @@ export const services = [
     ],note:'matching-payments'
   },
   {
-    slug:'custom-software',name:'Custom software',short:'Software',shot:'dispatch',
+    slug:'custom-software',name:'Custom software',short:'Software',shot:'studio',
     headline:'A better way to do the job.',
     description:'We build custom software around the way your people work, from a sales desk that prepares bids to a pay statement that explains every line.',
     scene:'Walk us through a task that takes three tabs, a spreadsheet and a message to the one person who knows the rules. We’ll build the first working version around that task.',
@@ -79,7 +79,37 @@ export const services = [
 ] as const;
 export const notes = [
   {
-    slug:'matching-payments',
+    slug:'choosing-a-first-project',art:'signal',
+    title:'Which job should you give AI first?',
+    intro:'Pick a job that comes up often, has a clear finish and leaves someone enough time to catch a mistake.',
+    sections:[
+      ['Follow the last one', 'Ask a colleague to walk you through a request they finished yesterday. Write down what they copied, what they looked up and the point where they needed experience. A list of clicks alone will miss the hardest part.'],
+      ['Look for a simpler fix', 'If everyone types a customer number twice, connect the two tools. If the team has to read a long request to work out who can answer it, try an agent that suggests the owner and shows the sentence it relied on.'],
+      ['Count the corrections', 'Run the idea on past examples, including ones that went wrong. Count correct suggestions, corrections and requests it missed. Include review time. If checking its work takes as long as doing the job, narrow the assignment.']
+    ],service:0
+  },
+  {
+    slug:'company-memory',art:'archive',
+    title:'What belongs in a company’s shared memory?',
+    intro:'Start with decisions people need to act on. Keep private notes separate and let the author choose what becomes shared guidance.',
+    sections:[
+      ['Publish the decision', 'A manager might have a page of private notes about a price change. The team needs the approved price, the effective date and a link to the policy. Share that short record with the people who need it.'],
+      ['Test the boundary', 'Ask the same question as a manager and a new hire. Check the answer, the excerpts and the linked documents. Revoke access and repeat. A search result can reveal too much even when the file itself stays locked.'],
+      ['Keep an owner attached', 'Name the person who can correct the answer. When a new policy replaces the old one, mark the previous version as history. If the date is unclear, ask for confirmation.']
+    ],service:4
+  },
+  {
+    slug:'search-to-customer',art:'plotter',
+    title:'Which searches turn into customers?',
+    intro:'A page can attract plenty of attention and very little business. Follow a buyer question all the way to a paid job.',
+    sections:[
+      ['Start with the buyer’s words', 'Ask the person who answers the phone what buyers want to know before committing. A question about installation time might be more valuable than a broad search for your product. Give that question a clear answer on the page.'],
+      ['Keep the gaps visible', 'Where you have permission, connect the page and inquiry to the eventual sale. Record a referral separately from a buyer’s recollection. An answer engine mentioning your company does not prove it sent a customer. Leave unknown sources unassigned.'],
+      ['Compare the same window', 'For each source, compare paying customers with eligible inquiries from the same period. Allow the same time for each to close. Include advertising and fulfillment costs before moving the budget.']
+    ],service:5
+  },
+  {
+    slug:'matching-payments', art:'dispatch',
     title:'Why does a paid job still show as unpaid?',
     intro:'The receipt may be correct and the calendar may still be wrong. Start with one job that got stuck. Find the last system that recorded the payment and the first one that still thinks it is due.',
     sections:[
@@ -91,7 +121,7 @@ export const notes = [
     service:1,
   },
   {
-    slug:'before-an-agent-replies',
+    slug:'before-an-agent-replies', art:'switchboard',
     title:'When should an AI agent hold a reply?',
     intro:'Hold the reply when a fact that matters to the customer is missing, stale or disputed. Give the person who can settle it the question and the records that disagree.',
     sections:[

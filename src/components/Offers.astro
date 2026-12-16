@@ -1,0 +1,63 @@
+---
+import {offers,serviceUrl} from '../agency/solutions';
+---
+<section class="offers" aria-labelledby="what" id="services">
+  <div class="section-heading">
+    <h2 id="what">What we build.</h2>
+    <div class="browse-controls" hidden>
+      <button type="button" data-step="-1" aria-label="Previous service">Previous</button>
+      <button type="button" data-step="1" aria-label="Next service">Next</button>
+    </div>
+  </div>
+  <div class="offer-track" tabindex="0" role="region" aria-label="Services" aria-roledescription="carousel">
+    {offers.map(o=><a class="offer" href={serviceUrl(o.slug)}>
+      <img alt="" src={'/assets/road/'+o.shot+'.webp'} width="800" height="530" loading="lazy"/>
+      <h3>{o.label}</h3>
+      <p>{o.copy}</p>
+    </a>)}
+  </div>
+  <div class="offer-end"><span aria-live="polite" class="sr" id="position"></span>
+    <div class="journey" aria-hidden="true"><div></div></div>
+    <a class="plain-action" href="/services/">All services</a>
+  </div>
+</section>
+<script>
+  const track = document.querySelector<HTMLElement>('.offer-track')!;
+  const controls = document.querySelector<HTMLElement>('.browse-controls')!;
+  const meter = document.querySelector<HTMLElement>('.journey div')!;
+  const cards = Array.from(track.querySelectorAll('a'));
+  const [prev,next] = Array.from(controls.querySelectorAll('button'));
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  function update(){
+    const max = track.scrollWidth - track.clientWidth;
+    const left = Math.max(0,Math.min(max,track.scrollLeft));
+    controls.hidden = max <= 2;
+    prev.disabled = left < 2;
+    next.disabled = left >= max - 2;
+    const fraction = track.clientWidth / track.scrollWidth;
+    meter.style.width = (100 * fraction)+'%';
+    meter.style.transform = 'translateX('+(100 * left / track.clientWidth)+'%)';
+  }
+  function move(dir:number){
+    const stops = cards.map(c=>c.offsetLeft-cards[0].offsetLeft);
+    const here = track.scrollLeft;
+    const to = dir===1 ? stops.find(x=>x>here+3) : stops.reverse().find(x=>x<here-3);
+    if(to!==undefined)track.scrollTo({left:to,behavior:reduced.matches?'instant':'smooth'});
+  }
+  controls.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.step))));
+  track.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    const dir=e.key==='ArrowRight'?1:-1;
+    const idx=cards.indexOf(document.activeElement as HTMLAnchorElement);
+    if(idx<0)move(dir);
+    else cards[idx+dir]?.focus();
+  });
+  track.addEventListener('scroll',update,{passive:true});
+  track.addEventListener('scrollend',()=>{
+    const titles=cards.filter(c=>{const r=c.getBoundingClientRect();return r.left>=-1 && r.right<=innerWidth+1;});
+    document.getElementById('position')!.textContent=titles.map(c=>c.querySelector('h3')!.textContent).join(', ');
+  });
+  new ResizeObserver(update).observe(track);
+  update();
+</script>

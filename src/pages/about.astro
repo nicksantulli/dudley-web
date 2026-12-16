@@ -6,20 +6,31 @@ import Agency from '../layouts/Agency.astro';
 import Land from '../components/Land.astro';
 ---
 <Agency type="AboutPage" title="About Dudley Development | Colorado Springs" description="Nick Santulli started Dudley Development in Colorado Springs to build AI agents and connected software for businesses across the United States.">
-  <Land shot="divide">
-    <h1>The people on<br/> <i>both ends.</i></h1>
-    <p>I’m Nick Santulli. I started Dudley in Colorado Springs because the most useful thing software can give two people is a little more time for each other.</p>
-    <a class="link" href="/about/nick-santulli/">More about Nick</a>
+  <Land shot="studio">
+    <h1>About Dudley.</h1>
+    <p>We build AI and software for the people who know the job best. Based in Colorado Springs, we work with teams across the United States.</p>
+    <a class="plain-action" href="#story">Our story</a>
   </Land>
-  <section class="split">
-    <div><h2>Where I learned the job.</h2>
-      <p>I lead revenue operations. I’ve helped put a daily worklist in people’s hands and led a move to shared project approvals. One question keeps coming up. Can the next person finish the job with what’s on their screen?</p>
-      <a class="link" href="/case-studies/morning-desk/">Try the sales desk</a>
+  <section class="explore-pair" id="story">
+    <div><h2>“Let me check and get back to you.”</h2></div>
+    <div class="editorial">
+      <p>It’s a simple question, but the answer is split between a spreadsheet, a message and a colleague’s memory. Meanwhile, the person on the other end is waiting.</p>
+      <p>In revenue operations, I helped build a workspace that gave people their next calls and the context to make them. I also worked on a way for people to check their own commissions, right down to an individual sale.</p>
+      <p>I started Dudley to do more of that work. Sometimes the right answer is an AI teammate. Sometimes it’s two systems finally talking to each other.</p>
+      <a class="plain-action" href="/about/nick-santulli/">Nick Santulli, founder</a>
     </div>
-    <div class="steps">
-      <h3>Client work</h3><p>You work directly with me. I’ll sit with the person who knows the job, learn where a mistake would hurt and build the checks into the system.</p>
-      <h3>After launch</h3><p>You can run it with your team or ask Dudley to keep it running. Either way, you’ll know what it can see and how to take over.</p>
-      <a class="link" href="/contact/">Get in touch</a>
+  </section>
+  <div class="story-band"><img src="/assets/road/divide.webp" alt="" loading="lazy" width="1200" height="430"/></div>
+  <section class="explore-pair">
+    <div><h2>Client work</h2><p>You work directly with Nick from the first conversation through launch.</p><a class="plain-action" href="/approach/">Our approach</a></div>
+    <div class="editorial">
+      <h3>Start beside the person doing the job.</h3>
+      <p>Show us a recent example. We’ll trace where it slowed down and tell you if a change to a tool you already own would solve it.</p>
+      <h3>Keep the decisions yours.</h3>
+      <p>You choose what the software can read, what it can change and when it has to ask. We test the difficult cases together before turning it on.</p>
+      <h3>Stay for the next change.</h3>
+      <p>When a process changes, the software needs to change with it. We can manage updates and monitoring, or hand your team a tested way to run it.</p>
+      <a class="plain-action" href="/contact/">Get in touch</a>
     </div>
   </section>
   <details class="aside"><summary>Looking for our iPhone apps?</summary><p>Every app Dudley has published on the App Store is free to download. Some offer in-app purchases.</p><ul class="about-apps">{ownApps.map(a=><li><a href={'/apps/'+a.id+'/'}>{a.data.name}</a></li>)}</ul><a class="link" href="/apps/">Visit the app studio</a></details>

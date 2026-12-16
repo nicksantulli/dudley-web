@@ -8,6 +8,6 @@ import {examples} from '../../agency/examples';
   <Departures/>
   <section class="reading">
     <div><h2>Inside each decision</h2><a class="link" href="/case-studies/">Read the in-house case studies</a></div>
-    <nav>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.agent}</a>)}</nav>
+    <nav><a class="line" href="/work/order/">Follow one order</a>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.agent}</a>)}</nav>
   </section>
 </Agency>

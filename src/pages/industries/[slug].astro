@@ -1,0 +1,27 @@
+---
+import Agency from '../../layouts/Agency.astro';
+import Land from '../../components/Land.astro';
+import {industries,serviceName,serviceUrl} from '../../agency/solutions';
+export function getStaticPaths(){return industries.map(i=>({params:{slug:i.slug},props:{i}}))}
+const {i}=Astro.props;
+---
+<Agency title={'AI for '+i.name.toLowerCase()+' | Dudley Development'} description={i.intro}>
+  <Land shot={i.shot}>
+    <h1>{i.name}</h1><p>{i.intro}</p>
+    <a class="plain-action" href="#example">See an example</a>
+  </Land>
+  <section class="explore-pair" id="example">
+    <div><h2>{i.question}</h2><p>{i.action}</p></div>
+    <div class="editorial">
+      <h3>Where a person steps in</h3><p>{i.check}</p>
+      <h3>What to measure</h3><p>{i.measure}</p>
+    </div>
+  </section>
+  <section class="explore-pair">
+    <div><h2>What we could build.</h2><a class="plain-action" href="/contact/">Talk through a project</a></div>
+    <div>{i.links.map(slug=><a class="line" href={serviceUrl(slug)}>{serviceName(slug)}</a>)}
+      {i.slug==='manufacturing-and-distribution'&&<a class="line" href="/work/order/">Try the order example</a>}
+    </div>
+  </section>
+  <div class="trail"><a href="/industries/">All industries</a><a href="/services/">All services</a></div>
+</Agency>

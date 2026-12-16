@@ -1,0 +1,15 @@
+---
+import Agency from '../../layouts/Agency.astro';
+import Land from '../../components/Land.astro';
+import {industries,industryUrl} from '../../agency/solutions';
+---
+<Agency title="AI and software by industry | Dudley Development" type="CollectionPage" description="Explore AI agents, internal tools and connected systems for service firms, trades, retail, manufacturing, software companies and nonprofits.">
+  <Land shot="signal">
+    <h1>What does your team do?</h1>
+    <p>See how an agent or a better connection between tools could help with the decisions people make in your industry.</p>
+  </Land>
+  <section class="explore-pair">
+    <div><h2>Industries</h2><p>These are examples of what we can build. If your industry is missing, start with the job itself.</p><a class="plain-action" href="/#needs">Find a service</a></div>
+    <div>{industries.map(i=><a class="line" href={industryUrl(i.slug)}>{i.name}</a>)}</div>
+  </section>
+</Agency>

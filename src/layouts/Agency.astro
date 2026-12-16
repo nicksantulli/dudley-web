@@ -1,6 +1,9 @@
 ---
 import { abs, BING_VERIFICATION, CONTACT_EMAIL, LEGAL_NAME, STUDIO } from '../consts';
 import '../agency/road.css';
+import '../agency/explore.css';
+import Mast from '../components/Mast.astro';
+import AgencyFooter from '../components/AgencyFooter.astro';
 import {services} from '../agency/services';
 
 interface Props {
@@ -36,7 +39,7 @@ const page = {
     description, areaServed:'United States', provider:company } }),
 };
 const navigation = [['Services','/services/'],['Examples','/work/'],['About','/about/'],['Contact','/contact/']];
-const parent = path.startsWith('/case-studies/') ? ['Case studies','/case-studies/'] : path.startsWith('/work/') ? ['Examples','/work/'] : article ? ['Field notes','/field-notes/'] : path.startsWith('/about/') ? navigation[2] : navigation[0];
+const parent = path.startsWith('/industries/') ? ['Industries','/industries/'] : path.startsWith('/case-studies/') ? ['Case studies','/case-studies/'] : path.startsWith('/work/') ? ['Examples','/work/'] : article ? ['Field notes','/field-notes/'] : path.startsWith('/about/') ? navigation[2] : navigation[0];
 const crumbs = [['Home','/'], ...((path.split('/').filter(Boolean).length>1) ? [parent] : []),[service || navigation.find(([,href])=>href===path)?.[0] || title.split(' | ')[0],path]];
 const trail = { '@context':'https://schema.org', '@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:abs(url)})) };
 const share = abs('/assets/road/share.jpg');
@@ -73,26 +76,8 @@ const share = abs('/assets/road/share.jpg');
 </head>
 <body class:list={['studio',{home}]}>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <a href="/" class="ranch"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="184" height="40"/></a>
-    <nav aria-label="Main">{navigation.map(([name,href])=><a href={href} aria-current={path===href?'page':undefined}>{name}</a>)}</nav>
-  </header>
+  <Mast/>
   <main id="main"><slot/></main>
-  <footer>
-    <a href="/" class="ranch"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="184" height="40"/></a>
-    <nav aria-label="More">
-      <a href="/services/">Services</a>
-      <a href="/approach/">Approach</a>
-      <a href="/work/">Examples</a>
-      <a href="/case-studies/">Case studies</a>
-      <a href="/field-notes/">Field notes</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-    <div class="fine">
-      <span>Colorado Springs, CO</span>
-      <div><a id="apps" href="/apps/">App studio</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></div>
-    </div>
-  </footer>
+  <AgencyFooter/>
 </body>
 </html>

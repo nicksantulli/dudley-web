@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { industries, industryUrl } from '../agency/solutions';
 import { studies } from '../agency/studies';
 import { examples } from '../agency/examples';
 import { services, notes } from '../agency/services';
@@ -44,6 +45,15 @@ export async function GET() {
 ## [Services](${abs('/services/')})
 
 ${services.map(item=>`- [${item.name}](${abs('/services/'+item.slug+'/')}): ${item.description}`).join('\n')}
+
+## [Industries](${abs('/industries/')})
+
+${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${i.intro}`).join('\n')}
+
+## [Resources](${abs('/resources/')})
+
+- [Interactive order example](${abs('/work/order/')})
+- [Find a service](${abs('/#needs')}): Match a task to a service in your browser.
 
 The illustrative examples run in the browser on fictional records. They describe no actual client outcomes.
 

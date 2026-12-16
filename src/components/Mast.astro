@@ -1,0 +1,79 @@
+---
+import {offers,industries,resources,serviceUrl,industryUrl} from '../agency/solutions';
+const path = Astro.url.pathname;
+---
+<header class="mast">
+  <a href="/" class="ranch"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="184" height="40"/></a>
+  <div class="mast-tools">
+    <button hidden type="button" class="menu-toggle" aria-expanded="false" aria-controls="browse">Menu</button>
+    <nav id="browse" aria-label="Main">
+      <details name="site-nav">
+        <summary>Solutions</summary>
+        <div class="flyout solutions-nav">
+          <div class="choose-list" hidden>
+            <button type="button" aria-pressed="true" aria-controls="by-service">By service</button>
+            <button type="button" aria-pressed="false" aria-controls="by-industry">By industry</button>
+          </div>
+          <div id="by-service"><a class="menu-title" href="/services/">By service</a>
+            {offers.map(o=><a href={serviceUrl(o.slug)}>{o.label}</a>)}
+          </div>
+          <div id="by-industry"><a class="menu-title" href="/industries/">By industry</a>
+            {industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}
+          </div>
+          <a class="menu-end" href="/#needs">Find a starting point</a>
+        </div>
+      </details>
+      <details name="site-nav">
+        <summary>Resources</summary>
+        <div class="flyout resource-nav">
+          {resources.map(([title,url,description])=><a href={url}>{title}<span>{description}</span></a>)}
+          <a class="menu-end" href="/resources/">All resources</a>
+        </div>
+      </details>
+      <a href="/about/" aria-current={path==='/about/'?'page':undefined}>About</a>
+    </nav>
+    <a class="contact-top" href="/contact/">Get in touch</a>
+  </div>
+</header>
+<script>
+  const bar = document.querySelector('.mast')!;
+  const button = bar.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const groups = [...bar.querySelectorAll('details')];
+  const mobile = matchMedia('(max-width: 760px)');
+  const switcher = bar.querySelector<HTMLElement>('.choose-list')!;
+  switcher.hidden = false;
+  const buttons = switcher.querySelectorAll('button');
+  function selectList(index:number) {
+    buttons.forEach((b,i)=>{
+      const list = document.getElementById(b.getAttribute('aria-controls')!)!;
+      list.hidden = mobile.matches && index!==i;
+      b.setAttribute('aria-pressed',String(index===i));
+      list.querySelector('a')!.textContent = mobile.matches ? (i?'All industries':'All services') : (i?'By industry':'By service');
+    });
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>selectList(i)));
+  selectList(0);
+  function closeNav() {
+    groups.forEach(d=>d.open=false);
+    button.setAttribute('aria-expanded','false');
+  }
+  button.hidden = false;
+  button.addEventListener('click',()=>{
+    if(button.getAttribute('aria-expanded')==='true') closeNav();
+    else button.setAttribute('aria-expanded','true');
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape') return;
+    const opened = groups.find(d=>d.open);
+    if(opened) { opened.open=false; opened.querySelector('summary')?.focus(); }
+    else if(button.getAttribute('aria-expanded')==='true') { closeNav();button.focus(); }
+  });
+  document.addEventListener('click',e=>{
+    if(e.target instanceof Element && (!bar.contains(e.target)||e.target.closest('a'))) closeNav();
+  });
+  bar.addEventListener('focusout',e=>{
+    if(e.relatedTarget instanceof Node && !bar.contains(e.relatedTarget)) closeNav();
+  });
+  mobile.addEventListener('change',()=>{closeNav();selectList(0)});
+  window.addEventListener('pageshow',closeNav);
+</script>

@@ -93,7 +93,7 @@ function resize(){
   scale=Math.max(width/w,height/h);
   dx=(width-scale*w)*(portrait ? .60 : .74);
   dy=(height-scale*h)*(portrait ? .76 : .51);
-  const box=vista.querySelector('.opening p').getBoundingClientRect();
+  const box=vista.querySelector('.opening').getBoundingClientRect();
   safe={right:box.right+20,bottom:box.bottom-vista.getBoundingClientRect().top};
   sizes=tags.map(tag=>{tag.hidden=false;return tag.offsetWidth});
   draw();
