@@ -2,18 +2,20 @@
 import Scenery from './Scenery.astro';
 import Trace from './Trace.astro';
 import {examples} from '../agency/examples';
+import {order} from '../agency/order';
 const {root=false}=Astro.props;
+const steps = root ? order : examples;
 ---
 <section class="showcase" id="services" aria-label="Explore examples of agents at work">
   <h2 class="sr">AI agents at work</h2>
   <div class="switches">
-    <nav aria-label="Agent examples">{examples.map((e,i)=>
+    <nav aria-label="Agent examples">{steps.map((e,i)=>
       <a href={'#'+e.slug} aria-current={i===0?'true':undefined}>{e.area}</a>
     )}</nav>
     {root ? <a class="more" href="/work/">All examples</a> : <a class="more" href="/services/">Services</a>}
   </div>
   <div class="reel" aria-label="Swipe through the examples" role="region" tabindex="0">
-    {examples.map((e,i)=>
+    {steps.map((e,i)=>
       <article class={'panel '+e.shot} id={e.slug} aria-label={e.agent}>
         <Scenery shot={e.shot} large={!root&&i===0}/>
         <div class="frame"><Trace item={e}/></div>

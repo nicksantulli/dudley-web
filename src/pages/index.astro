@@ -5,6 +5,7 @@ import Studies from '../components/Studies.astro';
 import Directory from '../components/Directory.astro';
 import Scenery from '../components/Scenery.astro';
 import {notes} from '../agency/services';
+import {order} from '../agency/order';
 import {examples} from '../agency/examples';
 import {CONTACT_EMAIL} from '../consts';
 ---
@@ -21,10 +22,10 @@ import {CONTACT_EMAIL} from '../consts';
         <canvas></canvas>
       </div>
       <div class="opening">
-        <h1 id="headline">AI agents that<br/> <i>know the ropes.</i></h1>
-        <p>We build and run AI agents that work across <strong>your software</strong>, follow <strong>your rules</strong> and leave the judgment calls to you.</p>
+        <h1 id="headline">More time for<br/> <i>the human part.</i></h1>
+        <p>While you talk to a customer, an <strong>AI teammate</strong> checks stock and drafts the quote. We build and run it in the tools you already use.</p>
       </div>
-      {examples.map(e=><a hidden href={'#'+e.slug} class="waypoint"><span>{e.area}</span></a>)}
+      {order.map(e=><a hidden href={'#'+e.slug} class="waypoint"><span>{e.area}</span></a>)}
       <div class="instruments">
         <div>
           <button id="audio" type="button" aria-pressed="false" hidden>
@@ -35,7 +36,7 @@ import {CONTACT_EMAIL} from '../consts';
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
           </button>
         </div>
-        <a class="watch" href="#services">See the agents at work
+        <a class="watch" href="#quote">Follow one order
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7"/></svg>
         </a>
       </div>
@@ -43,8 +44,8 @@ import {CONTACT_EMAIL} from '../consts';
   </div>
   <Departures root/>
   <section class="split">
-    <div><h2>What we build<br/> <i>and keep running.</i></h2>
-      <p>Give your team a place to find answers and an AI teammate to act on them. We connect the software you have, build what’s missing and keep it running.</p>
+    <div><h2>How we can help.</h2>
+      <p>Your team knows where the work gets stuck. We connect the systems involved, build the tools and AI agents you need, then look after them as your business changes.</p>
       <a class="link" href="/approach/">Our approach</a>
     </div>
     <Directory/>
@@ -53,13 +54,16 @@ import {CONTACT_EMAIL} from '../consts';
   <section class="coda divide">
     <Scenery shot="divide"/>
     <div class="frame">
-      <h2>Where would you<br/> start?</h2>
-      <p>I’m <a href="/about/">Nick Santulli</a>. I started Dudley in Colorado Springs after years in revenue operations. Tell me about the job that eats up your afternoon. I’ll tell you what I’d automate and what I’d leave alone.</p>
+      <h2>What would you<br/> hand off?</h2>
+      <p>I’m <a href="/about/">Nick Santulli</a>. I started Dudley after years in revenue operations. Send me the job that eats up your afternoon. I’ll tell you what I’d automate and where I’d keep a person involved.</p>
       <a class="link" href={'mailto:'+CONTACT_EMAIL}>Email Nick</a>
     </div>
   </section>
   <section class="reading">
-    <h2><a href="/field-notes/">Field notes</a></h2>
+    <div><h2><a href="/field-notes/">Field notes</a></h2>
+      <p>Or try another example.</p>
+      <nav class="more-work" aria-label="More examples">{examples.map(e=><a class="link" href={'/work/'+e.slug+'/'}>{e.area}</a>)}</nav>
+    </div>
     <div>{notes.map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
   </section>
   <script>

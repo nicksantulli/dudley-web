@@ -302,8 +302,13 @@ const agencyPaths = [...studyPaths, ...servicePaths, ...notePaths, '/', '/about/
 test('homepage introduces the work and preserves the old app anchor', () => {
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
   const heading = capture(home, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /AI agents that know the ropes/);
+  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /More time for the human part/);
   assert.match(home, /\sid="apps"/);
+  assert.match(home, /class="watch" href="#quote"/);
+  assert.match(home, /Fictional order/);
+  for (const stop of ['quote', 'delivery', 'reporting']) {
+    assert.ok(home.includes('id="'+stop+'"') && home.includes('href="#'+stop+'"'), stop);
+  }
   for (const href of [...workPaths, '/apps/']) {
     assert.ok(home.includes(`href="${href}"`), `homepage should link to ${href}`);
   }

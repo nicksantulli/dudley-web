@@ -57,11 +57,11 @@ function follow(hash,fromHero=false){
   jump(i,!fromHero);
   if(fromHero)root.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
 }
-for(const a of [...links,...document.querySelectorAll('.waypoint')]){
+for(const a of [...links,...document.querySelectorAll('.waypoint,.watch,.try a[href^="#"]')]){
   a.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     e.preventDefault();
-    const hero=a.classList.contains('waypoint');
+    const hero=a.matches('.waypoint,.watch')||!!a.closest('.try');
     follow(a.hash,hero);
     if(hero)links[items.findIndex(item=>'#'+item.id===a.hash)].focus({preventScroll:true});
     history.replaceState(null,'',a.hash);

@@ -1,6 +1,7 @@
 ---
 import type {Example} from '../agency/examples';
-const {item,full=false}=Astro.props as {item:Example,full?:boolean};
+import type {OrderStep} from '../agency/order';
+const {item,full=false}=Astro.props as {item:Example | OrderStep,full?:boolean};
 ---
 <div class="trace" data-agent={item.slug}>
   <div class="drama" aria-live="polite" aria-atomic="true">
@@ -19,17 +20,33 @@ const {item,full=false}=Astro.props as {item:Example,full?:boolean};
       </div>
     )}
   </div>
+  {'link' in item && item.slug==='reporting' && <p class="costs" aria-live="polite">$900 parts + $60 delivery + $90 ads</p>}
   <div class="try">
     <button hidden type="button" data-revert={item.reset} data-change={item.change} aria-pressed="false">
       <svg aria-hidden="true" viewBox="0 0 28 24"><path d="M1 6h7c6 0 6 12 12 12h7M1 18h7c6 0 6-12 12-12h7"/></svg>
       <span>{item.change}</span>
     </button>
-    {full ? <a href="#reason">See the reasoning</a> : <a href={'/work/'+item.slug+'/'}>How it works</a>}
+    {full ? <a href="#reason">See the reasoning</a> : 'link' in item ? <a href={item.link}>{item.label}</a> : <a href={'/work/'+item.slug+'/'}>How it works</a>}
   </div>
-  {!full && <small class="fiction">Example with fictional data</small>}
+  {!full && <small class="fiction">{'link' in item ? 'Fictional order. Nothing is sent or booked.' : 'Example with fictional data'}</small>}
   <noscript><p>{item.states[1].summary}</p></noscript>
 </div>
 <script>
+  const breakdown = document.querySelector('.costs');
+  function showEstimate(){
+    if(!breakdown)return;
+    const changed=(id:string)=>document.querySelector('#'+id+' .try button')?.getAttribute('aria-pressed')==='true';
+    const quote=changed('quote')?1350:1500;
+    const shipping=changed('delivery')?180:60;
+    const ad=changed('reporting')?180:90;
+    const cost=900+shipping+ad;
+    const dollars=(n:number)=>'$'+n.toLocaleString('en-US');
+    breakdown.textContent='$900 parts + '+dollars(shipping)+' delivery + '+dollars(ad)+' ads';
+    const values=[quote,cost,quote-cost].map(dollars);
+    for(const row of document.querySelectorAll('#reporting .track')) {
+      row.querySelectorAll('b').forEach((b,i)=>b.textContent=values[i]);
+    }
+  }
   for (const el of document.querySelectorAll<HTMLElement>('.trace')) {
     const button=el.querySelector('button')!;
     button.hidden=false;
@@ -37,6 +54,7 @@ const {item,full=false}=Astro.props as {item:Example,full?:boolean};
       const swapped=button.getAttribute('aria-pressed')!=='true';
       button.setAttribute('aria-pressed',String(swapped));
       button.querySelector('span')!.textContent=(swapped?button.dataset.revert:button.dataset.change)!;
+      showEstimate();
       for(const area of [el,document.getElementById('reason')]){
         area?.querySelectorAll<HTMLElement>('.case').forEach((view,i)=>view.hidden=Number(swapped)!==i);
       }
