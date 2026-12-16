@@ -1,6 +1,19 @@
 # Dudley Development
 
-> Dudley Development, LLC builds and publishes iPhone games, conversation cards, plain-language learning apps, and everyday utilities. The live catalog includes Table Talk: Conversation Cards, EconByte: Daily Economics, Last Human: Dodge the Bots, Packed Yet? Trip Checklist, Powell Prowl: Rate Chase, and VibeRater Social. Each app page states its release status, price model, account requirement, offline behavior, and privacy boundary.
+> Dudley Development is a Colorado Springs software studio serving US operations teams. It builds AI agents for reporting, HubSpot follow-up and project handoffs. Implementation is scoped and priced individually. Ongoing support is optional.
+
+## Business workflows
+
+- [Approach and access](https://dudleyapps.com/approach/)
+- [Examples with fictional records](https://dudleyapps.com/work/)
+- [Missed meetings](https://dudleyapps.com/work/meeting-recovery/)
+- [Report reconciliation](https://dudleyapps.com/work/reporting/)
+- [Sales handoffs](https://dudleyapps.com/work/project-handoffs/)
+- [Project inquiries](https://dudleyapps.com/contact/)
+
+## App studio
+
+Dudley Development, LLC also builds and publishes iPhone games, conversation cards, plain-language learning apps, and everyday utilities. The live catalog includes Table Talk: Conversation Cards, EconByte: Daily Economics, Last Human: Dodge the Bots, Packed Yet? Trip Checklist, Powell Prowl: Rate Chase, and VibeRater Social. Each app page states its release status, price model, account requirement, offline behavior, and privacy boundary.
 
 ## Apps
 
