@@ -24,7 +24,7 @@
 .footer-intro a:last-child{display:flex;align-items:center;font-size:clamp(1rem,1.5vw,1.6rem);min-height:44px}
 .foot-map{display:grid;grid-template-columns:1fr 1.18fr .9fr .68fr;gap:2.5vw;margin:3rem 0}
 .foot-map nav{display:block;min-width:0}
-.foot-map nav a{display:flex;min-height:40px;line-height:1.3;padding:.4em 0;font-weight:400;font-size:clamp(.94rem,1.1vw,1.1rem);color:var(--silver)}
+.foot-map nav a{display:flex;min-height:44px;line-height:1.3;padding:.4em 0;font-weight:400;font-size:clamp(.94rem,1.1vw,1.1rem);color:var(--silver)}
 .foot-map nav a:first-child{font:400 clamp(1.4rem,2vw,2rem)/1 var(--serif);color:var(--cream);margin-bottom:.25rem}
 .foot-map nav a:hover{color:var(--sun)}
 .fine{border-top:1px solid var(--line);padding-top:1.5rem}
@@ -76,9 +76,9 @@
 .browse-controls{gap:1.65em}
 .browse-controls button{min-height:44px;min-width:44px;border-bottom:1px solid var(--sun);font-size:1rem}
 .browse-controls button:disabled{color:var(--silver);border-color:var(--line);cursor:default;opacity:.7}
-.offer-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:clamp(1.2rem,2.2vw,3rem);padding:6px var(--in) 1rem;scroll-padding-inline:var(--in);scrollbar-width:none}
+.offer-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;gap:clamp(1.2rem,2.2vw,3rem);padding:6px var(--in) 1rem;scroll-padding-inline:var(--in);scrollbar-width:none}
 .offer-track::-webkit-scrollbar{display:none}
-.offer{display:block;flex:0 0 min(35vw,39rem);scroll-snap-align:start;outline-offset:3px}
+.offer{display:block;flex:0 0 min(35vw,39rem);outline-offset:3px}
 .offer img,.journal-grid img,.story-band img{display:block;width:100%;object-fit:cover;height:auto;aspect-ratio:1.58}
 .offer img{object-position:72% 60%}
 .offer h3,.journal-grid h3{margin-top:.72em}

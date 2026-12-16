@@ -42,7 +42,7 @@ const navigation = [['Services','/services/'],['Examples','/work/'],['About','/a
 const parent = path.startsWith('/industries/') ? ['Industries','/industries/'] : path.startsWith('/case-studies/') ? ['Case studies','/case-studies/'] : path.startsWith('/work/') ? ['Examples','/work/'] : article ? ['Field notes','/field-notes/'] : path.startsWith('/about/') ? navigation[2] : navigation[0];
 const crumbs = [['Home','/'], ...((path.split('/').filter(Boolean).length>1) ? [parent] : []),[service || navigation.find(([,href])=>href===path)?.[0] || title.split(' | ')[0],path]];
 const trail = { '@context':'https://schema.org', '@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:abs(url)})) };
-const share = abs('/assets/road/share.jpg');
+const share = abs('/assets/road/share-dudley.jpg');
 ---
 <!doctype html>
 <html lang="en">
@@ -67,7 +67,7 @@ const share = abs('/assets/road/share.jpg');
   <meta property="og:image" content={share}/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta property="og:image:alt" content="Dudley Development. More time for the human part."/>
+  <meta property="og:image:alt" content="Dudley Development. AI built for the way you work. A highway at dusk in the American West."/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:image" content={share}/>
   <script type="application/ld+json" set:html={JSON.stringify(org)} />

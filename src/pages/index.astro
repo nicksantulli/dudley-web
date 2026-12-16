@@ -8,8 +8,14 @@ import {notes} from '../agency/services';
 <Agency title="Dudley Development | AI agents, custom software and integration"
   description="Dudley builds and manages AI teammates, connects existing systems and creates custom software for businesses across the United States. Based in Colorado Springs.">
   <script is:inline>
-    if(location.hash==='#apps') location.replace('/apps/'+location.search);
-    if(['#quote','#delivery','#reporting'].includes(location.hash)) location.replace('/work/order/'+location.hash);
+    function followLegacyLink() {
+      if (location.hash === '#apps') location.replace('/apps/' + location.search);
+      if (['#quote', '#delivery', '#reporting'].includes(location.hash)) {
+        location.replace('/work/order/' + location.search + location.hash);
+      }
+    }
+    window.addEventListener('hashchange', followLegacyLink);
+    followLegacyLink();
   </script>
   <div class="horizon">
     <section class="vista" aria-labelledby="headline">

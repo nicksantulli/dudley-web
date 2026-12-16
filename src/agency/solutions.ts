@@ -18,7 +18,7 @@ export const offers = [
     copy:'Give staff a single workspace for assignments, approvals and status updates. Or give customers a portal to check progress themselves.',
     start:'Pick a decision that takes several tabs. Sketch a single screen with just the facts and actions needed. Try it on a recent case alongside the current process.'},
   {slug:'growth-analysis',label:'Growth analysis',shot:'signal',
-    copy:'See which searches, AI answers and ads lead to real inquiries. Follow them through to customers and decide where to spend next.',
+    copy:'Compare search visibility, AI mentions and ad referrals. Trace known inquiries through to customers before deciding where to spend next.',
     start:'Take one product and list the questions buyers ask before calling. Check which answers they can find, then trace inquiries to paying customers before changing the budget.'},
   {slug:'report-reconciliation',label:'Data and reporting',shot:'plotter',
     copy:'Get a report that brings different systems together and shows the records behind each difference, down to the missing or duplicated entry.',
