@@ -1,14 +1,39 @@
 # Dudley Development
 
-> Dudley Development is a Colorado Springs software studio serving US operations teams. It builds AI agents for reporting, HubSpot follow-up and project handoffs. Implementation is scoped and priced individually. Ongoing support is optional.
+> Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. Implementation is scoped and priced individually. Ongoing support is optional.
+
+## [Services](https://dudleyapps.com/services/)
+
+- [AI teammates](https://dudleyapps.com/services/ai-agents/): We build AI agents that read the records your team relies on, carry out routine work and bring exceptions to the right person.
+- [Systems integration](https://dudleyapps.com/services/systems-integration/): We connect legacy systems, spreadsheets and newer software so your team and its AI agents can work from the same records.
+- [Data and reporting](https://dudleyapps.com/services/report-reconciliation/): We build reporting systems that reconcile conflicting figures and let your team follow an answer back to the records behind it.
+- [Launch and ongoing support](https://dudleyapps.com/services/managed-automation/): Dudley can serve as your part-time AI team, monitoring live systems, fixing failures and building the next improvement alongside your staff.
+- [Company knowledge](https://dudleyapps.com/services/company-knowledge/): We build a shared company knowledge base and personal AI assistants. People choose what to share. Each teammate can find the answers their role allows.
+- [Growth analysis](https://dudleyapps.com/services/growth-analysis/): Our AI agents find gaps in search results and AI answers, track leads through to sales and suggest changes to your pages, ads and follow-up.
+- [Custom software](https://dudleyapps.com/services/custom-software/): We build custom software around the way your people work, from a sales desk that prepares bids to a pay statement that explains every line.
+
+The illustrative examples run in the browser on fictional records. They describe no actual client outcomes.
+
+## [Case studies](https://dudleyapps.com/case-studies/)
+
+These are Nick Santulli’s own in-house projects as an employee. The interactive illustrations use fictional records.
+
+- [A morning at the sales desk.](https://dudleyapps.com/case-studies/morning-desk/): I helped launch a daily worklist where staff could review a draft, edit it and bring in a colleague when a decision needed a second opinion.
+- [Why is my commission short?](https://dudleyapps.com/case-studies/commission-statement/): I worked on a self-service compensation tool so people could check their own monthly pay calculation.
+
+## [Field notes](https://dudleyapps.com/field-notes/)
+
+- [Why does a paid job still show as unpaid?](https://dudleyapps.com/field-notes/matching-payments/): The receipt may be correct and the calendar may still be wrong. Start with one job that got stuck. Find the last system that recorded the payment and the first one that still thinks it is due.
+- [When should an AI agent hold a reply?](https://dudleyapps.com/field-notes/before-an-agent-replies/): Hold the reply when a fact that matters to the customer is missing, stale or disputed. Give the person who can settle it the question and the records that disagree.
 
 ## Business workflows
 
 - [Approach and access](https://dudleyapps.com/approach/)
 - [Examples with fictional records](https://dudleyapps.com/work/)
-- [Missed meetings](https://dudleyapps.com/work/meeting-recovery/)
-- [Report reconciliation](https://dudleyapps.com/work/reporting/)
-- [Sales handoffs](https://dudleyapps.com/work/project-handoffs/)
+- [Sales agent](https://dudleyapps.com/work/meeting-recovery/): When a prospect misses a call, the agent checks for a new booking before anyone follows up.
+- [Operations agent](https://dudleyapps.com/work/project-handoffs/): A customer needs a rush delivery. The agent checks the order, the dock and the team schedule.
+- [Reporting agent](https://dudleyapps.com/work/reporting/): The agent checks the records behind a difference in the monthly totals and shows finance the exact entry.
+- [Founder](https://dudleyapps.com/about/nick-santulli/)
 - [Project inquiries](https://dudleyapps.com/contact/)
 
 ## App studio
