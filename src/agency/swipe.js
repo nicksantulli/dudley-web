@@ -6,9 +6,8 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let current=0;
 function reflect(index){
   current=index;
-  items.forEach((item,i)=>{
-    links[i].setAttribute('aria-current',String(index===i));
-    item.inert=index!==i;
+  links.forEach((link,i)=>{
+    link.setAttribute('aria-current',String(index===i));
   });
 }
 function jump(index,animate=true) {
@@ -20,6 +19,12 @@ reel.addEventListener('scroll',()=>{
   const i=Math.round(reel.scrollLeft/reel.clientWidth);
   if(items[i]&&current!==i) reflect(i);
 },{passive:true});
+// Keep both visible panels usable after a partial swipe. Align a panel on tab focus.
+reel.addEventListener('focusin',e=>{
+  if(!e.target.matches(':focus-visible'))return;
+  const index=items.indexOf(e.target.closest('.panel'));
+  if(index>=0)jump(index,false);
+});
 root.addEventListener('keydown',e=>{
   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
   e.preventDefault();

@@ -87,10 +87,10 @@ footer{margin:0 var(--edge);border-top:1px solid var(--line);padding:3rem 0 2rem
 .switches nav a[aria-current=true]{color:var(--sun)}
 .switches nav a[aria-current=true]:after{transform:scaleX(1)}
 .more{border:0}
-.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;cursor:grab}
+.reel{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain;cursor:grab}
 .reel::-webkit-scrollbar{display:none}
-.reel.dragging{scroll-snap-type:none;cursor:grabbing}
-.panel{flex:0 0 100%;min-width:0;min-height:max(100svh,670px);scroll-snap-align:start;scroll-snap-stop:always;padding-block:21svh 7svh}
+.reel.dragging{cursor:grabbing}
+.panel{flex:0 0 100%;min-width:0;min-height:max(100svh,670px);padding-block:21svh 7svh}
 .reel .panel{user-select:none}
 .panel:after{background:linear-gradient(90deg,#060c19cf,transparent 79%),linear-gradient(0deg,var(--night) 0%,#071121cb 26%,transparent 51%,transparent 63%,var(--night) 100%)}
 .panel.single{padding-block:max(9rem,17svh) 4rem}
