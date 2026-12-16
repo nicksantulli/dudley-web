@@ -12,7 +12,7 @@
  *   2a. No duplicate placement tokens (ct) on the same page.
  *   2b. No static ct used on pages outside its registered path pattern.
  *   3.  No ppid parameter on any App Store link.
- *   4.  Homepage live apps stay in the approved order, without VibeRater.
+ *   4.  The app catalog keeps the approved order of live apps.
  *   5.  No "no paywall" language in built HTML.
  *   6.  No "36 lessons" Beat the Dealer promises in built HTML.
  *   7.  Site footers link to the confirmed studio social profiles.
@@ -276,7 +276,7 @@ test('no ppid parameter on any App Store link', () => {
   assert.deepEqual(failures, [], `Unexpected ppid on App Store links:\n${failures.join('\n')}`);
 });
 
-// ── Test 4: Approved live-app order on the homepage ──────────────────────
+// ── Test 4: Approved live-app order in the catalog ──────────────────────
 
 const APPROVED_LIVE_ORDER = [
   'table-talk',
@@ -289,13 +289,14 @@ const APPROVED_LIVE_ORDER = [
 
 const UNRELEASED = /ActionCard|action-card|ReplyGate|reply-gate|SendBrake|send-brake|Beat the Dealer|beat-the-dealer|Coming soon|On deck|waitlist\.dudleyapps\.com/i;
 
-test('homepage live apps stay in the approved order', () => {
-  const home = pages.find((p) => p.rel === '/index.html')?.html ?? '';
-  const wall = home.slice(home.indexOf('class="poster-wall"'), home.indexOf('id="connectors"'));
-  const slugs = [...wall.matchAll(/data-app="([^"]+)"/g)].map((match) => match[1]);
+test('catalog apps stay in the approved order', () => {
+  const catalog = pages.find((p) => p.rel === '/apps/index.html')?.html ?? '';
+  assert.match(catalog, /id="apps" class="poster-wall"/);
+  const slugs = [...catalog.matchAll(/data-app="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(slugs, APPROVED_LIVE_ORDER);
-  assert.match(home, /href="https:\/\/apps\.apple\.com\/us\/app\/viberater-social\/id6780704282\?pt=128970277&amp;ct=vr-web-home-aug26-v1&amp;mt=8"/);
-  assert.doesNotMatch(home, UNRELEASED);
+  assert.match(catalog, /href="https:\/\/apps\.apple\.com\/us\/app\/viberater-social\/id6780704282\?pt=128970277&amp;ct=vr-web-home-aug26-v1&amp;mt=8"/);
+  assert.doesNotMatch(catalog, UNRELEASED);
+  assert.doesNotMatch(pages.find((p) => p.rel === '/index.html').html, UNRELEASED);
 });
 
 test('VibeRater is listed and unreleased apps stay off the shared app lists', () => {
@@ -574,20 +575,20 @@ test('llms.txt App Store links are tagged, registered, and correctly paired', ()
 });
 
 test('Last Human renders as a live 100-floor App Store release across launch surfaces', () => {
-  const home = pages.find((p) => p.rel === '/index.html');
+  const catalog = pages.find((p) => p.rel === '/apps/index.html');
   const appPage = pages.find((p) => p.rel === '/apps/last-human/index.html');
   const llmsPath = join(DIST, 'llms.txt');
 
-  assert.ok(home, 'dist/index.html not found');
+  assert.ok(catalog, 'dist/apps/index.html not found');
   assert.ok(appPage, 'dist/apps/last-human/index.html not found');
   assert.ok(existsSync(llmsPath), 'dist/llms.txt does not exist');
 
-  const homeUrl = 'https://apps.apple.com/us/app/last-human-dodge-the-bots/id6808782611?pt=128970277&ct=lh-web-card-sep26-v1&mt=8';
+  const catalogUrl = 'https://apps.apple.com/us/app/last-human-dodge-the-bots/id6808782611?pt=128970277&ct=lh-web-card-sep26-v1&mt=8';
   const appUrl = 'https://apps.apple.com/us/app/last-human-dodge-the-bots/id6808782611?pt=128970277&ct=lh-web-app-sep26-v1&mt=8';
   const llmsUrl = 'https://apps.apple.com/us/app/last-human-dodge-the-bots/id6808782611?pt=128970277&ct=lh-web-llms-sep26-v1&mt=8';
   const llms = readFileSync(llmsPath, 'utf-8');
 
-  assert.ok(extractAppStoreHrefs(home.html).includes(homeUrl), 'homepage is missing the Last Human App Store CTA');
+  assert.ok(extractAppStoreHrefs(catalog.html).includes(catalogUrl), 'app catalog is missing the Last Human App Store CTA');
   assert.ok(appPage.html.includes('Live on the App Store'), 'Last Human app page is not marked live');
   assert.ok(extractAppStoreHrefs(appPage.html).includes(appUrl), 'Last Human app page is missing its attributed App Store CTA');
   assert.match(appPage.html, /100 floors/i);

@@ -1,123 +1,39 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import AppPosterBand from '../components/AppPosterBand.astro';
-import AnswerCard from '../components/AnswerCard.astro';
-import { ORIGIN, SUPPORT_EMAIL, abs, rel } from '../consts';
-import { listedApps, liveApps, storeUrlForLiveApp } from '../lib/liveApps.mjs';
-import { getPublishedPosts } from '../lib/blog';
-
-const allApps = await getCollection('apps');
-const live = liveApps(allApps);
-const ownedLive = live.filter((app) => !app.data.developedFor);
-const clientApps = listedApps(allApps)
-  .filter((app) => app.data.developedFor)
-  .sort((a, b) => a.data.order - b.data.order);
-
-const storeUrlFor = (app: any): string => storeUrlForLiveApp(app);
-
-const posts = (await getPublishedPosts()).slice(0, 4);
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': abs('/#website'),
-  name: 'Dudley Development',
-  url: ORIGIN,
-  publisher: { '@id': abs('/#organization') },
-};
-const description = 'Satirical arcade games, conversation cards, economics lessons, a packing checklist and a photo-rating social app. Each app page lists its price, account needs and privacy details.';
+import Agency from '../layouts/Agency.astro';
+import FrontRange from '../components/FrontRange.astro';
+import { examples } from '../agency/examples';
 ---
-<Base title="Dudley Development: iPhone games, conversation cards, learning and social apps" description={description} path="/" schema={schema}>
-  <main>
-    <section class="home-intro">
-      <div class="wrap home-intro-inner">
-        <h1>iPhone apps that say what they cost and what they collect.</h1>
-        <p>{description}</p>
-      </div>
-    </section>
-
-    <div id="apps" class="poster-wall">
-      {ownedLive.map((app, index) => (
-        <AppPosterBand
-          slug={app.id}
-          name={app.data.name}
-          headline={app.data.posterHeadline}
-          description={app.data.description}
-          icon={app.data.icon}
-          facts={app.data.posterFacts}
-          status={app.data.status}
-          storeHref={storeUrlFor(app)}
-          detailHref={`/apps/${app.id}/`}
-          art={app.data.ogImage}
-          reverse={index % 2 === 1}
-          priority={index === 0}
-        />
-      ))}
+<Agency title="Dudley Development | Custom AI agents for business operations"
+  description="Dudley Development builds AI agents for reporting, HubSpot follow-up and project handoffs. Try three working examples or discuss a workflow with our Colorado studio.">
+  <section class="cover">
+    <div class="intro">
+      <h1>AI for the work<br/>between tools.</h1>
+      <p>We build AI agents that check reports, catch missed follow-ups and give your team a clear next step.</p>
+      <a class="action" href="/work/meeting-recovery/">See it in action <span class="ne along" aria-hidden="true"></span></a>
     </div>
-
-    {posts.length > 0 && (
-      <section class="answers-band" aria-labelledby="latest-answers">
-        <div class="wrap">
-          <div class="editorial-head">
-            <div>
-              <p class="section-label">The Dudley Blog</p>
-              <h2 id="latest-answers">From the blog</h2>
-            </div>
-            <a href={rel('/blog/')}>Read the blog</a>
-          </div>
-          <div class="answer-grid">
-            {posts.map((post) => (
-              <AnswerCard
-                title={post.data.title}
-                description={post.data.answerSummary ?? post.data.description}
-                href={`/blog/${post.id}/`}
-                date={post.data.publishDate}
-                topic={post.data.category}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
-    {clientApps.length > 0 && (
-      <section class="catalog-heading client-heading" aria-labelledby="built-for-others">
-        <div class="wrap">
-          <p class="section-label">Client work</p>
-          <h2 id="built-for-others">Built for others</h2>
-          <p>Products designed and built for partners under their brand.</p>
-        </div>
-      </section>
-    )}
-    {clientApps.map((app, index) => (
-      <AppPosterBand
-        slug={app.id}
-        name={app.data.name}
-        headline={app.data.posterHeadline}
-        description={app.data.description}
-        icon={app.data.icon}
-        facts={app.data.posterFacts}
-        status={app.data.status}
-        storeHref={storeUrlFor(app)}
-        detailHref={app.data.landingPage === false ? undefined : `/apps/${app.id}/`}
-        developedFor={app.data.developedFor}
-        art={app.data.ogImage}
-        reverse={index % 2 === 1}
-      />
-    ))}
-
-    <section class="home-help" aria-labelledby="need-a-hand">
-      <div class="wrap home-help-inner">
-        <div>
-          <p class="section-label">Support</p>
-          <h2 id="need-a-hand">Need help with an app, or want one built?</h2>
-        </div>
-        <div class="home-help-actions">
-          <a href={rel('/support/')}>Get app support</a>
-          <a href={rel('/contact/')}>Start a conversation</a>
-          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
-        </div>
-      </div>
-    </section>
-  </main>
-</Base>
+    <div class="art"><FrontRange/></div>
+  </section>
+  <nav class="examples" aria-label="Interactive examples">
+    {examples.map((e,i) => <a href={'/work/'+e.slug+'/'}><span>0{i+1}</span>{e.label}<span class="ne" aria-hidden="true"/></a>)}
+  </nav>
+</Agency>
+<script>
+  const art = document.querySelector<HTMLElement>('.art');
+  if (art) {
+    const ok = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+    art.addEventListener('pointermove', (event) => {
+      if (!ok.matches) return;
+      const box = art.getBoundingClientRect();
+      art.style.setProperty('--twist', (event.clientX-box.left-box.width/2)*14/box.width+'deg');
+      art.style.setProperty('--pitch', (box.top+box.height/2-event.clientY)*12/box.height+'deg');
+    });
+    art.addEventListener('pointerleave', () => {
+      art.style.removeProperty('--twist');
+      art.style.removeProperty('--pitch');
+    });
+  }
+  // The original studio's app links used this fragment, including from native apps.
+  function legacyApps() { if(location.hash==='#apps') location.replace('/apps/'+location.search); }
+  legacyApps();
+  addEventListener('hashchange',legacyApps);
+</script>

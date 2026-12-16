@@ -36,7 +36,20 @@ export async function GET() {
 
   const body = `# Dudley Development
 
-> Dudley Development, LLC builds and publishes iPhone games, conversation cards, plain-language learning apps, and everyday utilities. The live catalog includes ${liveCatalog}. Each app page states its release status, price model, account requirement, offline behavior, and privacy boundary.
+> Dudley Development is a Colorado Springs software studio serving US operations teams. It builds AI agents for reporting, HubSpot follow-up and project handoffs. Implementation is scoped and priced individually. Ongoing support is optional.
+
+## Business workflows
+
+- [Approach and access](${abs('/approach/')})
+- [Examples with fictional records](${abs('/work/')})
+- [Missed meetings](${abs('/work/meeting-recovery/')})
+- [Report reconciliation](${abs('/work/reporting/')})
+- [Sales handoffs](${abs('/work/project-handoffs/')})
+- [Project inquiries](${abs('/contact/')})
+
+## App studio
+
+Dudley Development, LLC also builds and publishes iPhone games, conversation cards, plain-language learning apps, and everyday utilities. The live catalog includes ${liveCatalog}. Each app page states its release status, price model, account requirement, offline behavior, and privacy boundary.
 
 ## Apps
 

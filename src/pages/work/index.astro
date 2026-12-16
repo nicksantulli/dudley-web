@@ -1,0 +1,14 @@
+---
+import Agency from '../../layouts/Agency.astro';
+import { examples } from '../../agency/examples';
+---
+<Agency title="Interactive AI workflow examples | Dudley Development" type="CollectionPage" description="Try three sample AI workflows with fictional records. See what an agent should do when a customer rebooks, a payment is missing or a project changes.">
+  <article class="interior">
+    <h1>Try a workflow.</h1>
+    <p class="lead">Change one fact and see how the decision changes. These examples use fictional records and run in your browser.</p>
+    <div class="directory">
+      {examples.map((e,i)=><a href={'/work/'+e.slug+'/'}><span>0{i+1}</span><strong>{e.label}</strong><span>{e.title}</span><span class="ne" aria-hidden="true"/></a>)}
+    </div>
+    <a class="action" href="/contact/">Discuss a project <span class="ne along" aria-hidden="true"/></a>
+  </article>
+</Agency>

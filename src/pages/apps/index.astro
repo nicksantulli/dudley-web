@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AppPosterBand from '../../components/AppPosterBand.astro';
+import AnswerCard from '../../components/AnswerCard.astro';
+import { SUPPORT_EMAIL, abs, rel } from '../../consts';
+import { listedApps, liveApps, storeUrlForLiveApp } from '../../lib/liveApps.mjs';
+import { getPublishedPosts } from '../../lib/blog';
+
+const allApps = await getCollection('apps');
+const live = liveApps(allApps);
+const ownedLive = live.filter((app) => !app.data.developedFor);
+const clientApps = listedApps(allApps)
+  .filter((app) => app.data.developedFor)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const storeUrlFor = (app: any): string => storeUrlForLiveApp(app);
+
+const posts = (await getPublishedPosts()).slice(0, 4);
+const title = 'iPhone apps and games';
+const description = 'Browse iPhone games, conversation cards, economics lessons, a packing checklist and a photo-rating app. Check prices, account requirements and privacy details.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': abs('/apps/#collection'),
+  name: title,
+  url: abs('/apps/'),
+  description,
+  isPartOf: { '@id': abs('/#website') },
+  publisher: { '@id': abs('/#organization') },
+};
+---
+<Base title={title} description={description} path="/apps/" breadcrumbLeaf="Apps" schema={schema}>
+  <main>
+    <section class="home-intro">
+      <div class="wrap home-intro-inner">
+        <h1>iPhone apps that say what they cost and what they collect.</h1>
+        <p>Each app page lists its price, account needs and privacy details.</p>
+      </div>
+    </section>
+
+    <div id="apps" class="poster-wall">
+      {ownedLive.map((app, index) => (
+        <AppPosterBand
+          slug={app.id}
+          name={app.data.name}
+          headline={app.data.posterHeadline}
+          description={app.data.description}
+          icon={app.data.icon}
+          facts={app.data.posterFacts}
+          status={app.data.status}
+          storeHref={storeUrlFor(app)}
+          detailHref={`/apps/${app.id}/`}
+          art={app.data.ogImage}
+          reverse={index % 2 === 1}
+          priority={index === 0}
+        />
+      ))}
+    </div>
+
+    {posts.length > 0 && (
+      <section class="answers-band" aria-labelledby="latest-answers">
+        <div class="wrap">
+          <div class="editorial-head">
+            <div>
+              <p class="section-label">The Dudley Blog</p>
+              <h2 id="latest-answers">From the blog</h2>
+            </div>
+            <a href={rel('/blog/')}>Read the blog</a>
+          </div>
+          <div class="answer-grid">
+            {posts.map((post) => (
+              <AnswerCard
+                title={post.data.title}
+                description={post.data.answerSummary ?? post.data.description}
+                href={`/blog/${post.id}/`}
+                date={post.data.publishDate}
+                topic={post.data.category}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {clientApps.length > 0 && (
+      <section class="catalog-heading client-heading" aria-labelledby="built-for-others">
+        <div class="wrap">
+          <p class="section-label">Client work</p>
+          <h2 id="built-for-others">Built for others</h2>
+          <p>Products designed and built for partners under their brand.</p>
+        </div>
+      </section>
+    )}
+    {clientApps.map((app, index) => (
+      <AppPosterBand
+        slug={app.id}
+        name={app.data.name}
+        headline={app.data.posterHeadline}
+        description={app.data.description}
+        icon={app.data.icon}
+        facts={app.data.posterFacts}
+        status={app.data.status}
+        storeHref={storeUrlFor(app)}
+        detailHref={app.data.landingPage === false ? undefined : `/apps/${app.id}/`}
+        developedFor={app.data.developedFor}
+        art={app.data.ogImage}
+        reverse={index % 2 === 1}
+      />
+    ))}
+
+    <section class="home-help" aria-labelledby="need-a-hand">
+      <div class="wrap home-help-inner">
+        <div>
+          <p class="section-label">Support</p>
+          <h2 id="need-a-hand">Need help with an app, or want one built?</h2>
+        </div>
+        <div class="home-help-actions">
+          <a href={rel('/support/')}>Get app support</a>
+          <a href={rel('/contact/')}>Start a conversation</a>
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

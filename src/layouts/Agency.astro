@@ -1,0 +1,76 @@
+---
+import { abs, BING_VERIFICATION, CONTACT_EMAIL, LEGAL_NAME, STUDIO } from '../consts';
+import '../agency/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  service?: string;
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+}
+const { title, description, service, type='WebPage' } = Astro.props;
+const path = Astro.url.pathname;
+const home = path === '/';
+const canonical = abs(path);
+const company = { '@id':abs('/#organization') };
+const site = { '@id':abs('/#website') };
+const org = {
+  '@context':'https://schema.org', '@type':'Organization', ...company, name: STUDIO,
+  legalName: LEGAL_NAME, url:abs('/'), logo:abs('/assets/agency/dudley.svg'),
+  email: CONTACT_EMAIL, areaServed: 'United States', founder: { '@type':'Person', name:'Nick Santulli', url:abs('/about/nick-santulli/') },
+};
+const page = {
+  '@context':'https://schema.org', '@type':home ? 'WebSite' : type,
+  '@id':home ? site['@id'] : canonical+'#page', url:canonical,
+  name:home ? STUDIO : title, description, publisher:company,
+  ...(!home && { isPartOf:site }),
+  ...(service && { mainEntity:{'@type':'Service', name:service, url:canonical,
+    description, areaServed:'United States', provider:company } }),
+};
+const navigation = [['Work','/work/'],['Approach','/approach/'],['About','/about/'],['Contact','/contact/']];
+const crumbs = [['Home','/'], ...(service ? [navigation[0]] : []),[service || navigation.find(([,href])=>href===path)?.[0] || title,path]];
+const trail = { '@context':'https://schema.org', '@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:abs(url)})) };
+const share = abs('/assets/agency/studio.png');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={canonical}/>
+  <link rel="icon" href="/assets/agency/icon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="icon" href="/assets/agency/dudley.svg" sizes="any" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="/assets/agency/touch.png" sizes="180x180"/>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/agency/inter.woff2" crossorigin/>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/agency/besley.woff2" crossorigin/>
+  <meta name="msvalidate.01" content={BING_VERIFICATION}/>
+  <meta name="theme-color" content="#faf5e9"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content={STUDIO}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:image" content={share}/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Dudley Development. AI for the work between tools."/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content={share}/>
+  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  <script type="application/ld+json" set:html={JSON.stringify(page)} />
+  {!home && <script type="application/ld+json" set:html={JSON.stringify(trail)}/>}
+</head>
+<body class:list={['studio',{home}]}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a href="/" class="identity"><img src="/assets/agency/dudley.svg" width="180" height="110" alt="" />Dudley Development</a>
+    <nav aria-label="Main">{navigation.map(([name,href])=><a href={href} aria-current={path===href?'page':undefined}>{name}{name==='Contact' && <span class="ne" aria-hidden="true"/>}</a>)}</nav>
+  </header>
+  <main id="main"><slot/></main>
+  <footer class="colophon"><span>Colorado Springs, CO</span>
+    <nav aria-label="More"><a href="/apps/" id="apps">Apps</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  </footer>
+</body>
+</html>

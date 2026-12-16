@@ -97,7 +97,7 @@ test('an unmapped freeform tag is text, not a dead link', () => {
 test('Last Human live facts agree across HTML and llms.txt', () => {
   const outputs = [
     readFileSync(resolve('dist/apps/last-human/index.html'), 'utf8'),
-    readFileSync(resolve('dist/index.html'), 'utf8'),
+    readFileSync(resolve('dist/apps/index.html'), 'utf8'),
     readFileSync(resolve('dist/llms.txt'), 'utf8'),
   ];
   for (const output of outputs) {
@@ -210,8 +210,8 @@ test('Powell Prowl and VibeRater use short search titles', () => {
 });
 
 test('related apps link live money pages', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.match(home, /iPhone apps that say what they cost and what they collect\./);
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  assert.match(catalog, /iPhone apps that say what they cost and what they collect\./);
   const moreFrom = (slug) => {
     const html = readFileSync(resolve(`dist/apps/${slug}/index.html`), 'utf8');
     return html.match(/<h2>More from Dudley Development<\/h2>[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -259,8 +259,8 @@ test('Last Human, Table Talk, and EconByte cross-link without dropping existing 
 test('EconByte presents the free lessons and accurately describes its flashcard library', () => {
   const econ = readFileSync(resolve('dist/apps/econbyte/index.html'), 'utf8');
   const support = readFileSync(resolve('dist/support/econbyte/index.html'), 'utf8');
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  const band = home.match(/data-app="econbyte"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  const band = catalog.match(/data-app="econbyte"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.match(band, /Play the everyday lessons free/);
   assert.match(band, /Study the full Principles of Economics course free/);
   assert.doesNotMatch(band, /120 cards|120 sourced|\$0\.99/);
@@ -293,12 +293,39 @@ test('Table Talk and EconByte money pages carry their moved guides', () => {
   assert.doesNotMatch(econBody, /returns|beat the market/i);
 });
 
-test('homepage head uses the locked studio title', () => {
+const workPaths = ['/work/', '/work/meeting-recovery/', '/work/reporting/', '/work/project-handoffs/'];
+const agencyPaths = ['/', '/about/', '/approach/', '/contact/', ...workPaths];
+
+test('homepage introduces the work and preserves the old app anchor', () => {
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.match(home, /<title>Dudley Development: iPhone games, conversation cards, learning and social apps<\/title>/);
-  const description = capture(home, /<meta name="description" content="([^"]+)"/i);
-  assert.equal(description, 'Satirical arcade games, conversation cards, economics lessons, a packing checklist and a photo-rating social app. Each app page lists its price, account needs and privacy details.');
-  assert.doesNotMatch(home, /iPhone apps, games &amp; conversation cards/);
+  const heading = capture(home, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /AI for the work/);
+  assert.match(home, /\sid="apps"/);
+  for (const href of [...workPaths, '/apps/']) {
+    assert.ok(home.includes(`href="${href}"`), `homepage should link to ${href}`);
+  }
+});
+
+test('homepage and app catalog have distinct canonical URLs and structured data', () => {
+  for (const [path, type] of [['/', 'WebSite'], ['/apps/', 'CollectionPage']]) {
+    const html = readFileSync(resolve(`dist${path}index.html`), 'utf8');
+    const url = `https://dudleyapps.com${path}`;
+    assert.equal(capture(html, /<link rel="canonical" href="([^"]+)"/), url);
+    assert.equal(capture(html, /<meta property="og:url" content="([^"]+)"/), url);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
+    const entity = jsonLd(html).find((block) => block['@type'] === type);
+    assert.ok(entity, `${path} needs ${type} schema`);
+    assert.equal(new URL(entity.url).href, url);
+    assert.equal(entity.publisher['@id'], 'https://dudleyapps.com/#organization');
+  }
+});
+
+test('app catalog title and description match the published apps', () => {
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  assert.equal(capture(catalog, /<title>([^<]+)<\/title>/i), 'iPhone apps and games | Dudley Development');
+  const description = capture(catalog, /<meta name="description" content="([^"]+)"/i);
+  assert.equal(description, 'Browse iPhone games, conversation cards, economics lessons, a packing checklist and a photo-rating app. Check prices, account requirements and privacy details.');
+  assert.doesNotMatch(catalog, /iPhone apps, games &amp; conversation cards/);
 });
 
 test('representative schema facts match visible pages', () => {
@@ -316,27 +343,25 @@ test('representative schema facts match visible pages', () => {
   assert.match(postHtml, new RegExp(`datetime="${post.dateModified.slice(0, 10)}`));
 });
 
-test('shared shell uses the optimized visible mark and avoids rejected copy', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.match(home, /src="\/assets\/dudley-mark-header\.webp"/);
-  assert.doesNotMatch(home, /Independent iOS studio|small apps with real character/i);
+test('homepage and app catalog use approved copy and no Astro hydration', () => {
+  for (const file of ['dist/index.html', 'dist/apps/index.html']) {
+    const html = readFileSync(resolve(file), 'utf8');
+    assert.doesNotMatch(html, /Independent iOS studio|small apps with real character/i);
+    assert.doesNotMatch(html, /astro-island|client:(?:load|idle|visible|media|only)/);
+    assert.doesNotMatch(html, /On deck|In the works|Coming soon/i);
+    assert.doesNotMatch(html, /SendBrake|ReplyGate|ActionCard|Beat the Dealer/);
+    assert.doesNotMatch(html, /Pick an app\. See what happens\.|LIVE ON THE APP STORE|Straight answers, useful context|Next from Dudley|Games, conversation starters, and useful things for iPhone/);
+    assert.doesNotMatch(html, /Why Dudley|Polish is the point|feature-icon|class="grad"/);
+  }
 });
 
-test('homepage ships no Astro hydration', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.doesNotMatch(home, /astro-island|client:(?:load|idle|visible|media|only)/);
-});
-
-test('homepage uses the approved product-first message', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.match(home, /iPhone apps that say what they cost and what they collect\./);
-  assert.match(home, /Each app page lists its price, account needs and privacy details\.<\/p>/);
-  assert.match(home, /From the blog/);
-  assert.doesNotMatch(home, /On deck|In the works|Coming soon/i);
-  assert.doesNotMatch(home, /SendBrake|ReplyGate|ActionCard|Beat the Dealer/);
-  assert.doesNotMatch(home, /Pick an app\. See what happens\.|LIVE ON THE APP STORE|Straight answers, useful context|Next from Dudley|Games, conversation starters, and useful things for iPhone/);
-  assert.doesNotMatch(home, /Why Dudley|Polish is the point|feature-icon|class="grad"/);
-  const band = (slug) => home.match(new RegExp(`<section[^>]+data-app="${slug}"[\\s\\S]*?<\\/section>`))?.[0] ?? '';
+test('app catalog preserves the approved product copy and store links', () => {
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  assert.match(catalog, /iPhone apps that say what they cost and what they collect\./);
+  assert.match(catalog, /src="\/assets\/dudley-mark-header\.webp"/);
+  assert.match(catalog, /Each app page lists its price, account needs and privacy details\.<\/p>/);
+  assert.match(catalog, /From the blog/);
+  const band = (slug) => catalog.match(new RegExp(`<section[^>]+data-app="${slug}"[\\s\\S]*?<\\/section>`))?.[0] ?? '';
   assert.match(band('last-human'), /Play free on the App Store/);
   assert.match(band('table-talk'), /Get the deck on the App Store/);
   assert.match(band('econbyte'), /Play a lesson on the App Store/);
@@ -346,17 +371,14 @@ test('homepage uses the approved product-first message', () => {
   assert.match(band('last-human'), /100 escalating office floors/);
 });
 
-test('homepage, About, Contact, and llms.txt do not promote unlisted client work', () => {
-  const surfaces = {
-    home: readFileSync(resolve('dist/index.html'), 'utf8'),
-    about: readFileSync(resolve('dist/about/index.html'), 'utf8'),
-    contact: readFileSync(resolve('dist/contact/index.html'), 'utf8'),
-    llms: readFileSync(resolve('dist/llms.txt'), 'utf8'),
-  };
-  for (const [name, text] of Object.entries(surfaces)) {
+test('public introductions exclude private proposals and unlisted client work', () => {
+  for (const name of [...agencyPaths, '/apps/', '/llms.txt']) {
+    const text = readFileSync(resolve(`dist${name}${name.endsWith('/') ? 'index.html' : ''}`), 'utf8');
     assert.doesNotMatch(text, /Where(?:&#39;|')s This House|HomeLight|id6779785617/, name);
+    assert.doesNotMatch(text, /id="built-for-others"|dude-wheres-this-house/i, name);
+    assert.doesNotMatch(text, /private (?:proposal|draft)|selection committee|\bRFP\b|(?:draft|proposal)\.pdf/i, name);
+    assert.doesNotMatch(text, /[\w.+-]+@(?!dudleyapps\.com\b)[\w.-]+\.[a-z]{2,}/i, name);
   }
-  assert.doesNotMatch(surfaces.home, /id="built-for-others"/);
 });
 
 test('studio copy makes no absolute or one-person claims', () => {
@@ -526,7 +548,7 @@ test('Packed Yet page has a store link, smart banner, and downloadUrl', () => {
   assert.match(readFileSync(resolve('dist/llms.txt'), 'utf8'), /\/about\/nick-santulli\//);
 });
 
-test('Table Talk pages and studio pages carry the Table Talk smart banner', () => {
+test('Table Talk and studio pages keep the smart banner while agency pages omit it', () => {
   const banner = (rel) => capture(
     readFileSync(resolve('dist', rel, 'index.html'), 'utf8'),
     /<meta name="apple-itunes-app" content="([^"]+)"/,
@@ -542,7 +564,11 @@ test('Table Talk pages and studio pages carry the Table Talk smart banner', () =
     assert.equal(banner(`blog/${slug}`), 'app-id=6780714565', `/blog/${slug}/ lost the Table Talk banner`);
   }
 
-  for (const rel of ['', 'about', 'about/nick-santulli', 'blog', 'blog/topics', 'support', 'contact']) {
+  for (const path of agencyPaths) {
+    const html = readFileSync(resolve(`dist${path}index.html`), 'utf8');
+    assert.doesNotMatch(html, /<meta\b[^>]*name="apple-itunes-app"/i, `${path} must not show an app banner`);
+  }
+  for (const rel of ['apps', 'about/nick-santulli', 'blog', 'blog/topics', 'support']) {
     assert.equal(banner(rel), 'app-id=6780714565', `/${rel} is a studio page and must carry the Table Talk banner`);
   }
 });
@@ -574,12 +600,12 @@ test('built campaign tokens stay within 30 characters', () => {
   assert.deepEqual([...long], []);
 });
 
-test('homepage app bands deliver WebP sources without the legacy lockup', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  const bands = [...home.matchAll(/<section[^>]+data-app="[^"]+"[\s\S]*?<\/section>/g)].map((match) => match[0]);
+test('catalog app bands deliver WebP sources without the legacy lockup', () => {
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  const bands = [...catalog.matchAll(/<section[^>]+data-app="[^"]+"[\s\S]*?<\/section>/g)].map((match) => match[0]);
   assert.equal(bands.length, 6);
   bands.forEach((band) => assert.match(band, /<source[^>]+type="image\/webp"/));
-  assert.doesNotMatch(home, /dudley-lockup\.png/);
+  assert.doesNotMatch(catalog, /dudley-lockup\.png/);
   for (const page of htmlPages()) assert.doesNotMatch(page.html, /dudley-lockup\.png/, page.rel);
 });
 
@@ -1035,7 +1061,7 @@ test('the compare index lists every comparison page and nothing retired', () => 
   assert.ok(readFileSync(resolve('dist/sitemap-0.xml'), 'utf8').includes('<loc>https://dudleyapps.com/compare/</loc>'));
 });
 
-test('every built page carries exactly one smart app banner', () => {
+test('app pages keep one smart app banner and agency pages have none', () => {
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = resolve(dir, entry.name);
     if (entry.isDirectory()) return walk(full);
@@ -1052,9 +1078,10 @@ test('every built page carries exactly one smart app banner', () => {
     // The EconByte checkout game is a standalone page with its own store button.
     if (file.endsWith(join("play", "econbyte-checkout", "index.html"))) continue;
     const tags = html.match(/<meta name="apple-itunes-app" content="app-id=\d+[^"]*"/g) ?? [];
-    if (tags.length !== 1) missing.push(file + ' has ' + tags.length);
+    const expected = agencyPaths.some(path => file === resolve('dist' + path + 'index.html')) ? 0 : 1;
+    if (tags.length !== expected) missing.push(file + ' has ' + tags.length + ', expected ' + expected);
   }
-  assert.deepEqual(missing, [], 'pages without exactly one smart app banner tag');
+  assert.deepEqual(missing, [], 'unexpected smart app banner count');
 });
 
 test('labels inside dark buttons and posters inherit their colour', () => {

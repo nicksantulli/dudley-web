@@ -51,8 +51,8 @@ export const TOKEN_REGISTRY = Object.freeze([
   {
     ct: 'tabletalk-web-home',
     appId: '6780714565',
-    surface: 'Homepage app card badge',
-    path: '/',
+    surface: 'Apps catalog card badge',
+    path: '/apps/',
     channel: 'web',
     ppid: null,
     registeredAt: '2026-09-03',
@@ -809,8 +809,8 @@ export const TOKEN_REGISTRY = Object.freeze([
   {
     ct: 'vr-web-home-aug26-v1',
     appId: '6780704282',
-    surface: 'Homepage app card badge',
-    path: '/',
+    surface: 'Apps catalog card badge',
+    path: '/apps/',
     channel: 'web',
     ppid: null,
     registeredAt: '2026-09-03',
@@ -886,8 +886,8 @@ export const TOKEN_REGISTRY = Object.freeze([
   {
     ct: 'pp-web-card-sep26-v1',
     appId: '6775539250',
-    surface: 'Homepage app card badge',
-    path: '/',
+    surface: 'Apps catalog card badge',
+    path: '/apps/',
     channel: 'web',
     ppid: null,
     registeredAt: '2026-09-03',
@@ -948,8 +948,8 @@ export const TOKEN_REGISTRY = Object.freeze([
   {
     ct: 'eb-web-card-sep26-v1',
     appId: '6780714383',
-    surface: 'Homepage app card badge',
-    path: '/',
+    surface: 'Apps catalog card badge',
+    path: '/apps/',
     channel: 'web',
     ppid: null,
     registeredAt: '2026-09-03',
@@ -1195,8 +1195,8 @@ export const TOKEN_REGISTRY = Object.freeze([
   {
     ct: 'lh-web-card-sep26-v1',
     appId: '6808782611',
-    surface: 'Homepage app card badge',
-    path: '/',
+    surface: 'Apps catalog card badge',
+    path: '/apps/',
     channel: 'web',
     ppid: null,
     registeredAt: '2026-09-21',
@@ -1596,8 +1596,8 @@ export const TOKEN_REGISTRY = Object.freeze([
   {
     ct: 'py-web-home',
     appId: '6814598931',
-    surface: 'Homepage app card badge',
-    path: '/',
+    surface: 'Apps catalog card badge',
+    path: '/apps/',
     channel: 'web',
     ppid: null,
     registeredAt: '2026-10-03',
@@ -1717,7 +1717,7 @@ const APP_STORE_PROVIDER_TOKENS = Object.freeze({
 
 export const TABLE_TALK_ASC_TOKENS = Object.freeze({
   // Preserve exact live-deployed token values — do not rename or reassign.
-  homeCard:  'tabletalk-web-home',   // homepage app card badge (live, deployed)
+  homeCard:  'tabletalk-web-home',   // Apps catalog card badge
   samePageX: 'tt-play-x',
   samePageFriend: 'tt-play-friend',
   samePageQr: 'tt-play-qr',
@@ -1789,7 +1789,7 @@ export const TABLE_TALK_ASC_TOKENS = Object.freeze({
 });
 
 export const VIBERATER_ASC_TOKENS = Object.freeze({
-  home:       'vr-web-home-aug26-v1',       // homepage app card badge
+  home:       'vr-web-home-aug26-v1',       // Apps catalog card badge
   appDetail:  'vr-web-app-aug26-v1',        // /apps/vibe-rater/ page CTA
   archetype:  'vr-web-archetype-aug26-v1',  // /archetypes/[slug]/ CTA
   comparison: 'vr-web-comparison-aug26-v1', // /compare/[slug]/ CTA
@@ -1798,7 +1798,7 @@ export const VIBERATER_ASC_TOKENS = Object.freeze({
 });
 
 export const POWELL_PROWL_ASC_TOKENS = Object.freeze({
-  homeCard:         'pp-web-card-sep26-v1',                     // homepage app card badge
+  homeCard:         'pp-web-card-sep26-v1',                     // Apps catalog card badge
   appDetail:        'pp-web-app-sep26-v1',                      // /apps/monetary-policy-independence-day/ CTA
   blogFedOpinion:   'pp-w-fed-opinion-vibe',            // /blog/fed-opinion-vibe/ inline link
   blogBestSatirical:'pp-w-best-satirical-ios-games',    // /blog/best-satirical-ios-games/ inline link
@@ -1806,7 +1806,7 @@ export const POWELL_PROWL_ASC_TOKENS = Object.freeze({
 });
 
 export const ECONBYTE_ASC_TOKENS = Object.freeze({
-  homeCard:  'eb-web-card-sep26-v1', // homepage app card badge
+  homeCard:  'eb-web-card-sep26-v1', // Apps catalog card badge
   appDetail: 'eb-web-app-sep26-v1',  // /apps/econbyte/ CTA
   llms:      'eb-web-llms-sep26-v1', // llms.txt app link
   // Off-site email outreach — one-off dated token, not a blog slug generator.
