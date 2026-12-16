@@ -12,6 +12,20 @@
 - [Growth analysis](https://dudleyapps.com/services/growth-analysis/): Our AI agents find gaps in search results and AI answers, track leads through to sales and suggest changes to your pages, ads and follow-up.
 - [Custom software](https://dudleyapps.com/services/custom-software/): We build custom software around the way your people work, from a sales desk that prepares bids to a pay statement that explains every line.
 
+## [Industries](https://dudleyapps.com/industries/)
+
+- [Professional services](https://dudleyapps.com/industries/professional-services/): Give the next person on a client account the decisions, deadlines and documents they need to pick up the work.
+- [Construction and trades](https://dudleyapps.com/industries/construction-and-trades/): Keep changes to the job connected to the schedule, the office and the crew in the field.
+- [Retail and e-commerce](https://dudleyapps.com/industries/retail-and-ecommerce/): Let the person answering a customer see what the store, warehouse and carrier know about an order.
+- [Manufacturing and distribution](https://dudleyapps.com/industries/manufacturing-and-distribution/): Connect purchase orders, stock levels and supplier promises so a rep can quote a date the team can meet.
+- [Software and technology](https://dudleyapps.com/industries/software-and-technology/): Connect product activity with what customers tell support and what the account team hears on calls.
+- [Nonprofits and foundations](https://dudleyapps.com/industries/nonprofits-and-foundations/): Give program staff a clear record of commitments, reporting dates and the documents behind each grant.
+
+## [Resources](https://dudleyapps.com/resources/)
+
+- [Interactive order example](https://dudleyapps.com/work/order/)
+- [Find a service](https://dudleyapps.com/#needs): Match a task to a service in your browser.
+
 The illustrative examples run in the browser on fictional records. They describe no actual client outcomes.
 
 ## [Case studies](https://dudleyapps.com/case-studies/)
@@ -23,6 +37,9 @@ These are Nick Santulli’s own in-house projects as an employee. The interactiv
 
 ## [Field notes](https://dudleyapps.com/field-notes/)
 
+- [Which job should you give AI first?](https://dudleyapps.com/field-notes/choosing-a-first-project/): Pick a job that comes up often, has a clear finish and leaves someone enough time to catch a mistake.
+- [What belongs in a company’s shared memory?](https://dudleyapps.com/field-notes/company-memory/): Start with decisions people need to act on. Keep private notes separate and let the author choose what becomes shared guidance.
+- [Which searches turn into customers?](https://dudleyapps.com/field-notes/search-to-customer/): A page can attract plenty of attention and very little business. Follow a buyer question all the way to a paid job.
 - [Why does a paid job still show as unpaid?](https://dudleyapps.com/field-notes/matching-payments/): The receipt may be correct and the calendar may still be wrong. Start with one job that got stuck. Find the last system that recorded the payment and the first one that still thinks it is due.
 - [When should an AI agent hold a reply?](https://dudleyapps.com/field-notes/before-an-agent-replies/): Hold the reply when a fact that matters to the customer is missing, stale or disputed. Give the person who can settle it the question and the records that disagree.
 
