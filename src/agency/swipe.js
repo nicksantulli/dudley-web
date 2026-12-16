@@ -57,7 +57,7 @@ function release(e){
 reel.addEventListener('pointerup',release);
 reel.addEventListener('pointercancel',release);
 function follow(hash,fromHero=false){
-  const i=items.findIndex(item=>'#'+item.id===hash);
+  const i=links.findIndex(link=>link.hash===hash);
   if(i<0)return;
   jump(i,!fromHero);
   if(fromHero)root.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
@@ -68,7 +68,7 @@ for(const a of [...links,...document.querySelectorAll('.waypoint,.watch,.try a[h
     e.preventDefault();
     const hero=a.matches('.waypoint,.watch')||!!a.closest('.try');
     follow(a.hash,hero);
-    if(hero)links[items.findIndex(item=>'#'+item.id===a.hash)].focus({preventScroll:true});
+    if(hero)links[links.findIndex(link=>link.hash===a.hash)].focus({preventScroll:true});
     history.replaceState(null,'',a.hash);
   });
 }

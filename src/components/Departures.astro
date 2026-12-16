@@ -16,7 +16,10 @@ const steps = root ? order : examples;
   </div>
   <div class="reel" aria-label="Swipe through the examples" role="region" tabindex="0">
     {steps.map((e,i)=>
-      <article class={'panel '+e.shot} id={e.slug} aria-label={e.agent}>
+      <article class={'panel '+e.shot} aria-label={e.agent}>
+        <!-- With scripts enabled, the controls own horizontal movement. WebKit can otherwise
+             restore the original fragment after a visitor has chosen another step. -->
+        <noscript><span id={e.slug} style="position:absolute;inset:0 auto auto 0"></span></noscript>
         <Scenery shot={e.shot} large={!root&&i===0}/>
         <div class="frame"><Trace item={e}/></div>
       </article>

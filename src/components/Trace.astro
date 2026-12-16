@@ -35,7 +35,7 @@ const {item,full=false}=Astro.props as {item:Example | OrderStep,full?:boolean};
   const breakdown = document.querySelector('.costs');
   function showEstimate(){
     if(!breakdown)return;
-    const changed=(id:string)=>document.querySelector('#'+id+' .try button')?.getAttribute('aria-pressed')==='true';
+    const changed=(id:string)=>document.querySelector(`[data-agent="${id}"] .try button`)?.getAttribute('aria-pressed')==='true';
     const quote=changed('quote')?1350:1500;
     const shipping=changed('delivery')?180:60;
     const ad=changed('reporting')?180:90;
@@ -43,7 +43,7 @@ const {item,full=false}=Astro.props as {item:Example | OrderStep,full?:boolean};
     const dollars=(n:number)=>'$'+n.toLocaleString('en-US');
     breakdown.textContent='$900 parts + '+dollars(shipping)+' delivery + '+dollars(ad)+' ads';
     const values=[quote,cost,quote-cost].map(dollars);
-    for(const row of document.querySelectorAll('#reporting .track')) {
+    for(const row of document.querySelectorAll('[data-agent="reporting"] .track')) {
       row.querySelectorAll('b').forEach((b,i)=>b.textContent=values[i]);
     }
   }
