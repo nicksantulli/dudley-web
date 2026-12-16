@@ -1,22 +1,19 @@
 ---
 import Agency from '../layouts/Agency.astro';
+import Land from '../components/Land.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { SUPPORT_EMAIL, CONTACT_EMAIL } from '../consts';
+import {SUPPORT_EMAIL,CONTACT_EMAIL} from '../consts';
 ---
-<Agency title="Contact Dudley Development | AI projects and app support" type="ContactPage" description="Tell Dudley Development about a reporting problem, sales follow-up or project handoff. Reach our Colorado Springs studio or get support for an iPhone app.">
-  <article class="interior contact">
-    <h1>What takes too long?</h1>
-    <div class="spread">
-      <div>
-        <p class="lead">Tell us what your team does by hand, which tools you use and where things get stuck.</p>
-        <p>We’ll reply with the first step we’d investigate. A few sentences are enough. Leave out client names, private records and passwords.</p>
-        <a class="action" href={'mailto:'+CONTACT_EMAIL+'?subject=Workflow%20inquiry'}>{CONTACT_EMAIL}<span class="ne" aria-hidden="true"></span></a>
-      </div>
-      <div>
-        <h2>App support</h2><p><a href="/support/">Find help for your app</a> or write to <a href={'mailto:'+SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>.</p>
-        <p>For project requests, partnerships and press, email <a href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>.</p>
-        <details><summary>Use the contact form</summary><ContactForm compact /></details>
-      </div>
+<Agency title="Contact Dudley Development | Colorado Springs" type="ContactPage" description="Email Nick Santulli about AI agents and systems integration, or get support for a Dudley iPhone app.">
+  <Land shot="switchboard">
+    <h1>What took too<br/> <i>long today?</i></h1>
+    <p>Write me a few lines about the job and the tools you use. I’ll tell you where I’d start. Please leave out names, passwords and private records.</p>
+    <a class="link" href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+  </Land>
+  <section class="split">
+    <div><h2>Nick Santulli</h2><p>Dudley Development<br/>Colorado Springs, Colorado</p>
+      <details><summary>Use the contact form</summary><ContactForm compact /></details>
     </div>
-  </article>
+    <div><h2>App support</h2><p>For help with an iPhone app, <a href="/support/">visit support</a> or email <a href={'mailto:'+SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>.</p></div>
+  </section>
 </Agency>

@@ -1,4 +1,7 @@
 import { getCollection } from 'astro:content';
+import { studies } from '../agency/studies';
+import { examples } from '../agency/examples';
+import { services, notes } from '../agency/services';
 import { abs, SUPPORT_EMAIL, CONTACT_EMAIL } from '../consts';
 import { appStoreCampaignUrl, LLMS_APP_STORE_TOKENS } from '../lib/campaignLinks.mjs';
 import { englishList, liveApps } from '../lib/liveApps.mjs';
@@ -36,15 +39,30 @@ export async function GET() {
 
   const body = `# Dudley Development
 
-> Dudley Development is a Colorado Springs software studio serving US operations teams. It builds AI agents for reporting, HubSpot follow-up and project handoffs. Implementation is scoped and priced individually. Ongoing support is optional.
+> Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. Implementation is scoped and priced individually. Ongoing support is optional.
+
+## [Services](${abs('/services/')})
+
+${services.map(item=>`- [${item.name}](${abs('/services/'+item.slug+'/')}): ${item.description}`).join('\n')}
+
+The illustrative examples run in the browser on fictional records. They describe no actual client outcomes.
+
+## [Case studies](${abs('/case-studies/')})
+
+These are Nick Santulli’s own in-house projects as an employee. The interactive illustrations use fictional records.
+
+${studies.map(s=>`- [${s.title}](${abs('/case-studies/'+s.slug+'/')}): ${s.intro}`).join('\n')}
+
+## [Field notes](${abs('/field-notes/')})
+
+${notes.map(item=>`- [${item.title}](${abs('/field-notes/'+item.slug+'/')}): ${item.intro}`).join('\n')}
 
 ## Business workflows
 
 - [Approach and access](${abs('/approach/')})
 - [Examples with fictional records](${abs('/work/')})
-- [Missed meetings](${abs('/work/meeting-recovery/')})
-- [Report reconciliation](${abs('/work/reporting/')})
-- [Sales handoffs](${abs('/work/project-handoffs/')})
+${examples.map(e=>`- [${e.agent}](${abs('/work/'+e.slug+'/')}): ${e.prompt}`).join('\n')}
+- [Founder](${abs('/about/nick-santulli/')})
 - [Project inquiries](${abs('/contact/')})
 
 ## App studio

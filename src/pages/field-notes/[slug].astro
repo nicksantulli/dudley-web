@@ -1,0 +1,15 @@
+---
+import Agency from '../../layouts/Agency.astro';
+import Land from '../../components/Land.astro';
+import {notes,services} from '../../agency/services';
+export function getStaticPaths(){return notes.map(n=>({params:{slug:n.slug},props:{n}}))}
+const {n}=Astro.props;
+const s=services[n.service];
+---
+<Agency title={n.title+' | Dudley Development'} description={n.intro} article>
+  <article class="column">
+    <Land shot={s.shot}><h1>{n.title}</h1><p>{n.intro}</p></Land>
+    <div class="pages">{n.sections.map(([title,body])=><section><h2>{title}</h2><p>{body}</p></section>)}</div>
+    <div class="trail"><a href="/field-notes/">All field notes</a><a href={'/services/'+s.slug+'/'}>{s.name}</a></div>
+  </article>
+</Agency>

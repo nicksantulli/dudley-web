@@ -1,0 +1,106 @@
+---
+const items = [
+  {account:'Twin Pines',due:'8:30',title:'Get the missing price',why:'The supplier quoted $18 each for 40 housings and confirmed shipping for both parts. The price for 80 inserts is missing.',draft:'Can you confirm the unit price for the 80 inserts before 8:30 this morning?',action:'Keep draft for review',done:'Draft saved for review'},
+  {account:'Mesa Steel',due:'9:00',title:'Confirm the quote',why:'The supplier confirmed 60 brackets at $25 each. The quote is valid through Friday.',draft:'Your quote for 60 brackets comes to $1,500 before tax, good through Friday.',action:'Keep draft for review',done:'Draft saved for review'},
+  {account:'West Fork',due:'9:30',title:'Ask the sales lead',why:'The customer asked for 10% off. The approved limit is 5%. The desk holds the bid for the sales lead.',draft:'West Fork asked for 10% off. Can you review their request before 9:30?',action:'Assign to sales lead',done:'Assigned to sales lead'},
+];
+---
+<div class="desk">
+  <div class="docket">
+    {items.map((r,i)=><button type="button" data-bid={i} aria-pressed={i===0} aria-controls={'bid'+i} disabled>
+      <time>{r.due}</time><span>{r.account}</span><small>{r.title}</small>
+    </button>)}
+  </div>
+  <div class="records">
+    {items.map((r,i)=><section id={'bid'+i} data-panel={i} data-done={r.done}>
+      <h3>{r.title}</h3><p>{r.why}</p>
+      <label for={'draft'+i}>{i===2?'Note to the sales lead':'Edit draft'} · Sample text only</label>
+      <textarea rows="3" maxlength="360" spellcheck="false" autocomplete="off" id={'draft'+i}>{r.draft}</textarea>
+      <div class="operations" hidden><button class="act">{r.action}</button>
+        {i===1 && <button class="amend">Simulate a price change</button>}
+      </div>
+    </section>)}
+  </div>
+</div>
+<div class="footline" hidden><p role="status" aria-live="polite" id="bid-state">3 bids need a decision.</p><button id="restart">Start over</button></div>
+<noscript>Each bid above shows a prepared draft. Enable JavaScript to work through the list.</noscript>
+<script>
+  const bids=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-bid]'));
+  const cases=Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+  const labels=bids.map(b=>b.querySelector('small')!.textContent);
+  const status=document.querySelector<HTMLElement>('#bid-state')!;
+  const done=new Set<number>();
+  const actions=cases.map(panel=>panel.querySelector('.act')!.textContent);
+  function select(i:number){
+    bids.forEach((b,j)=>{
+      b.setAttribute('aria-pressed',String(i===j));
+      cases[j].hidden=i!==j;
+    });
+  }
+  function report(note:string){
+    const left=bids.length-done.size;
+    status.textContent=note+' '+(left?left+' '+(left===1?'bid needs':'bids need')+' a decision.':'All three reviewed. No messages sent.');
+  }
+  const change=document.querySelector<HTMLButtonElement>('.amend')!;
+  const price=cases[1].querySelector('p')!;
+  const original=price.textContent;
+  function restore(i:number) {
+    const panel=cases[i];
+    const box=panel.querySelector('textarea')!;
+    box.value=box.defaultValue;
+    box.readOnly=false;
+    const act=panel.querySelector<HTMLButtonElement>('.act')!;
+    act.disabled=false;
+    act.textContent=actions[i];
+    bids[i].removeAttribute('data-reviewed');
+    panel.querySelector('h3')!.textContent=labels[i];
+    bids[i].querySelector('small')!.textContent=labels[i];
+  }
+  bids.forEach((b,i)=>{
+    b.disabled=false;
+    b.addEventListener('click',()=>select(i));
+    const panel=cases[i];
+    const box=panel.querySelector('textarea')!;
+    const action=panel.querySelector<HTMLButtonElement>('.act')!;
+    panel.querySelector<HTMLElement>('.operations')!.hidden=false;
+    box.addEventListener('input',()=>{action.disabled=!box.value.trim()});
+    action.addEventListener('click',()=>{
+      if(!box.value.trim()||done.has(i))return;
+      box.readOnly=true;
+      action.disabled=true;
+      done.add(i);
+      bids[i].setAttribute('data-reviewed','true');
+      action.textContent='Reviewed';
+      bids[i].querySelector('small')!.textContent=panel.dataset.done!;
+      panel.querySelector('h3')!.textContent=panel.dataset.done!;
+      report(b.querySelector('span')!.textContent+' · '+panel.dataset.done+'.');
+      const open=bids.findIndex((_,j)=>!done.has(j));
+      if(open!==-1){select(open);bids[open].focus({preventScroll:true})}
+      else document.getElementById('restart')!.focus({preventScroll:true});
+    });
+  });
+  change.addEventListener('click',()=>{
+    done.delete(1);
+    restore(1);
+    const quantity=60, newPrice=28;
+    const revised=(quantity*newPrice).toLocaleString('en-US');
+    price.textContent='The supplier raised the price from $25 to $28. The $1,500 draft is void. Check the revised total before using it.';
+    cases[1].querySelector('textarea')!.value='Your revised quote for '+quantity+' brackets at $'+newPrice+' each is $'+revised+' before tax, good through Friday.';
+    cases[1].querySelector('h3')!.textContent='Review the new price';
+    bids[1].querySelector('small')!.textContent='Price changed';
+    change.hidden=true;
+    report('Mesa Steel reopened.');
+    cases[1].querySelector('textarea')!.focus({preventScroll:true});
+  });
+  function reset(){
+    done.clear();
+    price.textContent=original;
+    bids.forEach((_,i)=>restore(i));
+    change.hidden=false;
+    select(0);
+    report('');
+  }
+  status.parentElement!.hidden=false;
+  document.getElementById('restart')!.addEventListener('click',()=>{reset();bids[0].focus({preventScroll:true})});
+  reset();
+</script>

@@ -1,0 +1,56 @@
+---
+const orders=[
+  {name:'Canyon Supply',date:'May 4',sale:18000,credit:0},
+  {name:'Silver Creek',date:'May 16',sale:20000,credit:6000},
+  {name:'Red Rock',date:'May 22',sale:10000,credit:0}
+];
+const money=(n:number)=>'$'+n.toLocaleString('en-US');
+const rate=.05;
+const before=orders.reduce((total,d)=>total+d.sale,0);
+const returns=orders.reduce((total,d)=>total+d.credit,0);
+---
+<div class="statement">
+  <section>
+    <h3>May commission</h3>
+    <output id="total" aria-live="polite">{money((before-returns)*rate)}</output>
+    <p id="math">{money(before-returns)} in net sales × 5%</p>
+    <p>The plan pays 5% of sales after returns. Open any sale to check your share.</p>
+  </section>
+  <section class="orders" data-before={before} data-credit={returns} data-rate={rate}>
+    {orders.map(row=><details open={!!row.credit}>
+      <summary><span>{row.name}</span><span class="earned">{money((row.sale-row.credit)*rate)}</span></summary>
+      <p>{row.date} · {money(row.sale)} sale</p>
+      {row.credit>0 && <p class="credit-line">May 28 · {money(row.credit)} returned</p>}
+      <p class="formula" data-sale={row.sale}>{money(row.sale-row.credit)} × 5% = {money((row.sale-row.credit)*rate)}</p>
+    </details>)}
+  </section>
+</div>
+<div class="footline" hidden>
+  <p role="status" id="difference">The return reduced May commission by $300.</p>
+  <button type="button" id="compare">See May before the return</button>
+</div>
+<script>
+  const orders=document.querySelector<HTMLElement>('.orders')!;
+  const {before,credit,rate}=orders.dataset;
+  const format=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  const money=(n:number)=>format.format(n);
+  const returned=orders.querySelector<HTMLElement>('.credit-line')!;
+  const entry=returned.closest('details')!;
+  const math=entry.querySelector<HTMLElement>('.formula')!;
+  const button=document.querySelector<HTMLButtonElement>('#compare')!;
+  button.parentElement!.hidden=false;
+  button.addEventListener('click',()=>{
+    returned.hidden=!returned.hidden;
+    const deduction=returned.hidden?0:Number(credit);
+    const net=Number(before)-deduction;
+    const item=Number(math.dataset.sale)-deduction;
+    const percent=Number(rate)*100+'%';
+    entry.open=true;
+    document.getElementById('total')!.textContent=money(net*Number(rate));
+    document.getElementById('math')!.textContent=money(net)+' in net sales × '+percent;
+    entry.querySelector<HTMLElement>('.earned')!.textContent=money(item*Number(rate));
+    math.textContent=money(item)+' × '+percent+' = '+money(item*Number(rate));
+    document.getElementById('difference')!.textContent=returned.hidden?'The original estimate counted the full sale.':'The return reduced May commission by '+money(deduction*Number(rate))+'.';
+    button.textContent=returned.hidden?'Apply the return':'See May before the return';
+  });
+</script>

@@ -1,41 +1,35 @@
 ---
 import Agency from '../../layouts/Agency.astro';
-import { examples } from '../../agency/examples';
-export function getStaticPaths() {
-  return examples.map((example, i) => ({params: {slug:example.slug}, props: {example, next:examples[(i+1)%examples.length]}}));
+import Scenery from '../../components/Scenery.astro';
+import Trace from '../../components/Trace.astro';
+import {examples} from '../../agency/examples';
+import {services} from '../../agency/services';
+export function getStaticPaths(){
+  return examples.map((e,i)=>({params:{slug:e.slug},props:{e,next:examples[(i+1)%examples.length]}}));
 }
-const {example:e, next} = Astro.props;
+const {e,next}=Astro.props;
+const service=services.find(s=>s.slug===e.related)!;
 ---
-<Agency title={e.service + ' example | Dudley Development'} service={e.service} description={e.description}>
-  <article class="interior example">
-    <h1>{e.title}</h1>
-    <div class="spread">
-      <div>
-        <p class="lead">{e.lead}</p><p>{e.context}</p>
-        <fieldset class="switches">
-          <legend>{e.field}</legend>
-          {e.choices.map((choice,i)=><label><input type="radio" checked={i===0} name="evidence" value={i}/><span>{choice.name}</span></label>)}
-        </fieldset>
-        <p class="small">Fictional example. No messages or changes leave this page.</p>
+<Agency title={e.agent+' example | Dudley Development'} description={e.prompt}>
+  <article>
+    <section class={'panel single '+e.shot}>
+      <Scenery shot={e.shot} large/>
+      <div class="frame">
+        <h1><a href="/work/">Examples</a> / {e.agent}</h1>
+        <Trace item={e} full/>
       </div>
-      <section class="outcomes" aria-live="polite" aria-atomic="true" aria-label="Suggested action">
-        {e.choices.map(choice=><div class="choice">
-          <p class="small">{choice.source}</p><p>{choice.proof}</p><h2>{choice.action}</h2><p>{choice.detail}</p>
-        </div>)}
-      </section>
-    </div>
-    <div class="actions"><a class="action" href="/contact/">Discuss this workflow <span class="ne along" aria-hidden="true"/></a>
-    <a href={'/work/'+next.slug+'/'}>Next example <span class="ne along" aria-hidden="true"/></a></div>
-    <details><summary>How would this work on my team?</summary><p>{e.answer}</p><p>{e.measure}</p></details>
+    </section>
+    <section class="split" id="reason">
+      <div><h2>What the agent saw.</h2>
+        {e.states.map((state,i)=><div class="case" hidden={i>0}><p>{state.evidence}</p><p>{state.result}</p></div>)}
+        <small>This demonstration uses fictional records. Nothing is sent.</small>
+      </div>
+      <div class="steps">
+        <h3>When to stop</h3><p>{e.rule}</p>
+        <h3>How to measure it</h3><p>{e.metric}</p>
+        <a class="link" href={'/services/'+e.related+'/'}>{service.name}</a>
+      </div>
+    </section>
+    <div class="trail"><a href="/contact/">Talk to Nick</a><a href={'/work/'+next.slug+'/'}>Next example · {next.area}</a></div>
   </article>
 </Agency>
-<script>
-  const radios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name=evidence]'));
-  const choices = document.querySelectorAll<HTMLElement>('.choice');
-  function render() {
-    choices.forEach((view, i) => { view.hidden = !radios[i].checked; });
-  }
-  radios.forEach(radio => radio.addEventListener('change',render));
-  addEventListener('pageshow',render);
-  render();
-</script>

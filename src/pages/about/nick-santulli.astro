@@ -1,33 +1,18 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { abs, rel } from '../../consts';
-
-const path = '/about/nick-santulli/';
-// Longer bio goes here when Nick writes it. Do not invent credentials.
-const description = 'Nick Santulli is the founder of Dudley Development.';
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': abs(`${path}#person`),
-  name: 'Nick Santulli',
-  url: abs(path),
-  description,
-  jobTitle: 'Founder of Dudley Development',
-  worksFor: { '@id': abs('/#organization') },
-};
+import Agency from '../../layouts/Agency.astro';
+import Land from '../../components/Land.astro';
 ---
-<Base title="Nick Santulli" description={description} path={path} schema={schema} breadcrumbLeaf="Nick Santulli">
-  <main class="page">
-    <div class="wrap" style="max-width:760px;">
-      <nav class="crumbs">
-        <a href={rel('/')}>Home</a><span class="sep">/</span>
-        <a href={rel('/about/')}>About</a><span class="sep">/</span>
-        <span>Nick Santulli</span>
-      </nav>
-      <h1>Nick Santulli</h1>
-      <!-- Longer bio goes here when Nick writes it. Do not invent credentials. -->
-      <p class="tldr">{description}</p>
-      <p><a href={rel('/about/')}>About Dudley Development</a></p>
+<Agency type="AboutPage" title="Nick Santulli | Dudley Development" description="Nick Santulli is the founder of Dudley Development. His background is in revenue operations, reporting, software integration and AI evaluation.">
+  <Land shot="pass">
+    <h1>Nick Santulli</h1>
+    <p>I run Dudley Development in Colorado Springs. I also lead revenue operations, where I’ve seen what happens after a new system goes live.</p>
+    <a class="link" href="/contact/">Email me</a>
+  </Land>
+  <section class="split">
+    <div><h2>The first Monday.</h2><p>My favorite test of a new tool is what happens on Monday morning. Someone opens it with a customer waiting. Can they get all the way through the job?</p></div>
+    <div><p>I helped introduce a daily worklist with drafts people could edit, guidance for new teammates and a way to bring in a colleague. I’ve also worked on a tool people could use to check their own monthly compensation.</p>
+      <p>That’s the work I bring to Dudley. I like to sit with the people who know the job, build around a real example and stay involved after the first Monday.</p>
+      <a class="link" href="/case-studies/">Try the examples</a>
     </div>
-  </main>
-</Base>
+  </section>
+</Agency>

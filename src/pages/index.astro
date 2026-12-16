@@ -1,39 +1,69 @@
 ---
 import Agency from '../layouts/Agency.astro';
-import FrontRange from '../components/FrontRange.astro';
-import { examples } from '../agency/examples';
+import Departures from '../components/Departures.astro';
+import Studies from '../components/Studies.astro';
+import Directory from '../components/Directory.astro';
+import Scenery from '../components/Scenery.astro';
+import {notes} from '../agency/services';
+import {examples} from '../agency/examples';
+import {CONTACT_EMAIL} from '../consts';
 ---
-<Agency title="Dudley Development | Custom AI agents for business operations"
-  description="Dudley Development builds AI agents for reporting, HubSpot follow-up and project handoffs. Try three working examples or discuss a workflow with our Colorado studio.">
-  <section class="cover">
-    <div class="intro">
-      <h1>AI for the work<br/>between tools.</h1>
-      <p>We build AI agents that check reports, catch missed follow-ups and give your team a clear next step.</p>
-      <a class="action" href="/work/meeting-recovery/">See it in action <span class="ne along" aria-hidden="true"></span></a>
+<Agency title="Dudley Development | Custom AI agents and systems integration"
+  description="Dudley Development designs, deploys and maintains AI agents that work across your existing software. See examples in sales, operations and finance. Based in Colorado Springs.">
+  <script is:inline>if(location.hash==='#apps')location.replace('/apps/'+location.search)</script>
+  <div class="horizon">
+    <section class="vista" aria-labelledby="headline">
+      <div class="plate" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio:11/10)" srcset="/assets/road/pass.webp"/>
+          <img fetchpriority="high" src="/assets/road/basin.webp" alt="" width="1774" height="887"/>
+        </picture>
+        <canvas></canvas>
+      </div>
+      <div class="opening">
+        <h1 id="headline">AI agents that<br/> <i>know the ropes.</i></h1>
+        <p>We build and run AI agents that work across <strong>your software</strong>, follow <strong>your rules</strong> and leave the judgment calls to you.</p>
+      </div>
+      {examples.map(e=><a hidden href={'#'+e.slug} class="waypoint"><span>{e.area}</span></a>)}
+      <div class="instruments">
+        <div>
+          <button id="audio" type="button" aria-pressed="false" hidden>
+            <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M2 9v4M7 4v14M12 1v20M17 6v10M22 4v14M26 10v2"/></svg>
+            <span>Sound off</span>
+          </button>
+          <button id="motion" type="button" aria-label="Pause traffic" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
+          </button>
+        </div>
+        <a class="watch" href="#services">See the agents at work
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7"/></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+  <Departures root/>
+  <section class="split">
+    <div><h2>What we build<br/> <i>and keep running.</i></h2>
+      <p>Give your team a place to find answers and an AI teammate to act on them. We connect the software you have, build what’s missing and keep it running.</p>
+      <a class="link" href="/approach/">Our approach</a>
     </div>
-    <div class="art"><FrontRange/></div>
+    <Directory/>
   </section>
-  <nav class="examples" aria-label="Interactive examples">
-    {examples.map((e,i) => <a href={'/work/'+e.slug+'/'}><span>0{i+1}</span>{e.label}<span class="ne" aria-hidden="true"/></a>)}
-  </nav>
+  <Studies/>
+  <section class="coda divide">
+    <Scenery shot="divide"/>
+    <div class="frame">
+      <h2>Where would you<br/> start?</h2>
+      <p>I’m <a href="/about/">Nick Santulli</a>. I started Dudley in Colorado Springs after years in revenue operations. Tell me about the job that eats up your afternoon. I’ll tell you what I’d automate and what I’d leave alone.</p>
+      <a class="link" href={'mailto:'+CONTACT_EMAIL}>Email Nick</a>
+    </div>
+  </section>
+  <section class="reading">
+    <h2><a href="/field-notes/">Field notes</a></h2>
+    <div>{notes.map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
+  </section>
+  <script>
+    import '../agency/highway.js';
+    import '../agency/sound.js';
+  </script>
 </Agency>
-<script>
-  const art = document.querySelector<HTMLElement>('.art');
-  if (art) {
-    const ok = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
-    art.addEventListener('pointermove', (event) => {
-      if (!ok.matches) return;
-      const box = art.getBoundingClientRect();
-      art.style.setProperty('--twist', (event.clientX-box.left-box.width/2)*14/box.width+'deg');
-      art.style.setProperty('--pitch', (box.top+box.height/2-event.clientY)*12/box.height+'deg');
-    });
-    art.addEventListener('pointerleave', () => {
-      art.style.removeProperty('--twist');
-      art.style.removeProperty('--pitch');
-    });
-  }
-  // The original studio's app links used this fragment, including from native apps.
-  function legacyApps() { if(location.hash==='#apps') location.replace('/apps/'+location.search); }
-  legacyApps();
-  addEventListener('hashchange',legacyApps);
-</script>

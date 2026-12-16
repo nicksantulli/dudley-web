@@ -1,23 +1,26 @@
 ---
-import { getCollection } from 'astro:content';
+import {getCollection} from 'astro:content';
+import {liveApps} from '../lib/liveApps.mjs';
+const ownApps=liveApps(await getCollection('apps')).filter(a=>!a.data.developedFor);
 import Agency from '../layouts/Agency.astro';
-import { liveApps } from '../lib/liveApps.mjs';
-const ownApps = liveApps(await getCollection('apps')).filter(a=>!a.data.developedFor);
+import Land from '../components/Land.astro';
 ---
-<Agency title="About our Colorado Springs AI studio | Dudley Development" type="AboutPage" description="Founded by Nick Santulli in Colorado Springs, Dudley Development builds AI workflows for operations teams across the US and publishes independent iPhone apps.">
-  <article class="interior">
-    <h1>About Dudley Development</h1>
-    <div class="spread">
-      <div><p class="lead">Dudley Development is a software studio in Colorado Springs. We build AI agents for operations teams across the United States.</p>
-      <p>Our founder, <a href="/about/nick-santulli/">Nick Santulli</a>, works in revenue operations. He started this practice around a familiar problem. The information is there, but someone still spends Friday afternoon stitching it together.</p>
-      <a class="action" href="/work/">Try an example <span class="ne along" aria-hidden="true"/></a></div>
-      <div><h2>Client work</h2><p>We start with the person who has to act. What should they see, what can we do for them and when do they need to step in? Nick works directly with your team from the first walkthrough through handover.</p>
-      <p>Our interactive examples use fictional records. You can explore a decision without sharing company data.</p>
-      <p><a href="/approach/">Our approach</a> &nbsp; <a href="/contact/">Contact Dudley</a></p></div>
+<Agency type="AboutPage" title="About Dudley Development | Colorado Springs" description="Nick Santulli started Dudley Development in Colorado Springs to build AI agents and connected software for businesses across the United States.">
+  <Land shot="divide">
+    <h1>The people on<br/> <i>both ends.</i></h1>
+    <p>I’m Nick Santulli. I started Dudley in Colorado Springs because the most useful thing software can give two people is a little more time for each other.</p>
+    <a class="link" href="/about/nick-santulli/">More about Nick</a>
+  </Land>
+  <section class="split">
+    <div><h2>Where I learned the job.</h2>
+      <p>I lead revenue operations. I’ve helped put a daily worklist in people’s hands and led a move to shared project approvals. One question keeps coming up. Can the next person finish the job with what’s on their screen?</p>
+      <a class="link" href="/case-studies/morning-desk/">Try the sales desk</a>
     </div>
-    <details><summary>Looking for our iPhone apps?</summary>
-      <p>Every app Dudley has published on the App Store is free to download. See each app for optional purchases, support and privacy information.</p>
-      <ul class="about-apps">{ownApps.map(a=><li><a href={'/apps/'+a.id+'/'}>{a.data.name}</a></li>)}</ul><a href="/apps/">Browse all apps</a>
-    </details>
-  </article>
+    <div class="steps">
+      <h3>Client work</h3><p>You work directly with me. I’ll sit with the person who knows the job, learn where a mistake would hurt and build the checks into the system.</p>
+      <h3>After launch</h3><p>You can run it with your team or ask Dudley to keep it running. Either way, you’ll know what it can see and how to take over.</p>
+      <a class="link" href="/contact/">Get in touch</a>
+    </div>
+  </section>
+  <details class="aside"><summary>Looking for our iPhone apps?</summary><p>Every app Dudley has published on the App Store is free to download. Some offer in-app purchases.</p><ul class="about-apps">{ownApps.map(a=><li><a href={'/apps/'+a.id+'/'}>{a.data.name}</a></li>)}</ul><a class="link" href="/apps/">Visit the app studio</a></details>
 </Agency>

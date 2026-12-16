@@ -294,12 +294,15 @@ test('Table Talk and EconByte money pages carry their moved guides', () => {
 });
 
 const workPaths = ['/work/', '/work/meeting-recovery/', '/work/reporting/', '/work/project-handoffs/'];
-const agencyPaths = ['/', '/about/', '/approach/', '/contact/', ...workPaths];
+const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/'];
+const notePaths = ['/field-notes/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/'];
+const studyPaths = ['/case-studies/', '/case-studies/morning-desk/', '/case-studies/commission-statement/'];
+const agencyPaths = [...studyPaths, ...servicePaths, ...notePaths, '/', '/about/', '/about/nick-santulli/', '/approach/', '/contact/', ...workPaths];
 
 test('homepage introduces the work and preserves the old app anchor', () => {
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
   const heading = capture(home, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /AI for the work/);
+  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /AI agents that know the ropes/);
   assert.match(home, /\sid="apps"/);
   for (const href of [...workPaths, '/apps/']) {
     assert.ok(home.includes(`href="${href}"`), `homepage should link to ${href}`);
@@ -568,7 +571,7 @@ test('Table Talk and studio pages keep the smart banner while agency pages omit 
     const html = readFileSync(resolve(`dist${path}index.html`), 'utf8');
     assert.doesNotMatch(html, /<meta\b[^>]*name="apple-itunes-app"/i, `${path} must not show an app banner`);
   }
-  for (const rel of ['apps', 'about/nick-santulli', 'blog', 'blog/topics', 'support']) {
+  for (const rel of ['apps', 'blog', 'blog/topics', 'support']) {
     assert.equal(banner(rel), 'app-id=6780714565', `/${rel} is a studio page and must carry the Table Talk banner`);
   }
 });
@@ -1090,4 +1093,59 @@ test('labels inside dark buttons and posters inherit their colour', () => {
   const css = readFileSync(new URL('../public/assets/style.css', import.meta.url), 'utf8');
   assert.ok(css.includes('.page .store-action strong{color:inherit}'), 'App Store button label must inherit the button colour inside .page');
   assert.ok(css.includes('.app-detail-hero .crumbs .sep{color:inherit}'), 'breadcrumb slash must inherit the poster colour');
+});
+
+test('service and editorial pages expose the same facts without running a browser', () => {
+  const sitemap = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+  const guide = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const catalog = jsonLd(home).find(x => x['@type'] === 'Organization').hasOfferCatalog;
+  const offers = catalog.itemListElement.map(offer => offer.itemOffered);
+  assert.equal(offers.length, servicePaths.length - 1);
+  for (const path of [...servicePaths, ...notePaths]) {
+    const html = readFileSync(join(DIST, path, 'index.html'), 'utf8');
+    const url = 'https://dudleyapps.com' + path;
+    assert.ok(sitemap.includes('<loc>'+url+'</loc>'), path);
+    assert.ok(guide.includes('('+url+')'), path);
+    assert.ok(home.includes('href="'+path+'"'), path);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'), path);
+    const schema = jsonLd(html);
+    assert.ok(schema.some(b => b['@type'] === 'BreadcrumbList'), path);
+    const main = schema.find(b => b.url === url);
+    assert.ok(main, path);
+    if ([notePaths[0], servicePaths[0]].includes(path)) continue;
+    const entity = main.mainEntity;
+    assert.equal(entity.url, url);
+    const visible = html.split('<main')[1].split('</main>')[0].replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.ok(visible.includes(entity.description), path);
+    if (servicePaths.includes(path)) {
+      assert.equal(entity['@type'], 'Service');
+      assert.ok(offers.some(o => o.url === url && o.name === entity.name && o.description === entity.description));
+    } else {
+      assert.equal(entity['@type'], 'Article');
+      assert.ok(visible.includes(entity.headline), path);
+    }
+  }
+});
+
+test('in-house work stays distinct from commissioned work and invented examples', () => {
+  const guide = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  const home = readFileSync(join(DIST, 'index.html'),'utf8');
+  const sitemap = readFileSync(join(DIST,'sitemap-0.xml'),'utf8');
+  for(const path of studyPaths) {
+    const url='https://dudleyapps.com'+path;
+    const html=readFileSync(join(DIST,path,'index.html'),'utf8');
+    assert.ok(guide.includes('('+url+')') && sitemap.includes('<loc>'+url+'</loc>'),path);
+    assert.ok(home.includes('href="'+path+'"'),path);
+    const main=html.split('<main')[1].split('</main>')[0];
+    assert.match(main,/in-house/i);
+    if (path===studyPaths[0]) continue;
+    const article=jsonLd(html).find(x=>x.url===url).mainEntity;
+    assert.equal(article.author.name,'Nick Santulli');
+    assert.ok(main.includes(article.headline)&&main.includes(article.description));
+    assert.match(main,/Fictional (sales desk|commission plan)/);
+    assert.equal((main.match(path.includes('morning-desk')?/data-bid=/g:/class="earned"/g)||[]).length,3);
+    assert.doesNotMatch(main,/<form\b/);
+  }
 });

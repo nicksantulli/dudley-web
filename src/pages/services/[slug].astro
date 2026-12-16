@@ -1,0 +1,48 @@
+---
+import Agency from '../../layouts/Agency.astro';
+import Land from '../../components/Land.astro';
+import {services,notes} from '../../agency/services';
+import {studies} from '../../agency/studies';
+import {examples} from '../../agency/examples';
+export function getStaticPaths(){
+  return services.map((s,i)=>({params:{slug:s.slug},props:{s,next:services[(i+1)%services.length]}}));
+}
+const {s,next}=Astro.props;
+const note=notes.find(n=>n.slug===s.note)!;
+const demo='demo' in s ? examples[s.demo] : undefined;
+const knowledge=s.slug==='company-knowledge';
+const growth=s.slug==='growth-analysis';
+const study=studies.find(item=>item.service===s.slug);
+---
+<Agency title={s.name+' | Dudley Development'} description={s.description} service={s.name}>
+  <Land shot={s.shot}>
+    <h1>{s.name}</h1>
+    <p>{s.description}</p>
+    {demo ? <a class="link" href={'/work/'+demo.slug+'/'}>See the {demo.agent.toLowerCase()} at work</a>
+      : s.slug==='custom-software' ? <a class="link" href="/case-studies/morning-desk/#example">Try the sales desk</a>
+      : <a class="link" href="#example">{knowledge?'Check who can see what':'Compare two campaigns'}</a>}
+  </Land>
+  {(growth || knowledge) && <section id="example" class="split practice">
+    <div><h2>{knowledge?'One call. Two audiences.':'The cheaper lead.'}</h2>
+      <p>{knowledge?'A rep records a new pickup time and a private reminder. Only the pickup time is approved for the dispatch team.':'Two campaigns each cost $1,200 in April. Search brought in 60 leads. Social brought in 120. Which looks better after the sales come in?'}</p>
+      <small>Fictional example</small></div>
+    <div>
+      {knowledge ? <>
+        <h3>Dispatch sees</h3><p>“Pickup is now Thursday at 4 pm.”</p>
+        <details><summary>See the rep’s personal view</summary><p>“Pickup is now Thursday at 4 pm.”</p><p>Private reminder · Ask my manager to review how I handled the price question.</p></details>
+      </> : <>
+        <h3>Cost per lead</h3><p>Search costs $20 per lead. Social costs $10.</p>
+        <details><summary>Include completed sales</summary><p>Search cost $200 per sale (6 sales). Social cost $600 per sale (2 sales).</p><p>Check profit per order and missed follow-ups before moving the budget.</p></details>
+      </>}
+    </div>
+  </section>}
+  <section class="split">
+    <div><h2>{s.headline}</h2><p>{s.scene}</p><a class="link" href="/contact/">Discuss a project</a></div>
+    <div class="steps">
+      {s.steps.map(([title,body])=><section><h3>{title}</h3><p>{body}</p></section>)}
+      {demo && <a class="link" href={'/field-notes/'+note.slug+'/'}>{note.title}</a>}
+    </div>
+  </section>
+  {study && <div class="related"><a class="line" href={'/case-studies/'+study.slug+'/'}><div><small>In-house case study</small>{study.title}</div></a></div>}
+  <div class="trail"><a href="/services/">All services</a><a href={'/services/'+next.slug+'/'}>{next.name}</a></div>
+</Agency>
