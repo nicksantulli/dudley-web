@@ -1,7 +1,4 @@
 ---
-import {getCollection} from 'astro:content';
-import {liveApps} from '../lib/liveApps.mjs';
-const ownApps=liveApps(await getCollection('apps')).filter(a=>!a.data.developedFor);
 import Agency from '../layouts/Agency.astro';
 import Land from '../components/Land.astro';
 ---
@@ -22,16 +19,15 @@ import Land from '../components/Land.astro';
   </section>
   <div class="story-band"><img src="/assets/road/divide.webp" alt="" loading="lazy" width="1200" height="430"/></div>
   <section class="explore-pair">
-    <div><h2>Client work</h2><p>You work directly with me from the first conversation through launch.</p><a class="plain-action" href="/approach/">Our approach</a></div>
+    <div><h2>Working together</h2><p>You work directly with me from the first conversation through launch.</p><a class="plain-action" href="/approach/">Our approach</a></div>
     <div class="editorial">
       <h3>Start beside the person doing the job.</h3>
       <p>Show us a recent example. We’ll trace where it slowed down and tell you if a change to a tool you already own would solve it.</p>
       <h3>Keep the decisions yours.</h3>
-      <p>You choose what the software can read, what it can change and when it has to ask. We test the difficult cases together before turning it on.</p>
+      <p>You choose what the software can read, what it can change and when it has to ask. We test the difficult cases and show you the results before launch.</p>
       <h3>Stay for the next change.</h3>
       <p>When a process changes, the software needs to change with it. We can manage updates and monitoring, or hand your team a tested way to run it.</p>
       <a class="plain-action" href="/contact/">Get in touch</a>
     </div>
   </section>
-  <details class="aside"><summary>Looking for our iPhone apps?</summary><p>Every app Dudley has published on the App Store is free to download. Some offer in-app purchases.</p><ul class="about-apps">{ownApps.map(a=><li><a href={'/apps/'+a.id+'/'}>{a.data.name}</a></li>)}</ul><a class="link" href="/apps/">Visit the app studio</a></details>
 </Agency>

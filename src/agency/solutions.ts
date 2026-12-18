@@ -70,6 +70,6 @@ export const industryUrl = (slug:string) => '/industries/'+slug+'/';
 export const resources = [
   ['Field notes','/field-notes/','Practical guides to AI and software'],
   ['Interactive examples','/work/','Change a detail and see the decision change'],
-  ['Case studies','/case-studies/','See the founder’s in-house work'],
+  ['Case studies','/case-studies/','See a sales desk and a pay statement in action'],
   ['Our approach','/approach/','From access and testing to ongoing support']
 ] as const;

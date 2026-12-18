@@ -1,30 +1,40 @@
 ---
 import {offers,serviceUrl} from '../agency/solutions';
+import {scenes} from '../agency/scenes';
 ---
-<section id="needs" class="needs" aria-labelledby="need-title">
-  <div>
-    <h2 id="need-title">What do you need?</h2>
-    <p>Describe one thing that slows your team down. Get a starting point you can try today.</p>
-    <noscript><a class="plain-action" href="/services/">Browse services</a></noscript>
-  </div>
+<section id="needs" class="checkup" aria-labelledby="need-title">
+  <h2 id="need-title">What do you need?</h2>
+  <p>Free workflow audit. Describe the slow part and get a first plan in seconds.</p>
+  <noscript><a href="/services/">Browse all services</a></noscript>
   <div class="lookup" hidden>
-    <div class="prompt-line">
-      <textarea aria-labelledby="need-title" aria-describedby="local-note" rows="2" maxlength="400" autocomplete="off" spellcheck="false" placeholder="We enter the same information twice."></textarea>
-      <button type="button" class="find-action">Find a fit</button>
+    <div class="notebook">
+      <textarea aria-labelledby="need-title" aria-describedby="local-note" rows="3" maxlength="400" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="We keep copying customer details from emails into our scheduling system."></textarea>
+      <div class="audit-bar">
+        <div class="suggest">
+          {['Scheduling takes too long','Our reports disagree','We can’t find policies'].map(t=><button type="button">{t}</button>)}
+        </div>
+        <button class="find-action" type="button">Run free audit</button>
+      </div>
     </div>
-    <small id="local-note">Uses keywords on this device. No email needed. Leave out private details.</small>
-    <div class="suggest"><span>Try</span>
-      {['We miss follow-ups','Our reports disagree','We can’t find policies'].map(t=><button type="button">{t}</button>)}
-    </div>
+    <small id="local-note">This check matches keywords on your device. No sign-up or system access. Leave out private details.</small>
     <div class="answers" tabindex="-1" hidden>
       {offers.map(o=><article hidden data-result={o.slug}>
-        <h3>{o.label}</h3><p>{o.start}</p>
+        <h3>{o.label}</h3>
+        <p class="context-line" hidden></p>
+        <p>{scenes[o.slug].first}</p>
+        <dl>
+          <dt>What stays in your hands</dt><dd>{scenes[o.slug].hold}</dd>
+          <dt>What you’d see</dt><dd>{scenes[o.slug].outcome}</dd>
+          <dt>How to tell it’s working</dt><dd>{scenes[o.slug].metric}</dd>
+        </dl>
+        <details><summary>See a sample exchange</summary><p>{scenes[o.slug].request}</p><p><b>AI teammate</b> {scenes[o.slug].check}</p><small>Illustration only. No systems connected.</small></details>
         <a href={serviceUrl(o.slug)} class="plain-action">Explore {o.slug==='ai-agents'?'AI teammates':o.label.toLowerCase()}</a>
+        <a href="/contact/" class="plain-action">Ask Nick</a>
       </article>)}
       <article hidden data-result="other">
-        <h3>Which step took the longest?</h3>
-        <p>Think of the last time it happened. Was someone looking up a policy, copying information or waiting for approval? Try describing that step.</p>
-        <a class="plain-action" href="/services/">Browse all services</a>
+        <h3>Let’s narrow it down.</h3>
+        <p>Try an example or describe the task without names, links, contact details or account information.</p>
+        <a class="plain-action" href="/contact/">Ask Nick</a>
       </article>
       <button type="button" class="clear-need">Start over</button>
     </div>
@@ -34,30 +44,37 @@ import {offers,serviceUrl} from '../agency/solutions';
   import {findService} from '../agency/finder.mjs';
   const box = document.querySelector<HTMLElement>('.lookup')!;
   const input = box.querySelector('textarea')!;
-  const answers = box.querySelector<HTMLElement>('.answers')!;
-  const examples = box.querySelector<HTMLElement>('.suggest')!;
-  function hide(){
-    answers.hidden = true;
-    examples.hidden = false;
-  }
+  const answers=box.querySelector<HTMLElement>('.answers')!;
+  function reset(){answers.hidden=true;input.setCustomValidity('')}
   function search(){
-    if(!input.value.trim()){input.focus();input.setCustomValidity('Describe one task or try an example.');input.reportValidity();return;}
-    const key = findService(input.value)||'other';
-    examples.hidden=true;
+    if(!input.value.trim()||input.value.length>400){
+      input.setCustomValidity('Use one short sentence or choose an example.');input.reportValidity();return;
+    }
+    const key=findService(input.value)||'other';
     for(const item of answers.querySelectorAll('article'))item.hidden=item.dataset.result!==key;
+    const view = answers.querySelector('article:not([hidden])')!;
+    const where = view.querySelector<HTMLElement>('.context-line');
+    if(where){
+      const channel = ['Slack','Teams','Claude','ChatGPT','Grok','HubSpot','Salesforce','Outlook','Gmail','Excel','Google Sheets'].find(t=>t==='Teams'?/\bTeams\b/.test(input.value)||/\bmicrosoft teams\b/i.test(input.value):new RegExp('\\b'+t+'\\b','i').test(input.value));
+      where.hidden=!channel;
+      where.textContent=channel?'Start with '+channel+'. We’d check the permissions and connections available on your plan first.':'';
+    }
+    answers.querySelectorAll('details').forEach(detail=>detail.open=false);
     answers.hidden=false;
     answers.focus({preventScroll:true});
     answers.scrollIntoView({block:'nearest'});
   }
   box.hidden=false;
   box.querySelector('.find-action')!.addEventListener('click',search);
-  input.addEventListener('input',()=>{input.setCustomValidity('');hide()});
+  input.addEventListener('input',reset);
   input.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();search()}
   });
-  examples.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-    input.setCustomValidity('');input.value=b.textContent||'';search();
+  box.querySelectorAll('.suggest button').forEach(b=>b.addEventListener('click',()=>{
+    reset();input.value=b.textContent||'';search();
   }));
-  box.querySelector('.clear-need')!.addEventListener('click',()=>{input.value='';hide();input.focus()});
-  window.addEventListener('pagehide',()=>{input.value='';hide()});
+  box.querySelector('.clear-need')!.addEventListener('click',()=>{input.value='';reset();input.focus()});
+  function clearPrivateInput(){input.value='';reset()}
+  window.addEventListener('pagehide',clearPrivateInput);
+  window.addEventListener('pageshow',clearPrivateInput);
 </script>

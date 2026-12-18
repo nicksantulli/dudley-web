@@ -1,5 +1,6 @@
 ---
-import {offers,industries,resources,serviceUrl,industryUrl} from '../agency/solutions';
+import {offers,industries,serviceUrl,industryUrl} from '../agency/solutions';
+import {scenes} from '../agency/scenes';
 const path = Astro.url.pathname;
 ---
 <header class="mast">
@@ -15,24 +16,32 @@ const path = Astro.url.pathname;
             <button type="button" aria-pressed="false" aria-controls="by-industry">By industry</button>
           </div>
           <div id="by-service"><a class="menu-title" href="/services/">By service</a>
-            {offers.map(o=><a href={serviceUrl(o.slug)}>{o.label}</a>)}
+            <div class="routes">
+            {['For your team','For your systems'].map((label,i)=><div><h3>{label}</h3>
+              {(i?[2,3,6]:[0,1,4,5]).map(idx=>offers[idx]).map(o=>
+                <a href={serviceUrl(o.slug)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={scenes[o.slug].icon}/></svg>{o.label}</a>)}
+            </div>)}
+            </div>
           </div>
           <div id="by-industry"><a class="menu-title" href="/industries/">By industry</a>
             {industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}
           </div>
-          <a class="menu-end" href="/#needs">Find a starting point</a>
+          <a class="feature" href="/#needs"><img src="/assets/road/switchboard.webp" alt="" width="400" height="240" loading="lazy"/><strong>A first step in seconds.</strong><span>Try the free audit</span></a>
         </div>
       </details>
       <details name="site-nav">
         <summary>Resources</summary>
         <div class="flyout resource-nav">
-          {resources.map(([title,url,description])=><a href={url}>{title}<span>{description}</span></a>)}
-          <a class="menu-end" href="/resources/">All resources</a>
+          <div><h3>Try it</h3>
+            <a href="/work/">Interactive examples</a><a href="/case-studies/">Case studies</a><a href="/work/order/">Follow one order</a></div>
+          <div><h3>Learn</h3><a href="/field-notes/">Field notes</a><a href="/approach/">Our approach</a><a href="/resources/">All resources</a></div>
+          <a class="feature" href="/field-notes/choosing-a-first-project/"><img alt="" src="/assets/road/signal.webp" width="400" height="240" loading="lazy"/><strong>Which job should you give AI first?</strong><span>Read the guide</span></a>
         </div>
       </details>
+      <a href="/contact/">Contact</a>
       <a href="/about/" aria-current={path==='/about/'?'page':undefined}>About</a>
     </nav>
-    <a class="contact-top" href="/contact/">Get in touch</a>
+    <a class="contact-top" href="/#needs">Free audit</a>
   </div>
 </header>
 <script>

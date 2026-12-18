@@ -4,7 +4,7 @@ import Agency from '../layouts/Agency.astro';
 import {notes} from '../agency/services';
 import {examples} from '../agency/examples';
 ---
-<Agency type="CollectionPage" title="Resources for teams using AI | Dudley Development" description="Read practical guides, try interactive examples and see how the founder approached real internal software projects.">
+<Agency type="CollectionPage" title="Resources for teams using AI | Dudley Development" description="Read practical guides, try interactive examples and explore case studies on reporting, AI quality and customer follow-up.">
   <Land shot="archive"><h1>Resources.</h1><p>Deciding where to start with AI? Try a working example or use a guide with your team.</p><a class="plain-action" href="/field-notes/choosing-a-first-project/">Choose a first project</a></Land>
   <section class="explore-pair">
     <div><h2>Field notes.</h2><p>Guides for choosing, building and looking after AI systems.</p><a class="plain-action" href="/field-notes/">Read the blog</a></div>
@@ -15,7 +15,7 @@ import {examples} from '../agency/examples';
     <div>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.agent}</a>)}<a class="line" href="/work/order/">Follow one order</a></div>
   </section>
   <section class="explore-pair">
-    <div><h2>Behind the work.</h2><p>Two tools built in-house before Dudley offered this work. Each example uses fictional data to show the decisions involved.</p><a class="plain-action" href="/case-studies/">All case studies</a></div>
+    <div><h2>Behind the work.</h2><p>Change a price before a bid goes out. Track a missing commission back to a return. Both examples use fictional records.</p><a class="plain-action" href="/case-studies/">All case studies</a></div>
     <div><a class="line" href="/case-studies/morning-desk/">A daily sales workspace</a><a class="line" href="/case-studies/commission-statement/">A commission statement people can check</a></div>
   </section>
 </Agency>

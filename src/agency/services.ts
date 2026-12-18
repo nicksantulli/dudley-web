@@ -36,7 +36,7 @@ export const services = [
     slug:'managed-automation', name:'Launch and ongoing support', short:'Managed AI', shot:'pass', demo:1,
     headline:'Stay with it after launch.',
     description:'Dudley can serve as your part-time AI team, monitoring live systems, fixing failures and building the next improvement alongside your staff.',
-    scene:'People change roles. A software update moves a field. Yesterday’s answer starts coming back wrong. Someone needs to catch it and make it right.',
+    scene:'We help set up Claude or ChatGPT for your team, connect approved sources and check answers as roles and models change. Someone needs to catch it and make it right.',
     steps:[
       ['Agree on coverage','We name the systems, response hours, backup owner and work included each month. A one-time build can also end with a handover.'],
       ['Watch the work','We check for missed runs, stalled jobs and unexpected costs. A failed check routes the work to an agreed fallback.'],
@@ -58,7 +58,7 @@ export const services = [
     slug:'growth-analysis',name:'Growth analysis',short:'Growth',shot:'signal',
     headline:'Which leads became customers?',
     description:'Our AI agents find gaps in search results and AI answers, track leads through to sales and suggest changes to your pages, ads and follow-up.',
-    scene:'A campaign can bring in plenty of inquiries and very few sales. Before cutting the budget, check how fast those inquiries reached a rep and which ones got a reply.',
+    scene:'We compare the questions your site and competitors answer, then check which inquiries turn into paid work. Before cutting the budget, check how fast those inquiries reached a rep and which ones got a reply.',
     steps:[
       ['Find the questions customers ask','Use sales conversations and search data to find gaps in your pages. Write answers people can verify and search and AI tools can read.'],
       ['Follow the sale','Connect search engine optimization (SEO), answer engine optimization (AEO) and paid ads to qualified conversations and orders where a source is known. Keep unknown sources separate.'],
@@ -69,7 +69,7 @@ export const services = [
     slug:'custom-software',name:'Custom software',short:'Software',shot:'studio',
     headline:'A better way to do the job.',
     description:'We build custom software around the way your people work, from a sales desk that prepares bids to a pay statement that explains every line.',
-    scene:'Walk us through a task that takes three tabs, a spreadsheet and a message to the one person who knows the rules. We’ll build the first working version around that task.',
+    scene:'A request comes in. Your team sees what’s missing, who owns it and what they can approve in one place.',
     steps:[
       ['Start with a real decision','Pick one task and a person who can tell a good result from a bad one. Agree on what success looks like before work starts.'],
       ['Put a working version in their hands','Try a normal day and a day when something goes wrong. Let the operator change an input, challenge an answer and finish the work.'],

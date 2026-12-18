@@ -2,6 +2,7 @@
 import { abs, BING_VERIFICATION, CONTACT_EMAIL, LEGAL_NAME, STUDIO } from '../consts';
 import '../agency/road.css';
 import '../agency/explore.css';
+import '../agency/showcase.css';
 import Mast from '../components/Mast.astro';
 import AgencyFooter from '../components/AgencyFooter.astro';
 import {services} from '../agency/services';
@@ -42,7 +43,7 @@ const navigation = [['Services','/services/'],['Examples','/work/'],['About','/a
 const parent = path.startsWith('/industries/') ? ['Industries','/industries/'] : path.startsWith('/case-studies/') ? ['Case studies','/case-studies/'] : path.startsWith('/work/') ? ['Examples','/work/'] : article ? ['Field notes','/field-notes/'] : path.startsWith('/about/') ? navigation[2] : navigation[0];
 const crumbs = [['Home','/'], ...((path.split('/').filter(Boolean).length>1) ? [parent] : []),[service || navigation.find(([,href])=>href===path)?.[0] || title.split(' | ')[0],path]];
 const trail = { '@context':'https://schema.org', '@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:abs(url)})) };
-const share = abs('/assets/road/share-dudley.jpg');
+const share = abs('/assets/road/share-audit.jpg');
 ---
 <!doctype html>
 <html lang="en">

@@ -1,63 +1,99 @@
 ---
 import {offers,serviceUrl} from '../agency/solutions';
+import {scenes} from '../agency/scenes';
 ---
-<section class="offers" aria-labelledby="what" id="services">
-  <div class="section-heading">
-    <h2 id="what">What we build.</h2>
-    <div class="browse-controls" hidden>
-      <button type="button" data-step="-1" aria-label="Previous service">Previous</button>
-      <button type="button" data-step="1" aria-label="Next service">Next</button>
-    </div>
+<section class="showroom" id="services" aria-labelledby="what">
+  <h2 id="what">See what changes.</h2>
+  <p>Start with a question your team asks every day.</p>
+  <div class="scene-tabs" aria-label="Choose a service" role="group">
+    {offers.map((o,i)=><a href={'#demo-'+o.slug} aria-controls={'demo-'+o.slug} aria-current={i===0?'true':undefined}>{o.label}</a>)}
   </div>
-  <div class="offer-track" tabindex="0" role="region" aria-label="Services" aria-roledescription="carousel">
-    {offers.map(o=><a class="offer" href={serviceUrl(o.slug)}>
-      <img alt="" src={'/assets/road/'+o.shot+'.webp'} width="800" height="530" loading="lazy"/>
-      <h3>{o.label}</h3>
-      <p>{o.copy}</p>
-    </a>)}
+  <div class="projections">
+    {offers.map(o=>{
+      const s=scenes[o.slug];
+      return <article id={'demo-'+o.slug} class="projection">
+        <div class="dialogue">
+          <div class="room"><span aria-hidden="true">#</span> {s.channel}</div>
+          <div class="question"><b>You</b><p>{s.request}</p></div>
+          <div class="agent-reply"><b><img alt="" src="/assets/road/lockup.svg" width="184" height="40"/>AI teammate</b><p>{s.check}</p></div>
+        </div>
+        <div class="consequence">
+          <img alt="" src={'/assets/road/'+s.art+'.webp'} loading="lazy" width="900" height="610"/>
+          <div><span>{s.fact}</span><strong>{s.thing}</strong></div>
+        </div>
+        <div class="scene-copy"><h3>{s.title}</h3><p>{s.outcome}</p>
+          <a class="plain-action" href={serviceUrl(o.slug)}>Explore {o.slug==='ai-agents'?'AI teammates':o.label.toLowerCase()}</a>
+        </div>
+      </article>
+    })}
   </div>
-  <div class="offer-end"><span aria-live="polite" class="sr" id="position"></span>
-    <div class="journey" aria-hidden="true"><div></div></div>
-    <a class="plain-action" href="/services/">All services</a>
+  <div class="strip" hidden>
+    <span>Illustrative examples</span>
+    <div class="film-meter" aria-hidden="true"><div></div></div>
+    <button data-step="-1" aria-label="Previous example" type="button">‹</button>
+    <button type="button" class="rotate" aria-label="Pause examples">Pause</button>
+    <button data-step="1" aria-label="Next example" type="button">›</button>
   </div>
+  <a class="plain-action all-offers" href="/services/">All services</a>
 </section>
 <script>
-  const track = document.querySelector<HTMLElement>('.offer-track')!;
-  const controls = document.querySelector<HTMLElement>('.browse-controls')!;
-  const meter = document.querySelector<HTMLElement>('.journey div')!;
-  const cards = Array.from(track.querySelectorAll('a'));
-  const [prev,next] = Array.from(controls.querySelectorAll('button'));
-  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  function update(){
-    const max = track.scrollWidth - track.clientWidth;
-    const left = Math.max(0,Math.min(max,track.scrollLeft));
-    controls.hidden = max <= 2;
-    prev.disabled = left < 2;
-    next.disabled = left >= max - 2;
-    const fraction = track.clientWidth / track.scrollWidth;
-    meter.style.width = (100 * fraction)+'%';
-    meter.style.transform = 'translateX('+(100 * left / track.clientWidth)+'%)';
+  const area=document.querySelector<HTMLElement>('.showroom')!;
+  const stage=area.querySelector<HTMLElement>('.projections')!;
+  const links=[...area.querySelectorAll<HTMLAnchorElement>('.scene-tabs a')];
+  const slides=[...stage.querySelectorAll('article')];
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const toggle=area.querySelector<HTMLButtonElement>('.rotate')!;
+  const meter=area.querySelector<HTMLElement>('.film-meter div')!;
+  const rail=area.querySelector<HTMLElement>('.scene-tabs')!;
+  let active=0,enabled=!reduced.matches,visible=false,hover=false,start=0,elapsed=0,frame=0;
+  const interval=9700;
+  function run(now:number){
+    elapsed+=Math.max(0,Math.min(160,now-start));start=now;
+    if(elapsed>=interval)show(active+1);
+    meter.style.transform='scaleX('+(elapsed/interval)+')';
+    frame=requestAnimationFrame(run);
   }
-  function move(dir:number){
-    const stops = cards.map(c=>c.offsetLeft-cards[0].offsetLeft);
-    const here = track.scrollLeft;
-    const to = dir===1 ? stops.find(x=>x>here+3) : stops.reverse().find(x=>x<here-3);
-    if(to!==undefined)track.scrollTo({left:to,behavior:reduced.matches?'instant':'smooth'});
+  function play(){
+    cancelAnimationFrame(frame);
+    const playing=enabled&&visible&&!document.hidden&&!hover;
+    toggle.textContent=enabled?'Pause':'Play';
+    toggle.setAttribute('aria-label',enabled?'Pause examples':'Play examples');
+    area.classList.toggle('still',!playing);
+    if(playing){start=performance.now();frame=requestAnimationFrame(run);}
   }
-  controls.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.step))));
-  track.addEventListener('keydown',e=>{
+  function show(target:number,manual=false){
+    if(manual){enabled=false;play()}
+    active=(target+slides.length)%slides.length;
+    slides.forEach((el,i)=>{el.hidden=i!==active;links[i].setAttribute('aria-current',String(i===active))});
+    const a=links[active];
+    const x=a.getBoundingClientRect().left-rail.getBoundingClientRect().left;
+    if(x<0||x+a.offsetWidth>rail.clientWidth)
+      rail.scrollBy({left:x+(a.offsetWidth-rail.clientWidth)/2,behavior:reduced.matches?'instant':'smooth'});
+    elapsed=0;meter.style.transform='scaleX(0)';
+  }
+  links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();show(i,true)}));
+  area.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b=>b.addEventListener('click',()=>show(active+Number(b.dataset.step),true)));
+  toggle.addEventListener('click',()=>{enabled=!enabled;hover=false;play()});
+  area.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-    e.preventDefault();
-    const dir=e.key==='ArrowRight'?1:-1;
-    const idx=cards.indexOf(document.activeElement as HTMLAnchorElement);
-    if(idx<0)move(dir);
-    else cards[idx+dir]?.focus();
+    e.preventDefault();show(active+(e.key==='ArrowLeft'?-1:1),true);
+    links[active].focus({preventScroll:true});
   });
-  track.addEventListener('scroll',update,{passive:true});
-  track.addEventListener('scrollend',()=>{
-    const titles=cards.filter(c=>{const r=c.getBoundingClientRect();return r.left>=-1 && r.right<=innerWidth+1;});
-    document.getElementById('position')!.textContent=titles.map(c=>c.querySelector('h3')!.textContent).join(', ');
-  });
-  new ResizeObserver(update).observe(track);
-  update();
+  area.addEventListener('focusin',e=>{if(e.target!==toggle){enabled=false;play()}});
+  stage.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){hover=true;play()}});
+  stage.addEventListener('mouseleave',()=>{hover=false;play()});
+  let touch:Touch|undefined;
+  stage.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:undefined},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(!touch)return;
+    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;touch=undefined;
+    if(Math.abs(dx)>42&&Math.abs(dx)>1.5*Math.abs(dy))show(active+(dx<0?1:-1),true);
+  },{passive:true});
+  stage.addEventListener('touchcancel',()=>{touch=undefined});
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;play()},{threshold:.18}).observe(stage);
+  document.addEventListener('visibilitychange',play);
+  reduced.addEventListener('change',()=>{enabled=!reduced.matches;play()});
+  const fromHash=slides.findIndex(s=>'#'+s.id===location.hash);
+  area.querySelector<HTMLElement>('.strip')!.hidden=false;
+  show(Math.max(fromHash,0));play();
 </script>

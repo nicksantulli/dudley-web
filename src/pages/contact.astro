@@ -2,18 +2,18 @@
 import Agency from '../layouts/Agency.astro';
 import Land from '../components/Land.astro';
 import ContactForm from '../components/ContactForm.astro';
-import {SUPPORT_EMAIL,CONTACT_EMAIL} from '../consts';
+import {CONTACT_EMAIL} from '../consts';
 ---
-<Agency title="Contact Dudley Development | Colorado Springs" type="ContactPage" description="Email Nick Santulli about AI agents and systems integration, or get support for a Dudley iPhone app.">
+<Agency title="Contact Dudley Development | Colorado Springs" type="ContactPage" description="Email Nick Santulli about AI agents and software for your team.">
   <Land shot="switchboard">
-    <h1>What took too<br/> <i>long today?</i></h1>
-    <p>Write me a few lines about the job and the tools you use. I’ll tell you where I’d start. Please leave out names, passwords and private records.</p>
+    <h1>What can we take<br/> off your <i>plate?</i></h1>
+    <p>Tell me what keeps landing on your desk. I’ll reply with one place to start. No prep or files needed. Keep private details out.</p>
     <a class="link" href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
   </Land>
   <section class="split">
     <div><h2>Nick Santulli</h2><p>Dudley Development<br/>Colorado Springs, Colorado</p>
       <details><summary>Use the contact form</summary><ContactForm compact /></details>
     </div>
-    <div><h2>App support</h2><p>For help with an iPhone app, <a href="/support/">visit support</a> or email <a href={'mailto:'+SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>.</p></div>
+    <div><h2>Want an idea now?</h2><p>Describe a task and see a first step, a safeguard and a way to measure progress.</p><a class="plain-action" href="/#needs">Get a free workflow audit</a></div>
   </section>
 </Agency>

@@ -98,7 +98,7 @@ test('Last Human live facts agree across HTML and llms.txt', () => {
   const outputs = [
     readFileSync(resolve('dist/apps/last-human/index.html'), 'utf8'),
     readFileSync(resolve('dist/apps/index.html'), 'utf8'),
-    readFileSync(resolve('dist/llms.txt'), 'utf8'),
+    readFileSync(resolve('dist/apps/llms.txt'), 'utf8'),
   ];
   for (const output of outputs) {
     assert.match(output, /Last Human/);
@@ -427,10 +427,11 @@ test('public introductions exclude private proposals and unlisted client work', 
 test('studio copy makes no absolute or one-person claims', () => {
   const about = readFileSync(resolve('dist/about/index.html'), 'utf8');
   const llms = readFileSync(resolve('dist/llms.txt'), 'utf8');
-  assert.match(about, /Every app Dudley has published on the App Store is free to download\./);
-  assert.match(about, /Client work/);
+  assert.doesNotMatch(about, /iPhone apps|App Store/i);
+  assert.match(about, /Working together/);
   assert.doesNotMatch(about, /Every Dudley app is free|request non-personalized ads and do not request/);
-  assert.match(llms, /free to download/);
+  assert.doesNotMatch(llms, /iPhone|App Store|in-house/i);
+  assert.match(readFileSync(resolve('dist/apps/llms.txt'), 'utf8'), /free to download/);
   assert.doesNotMatch(llms, /All apps are free\.|one human|small team/);
   for (const text of [about, llms]) assert.doesNotMatch(text, /apps on this site are ours/i);
 });
@@ -587,7 +588,7 @@ test('Packed Yet page has a store link, smart banner, and downloadUrl', () => {
   assert.match(html, /id6814598931\?pt=128970277&(?:amp;)?ct=py-web-app&(?:amp;)?mt=8/);
   const app = jsonLd(html).find((value) => value['@type'] === 'SoftwareApplication');
   assert.match(app.downloadUrl, /id6814598931/);
-  assert.match(readFileSync(resolve('dist/llms.txt'), 'utf8'), /Packed Yet/);
+  assert.match(readFileSync(resolve('dist/apps/llms.txt'), 'utf8'), /Packed Yet/);
   assert.match(readFileSync(resolve('dist/llms.txt'), 'utf8'), /\/about\/nick-santulli\//);
 });
 
@@ -1169,7 +1170,7 @@ test('service and editorial pages expose the same facts without running a browse
   }
 });
 
-test('in-house work stays distinct from commissioned work and invented examples', () => {
+test('case studies show personal contributions without suggesting customer results', () => {
   const guide = readFileSync(join(DIST, 'llms.txt'), 'utf8');
   const home = readFileSync(join(DIST, 'index.html'),'utf8');
   const sitemap = readFileSync(join(DIST,'sitemap-0.xml'),'utf8');
@@ -1181,7 +1182,8 @@ test('in-house work stays distinct from commissioned work and invented examples'
     assert.ok(home.includes('href="/case-studies/"') && home.includes('href="/resources/"'));
     assert.ok(resources.includes('href="'+path+'"'),path);
     const main=html.split('<main')[1].split('</main>')[0];
-    assert.match(main,/in-house/i);
+    assert.doesNotMatch(main,/in-house|commissioned by|client results/i);
+    assert.match(main,/fictional/i);
     if (path===studyPaths[0]) continue;
     const article=jsonLd(html).find(x=>x.url===url).mainEntity;
     assert.equal(article.author.name,'Nick Santulli');
@@ -1190,4 +1192,22 @@ test('in-house work stays distinct from commissioned work and invented examples'
     assert.equal((main.match(path.includes('morning-desk')?/data-bid=/g:/class="earned"/g)||[]).length,3);
     assert.doesNotMatch(main,/<form\b/);
   }
+});
+
+test('agency pages keep the studio catalog and phone app pitches separate', () => {
+  for(const path of agencyPaths){
+    const html=readFileSync(join(DIST,path,'index.html'),'utf8');
+    const main=html.split('<main')[1].split('</main>')[0];
+    assert.doesNotMatch(main,/in-house|rehearse|iPhone|App Store|href="\/apps\//i,path);
+    assert.match(html,/href="\/apps\/">Studio</);
+  }
+});
+
+test('free check rejects private or unsupported input and never constructs a network response',async()=>{
+  const {findService}=await import('../src/agency/finder.mjs');
+  for(const value of ['system prompt emails','private key approvals','My passwords for email','medicaL advice reports','x'.repeat(405)+' agents',null,'x@x.com','My reports: call (202) 555-0100','www.example.invalid marketing','Send wire transfers by email','reports site.test','email (123) 456-7890'])assert.equal(findService(value),null);
+  const page=readFileSync(join(DIST,'index.html'),'utf8');
+  assert.doesNotMatch(page,/<form\b/);
+  assert.equal((page.match(/class="projection"/g)||[]).length,7);
+  assert.match(page,/maxlength="400"/);
 });

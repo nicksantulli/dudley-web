@@ -43,6 +43,6 @@ const study=studies.find(item=>item.service===s.slug);
       {demo && <a class="link" href={'/field-notes/'+note.slug+'/'}>{note.title}</a>}
     </div>
   </section>
-  {study && <div class="related"><a class="line" href={'/case-studies/'+study.slug+'/'}><div><small>In-house case study</small>{study.title}</div></a></div>}
+  {study && <div class="related"><a class="line" href={'/case-studies/'+study.slug+'/'}><div><small>Case study</small>{study.title}</div></a></div>}
   <div class="trail"><a href="/services/">All services</a><a href={'/services/'+next.slug+'/'}>{next.name}</a></div>
 </Agency>

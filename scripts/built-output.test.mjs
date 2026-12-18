@@ -239,7 +239,7 @@ test('non-template campaign tokens appear on only one logical path', () => {
       } catch { /* skip malformed */ }
     }
   }
-  const llmsPath = join(DIST, 'llms.txt');
+  const llmsPath = join(DIST, 'apps/llms.txt');
   if (existsSync(llmsPath)) {
     const txt = readFileSync(llmsPath, 'utf-8');
     for (const url of [...new Set(extractAppStoreUrlsFromText(txt))]) {
@@ -301,14 +301,11 @@ test('catalog apps stay in the approved order', () => {
 
 test('VibeRater is listed and unreleased apps stay off the shared app lists', () => {
   const about = pages.find((p) => p.rel === '/about/index.html')?.html ?? '';
-  const aboutApps = about.match(/<ul class="about-apps"[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
-  assert.deepEqual(
-    [...aboutApps.matchAll(/\/apps\/([^/]+)\//g)].map((match) => match[1]),
-    APPROVED_LIVE_ORDER,
-  );
+  assert.doesNotMatch(about, /about-apps|iPhone|App Store/);
+  assert.match(about, /href="\/apps\/">Studio</);
   assert.doesNotMatch(about, UNRELEASED);
 
-  const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  const llms = readFileSync(join(DIST, 'apps/llms.txt'), 'utf8');
   const catalog = llms.split('## Maintained Blog Topics')[0];
   assert.doesNotMatch(llms, UNRELEASED);
   assert.doesNotMatch(llms, /## Archetypes|\/archetypes\//);
@@ -329,7 +326,7 @@ test('VibeRater is listed and unreleased apps stay off the shared app lists', ()
   }
 
   const contact = pages.find((p) => p.rel === '/contact/index.html')?.html ?? '';
-  assert.match(contact, /<option value="vibe-rater"/);
+  assert.doesNotMatch(contact, /<option value="vibe-rater"|iPhone|App Store/);
   assert.doesNotMatch(contact, UNRELEASED);
   assert.doesNotMatch(contact, /Where&#39;s This House|dude-wheres-this-house/);
 });
@@ -539,7 +536,7 @@ test('no built page, feed, sitemap, or llms.txt references a removed or moved UR
 });
 
 test('llms.txt App Store links are tagged, registered, and correctly paired', () => {
-  const llmsPath = join(DIST, 'llms.txt');
+  const llmsPath = join(DIST, 'apps/llms.txt');
   assert.ok(existsSync(llmsPath), 'dist/llms.txt does not exist');
   const text = readFileSync(llmsPath, 'utf-8');
   const failures = [];
@@ -577,7 +574,7 @@ test('llms.txt App Store links are tagged, registered, and correctly paired', ()
 test('Last Human renders as a live 100-floor App Store release across launch surfaces', () => {
   const catalog = pages.find((p) => p.rel === '/apps/index.html');
   const appPage = pages.find((p) => p.rel === '/apps/last-human/index.html');
-  const llmsPath = join(DIST, 'llms.txt');
+  const llmsPath = join(DIST, 'apps/llms.txt');
 
   assert.ok(catalog, 'dist/apps/index.html not found');
   assert.ok(appPage, 'dist/apps/last-human/index.html not found');
@@ -628,7 +625,7 @@ test('no em dashes in rendered copy, metadata, RSS, or llms.txt', () => {
     const at = surface.indexOf(EM_DASH);
     if (at !== -1) failures.push(`${page.rel}: …${surface.slice(Math.max(0, at - 60), at + 20).replace(/\s+/g, ' ')}…`);
   }
-  for (const file of ['blog/rss.xml', 'llms.txt']) {
+  for (const file of ['blog/rss.xml', 'llms.txt', 'apps/llms.txt']) {
     const text = decodeText(readFileSync(join(DIST, file), 'utf-8'));
     if (text.includes(EM_DASH)) failures.push(`/${file}`);
   }
