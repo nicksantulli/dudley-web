@@ -1,32 +1,17 @@
 ---
 import Agency from '../layouts/Agency.astro';
-import Land from '../components/Land.astro';
+import Scenery from '../components/Scenery.astro';
 ---
-<Agency type="AboutPage" title="About Dudley Development | Colorado Springs" description="Dudley builds and runs AI agents that check orders, prepare replies and flag problems. Based in Colorado Springs, we work with teams across the US.">
-  <Land shot="studio">
-    <h1>About Dudley</h1>
-    <p>We build and run AI agents that check orders, prepare replies and flag problems in the tools your team already uses.</p>
-    <a class="plain-action" href="#story">A note from our founder</a>
-  </Land>
-  <section class="explore-pair" id="story">
-    <div><h2>Can we still deliver on Friday?</h2></div>
-    <div class="editorial">
-      <p>I’m Nick Santulli. I started Dudley to help people answer questions like this while the customer is still on the phone.</p>
-      <p>We can connect the order, the warehouse schedule and the driver’s route. An agent checks all three and drafts a reply. If pickup is scheduled before the order will be ready, the agent alerts dispatch.</p>
-      <a class="plain-action" href="/about/nick-santulli/">More about Nick</a>
-    </div>
+<Agency type="AboutPage" title="About Dudley Development | Colorado Springs" description="Dudley Development builds and runs business software and AI agents in Colorado Springs, Colorado. Nick Santulli works directly with teams across the US.">
+  <section class="origin" id="story">
+    <Scenery shot="pass" large/>
+    <h1>Why I started Dudley</h1>
+    <p>In revenue operations, I kept seeing good people spend half the afternoon tracking down the answer to a five-minute question.</p>
+    <p>I started Dudley to give them that time back.</p>
+    <a href="/about/nick-santulli/" class="plain-action">Nick Santulli, founder</a>
   </section>
-  <div class="story-band"><img src="/assets/road/divide.webp" alt="" loading="lazy" width="1200" height="430"/></div>
-  <section class="explore-pair">
-    <div><h2>Working together</h2><p>You work directly with me from our first conversation through launch. I’m based in Colorado Springs and work with teams across the US.</p><a class="plain-action" href="/approach/">How we build an agent</a></div>
-    <div class="editorial">
-      <h3>What’s worth building?</h3>
-      <p>We trace where the delay starts. If a setting in your current software can fix it, we’ll say so.</p>
-      <h3>What stays with your team?</h3>
-      <p>A dispatcher can approve a new pickup time before the agent adds it to a customer reply.</p>
-      <h3>Who looks after it?</h3>
-      <p>We can monitor the agent and fix problems as your tools change, or train your team to run it.</p>
-      <a class="plain-action" href="/contact/">Talk to Nick</a>
-    </div>
+  <section class="conclusion">
+    <div><h2>You’re on a call. The price just changed.</h2></div>
+    <div><p>Your rep has a quote open. The supplier sends a new price. The old draft should stop right there, and the rep should see the new total before they promise it.</p><a href="/case-studies/morning-desk/#example" class="plain-action">Change the price on a bid</a></div>
   </section>
 </Agency>

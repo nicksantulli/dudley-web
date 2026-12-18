@@ -1,20 +1,10 @@
 ---
 import Agency from '../../layouts/Agency.astro';
-import Land from '../../components/Land.astro';
-import Directory from '../../components/Directory.astro';
+import Atlas from '../../components/Atlas.astro';
+import {decisions} from '../../agency/decisions';
+import {offers,serviceUrl} from '../../agency/solutions';
+const links=offers.map(o=>({name:o.label,url:serviceUrl(o.slug),art:decisions[o.slug].art,question:decisions[o.slug].headline}));
 ---
-<Agency type="CollectionPage" title="AI and software services | Dudley Development" description="Explore ways to connect your tools, give your team an AI assistant or build a better way to check orders, reports and customer requests.">
-  <Land shot="dispatch">
-    <h1>Where could you use a <i>hand?</i></h1>
-    <p>Maybe you’re typing the same order twice or hunting for a policy while a customer waits. Describe the task and the free audit will suggest a first step.</p>
-    <a class="link" href="/#needs">Try the free audit</a>
-  </Land>
-  <section class="split">
-    <div><h2>Services</h2>
-      <p>Each service has an example you can try. Before we build, we’ll agree on what you’ll get, what it costs and how to tell if it helps.</p>
-      <p><a class="link" href="/industries/">Browse by industry</a></p>
-      <a class="link" href="/contact/">Talk to Nick</a>
-    </div>
-    <Directory expanded/>
-  </section>
+<Agency type="CollectionPage" title="AI agents, software and integration services | Dudley Development" description="Try seven business decisions, from a rescheduled call to a disputed report. See how custom AI agents, connected software and shared knowledge can help your team.">
+  <Atlas title="Services" id="services" links={links} other="Browse by industry" href="/industries/"/>
 </Agency>

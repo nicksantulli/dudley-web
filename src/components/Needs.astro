@@ -4,7 +4,7 @@ import {scenes} from '../agency/scenes';
 ---
 <section id="needs" class="checkup" aria-labelledby="need-title">
   <h2 id="need-title">Tell us about your business.</h2>
-  <p>What takes up too much of your day? One sentence is enough for a free first plan.</p>
+  <p>What’s one thing your team still does by hand?</p>
   <noscript><a href="/services/">Browse all services</a></noscript>
   <div class="lookup" hidden>
     <div class="notebook">
@@ -13,31 +13,29 @@ import {scenes} from '../agency/scenes';
         <div class="suggest">
           {['Scheduling takes too long','Our reports disagree','We can’t find policies'].map(t=><button type="button">{t}</button>)}
         </div>
-        <button class="find-action" type="button">Run free audit</button>
+        <button class="find-action" type="button">Get a free plan</button>
       </div>
     </div>
-    <small id="local-note">This free audit matches keywords on your device. Nothing is sent. Leave out names and private details.</small>
+    <small id="local-note">This guide uses keywords on your device. Leave out names and private details.</small>
     <div class="answers" tabindex="-1" hidden>
       {offers.map(o=><article hidden data-result={o.slug}>
         <h3 data-copy="title">{scenes[o.slug].title}</h3>
-        <p class="context-line" hidden></p>
         <p data-copy="first">{scenes[o.slug].first}</p>
-        <dl>
-          <dt>Where you decide</dt><dd data-copy="hold">{scenes[o.slug].hold}</dd>
-          <dt>What you’d see</dt><dd data-copy="outcome">{scenes[o.slug].outcome}</dd>
-          <dt>What to measure</dt><dd data-copy="metric">{scenes[o.slug].metric}</dd>
-        </dl>
-        <details><summary>See a sample exchange</summary><p data-copy="request">{scenes[o.slug].request}</p><p><b>AI teammate</b> <span data-copy="check">{scenes[o.slug].check}</span></p><small>Illustration only. No systems connected.</small></details>
-        <a href={serviceUrl(o.slug)} class="plain-action">Explore {o.slug==='ai-agents'?'AI teammates':o.label.toLowerCase()}</a>
-        <a class="plain-action industry-link" hidden>See an industry example</a>
-        <a href="/contact/" class="plain-action">Ask Nick</a>
+        <p data-copy="hold">{scenes[o.slug].hold}</p>
+        <div class="weigh"><strong>What to track</strong><p data-copy="metric">{scenes[o.slug].metric}</p></div>
+        <a href={serviceUrl(o.slug)} class="see-plan">{o.label}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+
       </article>)}
       <article hidden data-result="other">
         <h3>Let’s narrow it down.</h3>
-        <p>Try an example or describe the task without names, links, contact details or account information.</p>
+        <p>Which job takes longest? Try “booking visits” or “checking invoices.” Leave out personal details.</p>
+        <button class="see-plan" type="button" data-edit>Change my question</button>
         <a class="plain-action" href="/services/">Browse services</a>
       </article>
-      <button type="button" class="clear-need">Clear and start over</button>
+      <div class="plan-links">
+        <a href="/contact/" class="plain-action">Talk to Nick</a>
+        <button type="button" class="clear-need">Start over</button>
+      </div>
     </div>
   </div>
 </section>
@@ -47,32 +45,30 @@ import {scenes} from '../agency/scenes';
   const input = box.querySelector('textarea')!;
   const answers=box.querySelector<HTMLElement>('.answers')!;
   const defaults=new Map([...answers.querySelectorAll('[data-copy]')].map(node=>[node,node.textContent]));
-  function reset(){answers.hidden=true;input.setCustomValidity('')}
+  function reset(){
+    answers.hidden=true;
+    document.getElementById('need-title')!.textContent='Tell us about your business.';
+    box.querySelector<HTMLElement>('.notebook')!.hidden=false;
+    box.querySelector<HTMLElement>('#local-note')!.hidden=false;
+    input.setCustomValidity('');
+  }
   function search(){
     if(!input.value.trim()||input.value.length>400){
       input.setCustomValidity('Use one short sentence or choose an example.');input.reportValidity();return;
     }
-    const {key,copy,hint,industry}=audit(input.value);
+    const {key,copy}=audit(input.value);
     for(const item of answers.querySelectorAll('article'))item.hidden=item.dataset.result!==key;
     const view = answers.querySelector('article:not([hidden])')!;
     view.querySelectorAll<HTMLElement>('[data-copy]').forEach(node=>{
       node.textContent=copy?.[node.dataset.copy!]??defaults.get(node)??'';
     });
-    const link=view.querySelector<HTMLAnchorElement>('.industry-link');
-    if(link){
-      link.hidden=!industry;
-      if(industry)link.href='/industries/'+industry+'/';
-    }
-    const where = view.querySelector<HTMLElement>('.context-line');
-    if(where){
-      const channel = ['Slack','Teams','Claude','ChatGPT','Grok','HubSpot','Salesforce','Outlook','Gmail','Excel','Google Sheets'].find(t=>t==='Teams'?/\bTeams\b/.test(input.value)||/\bmicrosoft teams\b/i.test(input.value):new RegExp('\\b'+t+'\\b','i').test(input.value));
-      where.hidden=!channel&&!hint;
-      where.textContent=[hint,channel?'We’d check what your '+channel+' plan lets us connect first.':''].filter(Boolean).join(' ');
-    }
-    answers.querySelectorAll('details').forEach(detail=>detail.open=false);
+    box.querySelector<HTMLElement>('.notebook')!.hidden=true;
+    box.querySelector<HTMLElement>('#local-note')!.hidden=true;
+    document.getElementById('need-title')!.textContent=key==='other'?'Your request':'Your first step';
     answers.hidden=false;
+    input.blur();
     answers.focus({preventScroll:true});
-    answers.scrollIntoView({block:answers.offsetHeight>window.innerHeight*.8?'start':'nearest'});
+    box.closest('section')!.scrollIntoView({block:'start'});
   }
   box.hidden=false;
   box.querySelector('.find-action')!.addEventListener('click',search);
@@ -84,6 +80,7 @@ import {scenes} from '../agency/scenes';
     reset();input.value=b.textContent||'';search();
   }));
   box.querySelector('.clear-need')!.addEventListener('click',()=>{input.value='';reset();input.focus()});
+  box.querySelector('[data-edit]')!.addEventListener('click',()=>{reset();input.focus()});
   function clearPrivateInput(){input.value='';reset()}
   window.addEventListener('pagehide',clearPrivateInput);
   window.addEventListener('pageshow',clearPrivateInput);

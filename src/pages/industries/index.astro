@@ -1,18 +1,10 @@
 ---
 import Agency from '../../layouts/Agency.astro';
-import Land from '../../components/Land.astro';
+import Atlas from '../../components/Atlas.astro';
+import {decisions} from '../../agency/decisions';
 import {industries,industryUrl} from '../../agency/solutions';
+const links=industries.map(o=>({name:o.name,url:industryUrl(o.slug),art:decisions[o.slug].art,question:decisions[o.slug].headline}));
 ---
-<Agency title="AI and software by industry | Dudley Development" type="CollectionPage" description="See how AI and connected software could help a crew load the right part, a shop handle a delivery change or a grant team check a deadline.">
-  <Land shot="signal">
-    <h1>What does your team do?</h1>
-    <p>Pick a question that sounds familiar. See what an AI teammate could check and where your experience matters.</p>
-    <a class="plain-action" href="#industries">Find an example</a>
-  </Land>
-  <section class="explore-pair" id="industries">
-    <div><h2>Industries</h2><p>Don’t see your field? Describe one task in your own words. The free audit suggests a place to start.</p><a class="plain-action" href="/#needs">Try the free audit</a></div>
-    <nav aria-label="Industry examples">
-      {industries.map(i=><a class="line" href={industryUrl(i.slug)}><div>{i.name}<p>{i.question}</p></div></a>)}
-    </nav>
-  </section>
+<Agency type="CollectionPage" title="AI and software by industry | Dudley Development" description="Try the work a crew, online shop, supplier or grant team could hand to an AI assistant. Change a deadline or a delivery and see who needs to act.">
+  <Atlas title="Industries" id="industries" links={links} other="Browse by service" href="/services/"/>
 </Agency>

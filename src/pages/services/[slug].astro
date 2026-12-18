@@ -1,48 +1,26 @@
 ---
 import Agency from '../../layouts/Agency.astro';
-import Land from '../../components/Land.astro';
-import {services,notes} from '../../agency/services';
-import {studies} from '../../agency/studies';
-import {examples} from '../../agency/examples';
-export function getStaticPaths(){
-  return services.map((s,i)=>({params:{slug:s.slug},props:{s,next:services[(i+1)%services.length]}}));
-}
-const {s,next}=Astro.props;
-const note=notes.find(n=>n.slug===s.note)!;
-const demo='demo' in s ? examples[s.demo] : undefined;
-const knowledge=s.slug==='company-knowledge';
-const growth=s.slug==='growth-analysis';
-const study=studies.find(item=>item.service===s.slug);
+import Decision from '../../components/Decision.astro';
+import {services, notes} from '../../agency/services';
+import {decisions} from '../../agency/decisions';
+export function getStaticPaths(){return services.map(s=>({params:{slug:s.slug},props:{s}}))}
+const {s}=Astro.props;
+const d=decisions[s.slug];
+const related={
+ 'ai-agents':'before-an-agent-replies','company-knowledge':'company-memory','custom-software':'automation-cost',
+ 'systems-integration':'time-saved','growth-analysis':'ad-cost-after-returns','managed-automation':'check-an-import',
+ 'report-reconciliation':'matching-payments'
+};
+const note=notes.find(n=>n.slug===related[s.slug])!;
 ---
 <Agency title={s.name+' | Dudley Development'} description={s.description} service={s.name}>
-  <Land shot={s.shot}>
-    <h1>{s.name}</h1>
-    <p>{s.description}</p>
-    {demo ? <a class="link" href={'/work/'+demo.slug+'/'}>{demo.title}</a>
-      : s.slug==='custom-software' ? <a class="link" href="/case-studies/morning-desk/#example">Try the sales desk</a>
-      : <a class="link" href="#example">{knowledge?'Check who can see what':'Compare two campaigns'}</a>}
-  </Land>
-  {(growth || knowledge) && <section id="example" class="split practice">
-    <div><h2>{knowledge?'Who can see the reminder?':'Which ad would you run again?'}</h2>
-      <p>{knowledge?'After a call, a rep shares the new pickup time with dispatch and saves a reminder for herself. Compare what each person can find.':'In April, a shop spent $1,200 on search ads and $1,200 on social ads. Search brought in 60 inquiries. Social brought in 120.'}</p>
-      <small>Fictional example</small></div>
-    <div>
-      {knowledge ? <>
-        <h3>What dispatch sees</h3><p>Pickup moved to Thursday at 4 pm.</p>
-        <details><summary>See the rep’s personal view</summary><p>Pickup moved to Thursday at 4 pm.</p><p>Private reminder · Ask my manager for advice on the price question.</p></details>
-      </> : <>
-        <h3>Cost per inquiry</h3><p>Search cost $20 per inquiry. Social cost $10.</p>
-        <details><summary>Include completed sales</summary><p>Within 30 days of each inquiry, 6 of 60 search leads bought and 2 of 120 social leads bought. That’s $200 per sale for search and $600 for social.</p><p>Before moving the budget, check what each order earned and whether both groups got a reply.</p></details>
-      </>}
-    </div>
-  </section>}
-  <section class="split">
-    <div><h2>{s.headline}</h2><p>{s.scene}</p><a class="link" href="/contact/">Ask Nick about your situation</a></div>
-    <div class="steps">
-      {s.steps.map(([title,body])=><section><h3>{title}</h3><p>{body}</p></section>)}
-      <a class="link" href={'/field-notes/'+note.slug+'/'}>{note.title}</a>
-    </div>
+  <Decision slug={s.slug} label={s.name} root="/services/" group="services"/>
+  <section class="conclusion">
+    <div><h2>{d.payoff}</h2><p>{s.description}</p></div>
+    <div><p>{d.method}</p><a class="plain-action" href="/#needs">Get a free workflow audit</a></div>
   </section>
-  {study && <div class="related"><a class="line" href={'/case-studies/'+study.slug+'/'}><div><small>Case study</small>{study.title}</div></a></div>}
-  <div class="trail"><a href="/services/">All services</a><a href={'/services/'+next.slug+'/'}>{next.name}</a></div>
+  <a class="next-read" href={'/field-notes/'+note.slug+'/'}>
+    <img src={'/assets/road/'+note.art+'.webp'} alt="" width="500" height="300" loading="lazy"/>
+    <div><span>Field notes</span><h2>{note.title}</h2></div>
+  </a>
 </Agency>

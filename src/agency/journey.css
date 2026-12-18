@@ -1,0 +1,79 @@
+/* Every stage is a full-width scene. Keep the swipe distance exactly one viewport. */
+.journey .switches,.journey .single h1 {
+  display:flex;position:absolute;inset:clamp(7rem,14svh,10rem) var(--in) auto;
+  justify-content:space-between;align-items:center;gap:.4rem;
+}
+.journey .switches h1,.journey .single h1 {
+  font:390 clamp(1.65rem,2.45vw,3.1rem)/1.1 var(--serif);
+  letter-spacing:-.032em;color:var(--cream);margin:0;
+}
+.journey .switches nav{gap:clamp(1.3rem,3.4vw,4rem)}
+.journey .switches a{font-size:clamp(.98rem,1.23vw,1.28rem)}
+.journey .switches a[aria-current=true]:after{height:2px}
+.journey .panel{
+  min-height:clamp(43rem,96svh,66rem);
+  padding:clamp(13.5rem,26svh,19rem) 0 clamp(3rem,6svh,6rem);
+  align-items:stretch;
+}
+.journey .panel:after{
+  background:linear-gradient(90deg,#040a16bd,transparent 72%),
+    linear-gradient(0deg,var(--night),#061120c4 20%,transparent 51%,#040d1bc4 99%);
+}
+.journey .panel .frame,.journey .trace,.journey .drama,.journey .drama .case{
+  display:flex;flex-direction:column;flex:1;min-width:0;
+}
+.journey .case :is(h2,h3){
+  max-width:14.5ch;
+  font-size:clamp(3.3rem,min(6.45vw,10svh),7.25rem);
+  line-height:.99;letter-spacing:-.045em;text-shadow:0 2px 24px #060c18a8;
+}
+.journey .drama .case>p{
+  margin:1.05rem 0 1.6rem;font-size:clamp(1.02rem,1.31vw,1.42rem);
+  line-height:1.46;max-width:36ch;text-shadow:0 1px 8px #030713;
+}
+.journey .track{margin:auto 0 1.5rem;text-shadow:0 1px 7px #01060e}
+.journey .track b{font-size:clamp(1.4rem,2.2vw,2.2rem);line-height:1.15;font-weight:450}
+.journey .track span{color:#e1dbd4}
+.journey .costs{font-size:1rem;color:var(--silver);margin:-.4rem 0 1rem}
+.journey .try{gap:1rem 2rem}
+.journey .try button,.journey .try a{
+  font-size:clamp(.97rem,1.12vw,1.17rem);font-weight:520;
+}
+.journey .try button{background:var(--cream);color:var(--night);padding:.8em 1.4em;border:0}
+.journey .try button:hover{background:var(--sun)}
+.journey .try svg{color:#853b20}
+.journey .try a{gap:.75rem}
+.journey .try button[aria-pressed=true]{background:var(--sun)}
+.journey .try button[aria-pressed=true]:hover{background:var(--cream)}
+.journey + .trail{margin-top:2rem}
+.journey #reason .case{margin-top:1.3rem}
+.journey #reason{padding-block:clamp(3rem,6vw,7rem)}
+@media(max-width:760px){
+  .journey .switches,.journey .single h1{top:5.8rem;align-items:flex-start;flex-direction:column}
+  .journey .switches nav{gap:.5rem;width:100%;justify-content:space-between}
+  .journey .panel{min-height:clamp(39rem,93svh,50rem);padding:12.4rem 0 1.65rem}
+  .journey .panel.single{padding-top:11.5rem}
+  .journey .case :is(h2,h3){font-size:clamp(2.2rem,10.2vw,3.55rem);max-width:16ch}
+  .journey .drama .case>p{font-size:1rem;margin:.75rem 0 4rem;max-width:34ch}
+  .journey .panel .scenery{object-position:74% 50%;height:66%;top:24%}
+  .journey .panel:after{background:linear-gradient(0deg,var(--night) 10%,#08111ed1 28%,transparent 42%,#08111edb 57%,var(--night) 76%)}
+  .journey .track{margin:auto 0 1.35rem}
+  .journey .track b{font-size:clamp(.94rem,4.12vw,1.3rem)}
+  .journey .track span{font-size:.83rem}
+  .journey .try{gap:.65rem;justify-content:space-between}
+  .journey .try button,.journey .try a{font-size:clamp(.88rem,3.6vw,1rem);min-height:46px}
+  .journey .try button{padding:.7rem .95rem;gap:.5rem}
+  .journey .try a{gap:.42rem}
+  .journey .costs{font-size:.91rem}
+}
+@media(max-width:480px){
+  .journey .try button{width:100%;justify-content:center}
+  .journey .try a{margin:auto;min-height:44px;border:0}
+  .journey .try{gap:.2rem}
+}
+@media(max-height:720px) and (max-width:760px){
+  .journey .switches,.journey .single h1{top:4.85rem}
+  .journey .panel{padding-top:10.7rem;min-height:38rem}
+  .journey .panel.single{padding-top:9.75rem}
+  .journey .drama .case>p{margin-bottom:2.7rem}
+}

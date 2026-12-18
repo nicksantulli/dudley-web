@@ -3,8 +3,12 @@ import {offers,serviceUrl} from '../agency/solutions';
 import {scenes} from '../agency/scenes';
 ---
 <section class="showroom" id="services" aria-labelledby="what">
-  <h2 id="what">See an AI teammate at work.</h2>
-  <p>Pick a task or watch the examples play.</p>
+  <div class="showroom-top">
+    <h2 id="what">What could you hand off?</h2>
+    <button hidden type="button" class="rotate" aria-label="Pause demonstrations">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 5l11 7-11 7Z"/></svg>
+    </button>
+  </div>
   <div class="scene-tabs" aria-label="Choose a service" role="group">
     {offers.map((o,i)=><a href={'#demo-'+o.slug} aria-controls={'demo-'+o.slug} aria-current={i===0?'true':undefined}>{o.label}</a>)}
   </div>
@@ -18,24 +22,15 @@ import {scenes} from '../agency/scenes';
           <div class="question"><b>You</b><p>{s.request}</p></div>
           <div class="agent-reply"><b><img alt="" src="/assets/road/dudley.svg" width="32" height="20"/>AI teammate</b><p>{s.check}</p></div>
         </div>
-        <div class="consequence">
+        <a class="consequence" href={serviceUrl(o.slug)}>
           <img alt="" src={'/assets/road/'+s.art+'.webp'} loading="lazy" width="900" height="610"/>
-          <div><span>{s.fact}</span><strong>{s.thing}</strong></div>
-        </div>
-        <div class="scene-copy"><h3>{s.title}</h3><p>{s.outcome}</p>
-          <a class="plain-action" href={serviceUrl(o.slug)}>Explore {o.slug==='ai-agents'?'AI teammates':o.label.toLowerCase()}</a>
-        </div>
+          <div><span>{s.fact}</span><strong>{s.thing}</strong>
+            <h3>{s.title} <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></h3>
+          </div>
+        </a>
       </article>
     })}
   </div>
-  <div class="strip" hidden>
-    <span>Illustrative examples</span>
-    <div class="film-meter" aria-hidden="true"><div></div></div>
-    <button data-step="-1" aria-label="Previous example" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button>
-    <button type="button" class="rotate" aria-label="Pause examples">Pause</button>
-    <button data-step="1" aria-label="Next example" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
-  </div>
-  <a class="plain-action all-offers" href="/services/">All services</a>
 </section>
 <script>
   const area=document.querySelector<HTMLElement>('.showroom')!;
@@ -44,20 +39,20 @@ import {scenes} from '../agency/scenes';
   const slides=[...stage.querySelectorAll('article')];
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const toggle=area.querySelector<HTMLButtonElement>('.rotate')!;
-  const meter=area.querySelector<HTMLElement>('.film-meter div')!;
+
   const rail=area.querySelector<HTMLElement>('.scene-tabs')!;
   let active=0,enabled=!reduced.matches,visible=false,hover=false,start=0,elapsed=0,frame=0;
   const interval=9700;
   function run(now:number){
     elapsed+=Math.max(0,Math.min(160,now-start));start=now;
     if(elapsed>=interval)show(active+1);
-    meter.style.transform='scaleX('+(elapsed/interval)+')';
+    links[active].style.setProperty('--played',String(elapsed/interval));
     frame=requestAnimationFrame(run);
   }
   function play(){
     cancelAnimationFrame(frame);
     const playing=enabled&&visible&&!document.hidden&&!hover;
-    toggle.textContent=enabled?'Pause':'Play';
+    toggle.dataset.live=String(enabled);
     toggle.setAttribute('aria-label',enabled?'Pause examples':'Play examples');
     area.classList.toggle('still',!playing);
     if(playing){start=performance.now();frame=requestAnimationFrame(run);}
@@ -74,11 +69,11 @@ import {scenes} from '../agency/scenes';
     }
     const x=a.getBoundingClientRect().left-rail.getBoundingClientRect().left;
     if(x<0||x+a.offsetWidth>rail.clientWidth)
-      rail.scrollBy({left:x,behavior:reduced.matches?'instant':'smooth'});
-    elapsed=0;meter.style.transform='scaleX(0)';
+      rail.scrollBy({left:x+(a.offsetWidth-rail.clientWidth)/2,behavior:reduced.matches?'instant':'smooth'});
+    elapsed=0;links.forEach(link=>link.style.setProperty('--played','0'));
   }
   links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();a.focus({preventScroll:true});show(i,true)}));
-  area.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b=>b.addEventListener('click',()=>show(active+Number(b.dataset.step),true)));
+
   toggle.addEventListener('click',()=>{enabled=!enabled;hover=false;play()});
   area.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -100,6 +95,10 @@ import {scenes} from '../agency/scenes';
   document.addEventListener('visibilitychange',play);
   reduced.addEventListener('change',()=>{enabled=!reduced.matches;play()});
   const fromHash=slides.findIndex(s=>'#'+s.id===location.hash);
-  area.querySelector<HTMLElement>('.strip')!.hidden=false;
+  toggle.hidden=false;
   show(Math.max(fromHash,0));play();
+  window.addEventListener('hashchange',()=>{
+    const i=slides.findIndex(slide=>'#'+slide.id===location.hash);
+    if(i>=0){show(i,true);area.scrollIntoView({block:'start'})}
+  });
 </script>

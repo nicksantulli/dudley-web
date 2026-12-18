@@ -31,7 +31,7 @@ const contexts = [
   [/\b(nonprofits?|non profits?|foundation|grantmaking|charity|donors?)\b/, 'nonprofits-and-foundations', 'For a nonprofit, try one program with a sample record and leave donor information out.'],
   [/\b(manufactur\w*|distribution|distributors?|factory|wholesale|warehouses?)\b/, 'manufacturing-and-distribution', 'Start with one branch and one product line. Compare against the current order record.'],
   [/\b(retail\w*|shops?|online store|shopify|e commerce|ecommerce|storefront)\b/, 'retail-and-ecommerce', 'For a retailer, start with one store and check returns as well as sales.'],
-  [/\b(saas|software company|tech startup|software firm|software business)\b/, 'software-and-technology', 'Use a test workspace with one role and fictional customer accounts.'],
+  [/\b(saas|software company|tech startup|software firm|software business)\b/, 'software-and-technology', 'Test one role with practice accounts first.'],
   [/\b(consult\w*|law firm|accounting firm|agencies|agency|professional services)\b/, 'professional-services', 'Start with one project team. Keep each client’s records separate.']
 ];
 const examples = [

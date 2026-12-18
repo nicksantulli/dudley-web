@@ -6,15 +6,30 @@ const path = Astro.url.pathname;
 <header class="mast">
   <a href="/" class="ranch"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="184" height="44"/></a>
   <div class="mast-tools">
-    <button hidden type="button" class="menu-toggle" aria-expanded="false" aria-controls="browse">Menu</button>
+    <button hidden type="button" class="menu-toggle" aria-expanded="false" aria-controls="pocket">Menu</button>
+    <div id="pocket" hidden>
+      <div class="destinations" role="group" aria-label="Browse">
+        {['Services','Industries','Resources'].map((name,index)=><button type="button" aria-pressed={String(index===0)} aria-controls={'pane-'+index}>{name}</button>)}
+      </div>
+      <div class="pocket-links" id="pane-0">
+        {offers.map(o=><a href={serviceUrl(o.slug)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={scenes[o.slug].icon}/></svg>{o.label}</a>)}
+        <a href="/services/">All services</a>
+      </div>
+      <div class="pocket-links" id="pane-1" hidden>
+        {industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}
+        <a href="/industries/">All industries</a>
+      </div>
+      <div class="pocket-links" id="pane-2" hidden>
+        <a href="/field-notes/">Field notes</a><a href="/case-studies/">Case studies</a>
+        <a href="/work/">Interactive tools</a><a href="/approach/">Our approach</a>
+        <a href="/resources/">All resources</a>
+      </div>
+      <div class="pocket-end"><a href="/about/">About</a><a href="/contact/">Contact Nick</a></div>
+    </div>
     <nav id="browse" aria-label="Main">
       <details name="site-nav">
         <summary>Solutions</summary>
         <div class="flyout solutions-nav">
-          <div class="choose-list" hidden>
-            <button type="button" aria-pressed="true" aria-controls="by-service">By service</button>
-            <button type="button" aria-pressed="false" aria-controls="by-industry">By industry</button>
-          </div>
           <div id="by-service"><a class="menu-title" href="/services/">By service</a>
             <div class="routes">
             {['For your team','For your systems'].map((label,i)=><div><h3>{label}</h3>
@@ -49,28 +64,34 @@ const path = Astro.url.pathname;
   const button = bar.querySelector<HTMLButtonElement>('.menu-toggle')!;
   const groups = [...bar.querySelectorAll('details')];
   const mobile = matchMedia('(max-width: 760px)');
-  const switcher = bar.querySelector<HTMLElement>('.choose-list')!;
-  switcher.hidden = false;
-  const buttons = switcher.querySelectorAll('button');
-  function selectList(index:number) {
-    buttons.forEach((b,i)=>{
-      const list = document.getElementById(b.getAttribute('aria-controls')!)!;
-      list.hidden = mobile.matches && index!==i;
-      b.setAttribute('aria-pressed',String(index===i));
-      list.querySelector('a')!.textContent = mobile.matches ? (i?'All industries':'All services') : (i?'By industry':'By service');
+  const drawer = bar.querySelector<HTMLElement>('#pocket')!;
+  const desktop = bar.querySelector<HTMLElement>('#browse')!;
+  const tabs = [...drawer.querySelectorAll('button')];
+  function panel(current:number) {
+    tabs.forEach((b,i)=>{
+      document.getElementById(b.getAttribute('aria-controls')!)!.hidden=i!==current;
+      b.setAttribute('aria-pressed',String(i===current));
     });
   }
-  buttons.forEach((b,i)=>b.addEventListener('click',()=>selectList(i)));
-  selectList(0);
+  tabs.forEach((b,i)=>b.onclick=()=>panel(i));
+  function setNav(open:boolean) {
+    drawer.hidden=!open;
+    document.documentElement.classList.toggle('nav-open',open);
+    button.textContent=open?'Close':'Menu';
+    button.setAttribute('aria-expanded',String(open));
+    if(open)drawer.scrollTop=0;
+  }
   function closeNav() {
     groups.forEach(d=>d.open=false);
-    button.setAttribute('aria-expanded','false');
+    setNav(false);
   }
-  button.hidden = false;
-  button.addEventListener('click',()=>{
-    if(button.getAttribute('aria-expanded')==='true') closeNav();
-    else button.setAttribute('aria-expanded','true');
-  });
+  function applySize(){
+    closeNav();panel(0);
+    desktop.hidden=mobile.matches;
+    button.hidden=!mobile.matches;
+  }
+  applySize();
+  button.addEventListener('click',()=>setNav(drawer.hidden));
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape') return;
     const opened = groups.find(d=>d.open);
@@ -83,6 +104,6 @@ const path = Astro.url.pathname;
   bar.addEventListener('focusout',e=>{
     if(e.relatedTarget instanceof Node && !bar.contains(e.relatedTarget)) closeNav();
   });
-  mobile.addEventListener('change',()=>{closeNav();selectList(0)});
+  mobile.addEventListener('change',applySize);
   window.addEventListener('pageshow',closeNav);
 </script>

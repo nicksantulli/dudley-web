@@ -1,19 +1,17 @@
 ---
 import Agency from '../layouts/Agency.astro';
-import Land from '../components/Land.astro';
+import Scenery from '../components/Scenery.astro';
 import ContactForm from '../components/ContactForm.astro';
 import {CONTACT_EMAIL} from '../consts';
 ---
-<Agency title="Contact Nick Santulli | Dudley Development" type="ContactPage" description="Contact Dudley founder Nick Santulli about AI agents and custom software for your team. A short note is enough.">
-  <Land shot="switchboard">
-    <h1>Talk to Nick</h1>
-    <p>I’ll help you decide where an AI agent could save your team time. A short note is plenty. No files or private details needed.</p>
-    <a class="link" href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
-  </Land>
-  <section class="split">
-    <div><h2>Nick Santulli</h2><p>Founder, Dudley Development<br/>Colorado Springs, Colorado</p>
-      <details><summary>Use the contact form</summary><ContactForm compact /></details>
+<Agency title="Contact Nick Santulli | Dudley Development" type="ContactPage" description="Tell Nick Santulli what takes your team too long. Reach Dudley Development in Colorado Springs about AI, custom software and systems integration.">
+  <section class="origin inquiry">
+    <Scenery shot="switchboard" large/>
+    <div>
+      <h1>Talk to Nick</h1>
+      <p>Send me one thing your team is tired of doing by hand. I’ll tell you where I’d start.</p>
+      <a class="plain-action" href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
     </div>
-    <div><h2>Prefer a preview?</h2><p>The free audit shows what an agent could do and what needs approval. Sample tasks are included.</p><a class="plain-action" href="/#needs">Try the free audit</a></div>
+    <div class="inquiry-form"><ContactForm compact /></div>
   </section>
 </Agency>

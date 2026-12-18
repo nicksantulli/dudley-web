@@ -9,11 +9,11 @@ export const examples = [
     stages:['First call','Calendar','Next step'],
     states:[
       {trail:['Missed','2 pm','Skip email'], headline:'They’ve already rebooked.',
-       summary:'Your customer missed the morning call but picked a new time. The agent clears the reminder so you can skip the email asking them to reschedule.',
+       summary:'Your customer missed the morning call, then booked 2 pm. The agent clears the reminder.',
        evidence:'The rep marked the 10 am call as missed. At 10:17 the same customer booked a new call for 2 pm.',
        result:'The rep sees the new appointment alongside a note explaining why the reminder went away.'},
       {trail:['Missed','No booking','Review draft'], headline:'Would another time work?',
-       summary:'With no new meeting on the calendar, the agent drafts a short note asking when the customer would like to talk.',
+       summary:'The calendar is clear. The agent drafts a note for you to review before following up.',
        evidence:'The calendar is up to date. There’s no new booking and no request to stop contact.',
        result:'The rep can offer a couple of times, send the note as written or skip it. The agent checks the calendar again before sending.'}
     ],
@@ -29,11 +29,11 @@ export const examples = [
     stages:['Ready by','Last pickup','Next step'],
     states:[
       {trail:['4 pm','5 pm','Ask backup'],headline:'An hour to spare.',
-       summary:'The usual coordinator is out. The agent sends the person covering the desk a request to confirm the 5 pm pickup.',
+       summary:'The coordinator is out. The agent asks the person covering the desk to confirm the 5 pm pickup.',
        evidence:'The warehouse expects the rush order to be packed by 4 pm. The pickup schedule shows a truck at 5 pm.',
        result:'The backup gets the order number, both times and the customer’s request together. They can confirm space on the truck before promising delivery.'},
       {trail:['4 pm','3 pm','Alert dispatch'],headline:'The truck leaves too soon.',
-       summary:'With the coordinator out and the pickup moved up, the agent asks dispatch to find another ride for the order.',
+       summary:'The order won’t be ready until 4 pm. The agent asks dispatch to find another truck.',
        evidence:'The last truck now leaves at 3 pm. The warehouse still needs until 4 pm to pack the order.',
        result:'Dispatch can check another carrier or offer the customer a later date. The agent leaves the delivery time unconfirmed.'}
     ],
@@ -49,7 +49,7 @@ export const examples = [
     stages:['Sales','Accounting','Next step'],
     states:[
       {trail:['$48,000','$42,000','Review both'],headline:'One invoice shows up twice.',
-       summary:'The agent finds the same $6,000 invoice in two sales files. Finance can see both entries and a preview of the total with the invoice counted once.',
+       summary:'The agent spots a $6,000 invoice in both sales files. Counting it once would match accounting.',
        evidence:'Both entries list invoice 218 for the same customer, order and amount. Counting it once brings the monthly sales total down from $48,000 to $42,000.',
        result:'That matches accounting. The reviewer can check the original invoice before correcting the sales report.'},
       {trail:['$48,000','$42,000','Find invoice'],headline:'Could this be a second sale?',

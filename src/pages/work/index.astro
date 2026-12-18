@@ -3,11 +3,10 @@ import Agency from '../../layouts/Agency.astro';
 import Departures from '../../components/Departures.astro';
 import {examples} from '../../agency/examples';
 ---
-<Agency type="CollectionPage" title="AI agent examples | Dudley Development" description="See how a sales agent, an operations agent and a reporting agent respond to changes. Interactive examples with fictional data.">
-  <div class="opening-line"><h1>What if one detail <i>changes?</i></h1><p>Take a meeting off the calendar or move up a pickup. See what an AI agent would do next. These examples use fictional records.</p></div>
+<Agency type="CollectionPage" title="AI agent examples | Dudley Development" description="Try three decisions with an AI agent. Change a booking, pickup or invoice and see what your team would review.">
   <Departures/>
   <section class="reading">
-    <div><h2>How would you decide?</h2><p>Pick a question to see the records behind the answer and where a person steps in.</p><a class="link" href="/case-studies/">Read the case studies</a></div>
-    <nav><a class="line" href="/work/order/">What would we keep after costs?</a>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.title}</a>)}</nav>
+    <div><h2>Try a decision</h2><a class="link" href="/case-studies/">Explore the case studies</a><br/><a class="link" href="/services/">All services</a></div>
+    <nav><a class="line" href="/work/order/">What’s left of a $1,500 sale?</a>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.title}</a>)}</nav>
   </section>
 </Agency>

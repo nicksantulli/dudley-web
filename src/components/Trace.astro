@@ -1,4 +1,5 @@
 ---
+import '../agency/journey.css';
 import type {Example} from '../agency/examples';
 import type {OrderStep} from '../agency/order';
 const {item,full=false}=Astro.props as {item:Example | OrderStep,full?:boolean};
@@ -28,7 +29,6 @@ const {item,full=false}=Astro.props as {item:Example | OrderStep,full?:boolean};
     </button>
     {full ? <a href="#reason">See the reasoning</a> : 'link' in item ? <a href={item.link}>{item.label}</a> : <a href={'/work/'+item.slug+'/'}>How it works</a>}
   </div>
-  {!full && <small class="fiction">{'link' in item ? 'Fictional order. Nothing is sent or booked.' : 'Example with fictional data'}</small>}
   <noscript><p>{item.states[1].summary}</p></noscript>
 </div>
 <script>

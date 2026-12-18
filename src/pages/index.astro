@@ -49,21 +49,21 @@ import {notes} from '../agency/services';
   <Offers/>
   <Needs/>
   <section class="explore-pair">
-    <div><h2>What could your team hand off?</h2>
-      <p>From a project estimate to a grant renewal, see where an agent can help and when a person makes the call.</p>
+    <div><h2>What would change in your business?</h2>
+      <p>Try changing an order, a contract or a deadline. See who gets an update and what still needs a decision.</p>
       <a class="plain-action" href="/industries/">Explore industries</a>
     </div>
     <div>{industries.map(i=><a class="line" href={industryUrl(i.slug)}>{i.name}</a>)}</div>
   </section>
   <section class="journal">
-    <div class="section-heading"><h2>Field notes.</h2><a class="plain-action" href="/resources/">All resources</a></div>
+    <div class="section-heading"><h2>Field notes</h2><a class="plain-action" href="/field-notes/">All field notes</a></div>
     <div class="journal-grid">
-      {notes.slice(0,3).map(n=><a href={'/field-notes/'+n.slug+'/'}>
+      {notes.slice(-3).map(n=><a href={'/field-notes/'+n.slug+'/'}>
         <img width="760" height="480" loading="lazy" alt="" src={'/assets/road/'+n.art+'.webp'}/>
         <h3>{n.title}</h3>
       </a>)}
     </div>
-    <div class="more-notes">{notes.slice(3).map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
+    <div class="more-notes">{notes.slice(0,-3).map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
   </section>
   <script>
     import '../agency/highway.js';

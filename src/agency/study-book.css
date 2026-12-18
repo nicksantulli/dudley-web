@@ -1,0 +1,94 @@
+/* Photo spread and working paper, isolated to the two case studies. */
+.casebook{padding-top:clamp(7.25rem,14svh,10rem)}
+.casebook .spread,.casebook .pairing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.casebook .spread{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.casebook .spread header,.casebook .pairing>section{position:relative;isolation:isolate;padding:clamp(2.5rem,5vw,6rem) var(--edge)}
+.casebook .spread header:after,.casebook .pairing>section:after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,#040b19cc,transparent 75%);
+}
+.casebook h1{font-size:clamp(3.4rem,6.15vw,7rem);line-height:1.01}
+.casebook header h1{font-size:clamp(3.1rem,5.3vw,6.5rem);max-width:13ch}
+.casebook header p{margin-top:1rem;max-width:28ch;text-shadow:0 2px 10px #030918}
+.casebook .spread .scenery{object-position:75% 53%}
+.casebook>h1{margin:1.1rem var(--edge) 2rem}
+.casebook .pairing>section{display:flex;flex-direction:column;min-height:clamp(27rem,63svh,42rem)}
+.casebook .pairing>section:after{background:linear-gradient(90deg,#030a1463,transparent 80%),linear-gradient(180deg,#030c1bbd,transparent 42%,#040c19f0 94%)}
+.casebook .pairing h2{font-size:clamp(2.32rem,4.2vw,5rem);max-width:13ch;margin-bottom:5rem}
+.casebook .replay{margin-top:auto;text-shadow:0 1px 9px #040913ad}
+.casebook .replay output{display:block;font:410 clamp(3.2rem,4.7vw,5.8rem)/1 var(--serif);letter-spacing:-.04em}
+.casebook .replay p{font-size:1.05rem;margin:.25rem 0 1.2rem}
+.casebook .replay button,.casebook .bench button:is(.act,#compare){
+  border:none;background:var(--cream);color:var(--night);font-weight:540;padding:.72rem 1.14rem;
+  border-radius:3rem;min-height:46px;line-height:1.25;
+}
+.casebook .replay button:hover{background:var(--sun)}
+.casebook .replay .link{font-size:1rem;margin:0 0 0 1rem;gap:.55rem}
+.casebook .trail{margin:2.7rem var(--edge) 4rem}
+.casebook .split{padding-bottom:2rem}
+.casebook .bench{
+  background:#f5eddf;color:#172639;--ink:#14243a;--rust:#8b3c1a;
+  --line:#20334b40;--sun:var(--rust);margin:0;
+  padding:clamp(2rem,4.5vw,5rem) var(--edge) clamp(2rem,3vw,4rem) clamp(2rem,4.5vw,5rem);
+}
+.casebook .bench :is(p,small,label){color:#38434e;max-width:none}
+.casebook .bench p{font-size:clamp(1rem,1.08vw,1.21rem);line-height:1.48}
+.casebook .bench :focus-visible{outline-color:var(--rust);outline-offset:3px}
+.casebook :is(.desk,.statement){display:block;border:0;padding:0}
+.casebook .docket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:1.7rem}
+.casebook .docket button{
+  width:100%;display:flex;flex-direction:column;align-items:flex-start;
+  border:0;border-bottom:2px solid var(--line);gap:.4rem;padding:0 0 .85rem;
+}
+.casebook .docket button[aria-pressed=true]{border-color:currentColor}
+.casebook .docket span{font:440 clamp(1.17rem,1.75vw,2.25rem)/1.1 var(--serif);white-space:nowrap}
+.casebook .docket time{font-size:.91rem}
+.casebook .docket [data-reviewed] time:after{content:' ✓';color:var(--rust)}
+.casebook .docket small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.casebook .bench h3{font-size:clamp(1.85rem,2.9vw,3.7rem)}
+.casebook .bench label{margin-top:1rem;font-weight:520}
+.casebook .records textarea{
+  color:var(--ink);background:#fffcf6;border:1px solid #bbb3a5;
+  padding:.8rem 1rem;margin:.42rem 0 1rem;border-radius:.5rem;line-height:1.48;
+  font-size:clamp(1rem,1.05vw,1.18rem);min-height:6.2rem;color-scheme:light;
+}
+.casebook .bench button:is(.act,#compare){color:#fff5e4;background:var(--ink)}
+.casebook .bench button:is(.act,#compare):enabled:hover{background:var(--rust)}
+.casebook .bench .amend,.casebook .bench #restart{border:none;padding:.25rem 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--rust)}
+.casebook .desk+.footline{border-top:1px solid var(--line);margin-top:1rem;padding:.6rem 0;gap:0 .8rem}
+.casebook .bench :is(.local-edits,.footline p,#restart){font-size:.92rem}
+.casebook .local-edits{color:#585651}
+.casebook .statement output{font-size:clamp(4.1rem,6vw,7.5rem);margin-top:.22em}
+.casebook .statement #math{margin:0}
+.casebook .statement .footline{gap:.8rem;padding:.35rem 0 1.65rem;align-items:flex-start;flex-direction:column}
+.casebook .statement .sale{border-top:1px solid var(--line);padding:.85rem 0}
+.casebook .sale h4{font:460 clamp(1.4rem,2vw,2rem)/1.26 var(--serif);letter-spacing:-.022em;display:flex;gap:1rem;margin:0}
+.casebook .sale p{margin:.25rem 0 0;font-size:.95rem}
+.casebook .sale .credit-line{color:var(--rust)}
+.casebook .sale .formula{color:var(--ink);font-weight:510}
+@media(max-width:1050px){
+  .casebook .replay .link{display:flex;width:fit-content;margin:.5rem 0 0}
+  .casebook .operations{gap:.38rem 1rem}
+}
+@media(max-width:760px){.casebook{padding-top:calc(5.05rem + env(safe-area-inset-top,0px))}}
+@media(max-width:820px){
+  .casebook .spread,.casebook .pairing{grid-template-columns:100%}
+  .casebook .spread header{padding:2rem var(--edge) 2.6rem}
+  .casebook .spread header:after{background:linear-gradient(90deg,#081122df,#040a154a)}
+  .casebook header h1{font-size:clamp(2.2rem,9.5vw,3.5rem)}
+  .casebook header p{font-size:1rem;margin-top:.6rem}
+  .casebook .bench{padding:1.65rem var(--edge)}
+  .casebook .docket{margin-bottom:1.3rem;gap:.35rem}
+  .casebook .docket span{font-size:clamp(1rem,4.4vw,1.55rem)}
+  .casebook>h1{margin:.6rem var(--edge) 1.3rem;font-size:clamp(2.7rem,10vw,4rem)}
+  .casebook .pairing>section{padding:1.85rem var(--edge);min-height:21rem}
+  .casebook .pairing h2{margin-bottom:4rem}
+  .casebook .replay .link{display:inline-flex;margin:0 0 0 .75rem;font-size:.91rem}
+  .casebook .replay button{font-size:.92rem;padding-inline:.86rem}
+  .casebook .replay p{font-size:1rem}
+  .casebook .records textarea{min-height:7.8rem}
+}
+@media(max-width:380px){
+  .casebook .replay .link{display:flex;margin:.32rem 0 0}
+  .casebook .spread header{padding-block:1.45rem}
+}

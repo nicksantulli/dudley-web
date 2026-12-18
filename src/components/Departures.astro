@@ -6,13 +6,12 @@ import {order} from '../agency/order';
 const {root=false}=Astro.props;
 const steps = root ? order : examples;
 ---
-<section class="showcase" id="services" aria-label="Explore examples of agents at work">
-  <h2 class="sr">AI agents at work</h2>
+<section class="showcase journey" id="services" aria-label="Explore examples of agents at work">
   <div class="switches">
+    <h1>{root?"Follow one order":"Try an AI agent"}</h1>
     <nav aria-label="Agent examples">{steps.map((e,i)=>
       <a href={'#'+e.slug} aria-current={i===0?'true':undefined}>{e.area}</a>
     )}</nav>
-    {root ? <a class="more" href="/work/">All examples</a> : <a class="more" href="/services/">Services</a>}
   </div>
   <div class="reel" aria-label="Swipe through the examples" role="region" tabindex="0">
     {steps.map((e,i)=>
@@ -20,7 +19,7 @@ const steps = root ? order : examples;
         <!-- With scripts enabled, the controls own horizontal movement. WebKit can otherwise
              restore the original fragment after a visitor has chosen another step. -->
         <noscript><span id={e.slug} style="position:absolute;inset:0;pointer-events:none"></span></noscript>
-        <Scenery shot={e.shot} large={!root&&i===0}/>
+        <Scenery shot={e.shot} large={i===0}/>
         <div class="frame"><Trace item={e}/></div>
       </article>
     )}

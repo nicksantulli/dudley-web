@@ -1,26 +1,17 @@
 ---
-import Land from '../components/Land.astro';
 import Agency from '../layouts/Agency.astro';
-import {notes} from '../agency/services';
-import {examples} from '../agency/examples';
+import Atlas from '../components/Atlas.astro';
 import {studies} from '../agency/studies';
+import {examples} from '../agency/examples';
+import {notes} from '../agency/services';
+const links=[
+ ...studies.map(s=>({name:'Case study',question:s.title,art:s.shot,url:'/case-studies/'+s.slug+'/'})),
+ {name:'Interactive order',question:'What’s left of a $1,500 sale?',art:'dispatch',url:'/work/order/'},
+ ...examples.map(e=>({name:e.area,question:e.title,art:e.shot,url:'/work/'+e.slug+'/'})),
+ ...notes.filter(n=>['time-saved','automation-cost','company-memory'].includes(n.slug)).map(n=>({name:'Field notes',question:n.title,art:n.art,url:'/field-notes/'+n.slug+'/'}))
+];
 ---
-<Agency type="CollectionPage" title="AI guides and interactive examples | Dudley Development" description="See how agents prepare replies, flag late deliveries and find duplicate invoices. Explore examples with fictional records and guides to choosing a first project.">
-  <Land shot="archive">
-    <h1>AI guides and examples</h1>
-    <p>See how agents sort customer requests, flag late deliveries and find duplicate invoices.</p>
-    <a class="plain-action" href="/field-notes/choosing-a-first-project/">Which job should AI handle first?</a>
-  </Land>
-  <section class="explore-pair">
-    <div><h2>Field notes</h2><p>How we test replies, protect private notes and check which inquiries lead to sales.</p><a class="plain-action" href="/field-notes/">All field notes</a></div>
-    <div>{notes.map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
-  </section>
-  <section class="explore-pair">
-    <div><h2>Interactive examples</h2><p>A new booking can cancel a reminder. An earlier pickup can put an order at risk. Each example uses fictional records.</p><a class="plain-action" href="/work/">All examples</a></div>
-    <div>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.agent}</a>)}<a class="line" href="/work/order/">Follow one order</a></div>
-  </section>
-  <section class="explore-pair">
-    <div><h2>Case studies</h2><p>A sales desk and a commission statement, illustrated with fictional bids and orders.</p><a class="plain-action" href="/case-studies/">All case studies</a></div>
-    <div>{studies.map(s=><a class="line" href={'/case-studies/'+s.slug+'/'}>{s.title}</a>)}</div>
-  </section>
+<Agency type="CollectionPage" title="Business AI tools and guides | Dudley Development" description="Estimate the cost of a new automation, see the orders behind a commission payment or check which bids need attention.">
+  <Atlas title="Tools and guides" id="guides" links={links} other="All field notes" href="/field-notes/"/>
+  <div class="trail"><a href="/work/">All workflows</a><a href="/case-studies/">All case studies</a></div>
 </Agency>

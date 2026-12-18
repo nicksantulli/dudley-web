@@ -32,10 +32,10 @@
   .mast .ranch img{width:clamp(108px,35vw,164px)}
   .mast nav{position:absolute;top:calc(100% + 10px);left:0;width:100%;padding:.9rem var(--in) 1.4rem;display:block;background:#0b1727;box-shadow:0 20px 44px #0005;max-height:calc(100dvh - 5rem);overflow:auto;overscroll-behavior:contain}
   .mast .menu-toggle[aria-expanded=false]:not([hidden])+nav{display:none}
-  .mast .menu-toggle[hidden]+nav{display:flex;gap:1rem;padding:0 var(--edge);width:100%;z-index:5;background:var(--night)}
-  .mast .menu-toggle[hidden]+nav:has(details[open]){display:block}
+  .mast .menu-toggle[hidden]~nav{display:flex;gap:1rem;padding:0 var(--edge);width:100%;z-index:5;background:var(--night)}
+  .mast .menu-toggle[hidden]~nav:has(details[open]){display:block}
   .mast nav>a,.mast summary{font-size:1.1rem;min-height:50px;justify-content:space-between;width:100%}
-  .mast .menu-toggle[hidden]+nav>a{width:auto}
+  .mast .menu-toggle[hidden]~nav>a{width:auto}
   .mast details{border-bottom:1px solid var(--line)}
   .flyout{position:static;display:block;background:none;box-shadow:none;border:0;margin:0;padding:0 .8rem .75rem;width:100%;overflow:visible;max-height:none}
   .mast nav .menu-title{margin:.55em 0 0;font-size:1.4rem}

@@ -5,7 +5,7 @@ export const order = [
     stages:['In stock','Unit price','Quote'],
     change:'Try 10% off', reset:'Use list price',
     states:[
-      {headline:'“Can I get sixty by five?”',summary:'Your sales agent finds all 60 brackets in stock and drafts a $1,500 quote. You can stay on the call.',trail:['60 brackets','$25.00','$1,500']},
+      {headline:'“Can I get sixty by five?”',summary:'The agent finds 60 brackets in stock and drafts a $1,500 quote. Try a discount, then check delivery.',trail:['60 brackets','$25.00','$1,500']},
       {headline:'“Can you do ten percent off?”',summary:'That’s above the rep’s 5% limit. The agent prepares a $1,350 draft for a manager to approve before anyone offers that price.',trail:['60 brackets','$22.50','$1,350']}
     ],
     link:'#delivery',label:'Check delivery'
@@ -25,8 +25,8 @@ export const order = [
     stages:['Quote','Costs','Left over'],
     change:'Double the ad cost',reset:'Reset ad cost',
     states:[
-      {headline:'What would we keep?',summary:'The agent checks the quote against parts, delivery and the ad that brought in the order. Here’s what’s left before overhead.',trail:['$1,500','$1,050','$450']},
-      {headline:'The same sale costs more.',summary:'The ad cost went from $90 to $180. The agent shows how much of the quote is left before overhead.',trail:['$1,500','$1,140','$360']}
+      {headline:'What would we keep?',summary:'Subtract parts, delivery and advertising from your quote to see what’s left before overhead.',trail:['$1,500','$1,050','$450']},
+      {headline:'The same sale costs more.',summary:'The ad now costs $180. See how much of your quote remains before overhead.',trail:['$1,500','$1,140','$360']}
     ],
     link:'/services/growth-analysis/',label:'Growth analysis'
   }

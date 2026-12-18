@@ -1,4 +1,5 @@
 import { industries, industryUrl } from '../agency/solutions';
+import { decisions } from '../agency/decisions';
 import { studies } from '../agency/studies';
 import { examples } from '../agency/examples';
 import { services, notes } from '../agency/services';
@@ -15,18 +16,18 @@ ${services.map(item=>`- [${item.name}](${abs('/services/'+item.slug+'/')}): ${it
 
 ## [Industries](${abs('/industries/')})
 
-${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${i.intro}`).join('\n')}
+${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${decisions[i.slug].method}`).join('\n')}
 
 ## [Resources](${abs('/resources/')})
 
 - [Interactive order example](${abs('/work/order/')})
 - [Free workflow audit](${abs('/#needs')}): Get a first recommendation with a safeguard and a measure of success. The check uses local rules and never submits the description.
 
-The illustrative examples run in the browser on fictional records. They describe no actual client outcomes.
+Try changing a price, a pickup time or a return. These calculations run in your browser and leave your business records untouched.
 
 ## [Case studies](${abs('/case-studies/')})
 
-Interactive examples use fictional records. The author describes his own role in each project.
+Nick describes his role in each project. You can try each workflow with practice data.
 
 ${studies.map(s=>`- [${s.title}](${abs('/case-studies/'+s.slug+'/')}): ${s.intro}`).join('\n')}
 
@@ -34,10 +35,12 @@ ${studies.map(s=>`- [${s.title}](${abs('/case-studies/'+s.slug+'/')}): ${s.intro
 
 ${notes.map(item=>`- [${item.title}](${abs('/field-notes/'+item.slug+'/')}): ${item.intro}`).join('\n')}
 
+[Field notes RSS feed](${abs('/field-notes/feed.xml')})
+
 ## Business workflows
 
 - [Approach and access](${abs('/approach/')})
-- [Examples with fictional records](${abs('/work/')})
+- [Try a business workflow](${abs('/work/')})
 ${examples.map(e=>`- [${e.agent}](${abs('/work/'+e.slug+'/')}): ${e.prompt}`).join('\n')}
 - [Founder](${abs('/about/nick-santulli/')})
 - [Project inquiries](${abs('/contact/')})

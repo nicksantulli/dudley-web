@@ -1,13 +1,42 @@
 ---
 import Agency from '../../layouts/Agency.astro';
-import Studies from '../../components/Studies.astro';
-import Land from '../../components/Land.astro';
+import Scenery from '../../components/Scenery.astro';
+import {studies} from '../../agency/studies';
+import '../../agency/study-book.css';
 ---
-<Agency type="CollectionPage" title="Sales and reporting case studies | Dudley Development" description="See how a sales desk handles a price change and a commission statement explains a return. Both examples use fictional records.">
-  <Studies index/>
-  <Land shot="pass">
-    <h2>What would help your team?</h2>
-    <p>We can build a sales desk around your approval rules or a report that explains each adjustment.</p>
-    <a href="/contact/" class="link">Talk to Nick</a>
-  </Land>
+<Agency type="CollectionPage" title="Sales and reporting case studies | Dudley Development" description="Try a supplier’s new price or apply a return to a commission. Follow both changes through the numbers.">
+  <div class="casebook">
+    <h1>Case studies</h1>
+    <div class="pairing">
+      {studies.map((s,i)=>
+        <section>
+          <Scenery shot={s.shot} large/>
+          <h2><a href={'/case-studies/'+s.slug+'/'}>{i?'A commission after a return':'A quote before the deadline'}</a></h2>
+          <div class="replay">
+            <output aria-live="polite">{i?'$2,400':'$1,500'}</output>
+            <p>{i?'5% of $48,000 in May sales':'60 brackets at $25 each'}</p>
+            <button type="button" aria-pressed="false" hidden>{i?'Try a $6,000 return':'Try $28 each'}</button>
+            <a class="link" href={'/case-studies/'+s.slug+'/'}>{i?'Check the statement':'Review all three bids'}</a>
+          </div>
+        </section>
+      )}
+    </div>
+    <div class="trail"><a href="/work/">More examples</a><a href="/contact/">Talk to Nick</a></div>
+  </div>
 </Agency>
+<script>
+  document.querySelectorAll<HTMLElement>('.replay').forEach((el,i)=>{
+    const button=el.querySelector('button')!;
+    const initial=button.textContent;
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      const changed=button.getAttribute('aria-pressed')!=='true';
+      const value=i?48000-(changed?6000:0):changed?28:25;
+      const dollars=(n:number)=>'$'+n.toLocaleString('en-US');
+      button.setAttribute('aria-pressed',String(changed));
+      el.querySelector('output')!.textContent=dollars(i?value*.05:value*60);
+      el.querySelector('p')!.textContent=i?'5% of '+dollars(value)+' in May sales':'60 brackets at '+dollars(value)+' each';
+      button.textContent=changed?(i?'Undo the return':'Use $25 each'):initial;
+    });
+  });
+</script>

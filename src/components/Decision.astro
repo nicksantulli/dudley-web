@@ -1,0 +1,148 @@
+---
+import {decisions,type DecisionKey} from '../agency/decisions';
+interface Props{slug:DecisionKey; label:string; root:string; group:string; id?:string}
+const {slug,label,root,group,id='example'}=Astro.props;
+const d=decisions[slug];
+const compare = ({
+ 'growth-analysis':['Search','Social'],
+ 'report-reconciliation':['Sales','Finance'],
+ 'nonprofits-and-foundations':['Progress report','Financial report']
+} as Record<string,string[]>)[slug];
+const agent=slug==='ai-agents';
+const growth=slug==='growth-analysis';
+const stock=slug==='manufacturing-and-distribution';
+const system=slug==='systems-integration';
+const doors=slug==='construction-and-trades';
+const traffic=slug==='managed-automation';
+const privateNote=slug==='company-knowledge';
+---
+<section class="situation" id={id} data-decision={slug}>
+  <img class="backdrop" fetchpriority="high" src={'/assets/road/'+d.art+'.webp'} alt=""/>
+  <div class="pitch">
+    <a class="parent" href={root} aria-label={slug==='approach'?label:label+', back to all '+group}>{label}</a>
+    <h1>{d.headline}</h1>
+    <p>{d.prompt}</p>
+  </div>
+  <div class="decision-sheet">
+    <div class="work" aria-live="polite" aria-atomic="true">
+      {[d.before,d.after].map(([value,info,action,detail],i)=>(
+        <div class="version">
+          <div class="key"><span>{d.ledger}</span>
+            <span>{privateNote?(i?'Dispatch':'Rep'):i===0?'Before':'After'}</span></div>
+          {compare ?
+           <div class="pair">
+            {[value,info].map((total,j)=><div>
+              <div>{compare[j]}</div><strong>{total}</strong>
+              <div class="track" aria-hidden="true"><div style={'--w:'+(
+               growth? (i?[33.33,100]:[100,50]):
+               slug==='report-reconciliation'?(i?[96.43,96.43]:[100,96.43]):
+               (i?[100,55]:[55,55])
+              )[j]+'%'}></div></div>
+            </div>)}
+           </div> :
+           <div class="snapshot">
+             <strong>{value}</strong><span>{info}</span>
+             {doors?<svg class="door" aria-hidden="true" width="90" height="86" viewBox="0 0 90 86"><path d="M6 80V6h74v74M2 80h82M6 80 70 66V17L6 6"/><circle cx="61" cy="44" r="2"/></svg>:null}
+             {(stock||traffic)?<div class="stock" aria-hidden="true">{Array.from({length:traffic?100:9},(_,j)=><span class:list={{free:j<(traffic?(i?98:0):(i?6:5)),empty:stock&&!i&&j===8,missing:traffic&&i&&j>=98}}/>)}</div>:null}
+             {!stock&&!traffic&&!doors?
+             <svg class="ink" viewBox="0 0 92 76" fill="none" aria-hidden="true">
+               {slug==='approach'?<><circle cx="46" cy="38" r="30"/><path d={i?'M46 13V38L57 19':'M46 13V38L35 19'}/></>:
+              agent?<><path d="M9 12h74v57H9zM9 26h74M24 4v15M68 4v15"/><path d={i?'M30 46l10 10 21-21':'M35 37l21 21M56 37 35 58'}/></>:
+              system?<><path d="M12 62C8 40 80 59 71 34S31 42 28 27" stroke-dasharray="4 4"/><circle cx="12" cy="63" r="5"/><path d="M28 27c-4-5-10-10-10-16a10 10 0 0 1 20 0c0 6-6 11-10 16Z"/></>:
+              privateNote?<><path d="M25 31h42v33H25zM32 31V19a14 14 0 1 1 28 0v12M46 45v9"/></>:
+              <><path d="M20 5h36l15 16v48H20ZM56 5v16h15M31 23h13m-13 11h27m-27 10h21"/><path d={i?'M40 56l6 6 15-15':'M31 54h13'}/></>}
+             </svg>:null}
+           </div>}
+          <div class="result">
+            <h2>{action}</h2>
+            <p>{detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <button type="button" class="switch-event" hidden data-initial={d.change} data-reverse={d.reset}>
+      <span>{d.change}</span>
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/><path d="M5 9a8 8 0 1 1 1 9M5 3v6h6"/></svg>
+    </button>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-decision]').forEach(scene=>{
+    const button=scene.querySelector<HTMLButtonElement>('.switch-event')!;
+    const [before,after]=scene.querySelectorAll<HTMLElement>('.version');
+    function render(changed:boolean){
+      before.hidden=changed;after.hidden=!changed;
+      button.dataset.changed=String(changed);
+      button.querySelector('span')!.textContent=(changed?button.dataset.reverse:button.dataset.initial)!;
+    }
+    render(false);button.hidden=false;
+    button.addEventListener('click',()=>render(!before.hidden));
+  });
+</script>
+<style>
+.situation{position:relative;isolation:isolate;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(2rem,6vw,8rem);padding:clamp(9.25rem,19vh,15rem) var(--in) clamp(5rem,11vh,9rem);min-height:89svh}
+.backdrop,.situation:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.situation:after{content:'';background:linear-gradient(90deg,#061221d9,#07121f66 64%,#08152222),linear-gradient(#071321aa,transparent 30%,#07132110 55%,#08111e 100%);z-index:-1}
+.parent{display:inline-flex;align-items:center;gap:.7rem;min-height:44px;line-height:1.35;color:var(--sun);font-weight:500}
+.parent:before{content:'';width:8px;height:8px;transform:rotate(45deg);border:solid;border-width:0 0 1.6px 1.6px;flex:none}
+.parent:hover{text-decoration:underline;text-underline-offset:4px}
+.pitch h1{font-size:clamp(3.1rem,5.95vw,7.2rem);line-height:.98;margin:.27em 0 .35em;max-width:13ch}
+.pitch p{margin:0;max-width:35ch;font-size:clamp(1.07rem,1.5vw,1.53rem)}
+.decision-sheet{color:#111f2c;background:#fcf4e6;box-shadow:0 18px 50px #03071138;border-radius:1.25rem;overflow:hidden;min-width:0;justify-self:end;width:min(100%,36rem);padding:clamp(1.3rem,2.65vw,3rem)}
+.version+.version:not([hidden]){margin-top:1rem}
+.version[hidden]+.version:not([hidden]){margin-top:0}
+.key,.switch-event{display:flex;align-items:center;justify-content:space-between}
+.key{border-bottom:1px solid #60513842;padding-bottom:.88rem;color:#8a391c;gap:1rem;font-size:clamp(.94rem,1.15vw,1.16rem);line-height:1.3;font-weight:540}
+.key span:last-child{color:#564e43;font-size:.9em}
+.snapshot,.pair{margin:1.5rem 0;position:relative}
+.snapshot strong,.pair strong{display:block;font:420 clamp(2.1rem,3.6vw,4.15rem)/1 var(--serif);letter-spacing:-.045em;color:inherit}
+.snapshot strong{max-width:81%}
+.snapshot span{font-size:.97rem;color:#49525a}
+.ink,.door{position:absolute;right:0;top:0;width:19%;max-height:74px;fill:none;stroke:#a44820;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
+[data-decision="construction-and-trades"] .version:last-child .door{transform:scaleX(-1)}
+.stock{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:.7rem 0}
+.stock span{background:#ac997f;height:15px;border-radius:2px}
+[data-decision="managed-automation"] .stock{grid-template-columns:repeat(25,1fr);gap:3px}
+[data-decision="managed-automation"] .stock span{height:8px}
+.stock .free,.track div{background:#27625c}
+.stock .empty{background:none;border:1px dashed #a44820}
+.stock .missing{background:#a44820}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.pair>div{min-width:0}
+.pair strong{font-size:clamp(1.65rem,3.2vw,3.8rem)}
+.pair strong{margin:.3rem 0 .55rem}
+.track{background:#d9d3c8;height:6px;border-radius:4px;overflow:hidden}
+.track div{height:100%;width:var(--w)}
+.pair>div+div .track div{background:#ac4925}
+.result{padding-top:1.15rem;border-top:1px solid #60513842;min-height:9.5rem}
+.result h2{font-size:clamp(1.8rem,2.32vw,2.65rem);line-height:1.06;letter-spacing:-.03em;text-wrap:pretty}
+.result p{margin:.6rem 0 0;color:#34404c;font-size:clamp(1rem,1.18vw,1.2rem);line-height:1.48}
+.switch-event{width:100%;background:#102132;color:var(--cream);min-height:52px;line-height:1.32;text-align:left;gap:1rem;border-radius:3rem;margin-top:1.35rem;padding:.8rem 1.2rem;font-size:1rem;font-weight:510}
+.switch-event svg{stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+.switch-event svg path+path,.switch-event[data-changed=true] svg path:first-child{display:none}
+.switch-event[data-changed=true] svg path+path{display:inline}
+.switch-event:hover{background:#823e20;color:white}
+.switch-event:focus-visible{outline-color:#853c22}
+@media(prefers-reduced-motion:no-preference){
+ .version:not([hidden]) .result,.version:not([hidden]) .snapshot,.version:not([hidden]) .pair{animation:evidence .4s ease-out}
+ .track div{animation:extend .42s ease-out;transform-origin:left}
+ @keyframes extend{from{transform:scaleX(.2)}}
+ @keyframes evidence{from{opacity:.5;transform:translateY(5px)}}
+}
+@media(max-width:1030px){.situation{padding-inline:var(--edge);grid-template-columns:.9fr 1fr;gap:4vw}.pitch h1{font-size:clamp(2.85rem,5.85vw,4rem)}}
+@media(max-width:760px){
+ .situation{display:block;padding:calc(5.1rem + env(safe-area-inset-top,0px)) var(--edge) 2.3rem;min-height:0}
+ .situation:after{background:linear-gradient(#06101fca,#08132188 31%,transparent 65%,var(--night))}
+ .pitch h1{margin:.14em 0 .32em;font-size:clamp(2.6rem,10.35vw,4.2rem);max-width:20ch}
+ .parent{font-size:.96rem}
+ .pitch p{font-size:1.01rem;line-height:1.47}
+ .decision-sheet{margin:1.55rem 0 0;padding:1.2rem;width:100%}
+ .snapshot,.pair{margin:1.12rem 0}
+ .snapshot strong{font-size:clamp(2rem,8.9vw,3.8rem)}
+ .pair{gap:.6rem}
+ .pair strong{font-size:clamp(1.6rem,7.5vw,3rem)}
+ .result{min-height:0;padding-top:1rem}
+ .result p{margin-top:.35rem}
+ .switch-event{margin-top:1rem;font-size:.97rem}
+}
+</style>

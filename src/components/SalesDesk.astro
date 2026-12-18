@@ -14,16 +14,17 @@ const items = [
   <div class="records">
     {items.map((r,i)=><section id={'bid'+i} data-panel={i} data-done={r.done}>
       <h3>{r.title}</h3><p>{r.why}</p>
-      <label for={'draft'+i}>{i===2?'Note to the sales lead':'Edit draft'} · Sample text only</label>
+      <label for={'draft'+i}>{i===2?'Note to the sales lead':'Edit draft'}</label>
       <textarea rows="3" maxlength="360" spellcheck="false" autocomplete="off" id={'draft'+i}>{r.draft}</textarea>
       <div class="operations" hidden><button class="act">{r.action}</button>
-        {i===1 && <button class="amend">Simulate a price change</button>}
+        {i===1 && <button class="amend">Try a price change</button>}
       </div>
     </section>)}
   </div>
 </div>
 <div class="footline" hidden><p role="status" aria-live="polite" id="bid-state">3 bids need a decision.</p><button id="restart">Start over</button></div>
 <noscript>Each bid above shows a prepared draft. Enable JavaScript to work through the list.</noscript>
+<p class="local-edits">Edits stay here. Nothing gets sent.</p>
 <script>
   const bids=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-bid]'));
   const cases=Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));

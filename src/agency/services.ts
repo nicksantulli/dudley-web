@@ -79,53 +79,93 @@ export const services = [
 ] as const;
 export const notes = [
   {
-    slug:'choosing-a-first-project',art:'signal',
+    slug:'choosing-a-first-project', art:'signal', service:0,
     title:'Which job should you give AI first?',
-    intro:'Sorting a busy inbox is a good first test. An agent can spot what each customer needs and suggest who should reply.',
+    intro:'A good first job comes up often and gives someone time to catch a mistake. Sorting an inbox is one place to start.',
     sections:[
-      ['One request, two jobs', 'A customer asks about a late delivery and mentions a new address. A simple connection can copy the order number into the shipping system. An agent can flag the change of address before dispatch sends the truck.'],
-      ['What the dispatcher gets', 'The agent puts the order, the proposed address and the customer’s exact words together. The dispatcher can see why the agent flagged the message. The delivery address stays put until someone approves the change.'],
-      ['Is it worth the review time?', 'We test on past requests, including ones that were easy to miss. We count missed changes and false alarms, then compare the time spent reading, checking and correcting each request with the time it took before.']
-    ],service:0
+      ['Where would a simple rule work?', 'A shipping desk can copy an order number straight from a form. Reading an email about a late parcel and spotting a change of address takes a different kind of judgment.'],
+      ['How do you test the difference?', 'Try both methods on the same past requests. Count missed address changes and false alarms. Include the time a dispatcher spends checking each suggestion.']
+    ]
   },
   {
-    slug:'company-memory',art:'archive',
+    slug:'company-memory', art:'archive', service:4,
     title:'Who can see a private note?',
-    intro:'A sales rep needs the new price. The manager’s notes on how they settled on it can stay private.',
+    intro:'A manager shares a new price with sales. The reasoning behind the discount stays in a private notebook.',
     sections:[
-      ['What the rep sees', 'The manager shares the approved price and its effective date. The assistant can answer a rep’s question with those details and a link to the policy. The original notes stay in the manager’s workspace.'],
-      ['Where a detail can slip through', 'Even a search preview can give away a private discount. We test the same question as a manager and as a rep, then check the answer, the preview and each linked file.'],
-      ['When access changes', 'If a rep moves teams, we repeat the test with their new permissions. A saved answer can still contain an old price or a private detail, so we check those too.']
-    ],service:4
+      ['What should a rep find?', 'One approved price, the date it takes effect and a link to the policy. Keeping that decision separate from the notebook lets the manager share just what a rep needs.'],
+      ['Where else can details appear?', 'A search preview or saved answer may still quote the original. We test with a harmless phrase in a private document and repeat the search after changing the reader’s role.']
+    ]
   },
   {
-    slug:'search-to-customer',art:'plotter',
+    slug:'search-to-customer', art:'plotter', service:5,
     title:'Which searches lead to sales?',
-    intro:'A page about installation times might bring in fewer visitors than a product page and still lead to more paid jobs.',
+    intro:'A page about weekend installation might draw fewer inquiries and win more work. Compare how often those inquiries become paid jobs.',
     sections:[
-      ['From a question to an order', 'Suppose someone searches for weekend installation, visits the scheduling page and requests a quote. Where the records allow, we connect that visit to the quote and the paid order.'],
-      ['What the records can prove', 'A search report may show which questions brought people to a page without identifying a particular buyer. We separate recorded referrals from what buyers recall and leave unknown sources open.'],
-      ['What the report shows', 'For each source, we show how many inquiries became paid jobs. We compare inquiries from the same period, allow equal time to close and include ad and delivery costs when available.']
-    ],service:5
+      ['Can one search prove a sale?', 'A search report can connect a question to a page. A recorded referral can connect a visit to an inquiry. Without both links, keep the exact search unknown.'],
+      ['When is the comparison fair?', 'Use inquiries from the same dates, allow the same time to close and remove repeat submissions. A higher rate on a handful of inquiries deserves another look before a budget change.']
+    ]
   },
   {
-    slug:'matching-payments',art:'dispatch',
+    slug:'matching-payments', art:'dispatch', service:1,
     title:'Why does a paid job look unpaid?',
-    intro:'Accounting has the receipt, but dispatch still sees a payment hold. The missing link might be an invoice number.',
+    intro:'One buyer has two open jobs with $600 deposits. A $600 receipt arrives. Which job should dispatch see as paid?',
     sections:[
-      ['Two jobs, one deposit', 'Imagine a sign shop has two jobs for the same buyer. Each needs a $600 deposit. A payment arrives for $600. The system checks the invoice number to find the right job. If it’s missing, accounting gets both possible matches.'],
-      ['What dispatch sees', 'Once the payment matches, the system clears the hold on that job. Dispatch can see it’s paid and check crew availability before confirming an appointment.'],
-      ['What if the receipt arrives twice?', 'We test that a second copy leaves the balance, the schedule and customer messages unchanged. After launch, we can track paid jobs still on hold and jobs released by mistake.']
-    ],service:1
+      ['What settles the match?', 'A payment reference tied to one open invoice, the correct buyer and the amount due. Accounting checks conflicting records before a hold changes. Dispatch still confirms the crew is free.'],
+      ['What if the receipt arrives twice?', 'Replay the same receipt on a copy. Its second appearance should leave the balance, booking and customer messages unchanged. Check the payment reference even when the file name changes.']
+    ]
   },
   {
-    slug:'before-an-agent-replies',art:'switchboard',
+    slug:'before-an-agent-replies', art:'switchboard', service:0,
     title:'When should an agent hold a reply?',
-    intro:'A customer wants Friday at nine. Before an AI agent drafts a confirmation, it needs a current booking for that exact time.',
+    intro:'A customer wants Friday at nine. A confirmation needs a current booking for that exact time.',
     sections:[
-      ['A request is only a starting point', 'A salesperson may have suggested Friday in an email. The agent checks the dispatch calendar for the confirmed appointment. If the calendar stopped updating, dispatch gets the question and the time of the last update.'],
-      ['When the booking changes', 'Suppose the crew moves the appointment to ten while the draft is waiting for approval. The agent withdraws the old draft and shows the reviewer the new time and the record that changed.'],
-      ['When the agent waits too often', 'We check a sample of the replies the agent held. A delay matters to the customer, so we count unnecessary holds alongside incorrect promises and drafts that needed edits.']
-    ],service:0
+      ['What if the time changes mid-reply?', 'We compare the draft with the booking just before approval. If the crew moves the visit to ten, the old draft comes out of the queue and dispatch gets both times.'],
+      ['Can an agent wait too often?', 'Yes. We review a sample of held messages for replies that could have gone ahead. A needless delay counts alongside a wrong promise.']
+    ]
+  },
+  {
+    slug:'time-saved', art:'studio', service:0,
+    title:'How much time would AI give back?',
+    intro:'A fast first draft still takes time to read and correct. Compare the full job before and after introducing an assistant.',
+    sections:[
+      ['Which minutes count?', 'Start when a request arrives and count hands-on time through completion. Include reading, editing and handling the cases the assistant missed. Count those cases in the average too.'],
+      ['How much time is usable?', 'Five minutes spread across a day can be hard to reuse. Group similar reviews together and check whether the team finishes more work without adding mistakes.']
+    ]
+  },
+  {
+    slug:'automation-cost', art:'basin', service:6,
+    title:'When would automation pay for itself?',
+    intro:'Compare a one-time setup cost and ongoing fees with monthly expenses the change could actually remove.',
+    sections:[
+      ['Which savings belong here?', 'Count expenses that would go away, such as a retired subscription or fewer paid overtime hours. Only count a change once. Time freed in a salaried week can have value without reducing spending.'],
+      ['What could push the date back?', 'Include training and setup time in the initial cost. Add support, usage fees and regular maintenance to monthly costs. Try a quiet month before relying on a busy one.']
+    ]
+  },
+  {
+    slug:'ai-pilot', art:'pass', service:3,
+    title:'Is your AI pilot ready for more people?',
+    intro:'Before a second team starts, check how the first team handles mistakes, sensitive actions and a pause in service.',
+    sections:[
+      ['What should a trial include?', 'Try a routine request, a duplicate, a missing detail and a request the agent has no authority to handle. Keep a record of what a person expected and what actually happened.'],
+      ['Who can stop the rollout?', 'A named lead needs a tested way to pause new work, locate anything unfinished and return it to the original queue. Try the pause while a request is open.']
+    ]
+  },
+  {
+    slug:'check-an-import', art:'divide', service:2,
+    title:'Did every record make it across?',
+    intro:'A missing order and a repeated one can leave the row count unchanged. Compare unique order numbers before accepting a new file.',
+    sections:[
+      ['Which number should be unique?', 'For a file with one row per order, use the order number and branch if branches reuse numbers. A file with one row per product also needs a line number.'],
+      ['What follows a clean count?', 'Compare a few amounts, dates and status changes with the originals. Test a second import on a copy. Existing orders should stay put and a correction should change only its intended row.']
+    ]
+  },
+  {
+    slug:'ad-cost-after-returns', art:'plotter', service:5,
+    title:'What does a sale cost after returns?',
+    intro:'A campaign can look affordable until orders come back. Recalculate the ad spend per order customers kept.',
+    sections:[
+      ['How do refunds affect the comparison?', 'Match refunds to the original order and campaign. Wait for the same return period across campaigns. Count only full returns here and track partial refunds separately.'],
+      ['Does that tell you the profit?', 'Ad cost is one expense. Compare the money left after refunds, product cost, shipping and return handling before moving the budget. Keep orders without a known source separate.']
+    ]
   }
 ] as const;
