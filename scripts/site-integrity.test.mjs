@@ -1316,3 +1316,40 @@ test('capacity and cash are independent and optional care affects only eligible 
   assert.equal(scope('constructor'),null);
   assert.equal(valueOfChange('custom',inputs),null);
 });
+
+test('repeat rates need a match and service plans are alternatives, never stacked',async()=>{
+  const {prices,matches,support,dollars,serviceCost}=await import('../src/agency/prices.mjs');
+  const {valueOfChange}=await import('../src/agency/estimate.mjs');
+  const html=readFileSync(join(DIST,'pricing/index.html'),'utf8');
+  const llms=readFileSync(join(DIST,'llms.txt'),'utf8');
+  for(const item of [...Object.values(matches),...Object.values(support)]){
+    assert.ok(html.includes(dollars(item.fee)) && llms.includes(dollars(item.fee)));
+  }
+  for(const [id,base] of Object.entries(prices)){
+    for(const matched of [true,false])for(const plan of ['self',...Object.keys(support)]){
+      const setup=matched && id!=='draft'?matches[id].fee:base.fee;
+      const monthly=id==='draft'||plan==='self'?0:support[plan].fee;
+      assert.deepEqual(serviceCost(id,plan,matched),{setup,monthly,year:setup+12*monthly});
+      const input={avoided:800,fees:100,plan,matched};
+      assert.equal(valueOfChange(id,input).months,Math.ceil(setup/(700-monthly)));
+      assert.equal(valueOfChange(id,{...input,avoided:100+monthly}).months,null);
+    }
+  }
+  assert.equal(serviceCost('draft','constructor'),null);
+  assert.equal(serviceCost('__proto__','upkeep'),null);
+  assert.deepEqual(serviceCost('agent','upkeep',true),{setup:1195,monthly:245,year:4135});
+});
+
+test('answer care questions without quoting a new build or misquoting a site visit',async()=>{
+  const {assess}=await import('../src/agency/estimate.mjs');
+  for(const q of ['What does upkeep include?', 'What is managed service each month?', 'What is ongoing management?']){
+    const answer=assess(q);
+    assert.equal(answer.support,true);
+    assert.deepEqual(answer.options,[]);
+  }
+  for(const q of ['We want on-site training in ChatGPT','Guided in person setup','Copy 7 details into a calendar from our CRM','Transfer eight customer columns into our CRM']){
+    assert.equal(assess(q).kind,'custom');
+    assert.deepEqual(assess(q).options,[]);
+  }
+  assert.equal(assess('Can you do upkeep? Contact me at pat@example.com').kind,'hold');
+});

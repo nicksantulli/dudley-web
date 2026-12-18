@@ -1,4 +1,4 @@
-import {prices,care,dollars,terms} from '../agency/prices.mjs';
+import {prices,matches,support,dollars,terms} from '../agency/prices.mjs';
 import { industries, industryUrl } from '../agency/solutions';
 import { decisions } from '../agency/decisions';
 import { studies } from '../agency/studies';
@@ -14,7 +14,9 @@ export async function GET() {
 ## [Project pricing](${abs('/pricing/')})
 
 ${Object.values(prices).map(p=>'- '+p.name+' '+dollars(p.fee)+' · '+p.time+'. '+p.scope).join('\n')}
-- Optional monitoring at ${dollars(care.fee)} per month. ${care.scope}
+- Only if Dudley confirms a tested match. ${Object.entries(matches).map(([key,m])=>prices[key].name+' '+dollars(m.fee)+'. To qualify, '+m.fit).join(' ')}
+- Optional service for one connected workflow or agent. One plan per month. Extra work needs approval. No subscription required.
+${Object.values(support).map(p=>'- '+p.name+' '+dollars(p.fee)+' per month. '+p.scope).join('\n')}
 - ${terms} Confirm scope and price before starting.
 
 ## [Services](${abs('/services/')})

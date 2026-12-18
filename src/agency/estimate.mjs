@@ -1,4 +1,4 @@
-import { prices, care } from './prices.mjs';
+import { prices, serviceCost, support, dollars } from './prices.mjs';
 import { safeText, audit } from './finder.mjs';
 import { classify, blocked } from './audit-rules.mjs';
 import { plays } from './audit-plays.mjs';
@@ -28,6 +28,8 @@ const base = {
   proof:['Check the claim before using it.', 'Only state what the records support. Check the original source, time period and comparison. Missing records alone don’t prove what happened.'],
   value:['Would the change pay for itself?', 'Time a few comparable jobs with and without the change. Include review and corrections. Only count spending that would actually go away.'],
   low:['Try the built-in option first.', 'Use a saved reply, filter or import in your current tools. Check one normal case and one exception before spending money.'],
+  visit:['Planning an on-site visit?', 'The guided setup includes a video call. Tell us the city, group size and what you’d like to leave with. We’ll price the visit and travel together.'],
+  upkeep:['Who will look after it?', 'Run it yourself with no monthly fee to Dudley or choose one plan per workflow. '+Object.values(support).map(p=>p.name+' costs '+dollars(p.fee)+' a month.').join(' ')+' We’ll check the setup before taking it on.'],
   custom:['Start with a scope check.', 'Map one request from its source to the person who can approve it. Access, data handling and custom connections can change the cost.'],
 };
 const restricted = /\b(?:ssns?|skip (?:the )?(?:second|review|approval)|wire (?:the )?(?:money|cash|funds)|bank changes|auto approve|unapproved|steal|credit scores?|credit decisions?|loan approvals?|discriminat\w*|spam|bypass|without (?:approval|consent|permission)|fake (?:a |the )?(?:review|receipt)|auto\w* (?:reject|fire|charge|refund|pay|approve)|make (?:a )?payment|issue refunds?|rank (?:candidates|employees)|mass email)\b/;
@@ -56,11 +58,15 @@ export function assess(raw) {
   if (/\b(?:without (?:any |a )?(?:human |manual |staff |team )?(?:review|approval|oversight)|autonomous\w*|fully automated|unsupervised)\b/.test(text))return decision('custom','sending');
   if (/\b(?:auto(?:matically)?|immediately|directly|without (?:a )?(?:person|human|review\w*|approval)|on its own)\b.{0,32}\b(?:send\w*|email (?:the |our |my |all )?(?:customers?|clients?|prospects?|leads?|them)|respond\w*|post|publish|reply to|replies to|charg\w*|refund\w*|pays?)\b|\b(?:send|publish|respond|reply|email (?:our |the )?customers|post)\b.{0,35}\b(?:automatically|directly|without review|on its own|right away)\b/.test(text))
     return decision('custom','sending');
+  if (/\b(?:on ?site|in person|at (?:our|my) (?:office|location|shop)|come to (?:our|my) (?:site|office))\b/.test(text))return decision('custom','visit');
   const manual=/\b(?:by hand|manually|manual (?:prompt|template|task|draft)|no (?:automation|integrations?|connections?|sync)|copy and paste|paste (?:a|our|in|the|my)|prompt|template|walkthrough|training|train (?:me|our)|coaching|teach|guided|workshop|reusable|on demand)\b/.test(text);
   const automatic=/\b(?:automatically|every time|whenever|on arrival|each new|auto|trigger\w*|monitor\w*)\b/.test(text);
   const tools = new Set(text.match(toolNames)||[]).size;
-  const complex=tools>2 || highRisk.test(text) || /\b(?:[6-9]|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|a dozen|\d{2,}) (?:(?:custom|data|different|new) )?fields\b/.test(text);
+  const complex=tools>2 || highRisk.test(text) || /\b(?:[6-9]|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|a dozen|\d{2,}) (?:(?:custom|data|different|new|customer|contact|standard) ){0,2}(?:fields|details|columns|attributes|properties|values)\b/.test(text);
   if (complex) return decision('custom');
+  if (/\b(?:upkeep|maintenance|managed service\w*|ongoing (?:support|management|care)|support plans?|monthly (?:care|management|support)|monitoring (?:costs?|plans?|pricing|options))\b/.test(text)
+      && !/\b(?:down|outage|failed|broken|stuck|problem)\b/.test(text))
+    return {...decision('advice','upkeep'), support:true};
   if (/\b(?:pay off|pay for itself|worth (?:it|paying|buying)|paid for itself|return on investment|roi|should we (?:automate|buy|pay)|savings|break even|makes? sense|which .{0,20}subscription)\b/.test(text)) return decision('advice','value');
   if (/\b(?:no setup|quick tip|not buying|aren t buying|whiteboard|once (?:a|per|each) (?:year|quarter)|one off|only once|free (?:fix|solution)|no budget|without (?:spending|paying)|built in|existing (?:feature|filter)|no cost|rarely)\b/.test(text)) return decision('advice','low');
   if (/\b(?:haven t agreed|don t know where|not sure (?:what|where|which)|either .{0,60} or|sometimes .{0,80} sometimes)\b/.test(text))return decision('clarify');
@@ -160,12 +166,12 @@ export function scope(id) {
 }
 
 // No assumed hourly wage or equivalence between saved time and cash.
-export function valueOfChange(id, {jobs, before, after, avoided, fees, monitor}) {
-  const item=scope(id);
+export function valueOfChange(id, {jobs, before, after, avoided, fees, monitor, plan, matched}) {
+  const item=serviceCost(id,plan??(monitor?'monitor':'self'),matched);
   if(!item)return null;
   const valid=(n,max)=>Number.isFinite(n)&&n>=0&&n<=max;
   const effort=Number.isInteger(jobs)&&jobs>0&&jobs<=1000000&&valid(before,1440)&&valid(after,1440);
   const cash=valid(avoided,1e7)&&valid(fees,1e7)&&Number.isInteger(avoided)&&Number.isInteger(fees);
-  const net=cash?avoided-fees-(monitor&&id!=='draft'?care.fee:0):null;
-  return {hours:effort ? jobs*(before-after)/60 : null, net, months:net>0 ? Math.ceil(item.fee/net):null};
+  const net=cash?avoided-fees-item.monthly:null;
+  return {hours:effort ? jobs*(before-after)/60 : null, net, months:net>0 ? Math.ceil(item.setup/net):null};
 }

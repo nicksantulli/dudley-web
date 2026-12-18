@@ -10,6 +10,10 @@
 .rotate[data-live=false] path+path{display:inline}
 .scene-tabs{display:flex;justify-content:space-between;gap:clamp(1.3rem,2.4vw,2.8rem);margin-block:1.45rem 1.25rem;scroll-padding-inline:1rem;scrollbar-width:none}
 .scene-tabs a{position:relative;flex:none;min-height:48px;font-size:clamp(.95rem,1.08vw,1.16rem);white-space:nowrap}
+@media(min-width:975px) and (max-width:1130px){
+ .scene-tabs{gap:.8rem}
+ .scene-tabs a{font-size:clamp(.87rem,1.41vw,.95rem)}
+}
 .scene-tabs a[aria-current=true]{border-color:#ffc58755}
 .scene-tabs a[aria-current=true]:after{content:'';height:2px;background:currentColor;position:absolute;inset:auto 0 -2px;transform:scaleX(var(--played,0));transform-origin:left}
 .still .scene-tabs a[aria-current=true]:after{transform:none}
@@ -158,7 +162,10 @@
 .quantities{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
 .quantities label{flex:1 1 7.5rem}
 .quantities input{display:block;width:100%;border:1px solid #88735c;background:#fffcf6;color:#132132;min-height:46px;font:inherit;font-size:1rem;border-radius:.65rem;padding:.62rem;margin-top:.3rem;color-scheme:light}
-.answers .monitor{display:flex;align-items:center;gap:.65rem;min-height:44px}
+.answers .monitor{max-width:36rem}
+.monitor select{display:block;height:46px;width:100%;font:inherit;font-size:1rem;min-height:46px;padding:.55rem;margin:.3rem 0 .6rem;border:1px solid #88735c;background:#fffcf6;color:#132132;border-radius:.65rem;color-scheme:light}
+.monitor .reuse{display:flex;align-items:center;gap:.65rem;min-height:44px}
+.answers [data-match]{font-size:1rem;font-weight:460;color:#713b1c}
 .monitor input{flex:none;width:20px;height:20px;accent-color:#132132;color-scheme:light}
 #worth output{display:block;font-size:1.1rem;font-weight:500;margin:1rem 0 1.7rem;color:#743b21}
 .plan-links{border-top:1px solid #28354444;padding-top:1.4rem;flex-wrap:wrap}

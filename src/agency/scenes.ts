@@ -11,7 +11,7 @@ export const scenes = {
  },
  'company-knowledge': {
   title:'The right answer on day one.',channel:'Onboarding',request:'Can I approve a return after 30 days?',
-  check:'A manager needs to approve it. Section 4 of the returns policy covers requests after 30 days.',
+  check:'After 30 days, a manager has to approve the return. I can draft the request.',
   thing:'Section 4',fact:'Returns policy',outcome:'A new hire can explain the rule and route the request to a manager.',
   first:'We’d set up a shared search in your existing tools. Answers link to the policy each person is allowed to see.',
   hold:'Private notes stay private. If the source is outdated, the agent names the person who can confirm it.',

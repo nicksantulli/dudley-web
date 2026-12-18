@@ -1,7 +1,7 @@
 ---
 import {offers,serviceUrl} from '../agency/solutions';
 import {scenes} from '../agency/scenes';
-import {care, dollars, terms} from '../agency/prices.mjs';
+import {support, dollars, terms} from '../agency/prices.mjs';
 ---
 <section id="needs" class="checkup" aria-labelledby="need-title">
   <h2 id="need-title">Tell us about your business.</h2>
@@ -45,6 +45,7 @@ import {care, dollars, terms} from '../agency/prices.mjs';
         <div aria-live="polite" data-budget hidden>
           <div class="sum"><strong></strong><span></span></div>
           <p data-outline></p>
+          <p data-match hidden></p>
           <small>{terms} We confirm fit and price before you commit.</small>
         </div>
         <p data-check></p>
@@ -53,6 +54,18 @@ import {care, dollars, terms} from '../agency/prices.mjs';
       <div class="weigh" hidden><strong>What to track</strong><p></p></div>
       <button class="math-link" aria-expanded="false" aria-controls="worth" hidden>Would it pay for itself?</button>
       <section id="worth" hidden>
+        <h4>What you’d pay Dudley</h4>
+        <div class="monitor">
+          <label>Monthly care
+            <select autocomplete="off" data-support>
+              <option value="self">I’ll manage it · $0</option>
+              {Object.entries(support).map(([id,p])=><option value={id}>{p.name} · {dollars(p.fee)}</option>)}
+            </select>
+          </label>
+          <p data-summary></p>
+          <label class="reuse"><input type="checkbox" autocomplete="off"/>Compare the cost if Dudley confirms a match</label>
+        </div>
+        <output data-year></output>
         <h4>Time you could get back</h4>
         <p>Use minutes per job, including the time someone spends checking the result.</p>
         <div class="quantities">
@@ -62,12 +75,11 @@ import {care, dollars, terms} from '../agency/prices.mjs';
         </div>
         <output data-hours></output>
         <h4>Monthly expenses</h4>
-        <p>Count actual costs that go away, like overtime or a subscription. Leave regular salaries out. Use 0 if there’s no change.</p>
+        <p>Count actual costs that go away, like overtime or a subscription. Leave regular salaries out. Enter new software and usage costs separately from Dudley care. Use 0 if there’s no change.</p>
         <div class="quantities">
           <label>Costs removed ($)<input type="number" data-input="avoided" min="0" max="10000000" inputmode="numeric" autocomplete="off"/></label>
-          <label>New fees ($)<input type="number" data-input="fees" min="0" max="10000000" inputmode="numeric" autocomplete="off"/></label>
+          <label>Other new fees ($)<input type="number" data-input="fees" min="0" max="10000000" inputmode="numeric" autocomplete="off"/></label>
         </div>
-        <label class="monitor"><input type="checkbox" autocomplete="off"/>Include Dudley monitoring at {dollars(care.fee)}/month</label>
         <output data-return></output>
       </section>
       <div class="plan-links">
@@ -79,14 +91,20 @@ import {care, dollars, terms} from '../agency/prices.mjs';
 </section>
 <script>
   import {assess, scope, valueOfChange} from '../agency/estimate.mjs';
-  import {dollars} from '../agency/prices.mjs';
+  import {dollars,matches,serviceCost,support} from '../agency/prices.mjs';
   const box = document.querySelector<HTMLElement>('.lookup')!;
   const get=(selector:string)=>box.querySelector<HTMLElement>(selector)!;
   const input = box.querySelector('textarea')!;
   const answers=get('.answers');
   const defaults=new Map([...answers.querySelectorAll('[data-copy]')].map(node=>[node,node.textContent]));
   const fields=Array.from(box.querySelectorAll<HTMLInputElement>('[data-input]'));
-  const monitor=box.querySelector<HTMLInputElement>('[type=checkbox]')!;
+  const plan=box.querySelector<HTMLSelectElement>('[data-support]')!;
+  const compare=box.querySelector<HTMLInputElement>('.reuse input')!;
+  function resetPlan(){
+    plan.value='self';
+    compare.checked=false;
+    get('[data-year]').textContent=get('[data-summary]').textContent='';
+  }
   const math=get('.math-link');
   const follow=get('.follow');
   let active='';
@@ -98,21 +116,27 @@ import {care, dollars, terms} from '../agency/prices.mjs';
     get('#local-note').hidden=false;
     input.setCustomValidity('');
     fields.forEach(f=>{f.value=''});
-    monitor.checked=false;
+    resetPlan();
     get('#worth').hidden=true;
     math.setAttribute('aria-expanded','false');
     get('[data-hours]').textContent=get('[data-return]').textContent='';
   }
   function compute(){
     const values=Object.fromEntries(fields.map(f=>[f.dataset.input!,f.validity.valid?f.valueAsNumber:NaN]));
-    const result=valueOfChange(active,{...values,monitor:monitor.checked});
-    if(!result)return;
+    const cost=serviceCost(active,plan.value,compare.checked);
+    const result=valueOfChange(active,{...values,plan:plan.value,matched:compare.checked});
+    if(!result||!cost)return;
+    const selected=support[plan.value as keyof typeof support];
+    get('[data-summary]').textContent=selected?.scope??'We leave you a guide and cover fixes to the agreed setup for 14 days.';
+    get('[data-year]').textContent=(compare.checked?'With a confirmed match, ':'')+dollars(cost.setup)+' once'+
+      (cost.monthly?' plus '+dollars(cost.monthly)+' a month. With 12 months of care, '+dollars(cost.year)+' in total.':' with no monthly fee.')+
+      ' Software and usage are separate.';
     const {hours,net,months}=result;
     get('[data-hours]').textContent=hours===null?'Enter the monthly count and both times.':
       hours===0?'The time per job stays the same.':Math.abs(hours).toLocaleString('en-US',{maximumFractionDigits:2})+' hours '+(hours>0?'freed up':'added')+' per month.';
     get('[data-return]').textContent=net===null?'Enter both monthly amounts in whole dollars.':
       net<=0?'No cash payback at these costs. Try the manual fix first.':
-      dollars(net)+' less to spend each month. At that rate you’d cover '+dollars(scope(active)!.fee)+' in '+months+' month'+(months===1?'':'s')+'.';
+      dollars(net)+' less to spend each month. At that rate you’d cover '+dollars(cost.setup)+' in '+months+' month'+(months===1?'':'s')+'.';
   }
   function select(id:string){
     active=id;
@@ -120,7 +144,10 @@ import {care, dollars, terms} from '../agency/prices.mjs';
     get('[data-budget]').hidden=math.hidden=!item;
     get('#worth').hidden=!item||math.getAttribute('aria-expanded')!=='true';
     get('.monitor').hidden=id==='draft';
-    if(id==='draft')monitor.checked=false;
+    resetPlan();
+    const match=matches[id as keyof typeof matches];
+    get('[data-match]').hidden=!match;
+    get('[data-match]').textContent=match?dollars(match.fee)+' if we can reuse a tested setup. To qualify, '+match.fit:'';
     if(!item){
       get('.sum strong').textContent=get('.sum span').textContent=get('[data-outline]').textContent='';
       return;
@@ -143,6 +170,9 @@ import {care, dollars, terms} from '../agency/prices.mjs';
     view.querySelectorAll<HTMLElement>('[data-copy]').forEach(node=>{
       node.textContent=copy?.[node.dataset.copy!]??defaults.get(node)??'';
     });
+    const careQuestion='support' in result && result.support;
+    get('[data-rates]').setAttribute('href',careQuestion?'/pricing/#support':'/pricing/');
+    get('[data-rates]').textContent=careQuestion?'Compare monthly care':'See project pricing';
     get('.weigh').hidden=key==='other';
     get('.weigh p').textContent=view.querySelector('.measure')?.textContent||'';
     follow.hidden=!result.play;
