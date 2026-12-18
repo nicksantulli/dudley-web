@@ -24,7 +24,7 @@ const path = Astro.url.pathname;
         <a href="/work/">Interactive tools</a><a href="/approach/">Our approach</a>
         <a href="/resources/">All resources</a>
       </div>
-      <div class="pocket-end"><a href="/about/">About</a><a href="/contact/">Contact Nick</a></div>
+      <div class="pocket-end"><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact Nick</a></div>
     </div>
     <nav id="browse" aria-label="Main">
       <details name="site-nav">
@@ -53,6 +53,7 @@ const path = Astro.url.pathname;
           <a class="feature" href="/field-notes/choosing-a-first-project/"><img alt="" src="/assets/road/signal.webp" width="400" height="240" loading="lazy"/><strong>Which job should you give AI first?</strong><span>Read the guide</span></a>
         </div>
       </details>
+      <a href="/pricing/" aria-current={path==='/pricing/'?'page':undefined}>Pricing</a>
       <a href="/contact/">Contact</a>
       <a href="/about/" aria-current={path==='/about/'?'page':undefined}>About</a>
     </nav>

@@ -17,7 +17,7 @@ const note=notes.find(n=>n.slug===related[s.slug])!;
   <Decision slug={s.slug} label={s.name} root="/services/" group="services"/>
   <section class="conclusion">
     <div><h2>{d.payoff}</h2><p>{s.description}</p></div>
-    <div><p>{d.method}</p><a class="plain-action" href="/#needs">Get a free workflow audit</a></div>
+    <div><p>{d.method}</p><a class="plain-action" href="/#needs">Get a free workflow audit</a> <a class="plain-action" style="margin-left:1rem" href="/pricing/">Pricing</a></div>
   </section>
   <a class="next-read" href={'/field-notes/'+note.slug+'/'}>
     <img src={'/assets/road/'+note.art+'.webp'} alt="" width="500" height="300" loading="lazy"/>

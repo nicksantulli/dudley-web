@@ -1,77 +1,202 @@
 ---
 import {offers,serviceUrl} from '../agency/solutions';
 import {scenes} from '../agency/scenes';
+import {care, dollars, terms} from '../agency/prices.mjs';
 ---
 <section id="needs" class="checkup" aria-labelledby="need-title">
   <h2 id="need-title">Tell us about your business.</h2>
-  <p>What’s one thing your team still does by hand?</p>
-  <noscript><a href="/services/">Browse all services</a></noscript>
+  <p>Describe one job. Get a free first step and a project estimate when the scope is clear.</p>
+  <noscript><a href="/pricing/">Compare project prices</a></noscript>
   <div class="lookup" hidden>
     <div class="notebook">
-      <textarea aria-labelledby="need-title" aria-describedby="local-note" rows="3" maxlength="400" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="We run a repair shop. We copy every booking from email into a calendar."></textarea>
+      <textarea aria-label="What job takes too long?" aria-describedby="local-note" rows="3" maxlength="400" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="We run a repair shop. We copy each booking from email into a calendar."></textarea>
       <div class="audit-bar">
         <div class="suggest">
-          {['Scheduling takes too long','Our reports disagree','We can’t find policies'].map(t=><button type="button">{t}</button>)}
+          {['Draft replies in our inbox','Our reports disagree','Copy bookings to a calendar'].map(t=><button type="button">{t}</button>)}
         </div>
-        <button class="find-action" type="button">Get a free plan</button>
+        <button class="find-action" type="button">Run free audit</button>
       </div>
     </div>
-    <small id="local-note">This guide uses keywords on your device. Leave out names and private details.</small>
+    <small id="local-note">This guide uses rules on your device. No sign-up or upload. Leave out names and private details. <a href="/pricing/">See pricing</a></small>
     <div class="answers" tabindex="-1" hidden>
       {offers.map(o=><article hidden data-result={o.slug}>
         <h3 data-copy="title">{scenes[o.slug].title}</h3>
         <p data-copy="first">{scenes[o.slug].first}</p>
         <p data-copy="hold">{scenes[o.slug].hold}</p>
-        <div class="weigh"><strong>What to track</strong><p data-copy="metric">{scenes[o.slug].metric}</p></div>
-        <a href={serviceUrl(o.slug)} class="see-plan">{o.label}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-
+        <p class="measure" data-copy="metric" hidden>{scenes[o.slug].metric}</p>
+        <a href={serviceUrl(o.slug)} class="example">Explore {o.label}</a>
       </article>)}
       <article hidden data-result="other">
-        <h3>Let’s narrow it down.</h3>
-        <p>Which job takes longest? Try “booking visits” or “checking invoices.” Leave out personal details.</p>
+        <h3 data-copy="title"></h3>
+        <p data-copy="first"></p>
         <button class="see-plan" type="button" data-edit>Change my question</button>
-        <a class="plain-action" href="/services/">Browse services</a>
+        <a href="/pricing/" class="example" data-rates>See project pricing</a>
       </article>
+      <section class="follow" hidden>
+        <h4></h4>
+        <div class="choices">
+          <button data-branch="yes">Yes</button><button data-branch="no">No</button><button data-branch="unknown">Not sure</button>
+        </div>
+        <p aria-live="polite"></p>
+      </section>
+      <section class="quote" aria-label="Project estimate">
+        <h4 data-title></h4>
+        <div class="choices" data-options></div>
+        <div aria-live="polite" data-budget hidden>
+          <div class="sum"><strong></strong><span></span></div>
+          <p data-outline></p>
+          <small>{terms} We confirm fit and price before you commit.</small>
+        </div>
+        <p data-check></p>
+        <a href="/pricing/" class="example">Compare project prices</a>
+      </section>
+      <div class="weigh" hidden><strong>What to track</strong><p></p></div>
+      <button class="math-link" aria-expanded="false" aria-controls="worth" hidden>Would it pay for itself?</button>
+      <section id="worth" hidden>
+        <h4>Time you could get back</h4>
+        <p>Use minutes per job, including the time someone spends checking the result.</p>
+        <div class="quantities">
+          <label>Jobs a month<input type="number" data-input="jobs" min="1" max="1000000" step="1" inputmode="numeric" autocomplete="off"/></label>
+          <label>Minutes now<input type="number" data-input="before" min="0" max="1440" step="any" inputmode="decimal" autocomplete="off"/></label>
+          <label>Minutes after<input type="number" data-input="after" min="0" max="1440" step="any" inputmode="decimal" autocomplete="off"/></label>
+        </div>
+        <output data-hours></output>
+        <h4>Monthly expenses</h4>
+        <p>Count actual costs that go away, like overtime or a subscription. Leave regular salaries out. Use 0 if there’s no change.</p>
+        <div class="quantities">
+          <label>Costs removed ($)<input type="number" data-input="avoided" min="0" max="10000000" inputmode="numeric" autocomplete="off"/></label>
+          <label>New fees ($)<input type="number" data-input="fees" min="0" max="10000000" inputmode="numeric" autocomplete="off"/></label>
+        </div>
+        <label class="monitor"><input type="checkbox" autocomplete="off"/>Include Dudley monitoring at {dollars(care.fee)}/month</label>
+        <output data-return></output>
+      </section>
       <div class="plan-links">
-        <a href="/contact/" class="plain-action">Talk to Nick</a>
+        <a href="/contact/" class="see-plan">Ask Nick about this job</a>
         <button type="button" class="clear-need">Start over</button>
       </div>
     </div>
   </div>
 </section>
 <script>
-  import {audit} from '../agency/finder.mjs';
+  import {assess, scope, valueOfChange} from '../agency/estimate.mjs';
+  import {dollars} from '../agency/prices.mjs';
   const box = document.querySelector<HTMLElement>('.lookup')!;
+  const get=(selector:string)=>box.querySelector<HTMLElement>(selector)!;
   const input = box.querySelector('textarea')!;
-  const answers=box.querySelector<HTMLElement>('.answers')!;
+  const answers=get('.answers');
   const defaults=new Map([...answers.querySelectorAll('[data-copy]')].map(node=>[node,node.textContent]));
+  const fields=Array.from(box.querySelectorAll<HTMLInputElement>('[data-input]'));
+  const monitor=box.querySelector<HTMLInputElement>('[type=checkbox]')!;
+  const math=get('.math-link');
+  const follow=get('.follow');
+  let active='';
   function reset(){
     answers.hidden=true;
+    active='';
     document.getElementById('need-title')!.textContent='Tell us about your business.';
-    box.querySelector<HTMLElement>('.notebook')!.hidden=false;
-    box.querySelector<HTMLElement>('#local-note')!.hidden=false;
+    get('.notebook').hidden=false;
+    get('#local-note').hidden=false;
     input.setCustomValidity('');
+    fields.forEach(f=>{f.value=''});
+    monitor.checked=false;
+    get('#worth').hidden=true;
+    math.setAttribute('aria-expanded','false');
+    get('[data-hours]').textContent=get('[data-return]').textContent='';
+  }
+  function compute(){
+    const values=Object.fromEntries(fields.map(f=>[f.dataset.input!,f.validity.valid?f.valueAsNumber:NaN]));
+    const result=valueOfChange(active,{...values,monitor:monitor.checked});
+    if(!result)return;
+    const {hours,net,months}=result;
+    get('[data-hours]').textContent=hours===null?'Enter the monthly count and both times.':
+      hours===0?'The time per job stays the same.':Math.abs(hours).toLocaleString('en-US',{maximumFractionDigits:2})+' hours '+(hours>0?'freed up':'added')+' per month.';
+    get('[data-return]').textContent=net===null?'Enter both monthly amounts in whole dollars.':
+      net<=0?'No cash payback at these costs. Try the manual fix first.':
+      dollars(net)+' less to spend each month. At that rate you’d cover '+dollars(scope(active)!.fee)+' in '+months+' month'+(months===1?'':'s')+'.';
+  }
+  function select(id:string){
+    active=id;
+    const item=scope(id);
+    get('[data-budget]').hidden=math.hidden=!item;
+    get('#worth').hidden=!item||math.getAttribute('aria-expanded')!=='true';
+    get('.monitor').hidden=id==='draft';
+    if(id==='draft')monitor.checked=false;
+    if(!item){
+      get('.sum strong').textContent=get('.sum span').textContent=get('[data-outline]').textContent='';
+      return;
+    }
+    get('[data-options]').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+    get('.sum strong').textContent=dollars(item.fee);
+    get('.sum span').textContent=item.name+' · '+item.time;
+    get('[data-outline]').textContent=item.scope;
+    compute();
   }
   function search(){
     if(!input.value.trim()||input.value.length>400){
-      input.setCustomValidity('Use one short sentence or choose an example.');input.reportValidity();return;
+      input.setCustomValidity('Use one short sentence or choose a job.');input.reportValidity();return;
     }
-    const {key,copy}=audit(input.value);
+    const result=assess(input.value);
+    const {key,kind,options}=result;
+    const copy=key==='other'?result:result.copy;
     for(const item of answers.querySelectorAll('article'))item.hidden=item.dataset.result!==key;
-    const view = answers.querySelector('article:not([hidden])')!;
+    const view=answers.querySelector('article:not([hidden])')!;
     view.querySelectorAll<HTMLElement>('[data-copy]').forEach(node=>{
       node.textContent=copy?.[node.dataset.copy!]??defaults.get(node)??'';
     });
-    box.querySelector<HTMLElement>('.notebook')!.hidden=true;
-    box.querySelector<HTMLElement>('#local-note')!.hidden=true;
-    document.getElementById('need-title')!.textContent=key==='other'?'Your request':'Your first step';
+    get('.weigh').hidden=key==='other';
+    get('.weigh p').textContent=view.querySelector('.measure')?.textContent||'';
+    follow.hidden=!result.play;
+    if(result.play){
+      get('.follow h4').textContent=result.play.question;
+      get('.follow p').textContent='';
+      follow.querySelectorAll('button').forEach(b=>{
+        b.setAttribute('aria-pressed','false');
+        b.onclick=()=>{
+          follow.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+          get('.follow p').textContent=result.play[b.dataset.branch!];
+          if(!options.length)get('.quote').hidden=true;
+          if(result.identityCheck){
+            const eligible=b.dataset.branch==='yes';
+            get('[data-options]').hidden=!eligible;
+            get('[data-title]').textContent=eligible?'Estimated setup cost':'Check the record numbers before pricing';
+            select(eligible?kind:'');
+          }
+        };
+      });
+    }
+    get('.quote').hidden=key==='other';
+    get('[data-budget]').hidden=true;
+    get('[data-title]').textContent=options.length?(kind==='clarify'?'What should it do?':'Estimated setup cost'):'Before you spend';
+    get('[data-options]').hidden=false;
+    get('[data-options]').replaceChildren();
+    if(options.length>1)for(const id of options){
+      const b=document.createElement('button');
+      b.textContent=scope(id)!.label;
+      b.dataset.id=id;
+      b.onclick=()=>select(id);
+      get('[data-options]').append(b);
+    }
+    select(kind);
+    get('[data-check]').textContent=result.first;
+    get('[data-check]').hidden=!!result.play&&!!options.length;
+    get('.plan-links a').hidden=get('[data-rates]').hidden=kind==='hold';
+    if(result.play&&!options.length)get('[data-title]').textContent='Before you spend';
+    get('.notebook').hidden=true;
+    get('#local-note').hidden=true;
+    document.getElementById('need-title')!.textContent=key==='other'?'Your request':'Your free audit';
     answers.hidden=false;
-    input.blur();
+    input.value=kind==='hold'?'':input.value;
     answers.focus({preventScroll:true});
     box.closest('section')!.scrollIntoView({block:'start'});
   }
+  math.addEventListener('click',()=>{
+    const el=get('#worth'); el.hidden=!el.hidden;
+    math.setAttribute('aria-expanded',String(!el.hidden));
+    if(!el.hidden)compute();
+  });
+  get('#worth').addEventListener('input',compute);
   box.hidden=false;
-  box.querySelector('.find-action')!.addEventListener('click',search);
+  get('.find-action').addEventListener('click',search);
   input.addEventListener('input',reset);
   input.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();search()}
@@ -79,8 +204,8 @@ import {scenes} from '../agency/scenes';
   box.querySelectorAll('.suggest button').forEach(b=>b.addEventListener('click',()=>{
     reset();input.value=b.textContent||'';search();
   }));
-  box.querySelector('.clear-need')!.addEventListener('click',()=>{input.value='';reset();input.focus()});
-  box.querySelector('[data-edit]')!.addEventListener('click',()=>{reset();input.focus()});
+  get('.clear-need').addEventListener('click',()=>{input.value='';reset();input.focus()});
+  get('[data-edit]').addEventListener('click',()=>{reset();input.focus()});
   function clearPrivateInput(){input.value='';reset()}
   window.addEventListener('pagehide',clearPrivateInput);
   window.addEventListener('pageshow',clearPrivateInput);

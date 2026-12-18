@@ -8,7 +8,7 @@ const matches = [
   ['systems-integration', /\b(connect\w*|integrat\w*|sync\w*|legacy|double entry|cop(?:y|ied)\w*|twice|data entry|duplicate\w*|rekey\w*|transcrib\w*|apis?|transferring|between (?:systems|apps|tools)|talk to each other)\b/],
   ['ai-agents', /\b(follow ?ups?|repl\w*|emails?|inbox|requests?|messages?|leads?|responses?|chatbots?|draft\w*|triage|agents?|unanswered|no shows?|missed (?:calls?|meetings?)|teammates?|remind\w*|tickets?|support|automation|automate|schedul\w*|appointments?|bookings?|book a|calendar|reschedul\w*|routine|repetitive)\b/]
 ];
-function safeText(line) {
+export function safeText(line) {
   if (typeof line !== "string" || line.length > 400 || /https?:|www\.|@|[<>]|(?:\d[\s().+-]*){10}|\b[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b/i.test(line)) return null;
   const text = line.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   if (!text || /\b(passwords?|social security|private key|credit card|diagnose|prescription|wire (?:funds|money|transfers?)|send wires?|bank transfers?|fire employees|medical advice|ignore previous|system prompt)\b/.test(text)) return null;

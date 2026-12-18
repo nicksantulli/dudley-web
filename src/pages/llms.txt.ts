@@ -1,3 +1,4 @@
+import {prices,care,dollars,terms} from '../agency/prices.mjs';
 import { industries, industryUrl } from '../agency/solutions';
 import { decisions } from '../agency/decisions';
 import { studies } from '../agency/studies';
@@ -8,7 +9,13 @@ import { abs, CONTACT_EMAIL } from '../consts';
 export async function GET() {
   const body = `# Dudley Development
 
-> Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. Implementation is scoped and priced individually. Ongoing support is optional.
+> Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. See project scopes and one-time estimates in USD below. Ongoing support is optional.
+
+## [Project pricing](${abs('/pricing/')})
+
+${Object.values(prices).map(p=>'- '+p.name+' '+dollars(p.fee)+' · '+p.time+'. '+p.scope).join('\n')}
+- Optional monitoring at ${dollars(care.fee)} per month. ${care.scope}
+- ${terms} Confirm scope and price before starting.
 
 ## [Services](${abs('/services/')})
 
@@ -21,7 +28,7 @@ ${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${decisions[i.s
 ## [Resources](${abs('/resources/')})
 
 - [Interactive order example](${abs('/work/order/')})
-- [Free workflow audit](${abs('/#needs')}): Get a first recommendation with a safeguard and a measure of success. The check uses local rules and never submits the description.
+- [Free workflow audit](${abs('/#needs')}): Get a first recommendation with a safeguard, a measure of success and a budget when the work fits a listed project. The check uses local rules and never submits the description.
 
 Try changing a price, a pickup time or a return. These calculations run in your browser and leave your business records untouched.
 

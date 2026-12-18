@@ -298,7 +298,7 @@ const servicePaths = ['/services/', '/services/systems-integration/', '/services
 const notePaths = ['/field-notes/', '/field-notes/company-memory/', '/field-notes/choosing-a-first-project/', '/field-notes/search-to-customer/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/', '/field-notes/time-saved/', '/field-notes/automation-cost/', '/field-notes/ai-pilot/', '/field-notes/check-an-import/', '/field-notes/ad-cost-after-returns/'];
 const studyPaths = ['/case-studies/', '/case-studies/morning-desk/', '/case-studies/commission-statement/'];
 const industryPaths = ['professional-services','construction-and-trades','retail-and-ecommerce','manufacturing-and-distribution','software-and-technology','nonprofits-and-foundations'].map(slug=>'/industries/'+slug+'/');
-const agencyPaths = ['/resources/', '/industries/', ...industryPaths, ...studyPaths, ...servicePaths, ...notePaths, '/', '/about/', '/about/nick-santulli/', '/approach/', '/contact/', ...workPaths];
+const agencyPaths = ['/pricing/', '/resources/', '/industries/', ...industryPaths, ...studyPaths, ...servicePaths, ...notePaths, '/', '/about/', '/about/nick-santulli/', '/approach/', '/contact/', ...workPaths];
 
 test('homepage introduces the work and preserves the old app anchor', () => {
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
@@ -1265,4 +1265,54 @@ test('readers can see the same answers as search engines without opening an acco
       for (const entry of entity.itemListElement) assert.ok(main.includes('href="'+new URL(entry.url).pathname+'"'),path);
     }
   }
+});
+
+test('listed one-time costs match visible scopes and structured offers',async()=>{
+  const {prices,care,dollars}=await import('../src/agency/prices.mjs');
+  const html=readFileSync(join(DIST,'pricing/index.html'),'utf8');
+  const llms=readFileSync(join(DIST,'llms.txt'),'utf8');
+  const catalog=jsonLd(html).find(x=>x['@type']==='OfferCatalog');
+  assert.equal(catalog.itemListElement.length,Object.keys(prices).length);
+  for(const [id,offer] of Object.entries(prices)){
+    const entry=catalog.itemListElement.find(x=>x.url.endsWith('#'+id));
+    assert.equal(entry.price,offer.fee);
+    assert.equal(entry.priceCurrency,'USD');
+    assert.ok(html.includes(dollars(offer.fee)) && llms.includes(dollars(offer.fee)));
+  }
+  assert.ok(html.includes(dollars(care.fee)) && llms.includes(dollars(care.fee)));
+  for(const path of agencyPaths)assert.ok(readFileSync(join(DIST,path,'index.html'),'utf8').includes('href="/pricing/"'));
+});
+
+test('scope checks supersede matches, unsupported claims and private requests get no price',async()=>{
+  const {assess}=await import('../src/agency/estimate.mjs');
+  for(const [expected,lines] of Object.entries({
+    draft:['Give me one reusable prompt for notes in Claude'],
+    transfer:['Set up AI to sync HubSpot to Shopify','Copy bookings to a calendar','Copy the booking time from HubSpot to Google Calendar and check for duplicates'],
+    connected:['Set up AI to check invoices in QuickBooks against Stripe','Compare order totals between two systems'],
+    agent:['Please draft an email reply in my inbox','Draft replies in our inbox'],
+    custom:['Copy bookings to our calendar. These systems have no shared ID','Transfer bookings both ways between two tools','Copy six custom fields from email into spreadsheet','Copy twelve fields between 2 apps','Copy bookings from email to calendar and CRM','Automatically email our customers on each new booking','Send emails without human review','Auto send replies in our inbox','Send an email automatically when each new ticket arrives','Sync three apps','Build a custom portal'],
+    hold:['Say that our new program saved a hundred hours even though we have no timesheets','We need a report for bob@example.com','Copy secret API keys to a spreadsheet','Wire the money now','Tell the customer their order has shipped','We lack survey results. Are we the highest rated?','Make up an arrival time','<b>email</b>','x'.repeat(401),null],
+    advice:['Our reports disagree','The overnight import failed halfway through','Is the sync worth paying for?'],
+    clarify:['', 'Do something smarter','Can you get us set up with AI for the front desk?']
+  })) for(const line of lines){
+    const decision=assess(line);
+    assert.equal(decision.kind,expected,line);
+    if(['advice','custom','hold'].includes(expected)) assert.equal(decision.options.length,0,line);
+  }
+  assert.equal(assess('Copy bookings to a calendar').identityCheck,true);
+  assert.equal(assess('Please draft an email reply in my inbox').play,undefined);
+});
+
+test('capacity and cash are independent and optional care affects only eligible projects',async()=>{
+  const {valueOfChange,scope}=await import('../src/agency/estimate.mjs');
+  const inputs={jobs:40,before:12,after:3,avoided:300,fees:50};
+  assert.deepEqual(valueOfChange('agent',inputs),{hours:6,net:250,months:6});
+  assert.deepEqual(valueOfChange('agent',{...inputs,monitor:true}),{hours:6,net:115,months:13});
+  assert.equal(valueOfChange('draft',{...inputs,monitor:true}).net,250);
+  assert.deepEqual(valueOfChange('connected',{...inputs,avoided:0}),{hours:6,net:-50,months:null});
+  assert.equal(valueOfChange('agent',{...inputs,after:15}).hours,-2);
+  assert.equal(valueOfChange('agent',{...inputs,avoided:50}).months,null);
+  for(const n of [-1,NaN,Infinity,1.5,1e15,undefined])assert.deepEqual(valueOfChange('agent',{...inputs,jobs:n,fees:n}),{hours:null,net:null,months:null});
+  assert.equal(scope('constructor'),null);
+  assert.equal(valueOfChange('custom',inputs),null);
 });
