@@ -1,6 +1,15 @@
 # Dudley Development
 
-> Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. Implementation is scoped and priced individually. Ongoing support is optional.
+> Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. See project scopes and one-time estimates in USD below. Ongoing support is optional.
+
+## [Project pricing](https://dudleyapps.com/pricing/)
+
+- Guided AI setup $450 · 1–2 business days. One reusable task in your existing AI tool, a test on sample text, a live walkthrough and one revision. Your team supplies the text and runs it by hand.
+- Simple connection $725 · 2–4 business days. One event copies up to five fields between two supported apps. Includes a duplicate check and a test run. Both apps must share a record ID.
+- AI teammate $1,450 · 3–5 business days. One kind of request in one workspace. The agent reads one approved source, prepares a draft and flags missing details. Your reviewer can stop it and decides what to send.
+- Connected workflow $3,450 · 5–10 business days. One workflow across two supported systems. We match records, flag duplicates, log reviews, test recovery after interruptions and show your team how to resolve exceptions.
+- Optional monitoring at $135 per month. For a connection or agent, we check one workflow each business day, alert your contact if a run fails and include up to 15 minutes of fixes per month. We agree on response times and price extra work before it starts.
+- One-time estimates in USD. Software, hosting and usage cost extra. Timing starts once access and examples are ready. Confirm scope and price before starting.
 
 ## [Services](https://dudleyapps.com/services/)
 
@@ -14,39 +23,46 @@
 
 ## [Industries](https://dudleyapps.com/industries/)
 
-- [Professional services](https://dudleyapps.com/industries/professional-services/): When a client asks what’s included, give the person on the call the signed agreement and the latest changes.
-- [Construction and trades](https://dudleyapps.com/industries/construction-and-trades/): Give the crew the latest plan before they load the truck. Show the office which visits a change could affect.
-- [Retail and e-commerce](https://dudleyapps.com/industries/retail-and-ecommerce/): Give a shopper a clear answer about a delivery while you have the order open.
-- [Manufacturing and distribution](https://dudleyapps.com/industries/manufacturing-and-distribution/): Before you promise a ship date, see which parts are free to sell and which are already spoken for.
-- [Software and technology](https://dudleyapps.com/industries/software-and-technology/): Find the setup step that leaves new customers asking for help, with their support questions beside it.
-- [Nonprofits and foundations](https://dudleyapps.com/industries/nonprofits-and-foundations/): Give grant deadlines a place on the calendar, with the signed terms and the person responsible close at hand.
+- [Professional services](https://dudleyapps.com/industries/professional-services/): A project assistant can find the current terms, cite the amendment and show what changed before the next client call.
+- [Construction and trades](https://dudleyapps.com/industries/construction-and-trades/): We connect plans, signed changes and crew lists. The person loading the truck can see which revision governs the job.
+- [Retail and e-commerce](https://dudleyapps.com/industries/retail-and-ecommerce/): The support agent brings checkout, warehouse and tracking updates into the conversation. A missing scan alone never authorizes a reroute.
+- [Manufacturing and distribution](https://dudleyapps.com/industries/manufacturing-and-distribution/): We join inventory, reservations and supplier updates so sales sees what can ship now and what still needs a date.
+- [Software and technology](https://dudleyapps.com/industries/software-and-technology/): We put product events beside support questions. Your team can tell a broken invitation from a step customers don’t understand.
+- [Nonprofits and foundations](https://dudleyapps.com/industries/nonprofits-and-foundations/): A grant assistant can compare amendments with the original award and put the correct due dates on the calendar without sharing restricted attachments.
 
 ## [Resources](https://dudleyapps.com/resources/)
 
 - [Interactive order example](https://dudleyapps.com/work/order/)
-- [Free workflow audit](https://dudleyapps.com/#needs): Get a first recommendation with a safeguard and a measure of success. The check uses local rules and never submits the description.
+- [Free workflow audit](https://dudleyapps.com/#needs): Get a first recommendation with a safeguard, a measure of success and a budget when the work fits a listed project. The check uses local rules and never submits the description.
 
-The illustrative examples run in the browser on fictional records. They describe no actual client outcomes.
+Try changing a price, a pickup time or a return. These calculations run in your browser and leave your business records untouched.
 
 ## [Case studies](https://dudleyapps.com/case-studies/)
 
-Interactive examples use fictional records. The author describes his own role in each project.
+Nick describes his role in each project. You can try each workflow with practice data.
 
-- [Which bids are ready?](https://dudleyapps.com/case-studies/morning-desk/): I helped launch a daily worklist. This fictional example shows how an AI agent could prepare three bids for review.
-- [Why is my commission short?](https://dudleyapps.com/case-studies/commission-statement/): I worked on a tool that let people check their monthly pay. In this fictional example, a statement shows how one return changes a commission.
+- [Which bids are ready?](https://dudleyapps.com/case-studies/morning-desk/): Try a sales desk that catches missing prices and routes discount requests to the right person.
+- [Why is my commission short?](https://dudleyapps.com/case-studies/commission-statement/): Try a partial return and trace the change in monthly commission back to a single order.
 
 ## [Field notes](https://dudleyapps.com/field-notes/)
 
-- [Which job should you give AI first?](https://dudleyapps.com/field-notes/choosing-a-first-project/): Sorting a busy inbox is a good first test. An agent can spot what each customer needs and suggest who should reply.
-- [Who can see a private note?](https://dudleyapps.com/field-notes/company-memory/): A sales rep needs the new price. The manager’s notes on how they settled on it can stay private.
-- [Which searches lead to sales?](https://dudleyapps.com/field-notes/search-to-customer/): A page about installation times might bring in fewer visitors than a product page and still lead to more paid jobs.
-- [Why does a paid job look unpaid?](https://dudleyapps.com/field-notes/matching-payments/): Accounting has the receipt, but dispatch still sees a payment hold. The missing link might be an invoice number.
-- [When should an agent hold a reply?](https://dudleyapps.com/field-notes/before-an-agent-replies/): A customer wants Friday at nine. Before an AI agent drafts a confirmation, it needs a current booking for that exact time.
+- [Which job should you give AI first?](https://dudleyapps.com/field-notes/choosing-a-first-project/): A good first job comes up often and gives someone time to catch a mistake. Sorting an inbox is one place to start.
+- [Who can see a private note?](https://dudleyapps.com/field-notes/company-memory/): A manager shares a new price with sales. The reasoning behind the discount stays in a private notebook.
+- [Which searches lead to sales?](https://dudleyapps.com/field-notes/search-to-customer/): A page about weekend installation might draw fewer inquiries and win more work. Compare how often those inquiries become paid jobs.
+- [Why does a paid job look unpaid?](https://dudleyapps.com/field-notes/matching-payments/): One buyer has two open jobs with $600 deposits. A $600 receipt arrives. Which job should dispatch see as paid?
+- [When should an agent hold a reply?](https://dudleyapps.com/field-notes/before-an-agent-replies/): A customer wants Friday at nine. A confirmation needs a current booking for that exact time.
+- [How much time would AI give back?](https://dudleyapps.com/field-notes/time-saved/): A fast first draft still takes time to read and correct. Compare the full job before and after introducing an assistant.
+- [When would automation pay for itself?](https://dudleyapps.com/field-notes/automation-cost/): Compare a one-time setup cost and ongoing fees with monthly expenses the change could actually remove.
+- [Is your AI pilot ready for more people?](https://dudleyapps.com/field-notes/ai-pilot/): Before a second team starts, check how the first team handles mistakes, sensitive actions and a pause in service.
+- [Did every record make it across?](https://dudleyapps.com/field-notes/check-an-import/): A missing order and a repeated one can leave the row count unchanged. Compare unique order numbers before accepting a new file.
+- [What does a sale cost after returns?](https://dudleyapps.com/field-notes/ad-cost-after-returns/): A campaign can look affordable until orders come back. Recalculate the ad spend per order customers kept.
+
+[Field notes RSS feed](https://dudleyapps.com/field-notes/feed.xml)
 
 ## Business workflows
 
 - [Approach and access](https://dudleyapps.com/approach/)
-- [Examples with fictional records](https://dudleyapps.com/work/)
+- [Try a business workflow](https://dudleyapps.com/work/)
 - [Sales agent](https://dudleyapps.com/work/meeting-recovery/): A customer misses a meeting. Try removing the new booking to see when the sales agent would draft a follow-up.
 - [Operations agent](https://dudleyapps.com/work/project-handoffs/): A rush order needs a pickup and the usual coordinator is out. Change the truck schedule to see who gets the next call.
 - [Reporting agent](https://dudleyapps.com/work/reporting/): Compare a sales report with the accounting records for the same month. Remove one invoice number to see why a match might need a second look.
