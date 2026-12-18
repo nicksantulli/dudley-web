@@ -56,7 +56,7 @@
 .room span{color:#995431}
 .dialogue b{display:flex;gap:.48rem;align-items:center;font-weight:580;font-size:1rem}
 .agent-reply b{color:#864124}
-.agent-reply img{width:27px;height:21px;object-fit:cover;object-position:left;filter:brightness(.3) sepia(.9) saturate(3)}
+.agent-reply img{width:1.8em;height:auto;flex:none;object-fit:contain;transform:translateY(-.09em);filter:brightness(.33) sepia(.8) saturate(2.5)}
 .consequence{position:relative;display:flex;align-items:end;padding:clamp(1.4rem,3vw,3rem);overflow:hidden;background:#141f31;isolation:isolate}
 .consequence img,.consequence:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .consequence:after{content:'';background:linear-gradient(transparent 20%,#071223e8);z-index:-1}
@@ -67,9 +67,9 @@
 .scene-copy p{font-size:clamp(1rem,1.15vw,1.25rem);color:var(--silver)}
 .scene-copy a{max-width:22ch}
 .strip{display:flex;align-items:center;font-size:.9rem;color:var(--silver);gap:.5rem;border-top:1px solid var(--line);padding-top:.8rem}
-.strip button{width:44px;height:44px;color:var(--cream);font-size:1.85rem;line-height:1}
+.strip button{display:grid;place-items:center;width:44px;height:44px;color:var(--cream);border:1px solid var(--line);border-radius:50%;line-height:1}
 .strip button:hover{color:var(--sun)}
-.strip .rotate{font-size:1rem;min-width:51px}
+.strip .rotate{font-size:.94rem;min-width:70px;border-radius:3rem}
 .film-meter{flex:1;margin:0 1rem;height:2px;background:var(--line)}
 .film-meter div{height:100%;background:var(--sun);transform-origin:left;transform:scaleX(0)}
 @media(prefers-reduced-motion:no-preference){
@@ -110,8 +110,8 @@
 .audit-bar,.suggest{display:flex;gap:.55rem;align-items:center}
 .audit-bar{justify-content:space-between;padding:.75rem}
 .suggest{flex-wrap:wrap;font-size:.93rem}
-.suggest button{border:1px solid #93816c75;border-radius:5px;padding:.46rem .68rem;min-height:44px;background:#f8f1e7}
-.find-action{background:#102137;color:var(--cream);border-radius:5px;flex:none}
+.suggest button{border:1px solid #93816c75;border-radius:3rem;padding:.46rem .68rem;min-height:44px;background:#f8f1e7}
+.find-action{background:#102137;color:var(--cream);border-radius:3rem;flex:none}
 .suggest button:hover,.find-action:hover{background:#71391f;color:white}
 .lookup small{max-width:none;text-align:center;margin-top:1.2rem}
 .answers{margin-top:2rem;padding:1.8rem 0 0;border-top:1px solid #28354466}
@@ -137,3 +137,39 @@
 .answers .context-line{font-weight:550;color:#71391f}
 @media(min-width:760px){.scene-copy{min-height:11.6rem}}
 @media(max-width:670px){.dialogue{min-height:19rem}.scene-copy{min-height:15rem}}
+
+/* Real buttons are rounded. Inline links and section tabs retain their text treatment. */
+.mast .contact-top,.main-action,.contact-form .cf-submit,.operations button,.footline button,.try button{border-radius:3rem}
+.mast .ranch img,.agency-footer .ranch img{transform:translateY(-.06em)}
+.routes svg{overflow:visible;align-self:center}
+.strip button svg{display:block;width:20px;height:20px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.strip button:hover,.strip button:focus-visible{border-color:currentColor}
+.contact-form .cf-submit,.operations button,.footline button,.try button{border:1px solid var(--line);padding:.6em 1.15em}
+.contact-form .cf-submit{background:var(--cream);color:var(--night)}
+.contact-form .cf-submit:hover{background:var(--sun)}
+.checkup h2,.showroom h2,.explore-pair h2{text-wrap:balance}
+.answers{scroll-margin-top:1rem}
+.scene-tabs{scroll-snap-type:x mandatory}
+.scene-tabs a{scroll-snap-align:start;justify-content:center;text-align:center}
+@media(min-width:761px) and (max-width:1349px){
+ .scene-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.35rem .65rem;max-width:53rem}
+ .scene-tabs a{grid-column:span 2;line-height:1.25;text-wrap:balance}
+ .scene-tabs a:nth-child(5){grid-column:2/span 2}
+}
+@media(max-width:760px){
+ .scene-tabs{margin:1rem 0;gap:0;padding:0}
+ .scene-tabs a{flex:0 0 33.33333%;min-width:0;padding:0 .25rem;line-height:1.25;font-size:.95rem;text-wrap:balance}
+ .strip{gap:.36rem}
+ .strip .rotate{min-width:58px}
+ .scene-copy{min-height:12rem}
+}
+@media(max-width:510px){
+ .scene-tabs a{flex-basis:50%}
+ .strip>span{font-size:.8rem;line-height:1.25;flex:0 1 95px}
+ .strip{justify-content:space-between}
+}
+@media(max-width:350px){
+ .strip{gap:4px}.strip .film-meter{display:none}
+ .strip .rotate{min-width:55px}
+ .strip button{height:42px;width:42px}
+}

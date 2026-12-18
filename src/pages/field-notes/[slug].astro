@@ -8,8 +8,12 @@ const s=services[n.service];
 ---
 <Agency title={n.title+' | Dudley Development'} description={n.intro} article>
   <article class="column">
-    <Land shot={n.art}><h1>{n.title}</h1><p>{n.intro}</p></Land>
-    <div class="pages">{n.sections.map(([title,body])=><section><h2>{title}</h2><p>{body}</p></section>)}</div>
+    <Land shot={n.art}>
+      <h1>{n.title}</h1>
+      <p>{n.intro}</p>
+      <a class="link" href="#guide">Read the guide</a>
+    </Land>
+    <div class="pages" id="guide">{n.sections.map(([title,body])=><section><h2>{title}</h2><p>{body}</p></section>)}</div>
     <div class="trail"><a href="/field-notes/">All field notes</a><a href={'/services/'+s.slug+'/'}>{s.name}</a></div>
   </article>
 </Agency>

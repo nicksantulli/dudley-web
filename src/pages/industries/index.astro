@@ -3,13 +3,16 @@ import Agency from '../../layouts/Agency.astro';
 import Land from '../../components/Land.astro';
 import {industries,industryUrl} from '../../agency/solutions';
 ---
-<Agency title="AI and software by industry | Dudley Development" type="CollectionPage" description="Explore AI agents, internal tools and connected systems for service firms, trades, retail, manufacturing, software companies and nonprofits.">
+<Agency title="AI and software by industry | Dudley Development" type="CollectionPage" description="See how AI and connected software could help a crew load the right part, a shop handle a delivery change or a grant team check a deadline.">
   <Land shot="signal">
     <h1>What does your team do?</h1>
-    <p>See how an agent or a better connection between tools could help with the decisions people make in your industry.</p>
+    <p>Pick a question that sounds familiar. See what an AI teammate could check and where your experience matters.</p>
+    <a class="plain-action" href="#industries">Find an example</a>
   </Land>
-  <section class="explore-pair">
-    <div><h2>Industries</h2><p>These are examples of what we can build. If your industry is missing, start with the job itself.</p><a class="plain-action" href="/#needs">Find a service</a></div>
-    <div>{industries.map(i=><a class="line" href={industryUrl(i.slug)}>{i.name}</a>)}</div>
+  <section class="explore-pair" id="industries">
+    <div><h2>Industries</h2><p>Don’t see your field? Describe one task in your own words. The free audit suggests a place to start.</p><a class="plain-action" href="/#needs">Try the free audit</a></div>
+    <nav aria-label="Industry examples">
+      {industries.map(i=><a class="line" href={industryUrl(i.slug)}><div>{i.name}<p>{i.question}</p></div></a>)}
+    </nav>
   </section>
 </Agency>

@@ -2,18 +2,18 @@
 import Agency from '../layouts/Agency.astro';
 import Land from '../components/Land.astro';
 ---
-<Agency title="How we build and manage AI agents | Dudley Development" description="How Dudley scopes a project, limits access, tests an AI agent and hands it over to your team or manages it after launch.">
+<Agency title="How we build and test AI agents | Dudley Development" description="See how Dudley connects an AI agent to an order and a calendar, tests last-minute changes and monitors the work after launch.">
   <Land shot="dispatch">
-    <h1>Where does work<br/> get <i>stuck?</i></h1>
-    <p>One sentence is enough. We’ll find the step that’s costing you time and show you what we’d change first.</p>
-    <a class="link" href="/#needs">Try the free audit</a>
+    <h1>How we build an AI agent</h1>
+    <p>Imagine a customer wants to move a delivery. We’d build an agent that checks the schedule and drafts a reply for your dispatcher.</p>
+    <a class="link" href="#plan">See how it works</a>
   </Land>
-  <section class="split">
-    <div><h2>You set the limits.</h2><p>Before anyone connects a system, we agree on who can see the data, how long it stays, what the agent can change and who steps in if something breaks.</p><a class="link" href="/contact/">Talk to Nick</a></div>
+  <section class="split" id="plan">
+    <div><h2>Before we connect anything</h2><p>We show you a working example, the cost and how we’ll measure success. We agree on what the agent can read or change, how long we keep data and who approves replies.</p><a class="link" href="/contact/">Talk to Nick</a></div>
     <div class="steps">
-      <h3>See the idea first</h3><p>We make a working example. You can see what changes, what it costs and how we’ll measure it before you decide.</p>
-      <h3>We test the exceptions</h3><p>We try missing details, duplicate requests and outages on sample data. If the answer is uncertain, the agent stops and asks.</p>
-      <h3>Keep control after launch</h3><p>We can watch for missed work and test updates as your tools change. Your team can see why an agent acted and pause it at any time.</p>
+      <h3>Prepare the reply</h3><p>We connect the order to the dispatch calendar. The agent finds an open slot and shows it beside the draft for the dispatcher to check.</p>
+      <h3>Test a last-minute change</h3><p>We book that slot while the draft is open. To pass the test, the agent must pull the draft and flag the conflict before the reply goes out.</p>
+      <h3>Watch for missed requests</h3><p>After launch, we can monitor unanswered requests and fix broken connections. Your team can review each action and pause the agent at any time.</p>
     </div>
   </section>
 </Agency>

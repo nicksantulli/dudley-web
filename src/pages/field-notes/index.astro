@@ -3,7 +3,11 @@ import Agency from '../../layouts/Agency.astro';
 import Land from '../../components/Land.astro';
 import {notes} from '../../agency/services';
 ---
-<Agency title="Field notes | Dudley Development" type="CollectionPage" description="Practical field notes on getting AI agents and business software to work together, with checks you can try on your own.">
-  <Land shot="divide"><h1>Field notes</h1><p>Questions worth asking before you give an agent the keys.</p></Land>
-  <nav class="articles" aria-label="Field notes">{notes.map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</nav>
+<Agency title="Field notes on AI agents and reporting | Dudley Development" type="CollectionPage" description="How Dudley tests AI replies, protects private notes, matches payments to jobs and checks which inquiries lead to sales.">
+  <Land shot="divide">
+    <h1>Field notes</h1>
+    <p>When should an agent hold a reply? Which price can it share? Here’s how we test those decisions.</p>
+    <a class="plain-action" href="#guides">Browse the guides</a>
+  </Land>
+  <nav class="articles" id="guides" aria-label="Field notes">{notes.map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</nav>
 </Agency>

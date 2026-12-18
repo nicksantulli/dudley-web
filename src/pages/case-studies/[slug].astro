@@ -16,8 +16,8 @@ const service=services.find(v=>v.slug===s.service)!;
     <Land shot={s.shot}>
       <h1>{s.title}</h1>
       <p>{s.intro}</p>
-      <p class="credit"><a href="/about/nick-santulli/">Nick Santulli</a> · Case study</p>
-      <a class="link" href="#example">{s.slug==='morning-desk'?'Work the sales desk':'Check the statement'}</a>
+      <p class="credit"><a href="/about/nick-santulli/">Nick Santulli</a> · Interactive example</p>
+      <a class="link" href="#example">{s.slug==='morning-desk'?'See the three bids':'See the statement'}</a>
     </Land>
     <section id="example" class="bench" aria-labelledby="try-title">
       <div class="opening"><h2 id="try-title">{s.headline}</h2><p>{s.sample}</p></div>

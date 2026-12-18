@@ -28,14 +28,14 @@ import {notes} from '../agency/services';
       </div>
       <div class="opening">
         <h1 id="headline">AI built for<br/> the way <i>you</i> work.</h1>
-        <p>Give your team an extra pair of hands. We build and run <strong>AI teammates</strong> in the tools you already use.</p>
-        <a class="main-action" href="#needs">Get a free workflow audit</a>
+        <p>We build and run <strong>AI teammates</strong> that find answers, update records and follow up across the tools you already use.</p>
+        <a class="main-action" href="#needs">Get a free audit</a>
       </div>
       {offers.map(o=><a hidden href={serviceUrl(o.slug)} class="waypoint"><span>{o.label}</span></a>)}
       <div class="instruments">
         <div>
           <button id="audio" type="button" aria-pressed="false" hidden>
-            <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M2 9v4M7 4v14M12 1v20M17 6v10M22 4v14M26 10v2"/></svg>
+            <svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 9v4M7 4v14M12 1v20M17 6v10M22 4v14M26 10v2"/></svg>
             <span>Sound off</span>
           </button>
           <button id="motion" type="button" aria-label="Pause traffic" hidden>
@@ -49,8 +49,8 @@ import {notes} from '../agency/services';
   <Offers/>
   <Needs/>
   <section class="explore-pair">
-    <div><h2>In your industry.</h2>
-      <p>A project brief, a service call, a grant renewal. See what your team could hand off and which decisions stay with you.</p>
+    <div><h2>What could your team hand off?</h2>
+      <p>From a project estimate to a grant renewal, see where an agent can help and when a person makes the call.</p>
       <a class="plain-action" href="/industries/">Explore industries</a>
     </div>
     <div>{industries.map(i=><a class="line" href={industryUrl(i.slug)}>{i.name}</a>)}</div>

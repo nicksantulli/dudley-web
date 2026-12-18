@@ -11,17 +11,20 @@ const {i}=Astro.props;
     <a class="plain-action" href="#example">See an example</a>
   </Land>
   <section class="explore-pair" id="example">
-    <div><h2>{i.question}</h2><p>{i.action}</p></div>
+    <div><h2>{i.question}</h2><p>{i.action}</p><small>Fictional example</small></div>
     <div class="editorial">
-      <h3>Where a person steps in</h3><p>{i.check}</p>
-      <h3>What to measure</h3><p>{i.measure}</p>
+      <h3>Where your team steps in</h3><p>{i.check}</p>
+      <h3>What we’d measure</h3><p>{i.measure}</p>
     </div>
   </section>
   <section class="explore-pair">
-    <div><h2>What we could build.</h2><a class="plain-action" href="/contact/">Talk through a project</a></div>
-    <div>{i.links.map(slug=><a class="line" href={serviceUrl(slug)}>{serviceName(slug)}</a>)}
-      {i.slug==='manufacturing-and-distribution'&&<a class="line" href="/work/order/">Try the order example</a>}
+    <div><h2>What would help your team?</h2>
+      <p>Tell us one question people keep bringing to you. We’ll suggest what to check first. No files needed.</p>
+      <a class="plain-action" href="/contact/">Ask Nick</a>
     </div>
+    <nav aria-label="Related services and examples">{i.links.map(slug=><a class="line" href={serviceUrl(slug)}>{serviceName(slug)}</a>)}
+      {i.slug==='manufacturing-and-distribution'&&<a class="line" href="/work/order/">Try a different order</a>}
+    </nav>
   </section>
   <div class="trail"><a href="/industries/">All industries</a><a href="/services/">All services</a></div>
 </Agency>

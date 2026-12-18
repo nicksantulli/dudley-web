@@ -3,12 +3,12 @@ import {offers,serviceUrl} from '../agency/solutions';
 import {scenes} from '../agency/scenes';
 ---
 <section id="needs" class="checkup" aria-labelledby="need-title">
-  <h2 id="need-title">What do you need?</h2>
-  <p>Free workflow audit. Describe the slow part and get a first plan in seconds.</p>
+  <h2 id="need-title">Tell us about your business.</h2>
+  <p>What takes up too much of your day? One sentence is enough for a free first plan.</p>
   <noscript><a href="/services/">Browse all services</a></noscript>
   <div class="lookup" hidden>
     <div class="notebook">
-      <textarea aria-labelledby="need-title" aria-describedby="local-note" rows="3" maxlength="400" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="We keep copying customer details from emails into our scheduling system."></textarea>
+      <textarea aria-labelledby="need-title" aria-describedby="local-note" rows="3" maxlength="400" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="We run a repair shop. We copy every booking from email into a calendar."></textarea>
       <div class="audit-bar">
         <div class="suggest">
           {['Scheduling takes too long','Our reports disagree','We can’t find policies'].map(t=><button type="button">{t}</button>)}
@@ -16,53 +16,63 @@ import {scenes} from '../agency/scenes';
         <button class="find-action" type="button">Run free audit</button>
       </div>
     </div>
-    <small id="local-note">This check matches keywords on your device. No sign-up or system access. Leave out private details.</small>
+    <small id="local-note">This free audit matches keywords on your device. Nothing is sent. Leave out names and private details.</small>
     <div class="answers" tabindex="-1" hidden>
       {offers.map(o=><article hidden data-result={o.slug}>
-        <h3>{o.label}</h3>
+        <h3 data-copy="title">{scenes[o.slug].title}</h3>
         <p class="context-line" hidden></p>
-        <p>{scenes[o.slug].first}</p>
+        <p data-copy="first">{scenes[o.slug].first}</p>
         <dl>
-          <dt>What stays in your hands</dt><dd>{scenes[o.slug].hold}</dd>
-          <dt>What you’d see</dt><dd>{scenes[o.slug].outcome}</dd>
-          <dt>How to tell it’s working</dt><dd>{scenes[o.slug].metric}</dd>
+          <dt>Where you decide</dt><dd data-copy="hold">{scenes[o.slug].hold}</dd>
+          <dt>What you’d see</dt><dd data-copy="outcome">{scenes[o.slug].outcome}</dd>
+          <dt>What to measure</dt><dd data-copy="metric">{scenes[o.slug].metric}</dd>
         </dl>
-        <details><summary>See a sample exchange</summary><p>{scenes[o.slug].request}</p><p><b>AI teammate</b> {scenes[o.slug].check}</p><small>Illustration only. No systems connected.</small></details>
+        <details><summary>See a sample exchange</summary><p data-copy="request">{scenes[o.slug].request}</p><p><b>AI teammate</b> <span data-copy="check">{scenes[o.slug].check}</span></p><small>Illustration only. No systems connected.</small></details>
         <a href={serviceUrl(o.slug)} class="plain-action">Explore {o.slug==='ai-agents'?'AI teammates':o.label.toLowerCase()}</a>
+        <a class="plain-action industry-link" hidden>See an industry example</a>
         <a href="/contact/" class="plain-action">Ask Nick</a>
       </article>)}
       <article hidden data-result="other">
         <h3>Let’s narrow it down.</h3>
         <p>Try an example or describe the task without names, links, contact details or account information.</p>
-        <a class="plain-action" href="/contact/">Ask Nick</a>
+        <a class="plain-action" href="/services/">Browse services</a>
       </article>
-      <button type="button" class="clear-need">Start over</button>
+      <button type="button" class="clear-need">Clear and start over</button>
     </div>
   </div>
 </section>
 <script>
-  import {findService} from '../agency/finder.mjs';
+  import {audit} from '../agency/finder.mjs';
   const box = document.querySelector<HTMLElement>('.lookup')!;
   const input = box.querySelector('textarea')!;
   const answers=box.querySelector<HTMLElement>('.answers')!;
+  const defaults=new Map([...answers.querySelectorAll('[data-copy]')].map(node=>[node,node.textContent]));
   function reset(){answers.hidden=true;input.setCustomValidity('')}
   function search(){
     if(!input.value.trim()||input.value.length>400){
       input.setCustomValidity('Use one short sentence or choose an example.');input.reportValidity();return;
     }
-    const key=findService(input.value)||'other';
+    const {key,copy,hint,industry}=audit(input.value);
     for(const item of answers.querySelectorAll('article'))item.hidden=item.dataset.result!==key;
     const view = answers.querySelector('article:not([hidden])')!;
+    view.querySelectorAll<HTMLElement>('[data-copy]').forEach(node=>{
+      node.textContent=copy?.[node.dataset.copy!]??defaults.get(node)??'';
+    });
+    const link=view.querySelector<HTMLAnchorElement>('.industry-link');
+    if(link){
+      link.hidden=!industry;
+      if(industry)link.href='/industries/'+industry+'/';
+    }
     const where = view.querySelector<HTMLElement>('.context-line');
     if(where){
       const channel = ['Slack','Teams','Claude','ChatGPT','Grok','HubSpot','Salesforce','Outlook','Gmail','Excel','Google Sheets'].find(t=>t==='Teams'?/\bTeams\b/.test(input.value)||/\bmicrosoft teams\b/i.test(input.value):new RegExp('\\b'+t+'\\b','i').test(input.value));
-      where.hidden=!channel;
-      where.textContent=channel?'Start with '+channel+'. We’d check the permissions and connections available on your plan first.':'';
+      where.hidden=!channel&&!hint;
+      where.textContent=[hint,channel?'We’d check what your '+channel+' plan lets us connect first.':''].filter(Boolean).join(' ');
     }
     answers.querySelectorAll('details').forEach(detail=>detail.open=false);
     answers.hidden=false;
     answers.focus({preventScroll:true});
-    answers.scrollIntoView({block:'nearest'});
+    answers.scrollIntoView({block:answers.offsetHeight>window.innerHeight*.8?'start':'nearest'});
   }
   box.hidden=false;
   box.querySelector('.find-action')!.addEventListener('click',search);
