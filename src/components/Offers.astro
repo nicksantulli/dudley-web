@@ -42,7 +42,7 @@ import {scenes} from '../agency/scenes';
 
   const rail=area.querySelector<HTMLElement>('.scene-tabs')!;
   let active=0,enabled=!reduced.matches,visible=false,hover=false,start=0,elapsed=0,frame=0;
-  const interval=9700;
+  const interval=8000;
   function run(now:number){
     elapsed+=Math.max(0,Math.min(160,now-start));start=now;
     if(elapsed>=interval)show(active+1);
