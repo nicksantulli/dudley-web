@@ -43,6 +43,51 @@ import {scenes} from '../agency/scenes';
   const rail=area.querySelector<HTMLElement>('.scene-tabs')!;
   let active=0,enabled=!reduced.matches,visible=false,hover=false,start=0,elapsed=0,frame=0;
   const interval=8000;
+  let pointerX:number|undefined;
+  let panFrame=0,panSpeed=0,panTime=0,panPosition=0;
+
+  // Browse the overflow without selecting a service or moving the page.
+  function stopPan(){
+    cancelAnimationFrame(panFrame);
+    panFrame=0;
+  }
+  function pan(now:number){
+    const limit=rail.scrollWidth-rail.clientWidth;
+    if(now<panTime){panFrame=requestAnimationFrame(pan);return}
+    const seconds=Math.min(now-panTime,48)/1000;
+    panTime=now;
+    // Keep fractional pixels between frames on high refresh rate displays.
+    panPosition=Math.max(0,Math.min(limit,panPosition+panSpeed*seconds));
+    rail.scrollLeft=panPosition;
+    const more=panSpeed>0?panPosition<limit:panPosition>0;
+    panFrame=more?requestAnimationFrame(pan):0;
+  }
+  function browse(e:PointerEvent){
+    if(e.pointerType!=='mouse')return;
+    // WebKit can repeat pointermove after keyboard or trackpad scrolling.
+    if(e.clientX===pointerX)return;
+    const entering=pointerX===undefined;
+    pointerX=e.clientX;
+    if(entering)play();
+    if(e.buttons||reduced.matches||rail.scrollWidth<=rail.clientWidth)return stopPan();
+    const {left,right,width}=rail.getBoundingClientRect();
+    const zone=Math.min(84,width*.18);
+    const distance=Math.min(e.clientX-left,right-e.clientX);
+    if(distance>=zone)return stopPan();
+    const direction=e.clientX-left<zone?-1:1;
+    if(direction<0?rail.scrollLeft<=0:rail.scrollLeft>=rail.scrollWidth-rail.clientWidth)return stopPan();
+    panSpeed=direction*(60+260*(1-distance/zone));
+    if(!panFrame){
+      panPosition=rail.scrollLeft;
+      panTime=performance.now()+90; // Allow a quick click before the target moves.
+      panFrame=requestAnimationFrame(pan);
+    }
+  }
+  function leaveRail(){
+    stopPan();
+    if(pointerX!==undefined){pointerX=undefined;play()}
+  }
+
   function run(now:number){
     elapsed+=Math.max(0,Math.min(160,now-start));start=now;
     if(elapsed>=interval)show(active+1);
@@ -51,13 +96,14 @@ import {scenes} from '../agency/scenes';
   }
   function play(){
     cancelAnimationFrame(frame);
-    const playing=enabled&&visible&&!document.hidden&&!hover;
+    const playing=enabled&&visible&&!document.hidden&&!hover&&pointerX===undefined;
     toggle.dataset.live=String(enabled);
     toggle.setAttribute('aria-label',enabled?'Pause examples':'Play examples');
     area.classList.toggle('still',!playing);
     if(playing){start=performance.now();frame=requestAnimationFrame(run);}
   }
   function show(target:number,manual=false){
+    stopPan();
     if(manual){enabled=false;play()}
     active=(target+slides.length)%slides.length;
     slides.forEach((el,i)=>{el.hidden=i!==active;links[i].setAttribute('aria-current',String(i===active))});
@@ -74,6 +120,15 @@ import {scenes} from '../agency/scenes';
   }
   links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();a.focus({preventScroll:true});show(i,true)}));
 
+  rail.addEventListener('pointerenter',browse);
+  rail.addEventListener('pointermove',browse);
+  rail.addEventListener('pointerleave',leaveRail);
+  rail.addEventListener('pointercancel',leaveRail);
+  rail.addEventListener('pointerdown',stopPan);
+  rail.addEventListener('wheel',stopPan,{passive:true});
+  rail.addEventListener('keydown',stopPan);
+  window.addEventListener('blur',leaveRail);
+  window.addEventListener('resize',leaveRail);
   toggle.addEventListener('click',()=>{enabled=!enabled;hover=false;play()});
   area.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -92,8 +147,8 @@ import {scenes} from '../agency/scenes';
   },{passive:true});
   stage.addEventListener('touchcancel',()=>{touch=undefined});
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;play()},{threshold:.18}).observe(stage);
-  document.addEventListener('visibilitychange',play);
-  reduced.addEventListener('change',()=>{enabled=!reduced.matches;play()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)leaveRail();play()});
+  reduced.addEventListener('change',()=>{stopPan();enabled=!reduced.matches;play()});
   const fromHash=slides.findIndex(s=>'#'+s.id===location.hash);
   toggle.hidden=false;
   show(Math.max(fromHash,0));play();
