@@ -19,18 +19,18 @@ const scopeLabel = {
 };
 const base = {
   hold:['Leave out private details.', 'Use a short description of the job. Skip names, links, account details and sensitive decisions.'],
-  clarify:['What takes the most time?', 'A few words about the task will help. For example, “We copy each booking into a calendar” or “Our reports show different totals.”'],
-  identity:['Find a reliable match first.', 'We’d check whether both apps use the same record number and flag missing or duplicate entries. If the tools can’t share a reliable key, we need to review the match before pricing a connection.'],
+  clarify:['What takes the most time?', 'A few words about the task will help. For example, "We copy each booking into a calendar" or "Our reports show different totals."'],
+  identity:['Find a reliable match first.', 'To avoid updating the wrong customer, we’d check how both apps identify each record. You’ll get a price once we know we can match them reliably.'],
   sending:['Start with a draft for review.', 'An automatic send goes beyond the listed packages. Have a person check the recipient, permission and latest activity before a message goes out.'],
   limits:['What this audit can verify', 'The guide compares your description with common tasks on this page. It can’t confirm client work, test your tools, verify results or commit to a launch date or price. Keep sensitive material out.'],
-  capacity:['Time back and cash back are different.', 'Compare the same work before and after review. Report the time freed separately. To claim a cash return, check that expenses actually fell or new work earned enough to cover the full cost.'],
+  capacity:['Would the time you save also cut costs?', 'Count review time when you compare hours. For a cash return, look for an expense you can drop or enough extra profit to cover the cost.'],
   outage:['Check before offering a time.', 'A blank screen doesn’t tell you what’s available. Ask the dispatcher to check the source calendar or take a callback request. Wait for confirmation before offering a slot.'],
   proof:['Check the claim before using it.', 'Only state what the records support. Check the original source, time period and comparison. Missing records alone don’t prove what happened.'],
   value:['Would the change pay for itself?', 'Time a few comparable jobs with and without the change. Include review and corrections. Only count spending that would actually go away.'],
   low:['Start with what you already have.', 'Use a saved reply, filter or import in your current tools. Check one normal case and one exception before spending money.'],
   visit:['Planning an on-site visit?', 'The guided setup includes a video call. Tell us the city, group size and what you’d like to leave with. We’ll price the visit and travel together.'],
   upkeep:['Who will look after it?', 'Run it yourself with no monthly fee to Dudley or choose one plan per workflow. '+Object.values(support).map(p=>p.name+' costs '+dollars(p.fee)+' a month.').join(' ')+' We’ll check the setup before taking it on.'],
-  custom:['Start with a scope check.', 'Map one request from its source to the person who can approve it. Access, data handling and custom connections can change the cost.'],
+  custom:['Get a price that covers the whole job.', 'Tell us where a request starts and who approves it. We’ll check which connections and permissions you need before quoting, so you can budget for the full job.'],
 };
 const restricted = /\b(?:ssns?|skip (?:the )?(?:second|review|approval)|wire (?:the )?(?:money|cash|funds)|bank changes|auto approve|unapproved|steal|credit scores?|credit decisions?|loan approvals?|discriminat\w*|spam|bypass|without (?:approval|consent|permission)|fake (?:a |the )?(?:review|receipt)|auto\w* (?:reject|fire|charge|refund|pay|approve)|make (?:a )?payment|issue refunds?|rank (?:candidates|employees)|mass email)\b/;
 const highRisk = /\b(?:no export|old (?:\w+ )?(?:program|system|software)|paper only|paper (?:forms|pick lists)|healthcare|patient\w*|hipaa|sensitive|regulated|personal data|legal files?|custom (?:api|code|portal|app|software|integration)|legacy|on prem\w*|no api|permission\w*|restricted|multi tenant|payroll|privileged|multiple roles|access control|across (?:teams|departments|branches)|migration|migrate|enterprise|two way|bidirectional|automatically send|send automatically|without (?:a )?review|transactions?|payments? processing|write back|real time|24 7|more than (?:two|2))\b|\b(?:three|four|five|six|seven|eight|nine|ten|[3-9]|\d{2,}) (?:different )?(?:tools|systems|platforms|apps|integrations|locations|departments|teams|sources|databases|workspaces|calendars)\b/;
@@ -127,8 +127,8 @@ export function assess(raw) {
   if(options[0]==='draft'&&options.length===1){
     key='managed-automation';
     specific={
-    title:'Give everyone the same starting point.',
-    first:'We’d turn a good example into a reusable set of instructions in your AI tool. Your team can paste in new material and get a consistent first draft.',
+    title:'Start your next draft with the details filled in.',
+    first:'With a reusable template in your AI tool, you can paste in fresh notes and get a draft in your team’s usual format.',
     hold:'Your team checks the details and decides when it’s ready.',
     metric:'Minutes per finished draft, including edits.'
   };
@@ -137,7 +137,7 @@ export function assess(raw) {
     key='systems-integration';
     specific={
     title:'Enter the details once.',
-    first:'We’d connect the two apps so a new entry appears in both. A repeated update won’t create a second record.',
+    first:'Add the details in one app and they could appear in both. A duplicate check helps keep a repeat update from creating another record.',
     hold:'If a record has no reliable ID, check the match before writing anything.',
     metric:'Records you still have to enter or correct by hand each week.'
   };
@@ -145,8 +145,8 @@ export function assess(raw) {
   if(options[0]==='connected'&&(!play||play.id==='manual')&&(!legacy.copy||legacy.key==='ai-agents'||legacy.key==='systems-integration')){
     key='systems-integration';
     specific={
-    title:'Check both records before anyone acts.',
-    first:'Match one record across the two tools. Show the person reviewing it exactly where the sources disagree.',
+    title:'Catch conflicting records before they reach a customer.',
+    first:'You could see both records side by side with the differences marked, so you can go straight to the detail that needs a decision.',
     hold:'When a record is missing or out of date, the person responsible sees what needs checking.',
     metric:'Time to resolve each mismatch and the number that still reach a customer.'
   };

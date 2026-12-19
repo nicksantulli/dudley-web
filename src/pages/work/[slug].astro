@@ -20,12 +20,12 @@ const service=services.find(s=>s.slug===e.related)!;
       </div>
     </section>
     <section class="split" id="reason">
-      <div><h2>What the agent found</h2>
+      <div><h2>What you can verify</h2>
         {e.states.map((state,i)=><div class="case" hidden={i>0}><p>{state.evidence}</p><p>{state.result}</p></div>)}
       </div>
       <div class="steps">
-        <h3>Who makes the call?</h3><p>{e.rule}</p>
-        <h3>How to tell if it helps</h3><p>{e.metric}</p>
+        <h3>What stays in your hands?</h3><p>{e.rule}</p>
+        <h3>How to measure the difference</h3><p>{e.metric}</p>
         <a class="link" href={'/services/'+e.related+'/'}>{service.name}</a>
       </div>
     </section>

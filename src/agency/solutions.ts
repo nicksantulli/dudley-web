@@ -6,26 +6,26 @@ export const serviceName = (slug: Service) => services.find(s => s.slug === slug
 
 export const offers = [
   {slug:'ai-agents', label:'AI teammates', shot:'switchboard',
-    copy:'Get an agent that sorts requests, looks up details and prepares replies for your team to review.',
-    start:'Pick one kind of request. Use a few anonymized examples to compare the agent’s drafts with the replies your team sent. Have a person approve each reply.'},
+    copy:'Get a draft reply with the latest booking or order details while the customer is still on the line.',
+    start:'You can compare sample drafts with past replies before deciding what to use. Your team approves each message.'},
   {slug:'company-knowledge', label:'Company knowledge', shot:'archive',
-    copy:'Ask a question across company files. Each answer respects the reader’s permissions and links back to its source.',
-    start:'Start with questions new hires keep asking. Choose a source and an owner for each answer. Test the same question as a new hire and as a manager before expanding access.'},
+    copy:'Give new hires answers they can check, with a link to the policy they’re allowed to see.',
+    start:'A new hire and a manager can ask the same question. You can see what each person would get before you share access.'},
   {slug:'systems-integration',label:'Systems integration',shot:'divide',
-    copy:'Connect your software and spreadsheets so one change reaches everyone who needs it. Anything that doesn’t match goes to a person.',
-    start:'Find a detail someone enters twice. Choose which system owns it. Compare a week of updates using a shared record ID and flag mismatches before turning on writes.'},
+    copy:'Enter a change in one place and see it reach the people who need it in the tools they already use.',
+    start:'You can review a week of sample updates matched by record number. Conflicts stay on hold until you confirm the right match.'},
   {slug:'custom-software',label:'Custom software',shot:'studio',
-    copy:'Give staff a single workspace for assignments, approvals and status updates. Or give customers a portal to check progress themselves.',
-    start:'Pick a decision that takes several tabs. Sketch a single screen with just the facts and actions needed. Try it on a recent case alongside the current process.'},
+    copy:'See which requests need approval and give clients a place to check progress without calling you.',
+    start:'See how a recent decision would look on one screen, with the relevant files and the next step together.'},
   {slug:'growth-analysis',label:'Growth analysis',shot:'signal',
-    copy:'Compare search visibility, AI mentions and ad referrals. Trace known inquiries through to customers before deciding where to spend next.',
-    start:'Take one product and list the questions buyers ask before calling. Check which answers they can find, then trace inquiries to paying customers before changing the budget.'},
+    copy:'See which questions buyers ask in search and AI tools, what your site leaves unanswered and which ads lead to sales.',
+    start:'Before you move your budget, compare which questions your site answers with the inquiries you can trace to paying customers.'},
   {slug:'report-reconciliation',label:'Data and reporting',shot:'plotter',
-    copy:'Get a report that brings different systems together and shows the records behind each difference, down to the missing or duplicated entry.',
-    start:'Choose one disputed number. Use the same date range and definition in both reports, then match individual records to separate missing items from duplicates.'},
+    copy:'Find the credit, duplicate or missing payment behind a disputed total without reading every row.',
+    start:'You can check one difference first. We match the dates and definitions, then show the orders and payments behind it.'},
   {slug:'managed-automation',label:'Launch and support',shot:'dispatch',
-    copy:'Dudley tests updates, watches for missed runs and keeps your automations working as tools and people change.',
-    start:'Choose a process that can fail quietly. Define what a successful run should leave behind, who checks for it and the manual step to take if it never arrives.'}
+    copy:'Get help when work goes missing between tools or an update changes how your software works.',
+    start:'You’ll know who gets an alert, which records need a second look and how to keep working if an update fails.'}
 ] as const satisfies ReadonlyArray<{slug:Service;label:string;shot:string;copy:string;start:string}>;
 
 export const industries = [
@@ -74,8 +74,8 @@ export const industries = [
 ] as const satisfies ReadonlyArray<{slug:string;name:string;shot:string;intro:string;question:string;action:string;check:string;measure:string;links:Service[]}>;
 export const industryUrl = (slug:string) => '/industries/'+slug+'/';
 export const resources = [
-  ['Field notes','/field-notes/','Practical guides to AI and software'],
-  ['Agents at work','/work/','See how agents handle a change in the work'],
-  ['Case studies','/case-studies/','See a sales desk and a pay statement in action'],
-  ['How we work','/approach/','From a signed deal to a booked kickoff']
+  ['Field notes','/field-notes/','Choose a project and check what it could save you'],
+  ['Agents at work','/work/','See which follow-ups you can skip'],
+  ['Case studies','/case-studies/','See which calls come first and how to check a payout'],
+  ['How we work','/approach/','See what you’ll get before you commit']
 ] as const;

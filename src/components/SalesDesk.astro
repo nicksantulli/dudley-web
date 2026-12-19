@@ -1,8 +1,8 @@
 ---
 const items = [
-  {account:'Mesa Steel',due:'8:30',label:'New price',title:'The quote went up $180',why:'The supplier raised the price from $25 to $28. At 60 brackets, that makes the old $1,500 quote too low.',recipient:'For the customer',draft:'The supplier updated its price to $28 per bracket. For 60 brackets, your revised total is $1,680 before tax.'},
-  {account:'Twin Pines',due:'9:00',label:'Missing price',title:'One price is missing',why:'The supplier priced the housings and confirmed shipping. The rep still needs a price for 80 inserts before quoting the full job.',recipient:'For the supplier',draft:'We have the housings and shipping covered. Can you send the unit price for 80 inserts before 9 this morning?'},
-  {account:'West Fork',due:'9:30',label:'Discount',title:'The discount needs approval',why:'The customer asked for 10% off. The rep can approve up to 5%, so the desk routes this request to the sales lead.',recipient:'For the sales lead',draft:'West Fork asked for 10% off. Can you approve that or suggest a different offer by 9:30?'},
+  {account:'Mesa Steel',due:'8:30',label:'New price',title:'Your quote is $180 short',why:'The supplier raised the price per bracket from $25 to $28. For 60 brackets, the total goes from $1,500 to $1,680.',recipient:'For the customer',draft:'The supplier updated its price to $28 per bracket. For 60 brackets, your revised total is $1,680 before tax.'},
+  {account:'Twin Pines',due:'9:00',label:'Missing price',title:'You still need the insert price',why:'You have the housing price and shipping confirmation. Once the supplier prices 80 inserts, you can quote the full job.',recipient:'For the supplier',draft:'We have the housings and shipping covered. Can you send the unit price for 80 inserts before 9 this morning?'},
+  {account:'West Fork',due:'9:30',label:'Discount',title:'A 10% discount needs approval',why:'You can approve up to 5% off. The sales lead can decide whether to offer the full 10% before the 9:30 deadline.',recipient:'For the sales lead',draft:'West Fork asked for 10% off. Can you approve that or suggest a different offer by 9:30?'},
 ];
 ---
 <div class="sales-inbox">
@@ -16,7 +16,7 @@ const items = [
     {items.map((r,i)=><section id={'bid'+i} data-panel={i}>
       <noscript>{r.account} · {r.due}</noscript>
       <h3>{r.title}</h3><p>{r.why}</p>
-      <blockquote><b>{r.recipient} · Draft</b>“{r.draft}”</blockquote>
+      <blockquote><b>{r.recipient} · Draft</b>"{r.draft}"</blockquote>
     </section>)}
   </div>
 </div>

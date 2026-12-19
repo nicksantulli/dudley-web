@@ -16,7 +16,7 @@ const returns=orders.reduce((total,d)=>total+d.credit,0);
     <output id="total" aria-live="polite">{money((before-returns)*rate)}</output>
     <p id="math">{money(before-returns)} in net sales × 5%</p>
     <div class="footline" hidden>
-      <p role="status" id="difference">Silver Creek’s return lowered May pay by $300.</p>
+      <p role="status" id="difference">Silver Creek’s return cut your May commission by $300.</p>
       <button type="button" id="compare">Before the return</button>
     </div>
   </section>
@@ -51,7 +51,7 @@ const returns=orders.reduce((total,d)=>total+d.credit,0);
     entry.dataset.adjusted=String(!returned.hidden);
     entry.querySelector<HTMLElement>('.earned')!.textContent=money(item*Number(rate));
     math.textContent=money(item)+' × '+percent+' = '+money(item*Number(rate));
-    document.getElementById('difference')!.textContent=returned.hidden?'The original estimate included the full Silver Creek sale.':'Silver Creek’s return lowered May pay by '+money(deduction*Number(rate))+'.';
+    document.getElementById('difference')!.textContent=returned.hidden?'Your original estimate included the full Silver Creek sale.':'Silver Creek’s return cut your May commission by '+money(deduction*Number(rate))+'.';
     button.textContent=returned.hidden?'After the return':'Before the return';
   });
 </script>

@@ -303,7 +303,7 @@ const agencyPaths = ['/pricing/', '/resources/', '/industries/', ...industryPath
 test('homepage introduces the work and preserves the old app anchor', () => {
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
   const heading = capture(home, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /AI built for the way you work/);
+  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /More time for your customers\./);
   assert.match(home, /\sid="apps"/);
   assert.match(home, /class="watch" href="#services"/);
   assert.match(home, /href="#needs"/);
@@ -315,7 +315,7 @@ test('homepage introduces the work and preserves the old app anchor', () => {
   const directory = readFileSync(resolve('dist/resources/index.html'), 'utf8');
   for (const href of workPaths) assert.ok(directory.includes('href="'+href+'"'),href);
   const order = readFileSync(resolve('dist/work/order/index.html'), 'utf8');
-  assert.match(order,/Follow one order/);
+  assert.match(order,/<h1\b[^>]*>What’s left of a \$1,500 sale\?<\/h1>/);
   assert.doesNotMatch(order,/<form\b/);
   for (const stop of ['quote','delivery','reporting']) {
     assert.ok(order.includes('id="'+stop+'"') && order.includes('href="#'+stop+'"'),stop);
@@ -429,7 +429,7 @@ test('studio copy makes no absolute or one-person claims', () => {
   const about = readFileSync(resolve('dist/about/index.html'), 'utf8');
   const llms = readFileSync(resolve('dist/llms.txt'), 'utf8');
   assert.doesNotMatch(about, /iPhone apps|App Store/i);
-  assert.match(about, /Why Dudley exists/);
+  assert.match(about, /An answer on the first call\./);
   assert.match(about, /href="\/about\/nick-santulli\/"/);
   assert.match(about, /href="\/approach\/"/);
   assert.doesNotMatch(about, /Every Dudley app is free|request non-personalized ads and do not request/);
@@ -1432,6 +1432,11 @@ test('specific problems replace industry defaults, with no automatic quote',asyn
     ['We make software and need to reduce churn','retention'],
     ['We run a salon and people keep missing their appointments.','missedVisits'],
     ['We want fewer no-shows.','missedVisits'],
+    ['I need coaching on sales calls','callReview'],
+    ['Call coaching','callReview'],
+    ['Sales call monitoring','callReview'],
+    ['Do I need a CRM?','crm'],
+    ['We use HubSpot and our customers are slow to pay','collections'],
     ['Customers don’t show up.','missedVisits']
   ]){
     const result=reviewBusiness('Mesa Roofing',problem);
@@ -1439,6 +1444,11 @@ test('specific problems replace industry defaults, with no automatic quote',asyn
     assert.equal(result.job.candidate,undefined);
     assert.equal(result.job.options.length,0);
   }
+  assert.equal(reviewBusiness('', 'We have too much work').job.play.id,'backlog');
+  assert.equal(reviewBusiness('', 'I need a reporting dashboard').job.play,undefined);
+  assert.equal(reviewBusiness('', 'My dashboard totals disagree').job.play.id,'reconcile');
+  assert.equal(reviewBusiness('', 'Call coaching with my password').job.kind,'hold');
+  assert.equal(reviewBusiness('', 'Copy six fields to our CRM').job.kind,'custom');
   assert.equal(reviewBusiness('Mesa Roofing','We have trouble with something else').profile,undefined);
   const named=reviewBusiness('mesaroofing.example','');
   assert.equal(named.inferred,true);

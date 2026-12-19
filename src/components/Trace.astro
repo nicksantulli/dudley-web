@@ -27,7 +27,7 @@ const {item,full=false}=Astro.props as {item:Example | OrderStep,full?:boolean};
       <svg aria-hidden="true" viewBox="0 0 28 24"><path d="M1 6h7c6 0 6 12 12 12h7M1 18h7c6 0 6-12 12-12h7"/></svg>
       <span>{item.change}</span>
     </button>
-    {full ? <a href="#reason">See the records</a> : 'link' in item ? <a href={item.link}>{item.label}</a> : <a href={'/work/'+item.slug+'/'}>See the details</a>}
+    {full ? <a href="#reason">See why</a> : 'link' in item ? <a href={item.link}>{item.label}</a> : <a href={'/work/'+item.slug+'/'}>How it works</a>}
   </div>
   <noscript><p>{item.states[1].summary}</p></noscript>
 </div>

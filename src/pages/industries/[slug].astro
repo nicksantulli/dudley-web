@@ -15,11 +15,11 @@ const d=decisions[i.slug];
   <section class="conclusion">
     <div>
       <h2>{d.payoff}</h2>
-      <a href="/#needs" class="plain-action">Get a free audit</a>
+      <a href="/#needs" class="plain-action">Get my free audit</a>
     </div>
     <nav aria-label="Related services">
       {i.links.map(key=><a class="line" href={serviceUrl(key)}>{serviceName(key)}</a>)}
-      {i.slug==='manufacturing-and-distribution'&&<a class="line" href="/work/order/">From quote to delivery</a>}
+      {i.slug==='manufacturing-and-distribution'&&<a class="line" href="/work/order/">See how delivery costs affect your margin</a>}
     </nav>
   </section>
 </Agency>

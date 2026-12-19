@@ -5,29 +5,29 @@ import {support, dollars, terms} from '../agency/prices.mjs';
 ---
 <section id="needs" class="checkup" aria-labelledby="need-title">
   <h2 id="need-title">Tell us about your business.</h2>
-  <p>A sentence is enough. See what an AI teammate could do for you and what setup could cost.</p>
+  <p data-intro>Describe one task and get a free recommendation. See a setup estimate when there’s a match. No email required.</p>
   <noscript><a href="/pricing/">Compare project prices</a></noscript>
   <div class="lookup" hidden>
     <div class="notebook">
       <div class="profile-fields">
         <label for="company">Company name or website <span>Optional</span></label>
         <input id="company" type="text" maxlength="254" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="local-note" placeholder="Mesa Heating or mesa.example"/>
-        <label for="business">What do you do? Where do you lose time?</label>
-        <textarea id="business" rows="3" maxlength="400" aria-describedby="local-note" autocomplete="off" spellcheck="false" placeholder="We install heating systems. It takes three calls to get all the job details."></textarea>
+        <label for="business">Where do you lose the most time?</label>
+        <textarea id="business" rows="3" maxlength="400" aria-describedby="local-note" autocomplete="off" spellcheck="false" placeholder="We install heating systems. We call each customer three times to get the job details."></textarea>
       </div>
       <div class="audit-bar">
         <button class="find-action" type="button">Get my free audit</button>
       </div>
     </div>
-    <small id="local-note">Your plan is based on what you type. Nothing is sent to us and no website is scanned.</small>
+    <small id="local-note">Your answers stay in this browser. The audit uses what you type and doesn’t scan your website. Leave out private details.</small>
     <div class="answers" tabindex="-1" hidden>
-      <p data-assumption hidden>This idea is based on the business name. Add a description to narrow it down.</p>
+      <p data-assumption hidden>This suggestion comes from your business name. Add a task for a closer fit.</p>
       {offers.map(o=><article hidden data-result={o.slug}>
-        <h3 data-copy="title">{scenes[o.slug].title}</h3>
+        <h3 data-copy="title">{scenes[o.slug].auditTitle}</h3>
         <p data-copy="first">{scenes[o.slug].first}</p>
         <p data-copy="hold">{scenes[o.slug].hold}</p>
         <p class="measure" data-copy="metric" hidden>{scenes[o.slug].metric}</p>
-        <a href={serviceUrl(o.slug)} class="example">Explore {o.label}</a>
+        <a href={serviceUrl(o.slug)} class="example">{scenes[o.slug].link}</a>
       </article>)}
       <article hidden data-result="other">
         <h3 data-copy="title"></h3>
@@ -55,10 +55,10 @@ import {support, dollars, terms} from '../agency/prices.mjs';
         <p data-check></p>
         <a href="/pricing/" class="example">Compare project prices</a>
       </section>
-      <div class="weigh" hidden><strong>How to tell if it helps</strong><p></p></div>
+      <div class="weigh" hidden><strong>How you’ll know it’s working</strong><p></p></div>
       <button class="math-link" aria-expanded="false" aria-controls="worth" hidden>Would it pay for itself?</button>
       <section id="worth" hidden>
-        <h4>What you’d pay Dudley</h4>
+        <h4>Your first year with Dudley</h4>
         <div class="monitor">
           <label>Monthly care
             <select autocomplete="off" data-support>
@@ -67,11 +67,11 @@ import {support, dollars, terms} from '../agency/prices.mjs';
             </select>
           </label>
           <p data-summary></p>
-          <label class="reuse"><input type="checkbox" autocomplete="off"/>Compare the cost if Dudley confirms a match</label>
+          <label class="reuse"><input type="checkbox" autocomplete="off"/>Show the lower price if my setup qualifies</label>
         </div>
         <output data-year></output>
         <h4>Time you could get back</h4>
-        <p>Use minutes per job, including the time someone spends checking the result.</p>
+        <p>Include the time you’ll spend reviewing or correcting each job.</p>
         <div class="quantities">
           <label>Jobs a month<input type="number" data-input="jobs" min="1" max="1000000" step="1" inputmode="numeric" autocomplete="off"/></label>
           <label>Minutes now<input type="number" data-input="before" min="0" max="1440" step="any" inputmode="decimal" autocomplete="off"/></label>
@@ -104,6 +104,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
   const company=box.querySelector<HTMLInputElement>('#company')!;
   const range=box.querySelector<HTMLButtonElement>('[data-range]')!;
   const answers=get('.answers');
+  const intro=document.querySelector<HTMLElement>('#needs [data-intro]')!;
   const defaults=new Map([...answers.querySelectorAll('[data-copy]')].map(node=>[node,node.textContent]));
   const fields=Array.from(box.querySelectorAll<HTMLInputElement>('[data-input]'));
   const plan=box.querySelector<HTMLSelectElement>('[data-support]')!;
@@ -120,6 +121,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
     answers.hidden=true;
     active='';
     document.getElementById('need-title')!.textContent='Tell us about your business.';
+    intro.hidden=false;
     get('.notebook').hidden=false;
     get('#local-note').hidden=false;
     input.setCustomValidity('');
@@ -138,16 +140,16 @@ import {support, dollars, terms} from '../agency/prices.mjs';
     const result=valueOfChange(active,{...values,plan:plan.value,matched:compare.checked});
     if(!result||!cost)return;
     const selected=support[plan.value as keyof typeof support];
-    get('[data-summary]').textContent=selected?.scope??'We leave you a guide and cover fixes to the agreed setup for 14 days.';
-    get('[data-year]').textContent=(compare.checked?'With a confirmed match, ':'')+dollars(cost.setup)+' once'+
+    get('[data-summary]').textContent=selected?.scope??'Your setup includes a guide and 14 days of fixes for the agreed work.';
+    get('[data-year]').textContent=(compare.checked?'If your setup qualifies, ':'')+dollars(cost.setup)+' once'+
       (cost.monthly?' plus '+dollars(cost.monthly)+' a month. With 12 months of care, '+dollars(cost.year)+' in total.':' with no monthly fee.')+
       ' Software and usage are separate.';
     const {hours,net,months}=result;
-    get('[data-hours]').textContent=hours===null?'Fill in all three numbers to compare hours.':
+    get('[data-hours]').textContent=hours===null?'Enter your volume and time per job to see how many hours you could save.':
       hours===0?'The time per job stays the same.':Math.abs(hours).toLocaleString('en-US',{maximumFractionDigits:2})+' hours '+(hours>0?'freed up':'added')+' per month.';
     get('[data-return]').textContent=net===null?'Enter both costs in whole dollars to see when the setup would pay for itself.':
       net<=0?'At these costs, the change wouldn’t pay for itself in cash.':
-      dollars(net)+' less to spend each month. At that rate you’d cover '+dollars(cost.setup)+' in '+months+' month'+(months===1?'':'s')+'.';
+      dollars(net)+' in estimated monthly savings. At that rate you’d cover '+dollars(cost.setup)+' in '+months+' month'+(months===1?'':'s')+'.';
   }
   function select(id:string){
     active=id;
@@ -158,7 +160,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
     resetPlan();
     const match=matches[id as keyof typeof matches];
     get('[data-match]').hidden=!match;
-    get('[data-match]').textContent=match?dollars(match.fee)+' if we can reuse a tested setup. To qualify, '+match.fit:'';
+    get('[data-match]').textContent=match?dollars(match.fee)+' if we can reuse a tested setup. For that price, '+match.fit:'';
     if(!item){
       get('.sum strong').textContent=get('.sum span').textContent=get('[data-outline]').textContent='';
       return;
@@ -172,7 +174,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
   function search(){
     const review=reviewBusiness(company.value,input.value);
     if((!input.value.trim() && !review.inferred)||input.value.length>400){
-      input.setCustomValidity('Tell us what your business does or describe one task.');input.reportValidity();return;
+      input.setCustomValidity('Describe your business or one task you’d like to simplify.');input.reportValidity();return;
     }
     if(review.invalid||!review.job){
       company.setCustomValidity('Use a company name or a website like mesa.example. Leave out email addresses and private details.');
@@ -216,7 +218,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
           if(result.identityCheck){
             const eligible=b.dataset.branch==='yes';
             get('[data-options]').hidden=!eligible;
-            get('[data-title]').textContent=eligible?'Estimated setup cost':'Check the record numbers before pricing';
+            get('[data-title]').textContent=eligible?'Estimated setup cost':'Can the two apps identify the same record?';
             select(eligible?kind:'');
           }
         };
@@ -224,7 +226,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
     }
     get('.quote').hidden=key==='other'||profile;
     get('[data-budget]').hidden=true;
-    get('[data-title]').textContent=options.length?(kind==='clarify'?'What should it do?':'Estimated setup cost'):'Before you spend';
+    get('[data-title]').textContent=options.length?(kind==='clarify'?'Which part would you like help with?':'Estimated setup cost'):'Before you spend';
     get('[data-options]').hidden=false;
     get('[data-options]').replaceChildren();
     if(options.length>1)for(const id of options){
@@ -239,6 +241,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
     get('[data-check]').hidden=!!result.play&&!!options.length;
     get('.plan-links a').hidden=get('[data-rates]').hidden=kind==='hold';
     if(result.play&&!options.length)get('[data-title]').textContent='Before you spend';
+    intro.hidden=true;
     get('.notebook').hidden=true;
     get('#local-note').hidden=true;
     document.getElementById('need-title')!.textContent=review.label

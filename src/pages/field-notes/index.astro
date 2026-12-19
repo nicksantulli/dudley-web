@@ -6,8 +6,8 @@ import {guides} from '../../agency/guides';
 const order=['choosing-a-first-project','time-saved','automation-cost','ai-pilot','company-memory','search-to-customer','ad-cost-after-returns','matching-payments','check-an-import','before-an-agent-replies'];
 const ordered=[...notes].sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug));
 ---
-<Agency collection={ordered} title="Field notes and AI cost calculators | Dudley Development" type="CollectionPage" description="Calculate the time and money your team could save. Find out when to connect your tools, add an agent or keep a simple checklist.">
-  <FieldLandscape art="divide" title="Field notes" intro="How much time would you get back? When would a project pay for itself? Use these guides and calculators to work it out." directory/>
+<Agency collection={ordered} title="Field notes and AI cost calculators | Dudley Development" type="CollectionPage" description="Estimate your weekly time savings and the cost of automation. See which tasks you could hand off and where a checklist might be enough.">
+  <FieldLandscape art="divide" title="Field notes" intro="Before you pay for automation, see what it could save you. Use your own numbers to work out when you’d break even." directory/>
   <div class="shelf">
     <div class="filters" role="group" aria-label="Show field notes by type" hidden>
       {['All','Calculators','Decisions'].map((filter,i)=>

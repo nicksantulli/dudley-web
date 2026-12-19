@@ -37,7 +37,7 @@ const contexts = [
 const examples = [
  [/\b(bounc\w*|undeliver\w*|deliverability|junk folder|spam folder)\b/,'managed-automation',{
   title:'Find out why messages bounce.',
-  first:'We’d sort delivery failures by reason, look for changes by sending domain and flag the first point where the failures increased.',
+  first:'You could see which addresses need correcting and when delivery failures began to climb for each sending domain.',
   hold:'Permanent failures stay off the retry list. Your team reviews any changes to sender settings.',
   outcome:'A list of messages that need an address correction, a system fix or no further action.',
   metric:'Failed deliveries per hundred attempts and repeat attempts to invalid addresses.',
@@ -46,7 +46,7 @@ const examples = [
  }],
  [/\b(invoices?|invoicing|bills?|billings?|payments?)\b/,'report-reconciliation',{
   title:'Check each invoice before it goes out.',
-  first:'We’d match each invoice to the order and payment history. A missing reference, different total or prior payment goes on a short review list.',
+  first:'See which invoices are already paid, have a different total or are missing an order number before you email a customer.',
   hold:'Finance decides what can be sent. The check can’t charge a customer or change the books.',
   outcome:'A batch of checked invoices and a separate list showing why each exception needs attention.',
   metric:'Duplicate requests caught, unmatched invoices and minutes to prepare each batch.',
@@ -55,7 +55,7 @@ const examples = [
  }],
  [/\b(quotes?|estimating|estimates?|bids?|proposals?)\b/,'ai-agents',{
   title:'Get a quote ready for review.',
-  first:'We’d compare the latest request with the current price list and prepare a draft showing quantities, prices and missing details.',
+  first:'You could start with a draft that matches the latest request to your price list and shows which quantities or costs still need checking.',
   hold:'A price change or missing line stops the draft. Your team approves the total and sends it.',
   outcome:'A quote ready to check, or one clear question for the supplier.',
   metric:'Time to first accurate quote and how often a price has to be corrected.',
@@ -73,7 +73,7 @@ const examples = [
  }],
  [/\b(rekey\w*|copy\w*|copied|data entry|enter\w* twice|double entry|transcrib\w*)\b/, 'systems-integration', {
   title:'Enter the details once.',
-  first:'We’d connect the place a request arrives to the system your team updates. The first pass shows a proposed entry alongside the original.',
+  first:'See a proposed entry beside the original request. You can check the match without retyping the details.',
   hold:'If a name matches twice or a required field is missing, the entry waits for review.',
   outcome:'A record ready to approve with a link back to the request.',
   metric:'Time per entry and the number of corrections or duplicates.',
@@ -82,7 +82,7 @@ const examples = [
  }],
  [/\b(?:roll(?:ing)? out|rollout|set up|setting up|manage|train\w*|adopt\w*)\b.*\b(?:chatgpt|claude|grok|muse|copilot)\b|\b(?:chatgpt|claude|grok|muse|copilot)\b.*\b(?:rollout|setup|training|adoption)\b/, 'managed-automation',{
   title:'Give the team a safe first use for AI.',
-  first:'We’d check your plan, set up access by role and build one reusable task with approved examples.',
+  first:'Your team could reuse a task in the AI tool you already pay for, with approved examples and access tailored to each role.',
   hold:'You approve the sources. We test that a teammate cannot pull in private notes from another account.',
   outcome:'A working example in the tool your team chose, a short guide and someone responsible for keeping it current.',
   metric:'Correct answers with sources, blocked requests and repeat use after the first week.',
@@ -91,7 +91,7 @@ const examples = [
  }],
  [/\b(seo|aeo|search ranking\w*|visibility|competitors?|competition|more traffic|organic search)\b/,'growth-analysis',{
   title:'Find the questions your website leaves open.',
-  first:'We’d compare your public pages with the answers a buyer can find elsewhere, then write one missing answer and link it to the right service.',
+  first:'See which buying questions competitors answer that your site misses. Give visitors a clear answer and a direct path to the service they need.',
   hold:'You confirm claims and approve the page before it goes live.',
   outcome:'One specific page change tied to a question buyers ask.',
   metric:'Qualified inquiries from the page. Search visibility alone doesn’t establish a sale.',
@@ -101,7 +101,7 @@ const examples = [
 ];
 const inbox = {
  title:'Give every request a next step.',
- first:'We’d start with one recurring kind of request. An agent can look up the latest record, draft an answer and flag anything missing.',
+ first:'For a common request, you could open the conversation with the latest record, a draft answer and anything missing already marked.',
  hold:'Your team approves customer replies. If the record is unclear, the agent explains what to check.',
  outcome:'Each request has an owner, a suggested reply or a reason to wait.',
  metric:'Time to a useful reply, missed requests and drafts that needed corrections.',

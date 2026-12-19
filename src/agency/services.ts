@@ -2,7 +2,7 @@ export const services = [
   {
     slug:'ai-agents', name:'AI teammates', short:'AI agents', shot:'switchboard', demo:0,
     headline:'Before you follow up.',
-    description:'Give your team a draft that reflects what just happened. An AI teammate can check a request against your calendar and records before anyone replies.',
+    description:'Spend less time piecing together a reply. Your AI teammate checks an approved source, such as your calendar, and drafts a reply for you to review.',
     scene:'A customer missed a call. Your calendar shows they’ve already booked another one. The agent can cancel your follow-up reminder and leave the new booking alone.',
     steps:[
       ['Start with one inbox','Tell us which request keeps coming back. We’ll sketch the reply and show which details the agent would need to check.'],
@@ -13,7 +13,7 @@ export const services = [
   {
     slug:'systems-integration', name:'Systems integration', short:'Connected systems', shot:'dispatch', demo:1,
     headline:'One update should be enough.',
-    description:'Enter a change once. We connect your existing software and spreadsheets so the people who need the update can see it where they work.',
+    description:'When a customer changes plans, your team gets the update in the apps and spreadsheets they already use. You can see which changes still need attention.',
     scene:'A customer moves a pickup forward. The order desk has the new time, but the warehouse still has the old one. We can put the change in front of dispatch before anyone promises a slot.',
     steps:[
       ['Find the detail people retype','Tell us what gets copied. We’ll trace where the information starts and who needs it next.'],
@@ -24,7 +24,7 @@ export const services = [
   {
     slug:'report-reconciliation', name:'Data and reporting', short:'Reporting', shot:'plotter', demo:2,
     headline:'Where did the totals part ways?',
-    description:'When two reports disagree, see the entries behind the difference. We match the records and give your team a way to check the math.',
+    description:'Spend less time matching rows at month-end. Go straight to the orders, payments or credits that changed the total and check the math yourself.',
     scene:'A sale appears twice in one report. Is it a duplicate, or did the customer place a second order? The invoice number can settle a question the totals can’t.',
     steps:[
       ['Check what counts','We start by checking whether both reports count the same thing over the same dates. A paid invoice and a signed order can land in different months.'],
@@ -35,7 +35,7 @@ export const services = [
   {
     slug:'managed-automation', name:'Launch and ongoing support', short:'Managed AI', shot:'pass', demo:1,
     headline:'Who checks overnight orders?',
-    description:'We can set up Claude or ChatGPT for your team, connect approved sources and watch for missed work as your tools change.',
+    description:'Get help setting up Claude or ChatGPT with the files your team can use. After launch, you can leave routine checks and troubleshooting to us.',
     scene:'An overnight import finishes with two orders missing. We can check the orders that arrived against the ones you expected and bring the gap to the person covering the desk.',
     steps:[
       ['Choose the help you need','We agree on which tools to watch, when we’re available and who takes over if something stops. You can also run it yourself after launch.'],
@@ -46,7 +46,7 @@ export const services = [
   {
     slug:'company-knowledge', name:'Company knowledge', short:'Knowledge', shot:'archive',
     headline:'An answer you can check.',
-    description:'Ask a question and get the relevant passage from an approved document. We build shared search and personal AI assistants around who can see what.',
+    description:'Give new hires a way to check a policy without waiting for a manager. Your AI assistant points to the exact passage in a document they can open.',
     scene:'A new hire needs to know who can approve a late return. A useful answer points to the current policy and the person who can make an exception.',
     steps:[
       ['Start with a familiar question','Tell us what people keep asking. We’ll show you how an answer could link to the exact paragraph someone needs.'],
@@ -57,7 +57,7 @@ export const services = [
   {
     slug:'growth-analysis',name:'Growth analysis',short:'Growth',shot:'signal',
     headline:'Which leads became customers?',
-    description:'See which buyer questions your site leaves unanswered and which inquiries turn into sales. We compare search results, AI answers and ads.',
+    description:'See what buyers find in search and AI answers, which questions your site leaves open and which inquiries turn into sales.',
     scene:'A campaign can bring in plenty of inquiries and few sales. Before you move the budget, we check which questions people asked and whether anyone replied.',
     steps:[
       ['Look through a buyer’s eyes','Give us one question you hear before a sale. We’ll compare the answers buyers can find on your site, on competitors’ pages and in AI tools.'],
@@ -68,7 +68,7 @@ export const services = [
   {
     slug:'custom-software',name:'Custom software',short:'Software',shot:'studio',
     headline:'Can this bid go out?',
-    description:'We build a screen where your team can review a request, see what’s missing and make a decision. A customer portal can show progress too.',
+    description:'Your clients can check progress and send missing files in one place. Your team sees which projects are ready for approval and which need a follow-up.',
     scene:'A supplier changes a price just as a bid is ready to send. Your rep can see the old price, the new cost and who needs to approve the difference in one place.',
     steps:[
       ['Start with the decision','Tell us where you have to switch between screens. We’ll sketch a single view with the details you need to make the call.'],
@@ -81,91 +81,91 @@ export const notes = [
   {
     slug:'choosing-a-first-project', art:'signal', service:0,
     title:'Which job should you give AI first?',
-    intro:'A good first job comes up often and gives someone time to catch a mistake. Sorting an inbox is one place to start.',
+    intro:'Start with a task that eats into most days. An agent can sort incoming requests while your team handles the ones that need a judgment call.',
     sections:[
-      ['Where would a simple rule work?', 'A shipping desk can copy an order number straight from a form. Reading an email about a late parcel and spotting a change of address takes a different kind of judgment.'],
-      ['Which approach works better?', 'We compare both methods on the same past requests. The deciding factors are missed changes, false alarms and the time a dispatcher spends checking each suggestion.']
+      ['Can you skip the AI?', 'An ordinary connection can copy an order number from a form. An agent can spot a change of address buried in an email about a late delivery.'],
+      ['How much checking would you still do?', 'Compare both approaches on the same past requests. Count missed changes, false alarms and the minutes your dispatcher spends checking the results.']
     ]
   },
   {
     slug:'company-memory', art:'archive', service:4,
-    title:'Who can see a private note?',
-    intro:'A manager shares a new price with sales. The reasoning behind the discount stays in a private notebook.',
+    title:'Can you keep pricing notes private?',
+    intro:'Your reps need the approved price. You can share it without giving them access to the notes behind your discount.',
     sections:[
-      ['What should a rep find?', 'One approved price, the date it takes effect and a link to the policy. Keeping that decision separate from the notebook lets the manager share just what a rep needs.'],
-      ['Where else can details appear?', 'A search preview or saved answer may still quote the original. We test with a harmless phrase in a private document and repeat the search after changing the reader’s role.']
+      ['What belongs in the sales team’s view?', 'Publish the price, the date it takes effect and a link to the policy. Keep the original discussion in your notebook.'],
+      ['Could a saved answer give too much away?', 'A preview can still quote an old note. We put a harmless phrase in a private file and check who can find it in search and saved answers, including after a role change.']
     ]
   },
   {
     slug:'search-to-customer', art:'plotter', service:5,
-    title:'Which searches lead to sales?',
-    intro:'A page about weekend installation might draw fewer inquiries and win more work. Compare how often those inquiries become paid jobs.',
+    title:'Which pages bring you paying customers?',
+    intro:'A page with fewer inquiries can win more work. Compare the share of inquiries that turn into paid jobs before you spend more attracting visitors.',
     sections:[
-      ['Can one search prove a sale?', 'A search report can connect a question to a page. A recorded referral can connect a visit to an inquiry. Without both links, keep the exact search unknown.'],
-      ['When is the comparison fair?', 'Use inquiries from the same dates, allow the same time to close and remove repeat submissions. A higher rate on a handful of inquiries deserves another look before a budget change.']
+      ['Can you tell what a buyer searched for?', 'A search report can show which questions brought visitors to a page. That alone can’t tell you which question a paying customer asked. Only credit a search when you can follow that visit through to the sale.'],
+      ['When is it worth changing your budget?', 'Compare unique inquiries from the same dates and allow the same time to buy. If a single sale could change the winner, wait for more orders.']
     ]
   },
   {
     slug:'matching-payments', art:'dispatch', service:1,
-    title:'Why does a paid job look unpaid?',
-    intro:'One buyer has two open jobs with $600 deposits. A $600 receipt arrives. Which job should dispatch see as paid?',
+    title:'Which job did your customer pay for?',
+    intro:'Keep paid work moving without releasing the wrong order. When one customer owes two $600 deposits, the invoice number tells you which job to check.',
     sections:[
-      ['What settles the match?', 'A payment reference tied to one open invoice, the correct buyer and the amount due. Accounting checks conflicting records before a hold changes. Dispatch still confirms the crew is free.'],
-      ['What if the receipt arrives twice?', 'Replay the same receipt on a copy. Its second appearance should leave the balance, booking and customer messages unchanged. Check the payment reference even when the file name changes.']
+      ['What settles the match?', 'Match the payment reference to one open invoice and check the buyer and amount. If anything conflicts, accounting reviews it before lifting a hold. Dispatch still checks crew availability.'],
+      ['What if the receipt arrives twice?', 'The balance should stay the same and the customer shouldn’t get another message. A check against the payment reference catches the same receipt even under a different file name.']
     ]
   },
   {
     slug:'before-an-agent-replies', art:'switchboard', service:0,
-    title:'When should an agent hold a reply?',
-    intro:'A customer wants Friday at nine. A confirmation needs a current booking for that exact time.',
+    title:'Can you promise Friday at nine?',
+    intro:'You can answer quickly without promising a time the crew can’t make. A draft confirmation should wait for the booking to match the request.',
     sections:[
-      ['What if the time changes mid-reply?', 'We compare the draft with the booking just before approval. If the crew moves the visit to ten, the old draft comes out of the queue and dispatch gets both times.'],
-      ['Can an agent wait too often?', 'Yes. We review a sample of held messages for replies that could have gone ahead. A needless delay counts alongside a wrong promise.']
+      ['What if the time changes mid-reply?', 'If the crew moves the visit to ten, the agent pulls the old draft and shows dispatch both times. Your team can offer the new time before sending the wrong one.'],
+      ['Can an agent wait too often?', 'Yes. Check a sample of replies the agent held back. Count how often customers waited for an answer you already had, alongside any wrong promises that got through.']
     ]
   },
   {
     slug:'time-saved', art:'studio', service:0,
     title:'How much time would AI give back?',
-    intro:'A fast first draft still takes time to read and correct. Compare the full job before and after introducing an assistant.',
+    intro:'Estimate how many hours your team could get back each week, including time spent reading and correcting AI drafts.',
     sections:[
-      ['Which minutes count?', 'Start when a request arrives and count hands-on time through completion. Include reading, editing and handling the cases the assistant missed. Count those cases in the average too.'],
-      ['How much time is usable?', 'Five minutes spread across a day can be hard to reuse. Group similar reviews together and check whether the team finishes more work without adding mistakes.']
+      ['Which minutes count?', 'Count the time you spend on a request from first read to final reply. Include the requests you had to handle entirely yourself when calculating the average.'],
+      ['How much time is usable?', 'A few minutes here and there can be hard to use. Group similar reviews into one block and see if you can finish more work with the same accuracy.']
     ]
   },
   {
     slug:'automation-cost', art:'basin', service:6,
     title:'When would automation pay for itself?',
-    intro:'Compare a one-time setup cost and ongoing fees with monthly expenses the change could actually remove.',
+    intro:'See how many months it could take to earn back your setup cost after software, usage and support fees.',
     sections:[
-      ['Which savings belong here?', 'Count expenses that would go away, such as a retired subscription or fewer paid overtime hours. Only count a change once. Time freed in a salaried week can have value without reducing spending.'],
+      ['Which bills would shrink?', 'Count each expense you could cut once, such as overtime or a subscription you can cancel. Freeing up a salaried employee’s time gives you capacity even if payroll stays the same.'],
       ['What could push the date back?', 'Include training and setup time in the initial cost. Add support, usage fees and regular maintenance to monthly costs. A quiet month will show how much the answer depends on volume.']
     ]
   },
   {
     slug:'ai-pilot', art:'pass', service:3,
-    title:'Is your AI pilot ready for more people?',
-    intro:'Before a second team starts, check how the first team handles mistakes, sensitive actions and a pause in service.',
+    title:'Is your next team ready for AI?',
+    intro:'Catch missed requests and gaps in refund approvals before you give a second team access.',
     sections:[
-      ['What can go wrong?', 'A request arrives twice, an address is missing or a customer asks for a refund. We check each case against what your staff would do before the agent handles live requests.'],
-      ['Who can stop the rollout?', 'Your lead can pause the agent. We check that every open request gets back to a person, including one that arrived during the pause.']
+      ['Which requests need a person?', 'A repeated request shouldn’t create a second order. A missing address needs clarification. A refund needs approval. See how the agent handles each before giving it live work.'],
+      ['What if you need to pause?', 'Your lead needs a way to pause the agent and see every open request, including any that arrive while it’s down. That gives your team a list they can work from.']
     ]
   },
   {
     slug:'check-an-import', art:'divide', service:2,
-    title:'Did every record make it across?',
-    intro:'A missing order and a repeated one can leave the row count unchanged. Compare unique order numbers before accepting a new file.',
+    title:'Did every order reach your team?',
+    intro:'Spot missing orders before you ship. One duplicate can hide a missing order even when the two files have the same number of rows.',
     sections:[
-      ['Which number should be unique?', 'For a file with one row per order, use the order number and branch if branches reuse numbers. A file with one row per product also needs a line number.'],
-      ['What follows a clean count?', 'Compare a few amounts, dates and status changes with the originals. Test a second import on a copy. Existing orders should stay put and a correction should change only its intended row.']
+      ['Which number should be unique?', 'Use the order number when each row represents one order. Add the branch if two locations reuse numbers. If each item gets a row, include the line number too.'],
+      ['What else could delay a shipment?', 'A wrong date or status can hold up a shipment even when the totals match. Check a few orders against the originals. On a copy, import the same file twice to catch duplicates.']
     ]
   },
   {
     slug:'ad-cost-after-returns', art:'plotter', service:5,
-    title:'What does a sale cost after returns?',
-    intro:'A campaign can look affordable until orders come back. Recalculate the ad spend per order customers kept.',
+    title:'What do your ads cost after returns?',
+    intro:'See how much you paid in ads for each order customers kept. Returns can change which campaign deserves more of your budget.',
     sections:[
       ['How do refunds affect the comparison?', 'Match refunds to the original order and campaign. Wait for the same return period across campaigns. Count only full returns here and track partial refunds separately.'],
-      ['Does that tell you the profit?', 'Ad cost is one expense. Compare the money left after refunds, product cost, shipping and return handling before moving the budget. Keep orders without a known source separate.']
+      ['Which orders actually make you money?', 'Subtract refunds, product costs, shipping and return handling as well as ads. Keep orders with no known source separate so you don’t give the wrong campaign credit.']
     ]
   }
 ] as const;

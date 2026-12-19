@@ -3,10 +3,10 @@ import Agency from '../../layouts/Agency.astro';
 import Departures from '../../components/Departures.astro';
 import {examples} from '../../agency/examples';
 ---
-<Agency type="CollectionPage" title="AI agent examples | Dudley Development" description="See how AI agents check the calendar before a follow-up, cover a rush order or explain a $6,000 gap between reports.">
+<Agency type="CollectionPage" title="AI agent examples | Dudley Development" description="Avoid a duplicate follow-up, get a rush order to the right person or explain a $6,000 gap at month-end. See where an AI agent can help.">
   <Departures/>
   <section class="reading">
-    <div><h2>More ways to put AI to work</h2><a class="link" href="/case-studies/">Case studies</a><br/><a class="link" href="/services/">All services</a></div>
+    <div><h2>What else could you hand off?</h2><a class="link" href="/case-studies/">Case studies</a><br/><a class="link" href="/services/">All services</a></div>
     <nav><a class="line" href="/work/order/">What’s left of a $1,500 sale?</a>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.title}</a>)}</nav>
   </section>
 </Agency>

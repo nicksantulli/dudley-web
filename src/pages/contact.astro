@@ -4,12 +4,12 @@ import Scenery from '../components/Scenery.astro';
 import ContactForm from '../components/ContactForm.astro';
 import {CONTACT_EMAIL} from '../consts';
 ---
-<Agency title="Contact Nick Santulli | Dudley Development" type="ContactPage" description="Tell Nick Santulli what takes your team too long. Reach Dudley Development in Colorado Springs about AI, custom software and systems integration.">
+<Agency title="Contact Nick Santulli | Dudley Development" type="ContactPage" description="Find out whether your existing tools can save you a step or you need something built. A short message to Nick Santulli at Dudley is enough to start.">
   <section class="origin inquiry">
     <Scenery shot="switchboard" large/>
     <div>
       <h1>Talk to Nick</h1>
-      <p>What’s one thing you’d like to take off your team’s plate? A sentence is plenty. I’ll tell you where I’d start.</p>
+      <p>What would you like to spend less time on? One sentence is enough. I’ll tell you what I’d change first and whether your current tools can handle it.</p>
       <a class="plain-action" href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
     </div>
     <div class="inquiry-form"><ContactForm compact /></div>

@@ -6,12 +6,12 @@ import {examples} from '../agency/examples';
 import {notes} from '../agency/services';
 const links=[
  ...studies.map(s=>({name:'Case study',question:s.title,art:s.shot,url:'/case-studies/'+s.slug+'/'})),
- {name:'One order, three teams',question:'What’s left of a $1,500 sale?',art:'dispatch',url:'/work/order/'},
+ {name:'Order costs',question:'What’s left of a $1,500 sale?',art:'dispatch',url:'/work/order/'},
  ...examples.map(e=>({name:e.area,question:e.title,art:e.shot,url:'/work/'+e.slug+'/'})),
  ...notes.filter(n=>['time-saved','automation-cost','company-memory'].includes(n.slug)).map(n=>({name:'Field notes',question:n.title,art:n.art,url:'/field-notes/'+n.slug+'/'}))
 ];
 ---
 <Agency type="CollectionPage" title="Business AI tools and guides | Dudley Development" description="Estimate the cost of a new automation, see the orders behind a commission payment or check which bids need attention.">
-  <Atlas title="Tools and guides" id="guides" links={links} other="All field notes" href="/field-notes/"/>
-  <div class="trail"><a href="/work/">All workflows</a><a href="/case-studies/">All case studies</a></div>
+  <Atlas title="What’s worth automating?" id="guides" links={links} other="All field notes" href="/field-notes/"/>
+  <div class="trail"><a href="/work/">See agents at work</a><a href="/case-studies/">All case studies</a></div>
 </Agency>

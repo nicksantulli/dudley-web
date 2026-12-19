@@ -11,39 +11,39 @@ const catalog = {
     itemOffered:{'@type':'Service',name:t.name,provider:{'@id':abs('/#organization')}}}))
 };
 ---
-<Agency title="AI agent and workflow pricing | Dudley Development" description="Compare prices for a guided AI setup, an app connection, an AI teammate and a connected workflow. Get a free estimate without sharing your email.">
+<Agency title="AI agent and workflow pricing | Dudley Development" description="Compare one-time setup costs and optional monthly support. See when you can pay less to connect your tools or put an AI teammate to work.">
   <script type="application/ld+json" set:html={JSON.stringify(catalog)} />
   <section class="opening">
     <img src="/assets/road/pass.webp" alt="" fetchpriority="high" />
     <div><h1>What does it cost?</h1>
-    <p>Pay once for the setup. Run it yourself or have us look after it for you.</p>
-    <a class="estimate" href="/#needs">Get a free estimate</a><a class="care-link" href="#support">Compare monthly care</a></div>
+    <p>Pay once for setup. Run it yourself or add monthly support when you need it.</p>
+    <a class="estimate" href="/#needs">Find my setup cost</a><a class="care-link" href="#support">Compare monthly care</a></div>
   </section>
   <section class="fees" aria-label="Project pricing">
-    <p>{terms} We can offer a lower price when a tested setup fits your tools and rules. We check the fit and confirm the cost before you commit.</p>
+    <p>You pay less if we can reuse a setup we’ve already tested. We’ll confirm which price applies before you commit. {terms}</p>
     {ranges.map(([id,t])=><article id={id}>
       <div><h2>{t.name}</h2><p>{t.time}</p></div>
-      <div class="project"><h3>{t.story}</h3><p>{t.scope}</p>{matchFor(id) && <p class="fit"><b>To qualify,</b> {matchFor(id).fit}</p>}</div>
+      <div class="project"><h3>{t.story}</h3><p>{t.scope}</p>{matchFor(id) && <p class="fit"><b>For the lower price,</b> {matchFor(id).fit}</p>}</div>
       <div class="fee"><strong>{dollars(t.fee)}</strong>
-        {matchFor(id) && <span>{dollars(matchFor(id).fee)} with a match</span>}
+        {matchFor(id) && <span>{dollars(matchFor(id).fee)} if eligible</span>}
       </div>
     </article>)}
     <div class="terms">
-      <p>Supported apps have a built-in connection we can use on your plan. We include a handoff guide and 14 days of fixes for the agreed setup.</p>
-      <p>Additional teams, custom code or restricted data change the scope. We’ll explain the difference and price it separately.</p>
+      <p>You get a guide and 14 days of fixes for the agreed setup. For a standard connection, your current software plans must include the built-in link between the apps.</p>
+      <p>Need to include another team, custom code or restricted data? You’ll see a separate quote for that work before you decide.</p>
     </div>
   </section>
   <section class="keep" id="support" aria-labelledby="after">
-    <h2 id="after">Who keeps it running?</h2>
-    <p>Run it yourself with no monthly fee from Dudley. If you’d like us to stay on, choose one plan per workflow or agent.</p>
+    <h2 id="after">Want us to keep an eye on it?</h2>
+    <p>Get an alert if a job fails or an update goes missing. Choose one monthly plan for each workflow or agent you want us to watch.</p>
     {Object.values(support).map(plan=><div class="plan">
       <h3>{plan.name}</h3><p>{plan.scope}</p><strong>{dollars(plan.fee)}<small>/mo</small></strong>
     </div>)}
     <div class="terms">
-      <p>Each plan includes business-day checks and alerts. Repairs, changes and retesting share the time shown. We agree on response times and ask before doing extra work. Unused time expires each month.</p>
-      <p>Software, hosting and usage are separate. New workflows and round-the-clock coverage need a separate quote.</p>
+      <p>Every plan includes checks and alerts on business days. Repairs, changes and tests share the time shown. Unused time expires each month.</p>
+      <p>We agree on response times with you and ask before doing extra work. Software, hosting and usage are separate. New workflows and 24-hour coverage need a separate quote.</p>
     </div>
-    <a class="estimate" href="/contact/">Ask about your setup</a>
+    <a class="estimate" href="/contact/">Get a price for your project</a>
   </section>
 </Agency>
 <style>

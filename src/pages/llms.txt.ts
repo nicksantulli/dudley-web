@@ -9,7 +9,7 @@ import { abs, CONTACT_EMAIL } from '../consts';
 export async function GET() {
   const body = `# Dudley Development
 
-> Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. See project scopes and one-time estimates in USD below. Ongoing support is optional.
+> Get answers to customers sooner, find missed work and check the numbers behind a decision. Dudley Development in Colorado Springs builds and manages AI agents, connects existing software and develops custom tools for US businesses. Compare setup estimates and optional support below.
 
 ## [Free business audit](${abs('/#needs')})
 
@@ -18,7 +18,7 @@ Describe a business or a task. A company name or domain is optional. The browser
 ## [Project pricing](${abs('/pricing/')})
 
 ${Object.values(prices).map(p=>'- '+p.name+' '+dollars(p.fee)+' · '+p.time+'. '+p.scope).join('\n')}
-- Only if Dudley confirms a tested match. ${Object.entries(matches).map(([key,m])=>prices[key].name+' '+dollars(m.fee)+'. To qualify, '+m.fit).join(' ')}
+- Lower estimates apply only when Dudley can reuse a tested setup. ${Object.entries(matches).map(([key,m])=>prices[key].name+' '+dollars(m.fee)+'. To qualify, '+m.fit).join(' ')}
 - Optional service for one connected workflow or agent. One plan per month. Extra work needs approval. No subscription required.
 ${Object.values(support).map(p=>'- '+p.name+' '+dollars(p.fee)+' per month. '+p.scope).join('\n')}
 - ${terms} Confirm scope and price before starting.
@@ -33,14 +33,12 @@ ${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${decisions[i.s
 
 ## [Resources](${abs('/resources/')})
 
-- [Interactive order example](${abs('/work/order/')})
-- [Free workflow audit](${abs('/#needs')}): Get a first recommendation with a safeguard, a measure of success and a budget when the work fits a listed project. The check uses local rules and never submits the description.
-
-See how a price change, a late pickup or a return affects an order. Calculations run in the browser.
+- [See what’s left of a sale after costs and returns](${abs('/work/order/')})
+- [Free business audit](${abs('/#needs')}): Get a first recommendation with a safeguard, a measure of success and a budget when the work fits a listed project. The check uses local rules and never submits the description.
 
 ## [Case studies](${abs('/case-studies/')})
 
-Nick describes his role in each project. You can try each workflow with practice data.
+See which bids need a call or trace a commission to the sale that changed it. The interactive tools use sample records.
 
 ${studies.map(s=>`- [${s.title}](${abs('/case-studies/'+s.slug+'/')}): ${s.intro}`).join('\n')}
 

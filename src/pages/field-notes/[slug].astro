@@ -37,7 +37,7 @@ const next=notes.find(item=>item.slug===guide.next)!;
               <input type="number" autocomplete="off" value={f.start} min="0" max="99999999" step={f.step} required inputmode={f.step===1?'numeric':'decimal'}/>}
           </label>)}
         </fieldset>
-        {guide.topic==='Calculators'&& <p class="hint">Change the numbers to see your estimate. Your entries stay on this page.</p>}
+        {guide.topic==='Calculators'&& <p class="hint">Use your own numbers to see the result. Your entries stay on this page.</p>}
         <noscript>Turn on JavaScript to change these values.</noscript>
       </div>
     </section>

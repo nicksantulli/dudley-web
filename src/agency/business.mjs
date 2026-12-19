@@ -22,13 +22,13 @@ const profiles = [
   {
     id:'software', words:/\b(?:saas|software|mobile apps?|web apps?|online platform|tech startup)\b/,
     area:'growth-analysis', title:'Find the step where new customers get stuck.',
-    first:'We’d pair the last step someone completed with the help requests that came in afterward.',
+    first:'You could see where people stop during setup and which questions they ask next, so you know which step to simplify.',
     output:'An onboarding report could separate invitations that expired from invitations nobody opened.',
     metric:'How many new accounts finish setup in the first week.'
   },
   {
     id:'grants', words:/\b(?:non ?profit\w*|foundation\w*|grant\w*|charit\w*|donors?|fundraising)\b/,
-    area:'company-knowledge',title:'Turn grant terms into a reporting calendar.',
+    area:'company-knowledge',title:'Know which grant reports are coming due.',
     first:'An assistant could pull each deadline from the signed agreement and link it to the paragraph that set it.',
     output:'When a deadline changes, the program lead sees which report moved and which dates still stand.',
     metric:'Time spent checking deadlines and the number of missed reports.'
@@ -50,7 +50,7 @@ const profiles = [
   {
     id:'production',words:/\b(?:manufactur\w*|distribut\w*|factory|factories|wholesale\w*|warehous\w*|industrial|fabricat\w*|suppl(?:y|ier|iers|ies)|machine shop\w*)\b/,
     area:'systems-integration',title:'Show sales what’s available to ship.',
-    first:'We’d bring reserved orders into the stock count your reps see while quoting.',
+    first:'Your reps could quote from stock that’s still available after existing orders are set aside.',
     output:'A rep could see 80 on the shelf, 30 promised to another customer and 50 available to sell.',
     metric:'Orders that need a delivery date correction.',package:'connected'
   },
@@ -84,14 +84,14 @@ const profiles = [
   },
   {
     id:'it',words:/\b(?:it support|it services|tech support|managed it|help desks?|service desks?|it consulting|computer support)\b/,
-    area:'ai-agents',title:'Give the help desk a head start.',
+    area:'ai-agents',title:'Answer routine tickets sooner.',
     first:'An assistant could sort incoming tickets and draft a reply from your approved support guide.',
     output:'A setup question gets the right instructions. Access requests stay with an authorized person.',
     metric:'Time to the first useful answer and how often tickets go to the wrong team.',package:'agent'
   },
   {
     id:'education',words:/\b(?:tutor\w*|educat\w*|schools?|teach\w*|classes|courses?|academy|fitness|gym|yoga|coach\w*)\b/,
-    area:'company-knowledge',title:'Help staff answer enrollment questions.',
+    area:'company-knowledge',title:'Help someone enroll on the first call.',
     first:'An assistant could find the current class schedule and the enrollment rules in your approved materials.',
     output:'Staff get a reply with the correct registration link. A person checks any exceptions or last-minute changes.',
     metric:'How many questions staff can answer on the first call.'
@@ -99,7 +99,7 @@ const profiles = [
   {
     id:'transport',words:/\b(?:couriers?|trucking|logistics|freight|shipping|transport\w*|deliver\w*|movers?)\b/,
     area:'systems-integration',title:'Spot late deliveries before the customer calls.',
-    first:'We’d match promised delivery times to dispatch updates and set aside shipments that need attention.',
+    first:'You could see which deliveries are slipping by comparing the time you promised with the latest dispatch update.',
     output:'Dispatch sees the original promise, the latest estimate and who needs an update. A dispatcher decides what to tell the customer.',
     metric:'Late shipments where the customer heard from you first.',package:'connected'
   }
@@ -107,6 +107,14 @@ const profiles = [
 
 // Stated problems outrank a typical use for an industry. None of these descriptions alone sets a price.
 const problems = [
+  {
+    id:'callReview',area:'company-knowledge',
+    words:/\b(?:calls? (?:coaching|reviews?|feedback|monitoring|scoring)|(?:coach(?:ing)?|review(?:ing)?|feedback on|monitor(?:ing)?|scor(?:e|ing)) (?:our |my |your |the |on )*(?:sales |support |customer )?calls?)\b/,
+    title:'Give your reps one thing to try on the next call.',
+    first:'Compare an approved call summary with your coaching guide. A manager can see where the customer raised a concern and whether the rep agreed on a next step.',
+    output:'The manager checks the notes and gives the feedback. You can start with sample notes without recording anyone.',
+    metric:'How often your team leaves a call with a clear next step and a date.'
+  },
   {
     id:'missedVisits',area:'ai-agents',
     words:/\b(?:no ?shows?|(?:miss(?:ed|ing|es)?|skip(?:ped|ping)?) (?:the |an? |their |our |scheduled )*(?:appointments?|visits?|consultations?|meetings?|sessions?|bookings?)|(?:not|don t|doesn t|didn t|aren t|never|stop) show(?:ing)? up)\b/,
@@ -119,7 +127,7 @@ const problems = [
     id:'retention',area:'growth-analysis',
     words:/\b(?:churn|cancellations?|losing customers|cancel(?:ling|ing)? subscriptions?|customer retention|customers? stop (?:buying|renewing))\b/,
     title:'Find the point where customers leave.',
-    first:'We’d line up renewal dates with recent activity and unresolved support requests.',
+    first:'You could see which accounts are nearing renewal with unresolved problems or a recent drop in activity.',
     output:'A team lead could see which accounts stalled during setup and which stopped using the product later. Those groups need different follow-ups.',
     metric:'Customers who renew out of those eligible in each group.'
   },
@@ -127,7 +135,7 @@ const problems = [
     id:'collections', area:'report-reconciliation',
     words:/\b(?:get(?:ting)? paid|haven t been paid|paid (?:on time|late)|pay(?:ing)? late|late (?:payments?|payers?)|slow (?:to pay|payers?)|(?:overdue|outstanding|unpaid|past due|late) (?:invoices?|bills?|payments?)|(?:invoices?|bills?|payments?) .{0,28}(?:overdue|past due|late|unpaid)|collections?|chasing (?:checks?|payments?)|(?:aren t|not) paying)\b/,
     title:'See which invoices still need a call.',
-    first:'We’d match overdue invoices against payments, credits and open disputes before your team follows up.',
+    first:'Your team could see payments, credits and open disputes beside each overdue invoice before calling a customer.',
     output:'A partial payment leaves just the balance to check. A disputed charge goes to the account owner. Your team decides who to contact.',
     metric:'Time spent checking balances and reminders caught before they reach someone who already paid.'
   },
@@ -146,6 +154,14 @@ const problems = [
     first:'An agent can match missed calls with recent replies and new bookings.',
     output:'Your team gets a short list with the original request and the person responsible. A customer who already rebooked stays off it.',
     metric:'Calls still waiting for a response at the end of the day.'
+  },
+  {
+    id:'crm',area:'custom-software',
+    words:/^(?:crm|hubspot|salesforce)$|\b(?:crm|hubspot|salesforce) (?:setup|set up|cleanup|management|optimization)\b|\b(?:need|choose|set up|manage|optimize|clean up|help with) (?:a |our |my |new |the )*(?:crm|hubspot|salesforce)\b/,
+    title:'See which sales conversations need attention.',
+    first:'Start with a view in your current tools that shows each open opportunity, the last reply and who owes the next step.',
+    output:'If you can already find every customer waiting on you, a new CRM may not be worth the switch. Check where your team still needs a separate spreadsheet.',
+    metric:'Open opportunities without an owner or a next step at the end of each week.'
   }
 ];
 
@@ -178,9 +194,11 @@ export function reviewBusiness(identity, description) {
   const unresolved=job.key==='other' && job.kind==='clarify';
   const lateInvoice=problem?.id==='collections' && job.key==='report-reconciliation' &&
     (job.kind==='advice'||job.kind==='clarify') && !/\b(?:copy|draft|transfer|sync|match|reconcile|approve|report|remind\w*|email\w*)\b/.test(line);
+  const genericMonitoring=problem?.id==='callReview' && job.key==='managed-automation' &&
+    job.kind==='advice' && !job.play && !job.copy;
   const missedVisit=problem?.id==='missedVisits' && job.key==='ai-agents' &&
     (job.kind==='clarify'||job.kind==='advice') && !/\b(?:copy|transfer|sync|match|import|export)\b/.test(line);
-  if(problem && !job.identityCheck && (unresolved||lateInvoice||missedVisit) && !['incident','permissions'].includes(job.play?.id)){
+  if(problem && !job.identityCheck && (unresolved||lateInvoice||missedVisit||genericMonitoring) && !['incident','permissions'].includes(job.play?.id)){
     const {title,first,output,metric}=problem;
     return {label,profile:problem.id,job:{key:problem.area,kind:'advice',options:[],copy:{title,first,hold:output,metric}}};
   }

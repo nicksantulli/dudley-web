@@ -7,7 +7,7 @@ import {offers,serviceUrl} from '../agency/solutions';
 import {notes} from '../agency/services';
 ---
 <Agency title="Dudley Development | AI agents, custom software and integration"
-  description="Dudley builds and manages AI teammates, connects existing systems and creates custom software for businesses across the United States. Based in Colorado Springs.">
+  description="Give your team more time with customers. Dudley builds and runs AI agents that look up orders, update records and draft replies in the tools you use.">
   <script is:inline>
     function followLegacyLink() {
       if (location.hash === '#apps') location.replace('/apps/' + location.search);
@@ -28,8 +28,8 @@ import {notes} from '../agency/services';
         <canvas></canvas>
       </div>
       <div class="opening">
-        <h1 id="headline">AI built for<br/> the way <i>you</i> work.</h1>
-        <p>We build and run <strong>AI teammates</strong> that search your files, check your numbers and draft replies in the tools you already use.</p>
+        <h1 id="headline">More time for<br/> your <i>customers.</i></h1>
+        <p>Your <strong>AI teammate</strong> can check an order and draft a reply while you’re on the phone. We build and run it in the tools you already use.</p>
         <a class="main-action" href="#needs">Get my free audit</a>
       </div>
       {offers.map(o=><a hidden href={serviceUrl(o.slug)} class="waypoint"><span>{o.label}</span></a>)}
@@ -43,7 +43,7 @@ import {notes} from '../agency/services';
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
           </button>
         </div>
-        <a class="watch" href="#services">Services</a>
+        <a class="watch" href="#services">See it in action</a>
       </div>
     </section>
   </div>
@@ -51,7 +51,7 @@ import {notes} from '../agency/services';
   <Needs/>
   <IndustryRoutes/>
   <section class="journal">
-    <div class="section-heading"><h2>Field notes</h2><a class="plain-action" href="/field-notes/">All field notes</a></div>
+    <div class="section-heading"><h2>Before you invest in AI</h2><a class="plain-action" href="/field-notes/">All field notes</a></div>
     <div class="journal-grid">
       {notes.slice(-3).map(n=><a href={'/field-notes/'+n.slug+'/'}>
         <img width="760" height="480" loading="lazy" alt="" src={'/assets/road/'+n.art+'.webp'}/>

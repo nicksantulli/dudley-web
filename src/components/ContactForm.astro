@@ -75,13 +75,12 @@ const id = (base: string) => `cf-${base}-${uid}`;
     <input type="hidden" name="app" value="general" />
     <input type="hidden" name="subject" value="Workflow inquiry" />
     <div class="cf-field">
-      <label for={id('message')}>Message</label>
-      <textarea id={id('message')} name="message" rows="4" maxlength="1600" required></textarea>
+      <label for={id('message')}>What would you like help with?</label>
+      <textarea id={id('message')} name="message" rows="4" maxlength="1600" placeholder="We type the same order into three systems." required></textarea>
     </div>
 
     <p class="cf-privacy">
-      FormSubmit.co delivers this form to {SUPPORT_EMAIL}. We use what you send to answer your request
-      and keep a record of the conversation. Please do not include passwords or other sensitive details.
+      Leave out passwords and private details. FormSubmit.co delivers this form to {SUPPORT_EMAIL}. We use what you send to answer your request and keep a record of the conversation.
       See our <a href={rel('/privacy/#website-contact')}>Privacy policy</a>.
     </p>
 
@@ -290,6 +289,11 @@ const id = (base: string) => `cf-${base}-${uid}`;
   .cf-field textarea {
     resize: vertical;
     min-height: 130px;
+  }
+
+  .cf-field textarea::placeholder {
+    color: #6a6864;
+    opacity: 1;
   }
 
   .cf-field input:focus,

@@ -8,7 +8,7 @@ const steps = root ? order : examples;
 ---
 <section class="showcase journey" id="services" aria-label="Explore examples of agents at work">
   <div class="switches">
-    <h1>{root?"One order, three teams":"Agents at work"}</h1>
+    <h1>{root?"What’s left of a $1,500 sale?":"Agents at work"}</h1>
     <nav aria-label="Agent examples">{steps.map((e,i)=>
       <a href={'#'+e.slug} aria-current={i===0?'true':undefined}>{e.area}</a>
     )}</nav>
