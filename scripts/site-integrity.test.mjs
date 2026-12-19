@@ -303,7 +303,9 @@ const agencyPaths = ['/pricing/', '/resources/', '/industries/', ...industryPath
 test('homepage introduces the work and preserves the old app anchor', () => {
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
   const heading = capture(home, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-  assert.match(heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /More time for your customers\./);
+  assert.equal(heading, 'More time for <i>you</i>.');
+  assert.match(home, /We connect your tools and build <strong>AI agents<\/strong> so your team spends less time/);
+  assert.doesNotMatch(home, /More time for your customers|Give your team more time with customers/i);
   assert.match(home, /\sid="apps"/);
   assert.match(home, /class="watch" href="#services"/);
   assert.match(home, /href="#needs"/);
@@ -1291,7 +1293,17 @@ test('readers can see the same answers as search engines without opening an acco
         assert.match(main,/class="dd-trace"/);
         assert.match(main,/Launch on your terms/);
       }else{
-        assert.match(main,/class="sc-visual sc-/);
+        const lead=main.split('id="example"')[1].split('</section>')[0];
+        assert.doesNotMatch(main, /sc-visual|sc-chart|sc-caption|sc-wave|sc-calendar|od-crates|od-mail|od-grid/,path);
+        const playsFilm=['/services/systems-integration/', '/services/custom-software/'].includes(path);
+        const textOnly = ['/services/growth-analysis/','/services/report-reconciliation/','/industries/professional-services/',
+          '/industries/retail-and-ecommerce/','/industries/software-and-technology/','/industries/nonprofits-and-foundations/'].includes(path);
+        assert.equal((lead.match(/<video /g)||[]).length,Number(playsFilm),path);
+        assert.equal((lead.match(/<img /g)||[]).length,Number(!playsFilm&&!textOnly),path);
+        if (playsFilm) assert.match(lead, /<figcaption[^>]*>[^<]{55,}/,path);
+        assert.ok(lead.includes('id="benefit"') && lead.includes('Get my free audit'),path);
+        assert.match(main, /<h2 id="offers">[^<]+\?<\/h2>/,path);
+        assert.match(main, /class="sc-answer">[^<]{55,}/,path);
         assert.match(main,/class="sc-read"/);
         const offers=main.split('class="sc-options"')[1];
         assert.ok((offers.match(/<h3/g)||[]).length >= (industryPaths.includes(path)?4:3),path);
@@ -1611,12 +1623,17 @@ test('each home outcome has its own explanation and service link without autopla
   const page = readFileSync(join(DIST, 'index.html'), 'utf8');
   const reel = page.split('class="projections"')[1].split('</section>')[0];
   assert.equal(reel.match(/class="projection"/g)?.length, 8);
-  assert.equal(reel.match(/class="impact-art /g)?.length, 8);
+  assert.equal(reel.match(/class="impact-art still"/g)?.length,3);
+  assert.equal(reel.match(/class="impact-art film"/g)?.length,2);
+  assert.equal(reel.match(/class="impact-answer"/g)?.length,3);
+  assert.doesNotMatch(reel,/job-units|yield-chart|packages|class="ledger"|<canvas|<table/);
   assert.ok(!/class="dialogue"|autoplay/.test(reel));
   for (const slide of reel.split('<article ').slice(1)) {
     const name = slide.match(/id="demo-([^"]+)"/)[1];
     assert.ok(slide.includes('href="/services/' + name + '/"'));
     assert.ok(slide.includes('<h3>') && slide.includes('<p>'));
+    assert.equal(slide.match(/class="impact-(?:art |answer")/g)?.length,1,name);
+    assert.equal(slide.match(/<svg /g)?.length,1,'Only the service link needs an arrow on '+name);
   }
   assert.ok(reel.includes('preload="none"') && reel.includes('poster="/assets/road/pine.webp"'));
   assert.ok(reel.includes('poster="/assets/road/build.webp"'));
@@ -1624,5 +1641,20 @@ test('each home outcome has its own explanation and service link without autopla
   for (const name of ['build','pine']) for (const ext of ['webp','mp4']) {
     const bytes = readFileSync(join(DIST,'assets/road/'+ name + '.' + ext)).length;
     assert.ok(bytes > 5000 && bytes < (ext === 'mp4' ? 1300000 : 120000));
+  }
+});
+
+test('agents at work gives the outcome in the page text without mock charts', () => {
+  for (const path of workPaths.filter(p => p!=='/work/order/')) {
+    const page=readFileSync(join(DIST,path,'index.html'),'utf8');
+    assert.doesNotMatch(page,/demo-picture|ledger-bars|reslot|window-line/);
+    const moments=page.split('class="portrait-demo"').slice(1);
+    assert.equal(moments.length,path==='/work/'?3:1);
+    for (const moment of moments) {
+      const content=moment.split('</section>')[0];
+      assert.match(content,/<p>[^<]{75,}<\/p>/);
+      assert.doesNotMatch(content,/<svg|<canvas|<table/);
+      assert.match(content,/class="plain-action demo-open" href="\/(work|services)\//);
+    }
   }
 });

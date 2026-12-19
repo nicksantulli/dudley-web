@@ -1,0 +1,21 @@
+---
+const stories = {
+  'meeting-recovery': ['Skip the extra email.','Your customer misses the morning call but rebooks for 2 pm. The agent finds the new appointment and clears the reminder to reschedule.','switchboard','AI teammates','ai-agents'],
+  'project-handoffs': ['Catch the last truck.','The order will be ready at 4 pm. The truck leaves at 5. When the coordinator is out, the agent sends both times and the order to the person covering.','dispatch','Systems integration','systems-integration'],
+  'reporting': ['Find the extra $6,000.','Sales shows $48,000. Accounting shows $42,000. The agent finds the same invoice in two sales files and brings both entries to finance for review.','plotter','Data and reporting','report-reconciliation'],
+} as const;
+interface Props { example: keyof typeof stories; overview?:boolean }
+const {example,overview=false}=Astro.props;
+const [title,body,shot,label,service] = stories[example];
+const Heading = overview?'h2':'h1';
+---
+<section class="portrait-demo" id={example}>
+  <img class="demo-img" src={'/assets/road/'+shot+'.webp'} loading={overview && example!=='meeting-recovery'?'lazy':'eager'} alt=""/>
+  <div class="demo-copy">
+    <Heading>{title}</Heading>
+    <p>{body}</p>
+  </div>
+  <a class="plain-action demo-open" href={overview?'/work/'+example+'/':'/services/'+service+'/'}>
+    {overview?'How it works':label}
+  </a>
+</section>

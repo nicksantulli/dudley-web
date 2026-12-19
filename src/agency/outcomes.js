@@ -1,17 +1,3 @@
-// Run each illustration once, when it first becomes readable. All data is static HTML.
-const diagrams = document.querySelectorAll('.sc-stage .sc-visual');
-if (diagrams.length && 'IntersectionObserver' in window &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      target.classList.add('od-enter');
-      observer.unobserve(target);
-    }
-  }, {rootMargin: '0px 0px -10% 0px'});
-  diagrams.forEach(diagram => observer.observe(diagram));
-}
-
 // Each service story ends at a readable destination. No loop, no sound.
 const film = document.querySelector('.outcome-film.on-page video');
 if (film && 'IntersectionObserver' in window) {

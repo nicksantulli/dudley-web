@@ -3,11 +3,9 @@ export const servicePages = {
     "slug": "ai-agents",
     "name": "AI teammates",
     "title": "Put the busywork in good hands.",
-    "description": "Your AI teammates read requests, check records and prepare the next step in the tools you already use. You choose what they can finish and what needs your say.",
+    "description": "Your AI agent reads requests, checks records and drafts replies in the tools you already use. You decide what it can handle on its own.",
     "shot": "switchboard",
-    "view": "inbox",
-    "theme": "paper",
-    "second": "A little more room in your day.",
+    "second": "What do I owe the client?",
     "rows": [
       [
         "Face the inbox once.",
@@ -26,17 +24,16 @@ export const servicePages = {
       ]
     ],
     "note": "before-an-agent-replies",
-    "meta": "AI teammates and custom agents | Dudley Development"
+    "meta": "AI teammates and custom agents | Dudley Development",
+    "answer": "Your meeting notes say you promised a quote by Friday. The agent adds the deadline to your calendar and drafts the follow-up. You review it before it goes out."
   },
   "company-knowledge": {
     "slug": "company-knowledge",
     "name": "Company knowledge",
     "title": "Give your team a company brain.",
-    "description": "Ask a question where you work. Get an answer from your policies, project history and decisions, with the source attached. Personal notes stay private until you choose to share them.",
+    "description": "Give your team one place to ask about policies, projects and past decisions. Each answer links to the source and respects the reader’s access.",
     "shot": "archive",
-    "view": "library",
-    "theme": "night",
-    "second": "Keep what your team learns.",
+    "second": "Which policy applies here?",
     "rows": [
       [
         "Bring new hires up to speed.",
@@ -55,17 +52,16 @@ export const servicePages = {
       ]
     ],
     "note": "company-memory",
-    "meta": "Company brain and AI knowledge management | Dudley Development"
+    "meta": "Company brain and AI knowledge management | Dudley Development",
+    "answer": "A new hire asks about a late return. The answer links to the current policy and names the manager who can make an exception. The manager’s private notes stay private."
   },
   "systems-integration": {
     "slug": "systems-integration",
     "name": "Systems integration",
     "title": "Make one update count everywhere.",
-    "description": "Connect your CRM, finance tools, spreadsheets and older software. Your team enters a change once and sees where it landed, what failed and who can fix it.",
+    "description": "Update a record once. We connect your CRM, finance tools, spreadsheets and older systems so the change reaches everyone who needs it.",
     "shot": "basin",
-    "view": "connection",
-    "theme": "night",
-    "second": "Keep the software that earns its place.",
+    "second": "What happens when two systems disagree?",
     "rows": [
       [
         "Connect old and new.",
@@ -84,17 +80,16 @@ export const servicePages = {
       ]
     ],
     "note": "check-an-import",
-    "meta": "Systems integration | Dudley Development"
+    "meta": "Systems integration | Dudley Development",
+    "answer": "If the warehouse has already shipped the order, the new address can’t simply overwrite the old one. Dispatch gets the tracking number and a request to check with the carrier."
   },
   "custom-software": {
     "slug": "custom-software",
     "name": "Custom software",
     "title": "Build what your team wishes existed.",
-    "description": "Give customers a portal, replace a spreadsheet with a working tool or bring a new product to market. We design, build and run the software around your business.",
+    "description": "Give clients a portal, replace a spreadsheet that runs your business or launch a product of your own. We design, build and maintain it.",
     "shot": "studio",
-    "view": "portal",
-    "theme": "paper",
-    "second": "From the first screen to daily use.",
+    "second": "What could you stop tracking by hand?",
     "rows": [
       [
         "Put customers in control.",
@@ -113,7 +108,8 @@ export const servicePages = {
       ]
     ],
     "note": "automation-cost",
-    "meta": "Custom software | Dudley Development"
+    "meta": "Custom software | Dudley Development",
+    "answer": "When a client requests a change, your portal shows which version they signed, who needs to review the change and which jobs are waiting on it."
   },
   "growth-analysis": {
     "slug": "growth-analysis",
@@ -121,9 +117,7 @@ export const servicePages = {
     "title": "See where your next customer comes from.",
     "description": "Trace ad spend, search traffic and referrals through to paying customers. We show you where buyers drop off, what they were looking for and where to invest next.",
     "shot": "signal",
-    "view": "growth",
-    "theme": "paper",
-    "second": "Give every channel a job.",
+    "second": "Which ad brought us repeat buyers?",
     "rows": [
       [
         "Get found for the right questions.",
@@ -142,7 +136,8 @@ export const servicePages = {
       ]
     ],
     "note": "ad-cost-after-returns",
-    "meta": "Growth analysis | Dudley Development"
+    "meta": "Growth analysis | Dudley Development",
+    "answer": "A campaign with cheaper clicks can cost more per customer. Match orders, returns and repeat purchases to each ad before you decide what to run again."
   },
   "report-reconciliation": {
     "slug": "report-reconciliation",
@@ -150,9 +145,7 @@ export const servicePages = {
     "title": "Spot a change. Know what drove it.",
     "description": "Bring sales, operations and finance into one view. Get dashboards, forecasts and alerts that explain what changed, down to the records behind each number.",
     "shot": "plotter",
-    "view": "chart",
-    "theme": "night",
-    "second": "Spend your meeting making decisions.",
+    "second": "Why did sales go up while profit fell?",
     "rows": [
       [
         "Trust the totals.",
@@ -171,17 +164,16 @@ export const servicePages = {
       ]
     ],
     "note": "matching-payments",
-    "meta": "Data and reporting | Dudley Development"
+    "meta": "Data and reporting | Dudley Development",
+    "answer": "The monthly report traces the drop to rush orders that went out in two shipments. You can check the extra freight charges before changing prices."
   },
   "managed-automation": {
     "slug": "managed-automation",
     "name": "Launch and support",
     "title": "Keep your systems working as you grow.",
     "description": "We launch and maintain your agents, software and connections. Pick the coverage you need, from business-day checks to ongoing improvements as your tools and team change.",
-    "shot": "divide",
-    "view": "health",
-    "theme": "paper",
-    "second": "Choose how much to hand off.",
+    "shot": "dispatch",
+    "second": "What happened to last night’s orders?",
     "rows": [
       [
         "Launch without losing a day.",
@@ -199,8 +191,9 @@ export const servicePages = {
         "pricing/#support"
       ]
     ],
-    "note": "ai-pilot",
-    "meta": "Launch, monitoring and ongoing support | Dudley Development"
+    "note": "check-an-import",
+    "meta": "Launch, monitoring and ongoing support | Dudley Development",
+    "answer": "If a transfer stops halfway, the monitor compares both systems. It retries the missing orders and flags anything still waiting before the next dispatch."
   },
   "go-to-market": {
     "slug": "go-to-market",
@@ -208,9 +201,7 @@ export const servicePages = {
     "title": "Find the right buyers. Keep deals moving.",
     "description": "We compare who buys, what you earn and how much time it takes to win each sale. You get a plan for reaching the right buyers and a way to see where deals stall.",
     "shot": "pass",
-    "view": "hours",
-    "theme": "paper",
-    "second": "From the first inquiry to renewal.",
+    "second": "Who should get our next sales call?",
     "rows": [
       [
         "Decide who to reach first.",
@@ -234,17 +225,16 @@ export const servicePages = {
       ]
     ],
     "note": "gtm-leak",
-    "meta": "Go-To-Market consulting and revenue operations | Dudley Development"
+    "meta": "Go-To-Market consulting and revenue operations | Dudley Development",
+    "answer": "A large account can take months to win. Compare profit with the time your reps spend on each kind of buyer, then give them a shortlist for the week."
   },
   "crm": {
     "slug": "crm",
     "name": "CRM",
     "title": "Give every customer a clear next step.",
-    "description": "We set up and manage your CRM. Whether you’re keeping HubSpot or switching systems, your reps can see who’s waiting and what they promised.",
+    "description": "We set up and manage your CRM so every rep can see who’s waiting, what they promised and when to follow up. Keep HubSpot, switch platforms or start fresh.",
     "shot": "studio",
-    "view": "crm",
-    "theme": "paper",
-    "second": "Make your CRM useful every day.",
+    "second": "Who’s calling the new customer?",
     "rows": [
       [
         "Keep the history when you switch.",
@@ -268,17 +258,16 @@ export const servicePages = {
       ]
     ],
     "note": "crm-cleanup",
-    "meta": "CRM setup, migration and management | Dudley Development"
+    "meta": "CRM setup, migration and management | Dudley Development",
+    "answer": "As soon as a proposal is signed, your CRM closes the sales reminders, assigns the account and puts the kickoff call on the right person’s list."
   },
   "call-coaching": {
     "slug": "call-coaching",
     "name": "Call Insights",
     "title": "Coach the part of the call that matters.",
-    "description": "Hear the moment a buyer raised a concern or a rep made a promise. We turn calls you have permission to review into scorecards, coaching notes and follow-up tasks.",
+    "description": "Turn calls you have permission to review into coaching notes, scorecards and follow-ups. Your managers can go straight to the moments worth hearing.",
     "shot": "switchboard",
-    "view": "voice",
-    "theme": "night",
-    "second": "Put each conversation to work.",
+    "second": "What did the rep promise?",
     "rows": [
       [
         "Show reps what to try next.",
@@ -297,7 +286,8 @@ export const servicePages = {
       ]
     ],
     "note": "call-insights",
-    "meta": "Call Insights, coaching and scoring | Dudley Development"
+    "meta": "Call Insights, coaching and scoring | Dudley Development",
+    "answer": "A buyer asks for a quote by three. Hear the rep agree, then see that the follow-up is set for tomorrow. Your manager can catch the mix-up while there’s still time."
   }
 } as const;
 export const sectorPages = {
@@ -307,9 +297,7 @@ export const sectorPages = {
     "title": "Keep client work profitable.",
     "description": "Give your team the full picture before a client call. Bring proposals, time entries, project changes and invoices together so extra work gets priced before it starts.",
     "shot": "archive",
-    "view": "scope",
-    "theme": "paper",
-    "second": "From the next proposal to the final invoice.",
+    "second": "Is that change in scope?",
     "rows": [
       [
         "Pick the right projects.",
@@ -333,17 +321,16 @@ export const sectorPages = {
       ]
     ],
     "note": "time-saved",
-    "meta": "AI and software for professional services | Dudley Development"
+    "meta": "AI and software for professional services | Dudley Development",
+    "answer": "A client asks for another round of edits. Check the signed agreement against the revisions already delivered, then send a price for the extra work before it starts."
   },
   "construction-and-trades": {
     "slug": "construction-and-trades",
     "name": "Construction and trades",
     "title": "Keep the crew moving.",
-    "description": "Connect estimates, signed changes, parts and schedules. Dispatch sees what changed before the truck leaves, and the office can answer the customer without interrupting the crew.",
+    "description": "Give the crew the latest plans and the office a live view of the job. Your estimates, change orders and schedules stay together.",
     "shot": "dispatch",
-    "view": "changes",
-    "theme": "paper",
-    "second": "From the first estimate to the last payment.",
+    "second": "Did anyone tell the crew?",
     "rows": [
       [
         "Follow up on open estimates.",
@@ -367,7 +354,8 @@ export const sectorPages = {
       ]
     ],
     "note": "before-an-agent-replies",
-    "meta": "AI and software for construction and trades | Dudley Development"
+    "meta": "AI and software for construction and trades | Dudley Development",
+    "answer": "The customer changes which way the door opens. The signed change reaches the packing list before the truck leaves, saving a second trip."
   },
   "retail-and-ecommerce": {
     "slug": "retail-and-ecommerce",
@@ -375,9 +363,7 @@ export const sectorPages = {
     "title": "Give shoppers a straight answer.",
     "description": "Bring store, warehouse and carrier updates together. Your support team can explain a delay, check a return or find the right replacement while the shopper is still there.",
     "shot": "switchboard",
-    "view": "carrier",
-    "theme": "night",
-    "second": "From a search to a repeat purchase.",
+    "second": "Can I still change my address?",
     "rows": [
       [
         "Find customers who come back.",
@@ -401,17 +387,16 @@ export const sectorPages = {
       ]
     ],
     "note": "ad-cost-after-returns",
-    "meta": "AI and software for retail and e-commerce | Dudley Development"
+    "meta": "AI and software for retail and e-commerce | Dudley Development",
+    "answer": "Your support team sees whether the package is still on the shelf or already with the carrier. They can check the options while the shopper is on the line."
   },
   "manufacturing-and-distribution": {
     "slug": "manufacturing-and-distribution",
     "name": "Manufacturing and distribution",
     "title": "Promise a date you can deliver.",
-    "description": "Connect quotes, orders, inventory and supplier updates. Your reps see what can ship today, purchasing sees what’s missing and the warehouse gets the right revision.",
+    "description": "Quote a ship date you can keep. Connect orders, available stock and supplier updates so sales and the warehouse work from the same numbers.",
     "shot": "dispatch",
-    "view": "stock",
-    "theme": "paper",
-    "second": "From the quote desk to the loading dock.",
+    "second": "Can the whole order ship Friday?",
     "rows": [
       [
         "Spend time on live quotes.",
@@ -435,7 +420,8 @@ export const sectorPages = {
       ]
     ],
     "note": "check-an-import",
-    "meta": "AI and software for manufacturing and distribution | Dudley Development"
+    "meta": "AI and software for manufacturing and distribution | Dudley Development",
+    "answer": "Your rep sees which parts are reserved for other jobs and when the next shipment is due. They can offer a split delivery while purchasing confirms the balance."
   },
   "software-and-technology": {
     "slug": "software-and-technology",
@@ -443,9 +429,7 @@ export const sectorPages = {
     "title": "Find where customers get stuck.",
     "description": "Connect product usage, support and billing. See where an account stalled, give the right person a way to help and carry that context into renewal.",
     "shot": "signal",
-    "view": "activation",
-    "theme": "night",
-    "second": "From signup to the next renewal.",
+    "second": "Why hasn’t the team signed in?",
     "rows": [
       [
         "See which signups become customers.",
@@ -469,17 +453,16 @@ export const sectorPages = {
       ]
     ],
     "note": "search-to-customer",
-    "meta": "AI and software for software and technology | Dudley Development"
+    "meta": "AI and software for software and technology | Dudley Development",
+    "answer": "Your account lead can see which invitations expired. Send fresh links to the people who need them and spare the rest of the team another reminder."
   },
   "nonprofits-and-foundations": {
     "slug": "nonprofits-and-foundations",
     "name": "Nonprofits and foundations",
     "title": "Keep commitments visible across programs.",
-    "description": "Give staff a shared view of grant terms, partner requests and reporting deadlines. Keep restricted documents with the right people and show the source behind each date.",
+    "description": "Keep grant terms, partner requests and deadlines together. Staff can check the source for each commitment while sensitive files stay with the right people.",
     "shot": "studio",
-    "view": "grants",
-    "theme": "paper",
-    "second": "From intake to the board meeting.",
+    "second": "Did both deadlines move?",
     "rows": [
       [
         "Make applications easier to manage.",
@@ -503,6 +486,7 @@ export const sectorPages = {
       ]
     ],
     "note": "company-memory",
-    "meta": "AI and software for nonprofits and foundations | Dudley Development"
+    "meta": "AI and software for nonprofits and foundations | Dudley Development",
+    "answer": "An amendment moves the progress report to July. The finance team keeps its June deadline, with a link to the grant terms beside it."
   }
 } as const;

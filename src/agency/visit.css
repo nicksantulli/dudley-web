@@ -76,9 +76,7 @@ html:has(.audit-window[open]){overflow:hidden}
 .home .workplaces h2,.home .journal h2{max-width:none;font-size:clamp(2.4rem,4vw,4.5rem)}
 .home .workplaces .plain-action{margin:0;flex:none}
 .home .workplaces nav{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw;margin-top:1.5rem}
-.home .workplaces .route{grid-template-columns:clamp(60px,6vw,93px) 1fr;gap:1rem;padding:.8rem 0}
-.home .workplaces .route img{display:block;aspect-ratio:1.38;border-radius:.54rem;transition:transform .25s}
-.home .workplaces .route:hover img{transform:scale(1.06)}
+.home .workplaces .route{grid-template-columns:1fr;gap:1rem;padding:.8rem 0}
 .home .workplaces .route:after{display:none}
 .home .workplaces .route span{font-size:clamp(1.38rem,1.84vw,2rem)}
 .home .workplaces .route small{font-size:.955rem;line-height:1.26}
@@ -87,7 +85,6 @@ html:has(.audit-window[open]){overflow:hidden}
 @media(max-width:860px){
  .home .workplaces{margin-inline:var(--edge)}
  .home .workplaces .route{grid-template-columns:1fr;gap:.5rem;border-top:1px solid var(--line);padding:.95rem 0}
- .home .workplaces .route img{display:none}
  .home .workplaces nav{gap:0 1rem}
  .home .workplaces .route span{font-size:clamp(1.18rem,4.5vw,1.47rem)}
  .home .workplaces .route small{font-size:.895rem}
@@ -101,7 +98,6 @@ html:has(.audit-window[open]){overflow:hidden}
  .home .journal-grid img{height:auto;aspect-ratio:1.35;object-fit:cover}
  .home .journal-grid h3{margin:0;font-size:1.4rem;line-height:1.05}
 }
-@media(prefers-reduced-motion:reduce){.home .workplaces .route:hover img{transform:none}}
 
 .study-desk .case-context{font-size:clamp(1rem,1.38vw,1.25rem);line-height:1.48;color:var(--silver);margin:-.4rem 0 clamp(1.25rem,2.7vw,2.75rem)}
 .audit-window .loading-form{padding:2rem 1.7rem}

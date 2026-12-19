@@ -1,8 +1,0 @@
-<div class="sc-caption">Sample order sync · 8:02 to 8:11 am</div>
-<h2>12 orders recovered.</h2>
-<svg aria-hidden="true" class="od-grid" viewBox="0 0 360 120">
-  {Array.from({length:8}, (_,r) => <path fill="currentColor" d={Array.from({length:r===7?18:30},(_,i)=>'M'+(2+i*12)+' '+(r*15+2)+'h8v11h-8Z').join('')}/>)}
-  {Array.from({length:12},(_,i)=><rect class="od-retry" style={'--item:'+i} x={2+(18+i)*12} y="107" width="8" height="11"/>)}
-</svg>
-<div class="od-edge"><span>228 received</span><b>12 restored</b></div>
-<div class="sc-foot">Only the missing orders ran again at 8:08. All 240 now match the warehouse list, with no duplicates.</div>

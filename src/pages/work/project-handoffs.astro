@@ -1,17 +1,14 @@
 ---
+import WorkMoment from '../../components/WorkMoment.astro';
 import Agency from '../../layouts/Agency.astro';
 ---
 <Agency title={"Can you ship today? | Dudley Development"} description={"Keep a rush order on track when your coordinator is out. The person covering the shift gets the pickup deadline and packing time together."} >
 <div class="field-show"><div class="field-guide"><a href="/work/">Agents at work</a><span>Operations</span></div>
-<section class="portrait-demo" id="project-handoffs"><img class="demo-img" src="/assets/road/dispatch.webp" loading="eager" alt=""><div class="demo-copy"><h1>Keep the pickup on track.</h1>
-<p>The coordinator is out. The agent checks the shift schedule, finds the person covering and flags the last pickup.</p>
-</div><div class="demo-picture"><div class="window-line"><span>4 pm<small>Order ready</small></span><span>5 pm<small>Truck leaves</small></span></div>
-<div class="handoff"><div>Pickup window</div>
-<strong>60 minutes</strong></div>
-<p>The covering rep gets the order and the deadline together.</p>
-</div><a class="plain-action demo-open" href="/services/systems-integration/">Systems integration</a></section>
-<div class="demo-coda" id="reason"><h2>The truck leaves early?</h2>
+
+<WorkMoment example="project-handoffs"/>
+
+<div class="demo-coda" id="reason"><h2>What if pickup moves to three?</h2>
 <p>A 3 pm pickup won’t work for a 4 pm order. Dispatch gets the conflict and a request for a new pickup. Your customer gets a delivery time once the driver confirms.</p>
 <a class="plain-action" href="/work/reporting/">Next in finance</a></div>
-</div><script>import '../../agency/examples-motion.js';</script>
+</div>
 </Agency>

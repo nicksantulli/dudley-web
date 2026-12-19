@@ -45,7 +45,7 @@ const roadLabels=[
 ] as const;
 ---
 <Agency title="Dudley Development | AI agents, custom software and integration"
-  description="Give your team more time with customers. Dudley builds and runs AI agents that look up orders, update records and draft replies in the tools you use.">
+  description="Dudley Development connects your tools and builds AI agents and custom software to save your team time on follow-ups, data entry and reporting.">
   <script is:inline>
     function followLegacyLink() {
       if (location.hash === '#apps') location.replace('/apps/' + location.search);
@@ -66,8 +66,8 @@ const roadLabels=[
         <canvas></canvas>
       </div>
       <div class="opening">
-        <h1 id="headline">More time for<br/> your <i>customers.</i></h1>
-        <p>We connect your software and build <strong>AI teammates</strong> that pull up answers, update records and follow up while you focus on the person in front of you.</p>
+        <h1 id="headline">More time for <i>you</i>.</h1>
+        <p>We connect your tools and build <strong>AI agents</strong> so your team spends less time chasing updates, copying data and piecing together reports.</p>
         <a class="main-action" href="#needs">Get my free audit</a>
       </div>
       {roadLabels.map(([slug,label])=><a hidden href={serviceUrl(slug)} class="waypoint"><span>{label}</span></a>)}

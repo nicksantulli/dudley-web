@@ -97,6 +97,8 @@ function show(target, manual = false) {
   playSelection = manual;
   active = (target + slides.length) % slides.length;
   slides.forEach((el, i) => {
+    // Hidden stories reserve layout space. Keep their links out of the focus order.
+    el.inert = i !== active;
     el.hidden = i !== active;
     links[i].setAttribute("aria-current", String(i === active));
   });

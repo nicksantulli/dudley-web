@@ -9,30 +9,31 @@ interface Props {
   entry:typeof servicePages[keyof typeof servicePages]|typeof sectorPages[keyof typeof sectorPages];
 }
 const {family,entry:p}=Astro.props;
-const diagrams=import.meta.glob('./diagrams/*.astro',{eager:true,import:'default'});
-const Diagram=diagrams['./diagrams/'+p.view+'.astro'] as import('astro/runtime/server/index.js').AstroComponentFactory;
 const note=allNotes.find(n=>n.slug===p.note)!;
 const link=(id:string)=>id==='pricing/#support'
   ? {url:'/pricing/#support',name:'View plans'}
   : {url:'/services/'+id+'/', name:servicePages[id as keyof typeof servicePages].name};
 const advisory=sales.some(service=>service.slug===p.slug);
+// Use a setting only where it belongs to the task. Other pages lead with the decision itself.
+const hasPhoto=['ai-agents','company-knowledge','managed-automation','go-to-market','crm',
+  'call-coaching','construction-and-trades','manufacturing-and-distribution'].includes(p.slug);
+const film = p.slug==='systems-integration'||p.slug==='custom-software'?p.slug:null;
 ---
-<Agency title={p.meta} description={p.description} service={family==='services'?p.name:undefined} photo={p.shot}>
-  <section class="sc-stage" id="example" aria-labelledby="benefit">
-    <img class="sc-photo" fetchpriority="high" src={'/assets/road/'+p.shot+'.webp'} alt=""/>
+<Agency title={p.meta} description={p.description} service={family==='services'?p.name:undefined} photo={hasPhoto?p.shot:film?(film==='systems-integration'?'pine':'build'):''}>
+  <section class:list={['sc-stage', hasPhoto?'frame-'+p.shot:film?'sc-feature':'sc-opening']} id="example" aria-labelledby="benefit">
+    {hasPhoto && <img class="sc-photo" fetchpriority="high" src={'/assets/road/'+p.shot+'.webp'} alt=""/>}
     <div class="sc-intro">
       <a class="sc-index" href={'/'+family+'/'}>All {family}</a>
       <h1 id="benefit">{p.name.replace('e-commerce','e‑commerce')}</h1>
-      <h2>{p.title}</h2>
       <p>{p.description}</p>
       <a class="sc-action" href={advisory?'/?service='+p.slug+'#needs':'/#needs'}>Get my free audit</a>
     </div>
-    <figure aria-label={'Example · '+p.name} class={'sc-visual sc-'+p.theme+' sc-'+p.view}><Diagram/></figure>
+    {film && <ResultFilm slug={film} standalone/>}
   </section>
   <section class="sc-deeper" aria-labelledby="offers">
     <div>
       <h2 id="offers">{p.second}</h2>
-      {(p.slug==='systems-integration'||p.slug==='custom-software') && <ResultFilm slug={p.slug} standalone/>}
+      <p class="sc-answer">{p.answer}</p>
       <a class="sc-action" href="/pricing/">See pricing</a>
       <a class="sc-read" href={'/field-notes/'+note.slug+'/'}><span>Field notes</span>{note.title}</a>
     </div>
