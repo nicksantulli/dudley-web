@@ -15,9 +15,9 @@ Describe a business or a task. A company name or domain is optional. The browser
 - Go-To-Market, CRM and Call Insights are scoped separately. Combined projects in sales and marketing, company knowledge and custom operations are quoted by scope.
 - Lower estimates apply only when Dudley can reuse a tested setup. Simple connection $595. To qualify, your apps, the event that starts the update and the details copied must match a connection we’ve tested. AI teammate $1,195. To qualify, your inbox type, source type and review steps must match a setup we’ve tested. Connected workflow $2,495. To qualify, both apps, the record checks and your approval steps must match a workflow we’ve tested.
 - Optional service for one connected workflow or agent. One plan per month. Extra work needs approval. No subscription required.
-- Monitoring $135 per month. We alert your chosen contact when a business-day check finds a missed or failed run. Includes up to 15 minutes of fixes a month.
-- Upkeep $245 per month. You get monitoring plus up to 45 minutes a month for fixes, small changes and tests after software updates.
-- Managed service $695 per month. You get monitoring, a monthly review and up to two hours a month for repairs, tests and improvements. You choose what comes first.
+- Monitoring $135 per month. We check each business day for missed or failed runs and alert your chosen contact.
+- Upkeep $245 per month. You get monitoring plus small changes, fixes and testing after software updates.
+- Managed service $695 per month. You get monitoring, repairs, testing and a monthly review of what to improve next.
 - One-time estimates in USD. Software, hosting and usage cost extra. Timing starts once access and examples are ready. Confirm scope and price before starting.
 
 ## [Services](https://dudleyapps.com/services/)
@@ -28,8 +28,8 @@ Describe a business or a task. A company name or domain is optional. The browser
 - [Launch and support](https://dudleyapps.com/services/managed-automation/): We launch and maintain your agents, software and connections. Pick the coverage you need, from business-day checks to ongoing improvements as your tools and team change.
 - [Company knowledge](https://dudleyapps.com/services/company-knowledge/): Give your team one place to ask about policies, projects and past decisions. Each answer links to the source and respects the reader’s access.
 - [Growth analysis](https://dudleyapps.com/services/growth-analysis/): Trace ad spend, search traffic and referrals through to paying customers. We show you where buyers drop off, what they were looking for and where to invest next.
-- [Custom software](https://dudleyapps.com/services/custom-software/): Give clients a portal, replace a spreadsheet that runs your business or launch a product of your own. We design, build and maintain it.
-- [Go-To-Market](https://dudleyapps.com/services/go-to-market/): We compare who buys, what you earn and how much time it takes to win each sale. You get a plan for reaching the right buyers and a way to see where deals stall.
+- [Custom software](https://dudleyapps.com/services/custom-software/): If you can picture a better way to work, we can build it with you. Bring us your idea for a customer portal, an internal tool or an entirely new product. We’ll handle design, development and upkeep.
+- [Go-To-Market](https://dudleyapps.com/services/go-to-market/): Find the customers worth pursuing and give your team a plan to win them. We build the sales process, tools and reports to take you from first contact to renewal.
 - [CRM](https://dudleyapps.com/services/crm/): We set up and manage your CRM so every rep can see who’s waiting, what they promised and when to follow up. Keep HubSpot, switch platforms or start fresh.
 - [Call Insights](https://dudleyapps.com/services/call-coaching/): Coach reps without listening to hours of calls. We turn approved recordings into scorecards, follow-ups and links to the moments worth hearing.
 
