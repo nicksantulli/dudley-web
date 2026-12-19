@@ -8,10 +8,12 @@ import '../agency/controls.css';
 import Mast from '../components/Mast.astro';
 import AgencyFooter from '../components/AgencyFooter.astro';
 import {catalog,industries} from '../agency/solutions';
-import {studies} from '../agency/studies';
+import {allCases as studies,allNotes as notes} from '../agency/editorial';
+import Needs from '../components/Needs.astro';
+import '../agency/visit.css';
 import {examples} from '../agency/examples';
 import {decisions} from '../agency/decisions';
-import {notes,services} from '../agency/services';
+import {services} from '../agency/services';
 
 interface Props {
   title: string;
@@ -19,6 +21,7 @@ interface Props {
   description: string;
   service?: string;
   article?: boolean;
+  photo?: string;
   type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
 }
 const { title, description, service, article, type='WebPage' } = Astro.props;
@@ -44,10 +47,10 @@ const collections:Record<string,readonly {slug:string;title:string}[]> = {
 };
 const list=Astro.props.collection ?? collections[path];
 const route=path.split('/')[2];
-const photo=path.startsWith('/field-notes/')?notes.find(n=>n.slug===route)?.art:
+const photo=Astro.props.photo ?? (path.startsWith('/field-notes/')?notes.find(n=>n.slug===route)?.art:
   path.startsWith('/case-studies/')?studies.find(s=>s.slug===route)?.shot:
   path.startsWith('/work/')?examples.find(e=>e.slug===route)?.shot:
-  Object.hasOwn(decisions,route)?decisions[route as keyof typeof decisions].art:undefined;
+  Object.hasOwn(decisions,route)?decisions[route as keyof typeof decisions].art:undefined);
 const share = abs(photo?'/assets/road/'+photo+'.webp':'/assets/road/share-audit.jpg');
 const page = {
   '@context':'https://schema.org', '@type':home ? 'WebSite' : type,
@@ -100,7 +103,9 @@ const trail = { '@context':'https://schema.org', '@type':'BreadcrumbList',itemLi
 <body class:list={['studio',{home}]}>
   <a class="skip" href="#main">Skip to content</a>
   <Mast/>
-  <main id="main"><slot/></main>
+  <main id="main" class={/^\/(services|industries)\//.test(path)?'scenes':undefined}><slot/></main>
   <AgencyFooter/>
+  {!home && <template id="audit-template"><Needs/></template>}
+  <script>import '../agency/audit-dialog.js';</script>
 </body>
 </html>

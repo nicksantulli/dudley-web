@@ -1,47 +1,8 @@
 ---
-import Agency from '../../layouts/Agency.astro';
-import Decision from '../../components/Decision.astro';
-import SalesComparison from '../../components/SalesComparison.astro';
-import { services, sales, notes } from '../../agency/services';
-import { decisions } from '../../agency/decisions';
-
+import Offering from '../../components/Offering.astro';
+import {servicePages} from '../../agency/catalog';
 export function getStaticPaths(){
-  return services.map(s=>({params:{slug:s.slug},props:{s}}));
+  return Object.values(servicePages).map(entry=>({params:{slug:entry.slug},props:{entry}}));
 }
-const {s}=Astro.props;
-const d=decisions[s.slug];
-const related:Partial<Record<typeof services[number]['slug'],string>>={
-  'ai-agents':'before-an-agent-replies','company-knowledge':'company-memory','custom-software':'automation-cost',
-  'systems-integration':'time-saved','growth-analysis':'ad-cost-after-returns','managed-automation':'check-an-import',
-  'report-reconciliation':'matching-payments'
-};
-const advisory=sales.find(item=>item.slug===s.slug);
-const note=notes.find(n=>n.slug===(related[s.slug]??s.note))!;
 ---
-<Agency title={(s.slug==='go-to-market'?'Go-to-market (GTM) consulting':s.name)+' | Dudley Development'} description={s.description} service={s.name}>
-  <Decision slug={s.slug} label={s.name} root="/services/" group="Services" intro={s.description}/>
-  {s.slug==='go-to-market' && <SalesComparison/>}
-  <section class="conclusion">
-    <h2>{d.payoff}</h2>
-    <div>
-      <p>{d.method}</p>
-      <nav aria-label="Plan a project">
-        <a class="plain-action" href={advisory?'/?service='+s.slug+'#needs':'/#needs'}>Get my free audit</a>
-        {advisory?<a class="plain-action" href="/contact/">Ask Nick for a quote</a>:<a class="plain-action" href="/pricing/">Compare project costs</a>}
-      </nav>
-    </div>
-  </section>
-  {advisory && <nav class="related-sales" aria-label="More sales services">
-    {sales.filter(item=>item.slug!==s.slug).map(item=><a class="plain-action" href={'/services/'+item.slug+'/'}>{item.name}</a>)}
-  </nav>}
-  <a class="next-read" href={'/field-notes/'+note.slug+'/'}>
-    <img src={'/assets/road/'+note.art+'.webp'} alt="" width="500" height="300" loading="lazy"/>
-    <div><span>Field notes</span><h2>{note.title}</h2></div>
-  </a>
-</Agency>
-<style>
-  .related-sales{display:flex;gap:.75rem;flex-wrap:wrap;padding:0 var(--in) var(--gap)}
-  .related-sales a{margin:0;max-width:100%}
-  .conclusion nav{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.4rem}
-  .conclusion nav a{margin:0}
-</style>
+<Offering family="services" entry={Astro.props.entry}/>

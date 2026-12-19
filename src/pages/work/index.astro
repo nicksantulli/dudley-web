@@ -1,12 +1,31 @@
 ---
 import Agency from '../../layouts/Agency.astro';
-import Departures from '../../components/Departures.astro';
-import {examples} from '../../agency/examples';
 ---
-<Agency type="CollectionPage" title="AI agent examples | Dudley Development" description="Avoid a duplicate follow-up, get a rush order to the right person or explain a $6,000 gap at month-end. See which records the agent checks before you act.">
-  <Departures/>
-  <section class="reading">
-    <div><h2>Where does your team lose time?</h2><a class="link" href="/case-studies/">Case studies</a><br/><a class="link" href="/services/">All services</a></div>
-    <nav><a class="line" href="/work/order/">What’s left of a $1,500 sale?</a>{examples.map(e=><a class="line" href={'/work/'+e.slug+'/'}>{e.title}</a>)}</nav>
-  </section>
+<Agency title={"AI agent examples | Dudley Development"} description={"Avoid a duplicate follow-up, get a rush order to the right person or explain a $6,000 gap at month-end. See which records the agent checks before you act."} type="CollectionPage">
+<div class="field-show"><div class="field-guide"><h1>Agents at work</h1>
+<nav aria-label="Examples by team"><a href="#meeting-recovery">Sales</a><a href="#project-handoffs">Operations</a><a href="#reporting">Finance</a></nav>
+</div><section class="portrait-demo" id="meeting-recovery"><img class="demo-img" src="/assets/road/switchboard.webp" loading="eager" alt=""><div class="demo-copy"><h2>One less “just checking in.”</h2>
+<p>Your customer booked a new time. The agent checks the calendar before your rep sends a reminder.</p>
+</div><div class="demo-picture"><div class="reslot"><span>10 am<small>Missed</small></span><svg viewBox="0 0 124 52" aria-hidden="true"><path d="M3 38C63 38 60 13 120 13"/><circle cx="120" cy="13" r="3"/></svg><span>2 pm<small>Booked</small></span></div>
+<div class="cancelled"><del>Ask to reschedule</del><strong>Skipped</strong></div>
+<p>Your rep keeps the appointment. Your customer skips a pointless email.</p>
+</div><a class="plain-action demo-open" href="/work/meeting-recovery/">How it works</a></section>
+<section class="portrait-demo" id="project-handoffs"><img class="demo-img" src="/assets/road/dispatch.webp" loading="lazy" alt=""><div class="demo-copy"><h2>Keep the pickup on track.</h2>
+<p>The coordinator is out. The agent checks the shift schedule, finds the person covering and flags the last pickup.</p>
+</div><div class="demo-picture"><div class="window-line"><span>4 pm<small>Order ready</small></span><span>5 pm<small>Truck leaves</small></span></div>
+<div class="handoff"><div>Pickup window</div>
+<strong>60 minutes</strong></div>
+<p>The covering rep gets the order and the deadline together.</p>
+</div><a class="plain-action demo-open" href="/work/project-handoffs/">How it works</a></section>
+<section class="portrait-demo" id="reporting"><img class="demo-img" src="/assets/road/plotter.webp" loading="lazy" alt=""><div class="demo-copy"><h2>Find the extra $6,000.</h2>
+<p>Sales and accounting disagree. The agent traces the gap to one invoice that appeared in two sales files.</p>
+</div><div class="demo-picture"><div class="ledger-bars"><span>Sales <b>$48,000</b></span><div class="overrun"></div>
+<span>Accounting <b>$42,000</b></span><div></div>
+</div><div class="handoff"><div>Counted twice</div>
+<strong>$6,000</strong></div>
+<p>Finance gets the two matching entries to review before closing the books.</p>
+</div><a class="plain-action demo-open" href="/work/reporting/">How it works</a></section>
+<div class="demo-more"><h2>What’s left of a $1,500 sale?</h2>
+<a class="plain-action" href="/work/order/">Follow the money</a><a class="plain-action" href="/case-studies/">Case studies</a></div>
+</div><script>import '../../agency/examples-motion.js';</script>
 </Agency>

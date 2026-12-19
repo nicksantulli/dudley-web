@@ -294,9 +294,9 @@ test('Table Talk and EconByte money pages carry their moved guides', () => {
 });
 
 const workPaths = ['/work/', '/work/order/', '/work/meeting-recovery/', '/work/reporting/', '/work/project-handoffs/'];
-const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/', '/services/crm-revenue-operations/', '/services/go-to-market/', '/services/hubspot/', '/services/call-coaching/'];
-const notePaths = ['/field-notes/', '/field-notes/company-memory/', '/field-notes/choosing-a-first-project/', '/field-notes/search-to-customer/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/', '/field-notes/time-saved/', '/field-notes/automation-cost/', '/field-notes/ai-pilot/', '/field-notes/check-an-import/', '/field-notes/ad-cost-after-returns/'];
-const studyPaths = ['/case-studies/', '/case-studies/morning-desk/', '/case-studies/commission-statement/'];
+const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/', '/services/crm-revenue-operations/', '/services/go-to-market/', '/services/hubspot/', '/services/call-coaching/', '/services/crm/'];
+const notePaths = ['/field-notes/', '/field-notes/company-memory/', '/field-notes/choosing-a-first-project/', '/field-notes/search-to-customer/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/', '/field-notes/time-saved/', '/field-notes/automation-cost/', '/field-notes/ai-pilot/', '/field-notes/check-an-import/', '/field-notes/ad-cost-after-returns/', '/field-notes/call-insights/', '/field-notes/crm-cleanup/', '/field-notes/gtm-leak/'];
+const studyPaths = ['/case-studies/', '/case-studies/morning-desk/', '/case-studies/commission-statement/', '/case-studies/customer-feedback/', '/case-studies/project-approvals/', '/case-studies/owner-change/', '/case-studies/team-reporting/'];
 const industryPaths = ['professional-services','construction-and-trades','retail-and-ecommerce','manufacturing-and-distribution','software-and-technology','nonprofits-and-foundations'].map(slug=>'/industries/'+slug+'/');
 const agencyPaths = ['/pricing/', '/resources/', '/industries/', ...industryPaths, ...studyPaths, ...servicePaths, ...notePaths, '/', '/about/', '/about/nick-santulli/', '/approach/', '/contact/', ...workPaths];
 
@@ -429,7 +429,8 @@ test('studio copy makes no absolute or one-person claims', () => {
   const about = readFileSync(resolve('dist/about/index.html'), 'utf8');
   const llms = readFileSync(resolve('dist/llms.txt'), 'utf8');
   assert.doesNotMatch(about, /iPhone apps|App Store/i);
-  assert.match(about, /Give an answer on the first call\./);
+  assert.match(about, /Meet Dudley\./);
+  assert.match(about, /AI and systems integration agency in Colorado Springs/);
   assert.match(about, /href="\/about\/nick-santulli\/"/);
   assert.match(about, /href="\/approach\/"/);
   assert.doesNotMatch(about, /Every Dudley app is free|request non-personalized ads and do not request/);
@@ -557,7 +558,8 @@ test('image sitemap omits noindex tag pages', () => {
 test('author page and bylines point at Nick Santulli', () => {
   const author = readFileSync(resolve('dist/about/nick-santulli/index.html'), 'utf8');
   assert.match(author, /<h1>I’m Nick Santulli\.<\/h1>/);
-  assert.match(author, /I started Dudley in Colorado Springs/);
+  assert.match(author, /I spent years in go-to-market strategy and revenue operations/);
+  assert.match(author, /I led the move to project approvals/);
   assert.match(author, /I built a commission tool/);
   assert.doesNotMatch(author, /I (?:worked on|helped build) a commission/i);
   assert.match(author, /"@type":"Person"/);
@@ -1154,7 +1156,8 @@ test('service and editorial pages expose the same facts without running a browse
     const url = 'https://dudleyapps.com' + path;
     assert.ok(sitemap.includes('<loc>'+url+'</loc>'), path);
     assert.ok(guide.includes('('+url+')'), path);
-    assert.ok(home.includes('href="'+path+'"'), path);
+    const directory=notePaths.slice(1).includes(path)?readFileSync(join(DIST,'field-notes/index.html'),'utf8'):home;
+    assert.ok(directory.includes('href="'+path+'"'),path);
     assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
     assert.ok(html.includes('rel="canonical" href="'+url+'"'), path);
     const schema = jsonLd(html);
@@ -1194,6 +1197,19 @@ test('case studies show personal contributions without suggesting customer resul
     const article=jsonLd(html).find(x=>x.url===url).mainEntity;
     assert.equal(article.author.name,'Nick Santulli');
     assert.ok(main.includes(article.headline)&&main.includes(article.description));
+    const contribution={
+      '/case-studies/customer-feedback/':'I used Claude to compare',
+      '/case-studies/project-approvals/':'I moved project approvals',
+      '/case-studies/team-reporting/':'I tailored leadership reports',
+      '/case-studies/owner-change/':'I checked how open work'
+    }[path];
+    if(contribution){
+      assert.ok(main.includes(contribution),path);
+      assert.match(main,/<figcaption>Sample /);
+      assert.match(main,/class="story-end"/);
+      assert.doesNotMatch(main,/<form\b/);
+      continue;
+    }
     assert.match(main,/Sample (orders|statement)/);
     if (path.includes('commission-statement')) {
       assert.match(main, /I built a commission tool/);
@@ -1251,7 +1267,7 @@ test('audit suggests the work a buyer described and can’t act on private infor
 
 test('readers can see the same answers as search engines without opening an accordion',()=>{
   const feed = readFileSync(join(DIST,'field-notes/feed.xml'),'utf8');
-  assert.equal((feed.match(/<item>/g)||[]).length,10);
+  assert.equal((feed.match(/<item>/g)||[]).length,13);
   const text = readFileSync(join(DIST,'llms.txt'),'utf8');
   assert.doesNotMatch(text,/illustrative examples|see a sample exchange/i);
   for(const path of agencyPaths){
@@ -1262,11 +1278,24 @@ test('readers can see the same answers as search engines without opening an acco
     assert.match(html, /type="application\/rss\+xml"/,path);
     if (notePaths.slice(1).includes(path)) {
       assert.ok(feed.includes('https://dudleyapps.com'+path),path);
-      assert.ok(main.includes('data-guide="'),path);
+      if(['/field-notes/call-insights/','/field-notes/crm-cleanup/','/field-notes/gtm-leak/'].includes(path)){
+        assert.match(main,/<figcaption>Sample /);
+        assert.ok((main.match(/<h2/g)||[]).length>=3,path);
+      }else{
+        assert.ok(main.includes('data-guide="'),path);
+        assert.match(main,/class="worked-note"/);
+      }
     }
     if (industryPaths.includes(path)||servicePaths.slice(1).includes(path)||path==='/approach/') {
-      assert.ok((main.match(/class="evidence-row"/g)||[]).length>=2,path);
-      assert.match(main, /class="decision-sheet"/,path);
+      if(path==='/approach/'){
+        assert.match(main,/class="dd-trace"/);
+        assert.match(main,/Launch on your terms/);
+      }else{
+        assert.match(main,/class="sc-visual sc-/);
+        assert.match(main,/class="sc-read"/);
+        const offers=main.split('class="sc-options"')[1];
+        assert.ok((offers.match(/<h3/g)||[]).length >= (industryPaths.includes(path)?4:3),path);
+      }
       assert.doesNotMatch(main, /class="switch-event"|class="version"/,path);
     }
     const entity=jsonLd(html).find(e=>e.url==='https://dudleyapps.com'+path && e['@type']==='CollectionPage')?.mainEntity;
@@ -1518,4 +1547,22 @@ test('sales advice keeps strategy, implementation and coaching separate from sof
   for(const text of ['We use HubSpot and our customers are slow to pay','GTM container for Google Analytics','We miss calls','How do I get more website traffic?','We do not need GTM consulting','We need scheduling help']){
     assert.ok(!Object.hasOwn(checks,reviewBusiness('Sales Consulting',text).job.key),text);
   }
+});
+
+test('the public audit stays local and every marketing page has an entry point',()=>{
+  for(const path of agencyPaths){
+    const html=readFileSync(join(DIST,path,'index.html'),'utf8');
+    assert.equal((html.match(/id="needs"/g)||[]).length,1,path);
+    assert.equal((html.match(/id="apps"/g)||[]).length,1,path);
+    assert.match(html,/class="contact-top" href="\/#needs"/);
+    assert.match(html,/data-save/);
+    assert.match(html,/doesn’t scan your website/);
+    assert.doesNotMatch(html,/website-review|chatgpt\.site|works-pilot|\/reviewed\//);
+    if(path!=='/')assert.ok(html.includes('<template id="audit-template">'),path);
+  }
+  const home=readFileSync(join(DIST,'index.html'),'utf8').split('<main')[1].split('</main>')[0];
+  assert.equal((home.match(/href="\/field-notes\/[^"]+\//g)||[]).length,3);
+  const contact=readFileSync(join(DIST,'contact/index.html'),'utf8');
+  assert.match(contact,/class="cf-form"/);
+  assert.match(contact,/class="contact-address"/);
 });

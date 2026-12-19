@@ -1,7 +1,7 @@
 import type { sales } from './services';
 import type { offers, industries } from './solutions';
 
-type Slug = (typeof sales)[number]['slug'] | 'approach' | (typeof offers)[number]['slug'] | (typeof industries)[number]['slug'];
+type Slug = Exclude<(typeof sales)[number]['slug'],'crm'> | 'approach' | (typeof offers)[number]['slug'] | (typeof industries)[number]['slug'];
 type Evidence = [source: string, detail: string];
 type Story = {
   headline: string;

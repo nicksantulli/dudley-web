@@ -3,7 +3,6 @@ import Agency from '../layouts/Agency.astro';
 import {prices,matches,support,dollars,terms} from '../agency/prices.mjs';
 import {abs} from '../consts';
 const ranges=Object.entries(prices);
-const matchFor=(id:string)=>matches[id as keyof typeof matches];
 const catalog = {
   '@context':'https://schema.org', '@type':'OfferCatalog',name:'Dudley project pricing',
   itemListElement:ranges.map(([id,t])=>({'@type':'Offer', url:abs('/pricing/#'+id),
@@ -11,74 +10,137 @@ const catalog = {
     itemOffered:{'@type':'Service',name:t.name,provider:{'@id':abs('/#organization')}}}))
 };
 ---
-<Agency title="AI agent and workflow pricing | Dudley Development" description="Compare one-time setup costs and optional monthly support. See when you can pay less to connect your tools or put an AI teammate to work.">
-  <script type="application/ld+json" set:html={JSON.stringify(catalog)} />
-  <section class="opening">
-    <img src="/assets/road/pass.webp" alt="" fetchpriority="high" />
-    <div><h1>What does it cost?</h1>
-    <p>Pay once for setup. Run it yourself or add monthly support when you need it.</p>
-    <a class="estimate" href="/#needs">Find my setup cost</a><a class="care-link" href="#support">Compare monthly care</a></div>
-  </section>
-  <section class="fees" aria-label="Project pricing">
-    <p>When your project matches a setup we’ve tested, you pay the lower price. We confirm the scope and price before you commit. {terms}</p>
-    {ranges.map(([id,t])=><article id={id}>
-      <div><h2>{t.name}</h2><p>{t.time}</p></div>
-      <div class="project"><h3>{t.story}</h3><p>{t.scope}</p>{matchFor(id) && <p class="fit"><b>For the lower price,</b> {matchFor(id).fit}</p>}</div>
-      <div class="fee"><strong>{dollars(t.fee)}</strong>
-        {matchFor(id) && <span>{dollars(matchFor(id).fee)} if eligible</span>}
-      </div>
-    </article>)}
-    <div class="terms">
-      <p>You get a guide and 14 days of fixes for the agreed setup. For a standard connection, your current software plans must include the built-in link between the apps.</p>
-      <p>We quote sales strategy, CRM management, HubSpot projects and call coaching separately. The same goes for extra teams, custom code or restricted data.</p>
-    </div>
-  </section>
-  <section class="keep" id="support" aria-labelledby="after">
-    <h2 id="after">Who looks after it once it’s running?</h2>
-    <p>Run it yourself or have us check for missed work each business day. Choose one monthly plan for each workflow or agent you want us to monitor.</p>
-    {Object.values(support).map(plan=><div class="plan">
-      <h3>{plan.name}</h3><p>{plan.scope}</p><strong>{dollars(plan.fee)}<small>/mo</small></strong>
-    </div>)}
-    <div class="terms">
-      <p>Every plan includes checks and alerts on business days. Repairs, changes and tests share the time shown. Unused time expires each month.</p>
-      <p>We agree on response times with you and ask before doing extra work. Software, hosting and usage are separate. New workflows and 24-hour coverage need a separate quote.</p>
-    </div>
-    <a class="estimate" href="/contact/">Get a price for your project</a>
-  </section>
+<Agency title={"AI agent, workflow and support pricing | Dudley Development"} description={"Compare one-time AI and integration projects, custom packages and optional monthly support. See how an existing setup can lower your price."} >
+<script type="application/ld+json" set:html={JSON.stringify(catalog)} />
+<section class="dd-horizon dd-price" >
+  <img src="/assets/road/basin.webp" fetchpriority="high" alt="">
+  <div>
+    <h1>Pay once for setup.</h1>
+    <p>Guided AI setup costs {dollars(prices.draft.fee)}. An AI teammate starts at {dollars(matches.agent.fee)} for a setup we can reuse. Optional monitoring starts at {dollars(support.monitor.fee)} a month.</p>
+    <div class="dd-actions"><a class="dd-action hot estimate" href="/#needs">Find my setup cost</a><a class="dd-action " href="#packages">Custom packages</a><a class="dd-action care-link" href="#support">Monthly support</a></div>
+  </div>
+</section>
+<section class="dd-projects" aria-label="Project pricing">
+ <div class="dd-price-intro">
+  <h2>Project pricing</h2>
+  <p>We confirm the price before you commit. You pay less when your project matches a setup we’ve tested. Each project includes a guide and 14 days of fixes for the agreed work.</p>
+ </div>
+ <aside class="picker" aria-labelledby="compare-scope">
+  <h3 id="compare-scope">Connecting two apps?</h3>
+  <a href="#transfer">Copy a booking to a calendar<span>Simple connection</span></a>
+  <a href="#connected">Check for mismatches and log each review<span>Connected workflow</span></a>
+ </aside>
+
+ <article class="dd-fee" id="draft">
+  <div><h3>Guided AI setup</h3>
+<p>1–2 business days</p>
+</div>
+  <div class="dd-detail"><h4>Turn rough notes into a ready-to-edit draft.</h4><p>We build one reusable task in your AI tool, test it with sample text and walk you through it on video. You start each run. Includes one revision. On-site visits cost extra.</p>
+</div>
+  <div class="dd-rate"><strong>{dollars(prices.draft.fee)}</strong><span>One-time setup</span></div>
+
+ </article>
+ <article class="dd-fee" id="transfer">
+  <div><h3>Simple connection</h3>
+<p>2–4 business days</p>
+</div>
+  <div class="dd-detail"><h4>Enter a booking once and see it on the calendar.</h4><p>One event copies up to five details between two supported apps. We test the transfer and check for duplicates. Both apps need the same record ID.</p>
+</div>
+  <div class="dd-rate"><strong>{dollars(prices.transfer.fee)}</strong><span>Standard setup</span></div>
+  <p class="dd-match"><b>{dollars(matches.transfer.fee)}</b> when your apps, the event that starts the transfer and the fields you copy match a connection we’ve tested.</p>
+ </article>
+ <article class="dd-fee" id="agent">
+  <div><h3>AI teammate</h3>
+<p>3–5 business days</p>
+</div>
+  <div class="dd-detail"><h4>Open your inbox to replies ready for review.</h4><p>Your agent handles one kind of request in one workspace. It checks one approved source, drafts a reply and flags anything missing. You can stop it and decide what to send.</p>
+</div>
+  <div class="dd-rate"><strong>{dollars(prices.agent.fee)}</strong><span>Standard setup</span></div>
+  <p class="dd-match"><b>{dollars(matches.agent.fee)}</b> when your inbox type, source type and review steps match a setup we’ve tested.</p>
+ </article>
+ <article class="dd-fee" id="connected">
+  <div><h3>Connected workflow</h3>
+<p>5–10 business days</p>
+</div>
+  <div class="dd-detail"><h4>Catch a paid invoice before a reminder goes out.</h4><p>We match records across two supported systems for one workflow. You get duplicate and mismatch alerts, a record of each review, recovery testing and a walkthrough of how to resolve exceptions.</p>
+</div>
+  <div class="dd-rate"><strong>{dollars(prices.connected.fee)}</strong><span>Standard setup</span></div>
+  <p class="dd-match"><b>{dollars(matches.connected.fee)}</b> when both apps, the record checks and your approval steps match a workflow we’ve tested.</p>
+ </article>
+ <div class="dd-terms"><p>One-time estimates in USD. Timing starts once access and examples are ready. Software, hosting and usage cost extra.</p>
+ <p>For a standard connection, your software plans must include the built-in link between the apps.</p>
+</div>
+</section>
+<section class="dd-packages" id="packages">
+ <div class="dd-price-intro">
+  <h2>Custom packages</h2>
+  <p>We can combine consulting, implementation and ongoing management in one proposal. We price these packages separately, including extra teams, custom code and restricted data.</p>
+ </div>
+ <div class="dd-packlist">
+ <div><h3>Sales & marketing</h3>
+<p>Choose your buyers, set up your CRM and give reps a follow-up plan. Add call scoring and coaching to see where conversations stall.</p>
+<div class="dd-actions"><a class="dd-action " href="/services/crm-revenue-operations/">Go-to-market services</a></div>
+</div><div><h3>Company knowledge</h3>
+<p>Connect policies and project documents to a searchable library. Each team gets answers from sources it’s allowed to see.</p>
+<div class="dd-actions"><a class="dd-action " href="/services/company-knowledge/">Company knowledge</a></div>
+</div><div><h3>Custom operations</h3>
+<p>Bring your older systems, spreadsheets and team approvals into one custom workspace. Add the reports managers need to see what’s changing.</p>
+<div class="dd-actions"><a class="dd-action " href="/services/custom-software/">Custom software</a></div>
+</div>
+ </div>
+ <div class="dd-actions"><a class="dd-action hot" href="/contact/">Get a project quote</a></div>
+</section>
+<section id="support" class="dd-care" aria-labelledby="after">
+ <div class="dd-price-intro">
+  <h2 id="after">Let us keep it running.</h2>
+  <p>You can run it yourself. Or we’ll check each business day and alert your chosen contact if work fails or never starts. Choose one monthly plan per workflow or agent.</p>
+ </div>
+ <div class="dd-plans">
+
+ <article class="dd-tier">
+  <h3>Monitoring</h3>
+  <div class="dd-charge"><strong>{dollars(support.monitor.fee)}</strong> / month</div>
+  <div class="dd-hours">
+   <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-width="3">
+    <circle cx="22" cy="22" r="18" stroke="currentColor" opacity=".22"/>
+    <circle cx="22" cy="22" r="18" stroke="currentColor" pathLength="120" stroke-dasharray="15 120" transform="rotate(-90 22 22)"/>
+   </svg>
+   <span>Up to 15 min of work<br>each month</span>
+  </div>
+  <h4>Know when a job stops.</h4>
+  <p>For a routine that rarely changes. We alert your contact to missed or failed runs and include time for fixes.</p>
+ </article>
+ <article class="dd-tier">
+  <h3>Upkeep</h3>
+  <div class="dd-charge"><strong>{dollars(support.upkeep.fee)}</strong> / month</div>
+  <div class="dd-hours">
+   <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-width="3">
+    <circle cx="22" cy="22" r="18" stroke="currentColor" opacity=".22"/>
+    <circle cx="22" cy="22" r="18" stroke="currentColor" pathLength="120" stroke-dasharray="45 120" transform="rotate(-90 22 22)"/>
+   </svg>
+   <span>Up to 45 min of work<br>each month</span>
+  </div>
+  <h4>Keep up with software changes.</h4>
+  <p>For a process that depends on other apps. You get monitoring plus time for fixes, small changes and tests after updates.</p>
+ </article>
+ <article class="dd-tier">
+  <h3>Managed service</h3>
+  <div class="dd-charge"><strong>{dollars(support.managed.fee)}</strong> / month</div>
+  <div class="dd-hours">
+   <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-width="3">
+    <circle cx="22" cy="22" r="18" stroke="currentColor" opacity=".22"/>
+    <circle cx="22" cy="22" r="18" stroke="currentColor" pathLength="120" stroke-dasharray="120 120" transform="rotate(-90 22 22)"/>
+   </svg>
+   <span>Up to 2 hours of work<br>each month</span>
+  </div>
+  <h4>Keep improving the system.</h4>
+  <p>For a process you want us to manage. You get monitoring and a monthly review. You set priorities for repairs, tests and improvements.</p>
+ </article>
+ </div>
+ <div class="dd-terms">
+  <p>Fixes, changes and tests share the time shown for your plan. Unused time expires each month. We agree on response times and ask before doing extra work.</p>
+  <p>Software, hosting and usage cost extra. New workflows, full CRM management and 24-hour coverage need separate quotes.</p>
+ </div>
+ <div class="dd-actions"><a class="dd-action hot" href="/contact/">Discuss monthly support</a></div>
+</section>
 </Agency>
-<style>
-  .opening{position:relative;isolation:isolate;padding:clamp(9rem,14vw,15rem) var(--in) clamp(3.6rem,7vw,7rem)}
-  .opening img,.opening:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-  .opening:after{content:"";z-index:-1;background:linear-gradient(90deg,#060f1fee,transparent 96%),linear-gradient(#0610219c,transparent 65%,#08111e)}
-  .opening h1{max-width:12ch}
-  .opening p{margin:1.2rem 0 1.65rem;max-width:38ch}
-  .estimate{display:inline-flex;align-items:center;background:var(--cream);color:var(--night);border-radius:2rem;min-height:48px;padding:.7em 1.35em;font-weight:500}
-  .estimate:hover{background:var(--sun)}
-  .fees{padding:1rem var(--in) clamp(3rem,6vw,7rem)}
-  .fees>p{max-width:76ch;color:var(--silver);margin:0 0 2.1rem}
-  article{display:grid;align-items:start;grid-template-columns:30% 1fr auto;gap:3vw;border-top:1px solid var(--line);padding:clamp(1.65rem,3.5vw,4rem) 0;scroll-margin-block:2rem}
-  article h2,strong{font:400 clamp(1.65rem,2.8vw,3.5rem)/1.1 var(--serif);letter-spacing:-.035em}
-  strong{color:var(--sun);font-variant-numeric:lining-nums}
-  article h3{font:500 clamp(1.06rem,1.36vw,1.5rem)/1.35 Inter,sans-serif;letter-spacing:-.02em;text-wrap:pretty}
-  article p,.terms p{color:var(--silver);font-size:clamp(1rem,1.11vw,1.25rem);margin:.55rem 0 0}
-  .terms{display:grid;gap:6vw;grid-template-columns:1fr 1fr}
-  .terms{border-top:1px solid var(--line);padding-top:1.5rem}
-  .keep{background:#efe5d5;color:#132132;padding:var(--gap) var(--in)}
-   .care-link{display:inline-flex;align-items:center;min-height:46px;margin:.6rem 1.2rem;border:1px solid #fff1dc66;border-radius:99px;padding:.65rem 1.25rem}
-  .fee{text-align:right}
-  .fee span{display:block;font-size:.92rem;color:var(--cream);margin-top:.5rem}
-  .fit b{color:var(--cream);font-weight:500}
-  .keep{--line:#12233745}
-  .keep h2{font-size:clamp(2.4rem,5vw,5rem)}
-  .keep p{color:inherit;font-size:clamp(1rem,1.13vw,1.25rem)}
-  .keep>p{max-width:54ch;margin:.9rem 0 2rem}
-  .plan{display:grid;align-items:baseline;grid-template-columns:28% 1fr auto;gap:3vw;border-top:1px solid var(--line);padding:2rem 0}
-  .plan h3,.plan strong{font:400 clamp(1.45rem,2.4vw,3rem)/1.15 var(--serif);letter-spacing:-.035em;color:inherit}
-  .plan strong{color:#813817;white-space:nowrap}
-  .plan small{display:inline;margin:0;color:inherit;font:400 1rem/1.5 Inter,sans-serif;letter-spacing:0}
-  .keep .estimate{margin-top:1.7rem;background:var(--night);color:var(--cream)}
-  .keep .estimate:hover{background:#773416}
-  @media(max-width:830px){.plan{grid-template-columns:1fr auto;gap:.8rem}.plan p{grid-area:2/1/3/3}.plan small{font-size:.83rem}.fee span{max-width:8rem;text-wrap:balance}.care-link{margin:1rem 0 0;display:flex;width:max-content}}
-  @media(max-width:480px){article h2,strong{font-size:1.48rem}.fee span{font-size:.83rem;max-width:6.4rem}.plan strong,.plan h3{font-size:1.32rem}}
-  @media(max-width:830px){article{grid-template-columns:1fr auto;gap:1rem}.project{grid-row:2;grid-column:1/-1}.terms{grid-template-columns:1fr}.keep{padding-block:3rem}.opening{padding-top:8rem}.opening img{object-position:64%}}
-</style>

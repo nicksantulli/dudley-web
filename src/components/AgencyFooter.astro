@@ -1,6 +1,4 @@
 ---
-import {offers,industries,resources,industryUrl,serviceUrl} from '../agency/solutions';
-import {sales} from '../agency/services';
 import {CONTACT_EMAIL} from '../consts';
 ---
 <footer class="agency-footer">
@@ -8,15 +6,13 @@ import {CONTACT_EMAIL} from '../consts';
     <a href="/" class="ranch"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="184" height="44" loading="lazy"/></a>
     <a href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
   </div>
-  <div class="foot-map">
-    <nav aria-label="Services"><a href="/services/">Services</a>{offers.map(o=><a href={serviceUrl(o.slug)}>{o.label}</a>)}</nav>
-    <nav aria-label="Industries"><a href="/industries/">Industries</a>{industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}</nav>
-    <div><nav aria-label="Sales"><a href={serviceUrl(sales[0].slug)}>Sales</a>{sales.slice(1).map(s=><a href={serviceUrl(s.slug)}>{s.name}</a>)}</nav>
-    <nav aria-label="Resources" style="margin-top:1.3rem"><a href="/resources/">Resources</a>{resources.map(([label,url])=><a href={url}>{label}</a>)}</nav></div>
-    <nav aria-label="Company"><a href="/about/">About Dudley</a><a href="/pricing/">Pricing</a><a href="/approach/">How we work</a><a href="/about/nick-santulli/">Meet Nick</a><a href="/contact/">Contact</a><a id="apps" href="/apps/">Studio</a></nav>
-  </div>
+  <div class="foot-map"><nav aria-label="Services"><a href="/services/">Services</a><a href="/services/ai-agents/">AI teammates</a><a href="/services/company-knowledge/">Company knowledge</a><a href="/services/systems-integration/">Integration</a><a href="/services/custom-software/">Custom software</a></nav>
+    <nav aria-label="Go-To-Market"><a href="/services/crm-revenue-operations/">Go-To-Market</a><a href="/services/crm/">CRM management</a><a href="/services/go-to-market/">GTM consulting</a><a href="/services/call-coaching/">Call Insights</a><a href="/services/hubspot/">HubSpot</a></nav>
+    <nav aria-label="Resources"><a href="/resources/">Resources</a><a href="/industries/">Industries</a><a href="/case-studies/">Case studies</a><a href="/work/">Agents at work</a><a href="/field-notes/">Field notes</a></nav>
+    <nav aria-label="About Dudley"><a href="/about/">About Dudley</a><a href="/approach/">How we work</a><a href="/about/nick-santulli/">Meet Nick</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></nav>
+    </div>
   <div class="fine">
     <span>© {new Date().getFullYear()} Dudley Development<span class="location">Colorado Springs, CO</span></span>
-    <div><a href="/support/">Support</a><a href="/privacy/">Privacy</a></div>
+    <div><a id="apps" href="/apps/">Studio</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></div>
   </div>
 </footer>

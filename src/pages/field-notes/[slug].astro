@@ -1,11 +1,13 @@
 ---
 import Agency from '../../layouts/Agency.astro';
 import FieldLandscape from '../../components/FieldLandscape.astro';
+import {extraReading} from '../../agency/editorial';
 import {notes,services} from '../../agency/services';
 import {guides,readGuide,widthOf} from '../../agency/guides';
 export function getStaticPaths(){return notes.map(n=>({params:{slug:n.slug},props:{n}}))}
 const {n}=Astro.props as {n:typeof notes[number]};
 const service=services[n.service];
+const [topic,advice,route,label]=extraReading[n.slug];
 const guide=guides[n.slug];
 const initial=readGuide(guide,guide.fields.map(f=>f.start));
 const next=notes.find(item=>item.slug===guide.next)!;
@@ -43,7 +45,9 @@ const next=notes.find(item=>item.slug===guide.next)!;
     </section>
     <div class="answers-copy">
       {n.sections.map(([title,body])=><section><h2>{title}</h2><p>{body}</p></section>)}
+      <section class="worked-note"><h2>{topic}</h2><p>{advice}</p></section>
       <div class="references">
+        <a href={"/"+route+(route.includes("#")?"":"/")}>{label}</a>
         <a href={guide.reference[1]}>{guide.reference[0]}<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         <a class="for-you" href={'/services/'+service.slug+'/'}>{service.name}</a>
       </div>

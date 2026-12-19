@@ -3,8 +3,46 @@ import Agency from '../layouts/Agency.astro';
 import Needs from '../components/Needs.astro';
 import Offers from '../components/Offers.astro';
 import IndustryRoutes from '../components/IndustryRoutes.astro';
-import {offers,serviceUrl} from '../agency/solutions';
-import {notes} from '../agency/services';
+import {serviceUrl} from '../agency/solutions';
+import {newNotes} from '../agency/editorial';
+const roadLabels=[
+  [
+    "ai-agents",
+    "AI teammates"
+  ],
+  [
+    "company-knowledge",
+    "Company brain"
+  ],
+  [
+    "systems-integration",
+    "Integration"
+  ],
+  [
+    "custom-software",
+    "Custom software"
+  ],
+  [
+    "growth-analysis",
+    "Growth analysis"
+  ],
+  [
+    "report-reconciliation",
+    "Reporting"
+  ],
+  [
+    "managed-automation",
+    "Launch and support"
+  ],
+  [
+    "crm",
+    "CRM"
+  ],
+  [
+    "call-coaching",
+    "Call Insights"
+  ]
+] as const;
 ---
 <Agency title="Dudley Development | AI agents, custom software and integration"
   description="Give your team more time with customers. Dudley builds and runs AI agents that look up orders, update records and draft replies in the tools you use.">
@@ -29,10 +67,10 @@ import {notes} from '../agency/services';
       </div>
       <div class="opening">
         <h1 id="headline">More time for<br/> your <i>customers.</i></h1>
-        <p>While you talk to a customer, your <strong>AI teammate</strong> checks the order and drafts a reply. We build and run it in the tools you already use.</p>
+        <p>Your team shouldn’t have to piece the day together across five apps. We connect your tools and build <strong>AI teammates</strong> to handle the follow-through.</p>
         <a class="main-action" href="#needs">Get my free audit</a>
       </div>
-      {offers.map(o=><a hidden href={serviceUrl(o.slug)} class="waypoint"><span>{o.label}</span></a>)}
+      {roadLabels.map(([slug,label])=><a hidden href={serviceUrl(slug)} class="waypoint"><span>{label}</span></a>)}
       <div class="instruments">
         <div>
           <button id="audio" type="button" aria-pressed="false" hidden>
@@ -53,15 +91,15 @@ import {notes} from '../agency/services';
   <section class="journal">
     <div class="section-heading"><h2>Before you invest in AI</h2><a class="plain-action" href="/field-notes/">All field notes</a></div>
     <div class="journal-grid">
-      {notes.slice(-3).map(n=><a href={'/field-notes/'+n.slug+'/'}>
+      {newNotes.map(n=><a href={'/field-notes/'+n.slug+'/'}>
         <img width="760" height="480" loading="lazy" alt="" src={'/assets/road/'+n.art+'.webp'}/>
         <h3>{n.title}</h3>
       </a>)}
     </div>
-    <div class="more-notes">{notes.slice(0,-3).map(n=><a class="line" href={'/field-notes/'+n.slug+'/'}>{n.title}</a>)}</div>
+
   </section>
   <script>
     import '../agency/highway.js';
-    import '../agency/sound.js';
+
   </script>
 </Agency>

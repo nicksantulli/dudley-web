@@ -29,7 +29,7 @@ export const offers = [
 ] as const satisfies ReadonlyArray<{slug:Service;label:string;shot:string;copy:string;start:string}>;
 
 export const catalog = [...offers,...sales.map(s=>({slug:s.slug,label:s.name}))];
-export const demonstrations = [...offers.slice(0,2),{slug:'crm-revenue-operations',label:'Sales operations'} as const,...offers.slice(2)];
+export const demonstrations = [...offers.slice(0,2),{slug:'crm-revenue-operations',label:'Go-To-Market'} as const,...offers.slice(2)];
 
 export const industries = [
   {slug:'professional-services',name:'Professional services',shot:'archive',

@@ -10,7 +10,7 @@ const path = Astro.url.pathname;
     <button hidden type="button" class="menu-toggle" aria-expanded="false" aria-controls="pocket">Menu</button>
     <div id="pocket" hidden>
       <div class="destinations" role="group" aria-label="Browse">
-        {['Services','Industries','Resources','Sales'].map((name,index)=><button type="button" aria-pressed={String(index===0)} aria-controls={'pane-'+index}>{name}</button>)}
+        {['Services','Industries','Resources','GTM'].map((name,index)=><button type="button" aria-pressed={String(index===0)} aria-controls={'pane-'+index}>{name}</button>)}
       </div>
       <div class="pocket-links" id="pane-0">
         <a href={serviceUrl(sales[0].slug)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h12M3 19h6"/></svg>{sales[0].name}</a>
@@ -28,7 +28,7 @@ const path = Astro.url.pathname;
       </div>
       <div class="pocket-links" id="pane-3" hidden>
         {sales.map(s=><a href={serviceUrl(s.slug)}>{s.name}</a>)}
-        <a href="/case-studies/morning-desk/">See the daily sales list</a>
+        <a href="/case-studies/owner-change/">Account handoffs</a>
       </div>
       <div class="pocket-end"><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact Nick</a></div>
     </div>
@@ -47,11 +47,12 @@ const path = Astro.url.pathname;
           <div class="revenue-nav">
             <a class="menu-title" href={serviceUrl(sales[0].slug)}>{sales[0].name}</a>
             {sales.slice(1).map(s=><a href={serviceUrl(s.slug)}>{s.name}</a>)}
+            <a href="/case-studies/owner-change/">Account handoffs</a>
           </div>
           <div id="by-industry"><a class="menu-title" href="/industries/">By industry</a>
             {industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}
           </div>
-          <a class="feature" href="/#needs"><img src="/assets/road/switchboard.webp" alt="" width="400" height="240" loading="lazy"/><strong>What could you save?</strong><span>Get a free audit</span></a>
+          <a class="feature" href="/#needs"><img src="/assets/road/switchboard.webp" alt="" width="400" height="240" loading="lazy"/><strong>Where could AI help?</strong><span>Get a free audit</span></a>
         </div>
       </details>
       <details name="site-nav">

@@ -1,10 +1,22 @@
 ---
 import Agency from '../../layouts/Agency.astro';
-import Atlas from '../../components/Atlas.astro';
-import {decisions} from '../../agency/decisions';
-import {industries,industryUrl} from '../../agency/solutions';
-const links=industries.map(o=>({name:o.name,url:industryUrl(o.slug),art:decisions[o.slug].art,question:decisions[o.slug].headline}));
 ---
-<Agency type="CollectionPage" title="AI and software by industry | Dudley Development" description="See how teams check a ship date, catch a part change before the truck leaves or spot work that falls outside a contract.">
-  <Atlas title="AI for your industry" id="industries" links={links} other="Browse by service" href="/services/"/>
+<Agency title={"AI and software by industry | Dudley Development"} description={"Explore how AI agents, custom software and integrated systems can help your field crews, service teams, stores and program staff."} type="CollectionPage">
+<div id="industries" class="sc-atlas"><div><h1>Industries</h1>
+<a class="sc-action" href="/services/">Browse by service</a></div>
+<section class="sc-directory"><h2>Explore industries</h2>
+<div><a href="/industries/professional-services/"><img src="/assets/road/archive.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Professional services</h3>
+<p>Keep client work profitable.</p>
+</div></a><a href="/industries/construction-and-trades/"><img src="/assets/road/dispatch.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Construction and trades</h3>
+<p>Keep the crew moving.</p>
+</div></a><a href="/industries/retail-and-ecommerce/"><img src="/assets/road/switchboard.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Retail and e-commerce</h3>
+<p>Give shoppers a straight answer.</p>
+</div></a><a href="/industries/manufacturing-and-distribution/"><img src="/assets/road/dispatch.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Manufacturing and distribution</h3>
+<p>Promise a date you can deliver.</p>
+</div></a><a href="/industries/software-and-technology/"><img src="/assets/road/signal.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Software and technology</h3>
+<p>Find where customers get stuck.</p>
+</div></a><a href="/industries/nonprofits-and-foundations/"><img src="/assets/road/studio.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Nonprofits and foundations</h3>
+<p>Keep commitments visible across programs.</p>
+</div></a></div>
+</section></div>
 </Agency>

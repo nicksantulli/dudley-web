@@ -1,0 +1,86 @@
+.field-show{margin:0 var(--edge);padding-top:clamp(7.7rem,11.6vw,11rem)}
+.field-guide,.demo-more,.demo-coda{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.field-guide{justify-content:space-between;margin-bottom:1.55rem}
+.field-guide h1{font-size:clamp(2.35rem,4.5vw,5.2rem);line-height:1}
+.field-guide nav{display:flex;gap:.45rem;flex-wrap:wrap}
+.field-guide a,.contact-address{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:1rem;padding:.6rem 1.04rem;border-radius:2rem;min-height:44px}
+.field-guide a:hover,.contact-address:hover{border-color:currentColor}
+.field-guide span{color:var(--sun)}
+.portrait-demo,.write-nick{display:grid;position:relative;isolation:isolate;overflow:hidden;grid-template-columns:1fr 1fr;column-gap:7%;align-items:center}
+.portrait-demo{padding:clamp(2.7rem,6.35vw,8rem) 5%;min-height:clamp(27rem,44vw,46rem);border-radius:1.5rem;scroll-margin-top:1.5rem}
+.portrait-demo+.portrait-demo{margin-top:1.5rem}
+.demo-img,.portrait-demo:after,.write-nick:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 56%;z-index:-2}
+.portrait-demo:after,.write-nick:after{content:"";z-index:-1;background:linear-gradient(95deg,#060f20e0 1%,#0b162781 45%,#05112361),linear-gradient(0deg,#05102293,transparent 75%)}
+.demo-copy{align-self:end}
+.demo-copy :is(h1,h2){font-size:clamp(2.6rem,5.65vw,6.4rem);line-height:1;max-width:13ch}
+.demo-copy p,.write-nick p{margin-top:1.25rem;max-width:34ch;font-size:clamp(1.04rem,1.36vw,1.52rem);color:#fff5e7}
+.demo-picture{align-self:center;grid-area:1/2/3/3;min-width:0;display:grid;gap:1.4rem;padding:clamp(1.4rem,2.7vw,3rem);color:#162131;background:#fbf3e7;border-radius:1.15rem}
+.demo-picture p{color:#314254;font-size:clamp(1rem,1.2vw,1.24rem);line-height:1.45}
+.demo-open.plain-action{margin-top:1.45rem;justify-self:start;align-self:start}
+.reslot,.cancelled,.window-line,.handoff,.ledger-bars span{display:flex;align-items:center;justify-content:space-between;gap:.85rem}
+.demo-picture :is(.cancelled,.handoff){border-block:1px solid #99867557;padding:1.1rem 0;flex-wrap:wrap}
+.demo-picture del{color:#665f57}
+.demo-picture strong{color:#944121;font-weight:600}
+.reslot span,.window-line span{white-space:nowrap;font:430 clamp(2rem,3.35vw,4.4rem)/1 var(--serif);letter-spacing:-.04em}
+.reslot small,.window-line small{color:#4f514f;letter-spacing:-.015em;margin-top:.35rem;font:450 1rem/1.35 Inter,sans-serif}
+.reslot span:last-child,.window-line span:last-child{text-align:right}
+.reslot svg{min-width:28px;width:32%;overflow:visible;stroke:#a45228;fill:none;stroke-width:2}
+.reslot svg circle{fill:#a45228}
+.window-line{position:relative;padding-bottom:1.45rem}
+.window-line:after{content:"";position:absolute;bottom:0;left:0;right:0;height:.5rem;border-radius:10px;background:linear-gradient(to right,#874323,#e39654)}
+.ledger-bars{display:grid;gap:.6rem}
+.ledger-bars>div{height:1.2rem;width:87.5%;background:#294255;border-radius:.2rem}
+.ledger-bars>div.overrun{width:100%;background:linear-gradient(90deg,#294255 87.5%,#bf5d29 87.5%);margin-bottom:.55rem}
+.demo-more,.demo-coda{padding:clamp(3rem,6vw,7rem) 0}
+.demo-coda{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 5vw}
+.demo-more h2,.demo-coda h2{font-size:clamp(2.1rem,3.25vw,3.8rem);margin-right:auto}
+.demo-coda p{margin:0}
+.demo-coda .plain-action,.demo-more .plain-action{margin:0;justify-self:start}
+.write-nick{min-height:93svh;padding:clamp(8.5rem,14vw,15rem) var(--in) clamp(4rem,8vw,10rem);gap:5vw}
+.write-nick .demo-img{object-position:58% 58%}
+.write-nick:after{background:linear-gradient(100deg,#08111ece 2%,#08111e65 63%,#08111e21),linear-gradient(0deg,#08111e 1%,transparent 39%)}
+.write-nick h1{font-size:clamp(3rem,6.2vw,7rem)}
+.contact-address{margin-top:1.7rem;gap:.65rem;padding-inline:1.2rem;border-color:#f2d5a9aa}
+.contact-address svg{color:var(--sun)}
+.letter{background:#faf2e5;padding:clamp(1.2rem,2.9vw,3.4rem);border-radius:1.52rem;color:#132232;display:grid;gap:1rem;min-width:0}
+.letter label{font:420 clamp(1.85rem,2.6vw,3rem)/1.1 var(--serif);letter-spacing:-.03em}
+.letter textarea{color:inherit;font:400 1rem/1.5 Inter,sans-serif;resize:vertical;width:100%;min-width:0;min-height:7em;border:1px solid #99867591;padding:1rem 1.1rem;border-radius:.9rem;background:#fffdf8;letter-spacing:-.01em}
+.letter textarea::placeholder{color:#686766}
+.letter :focus-visible{outline-color:#863d17}
+.letter small,.letter output{font-size:.94rem;color:#475565;margin:0;max-width:40ch;line-height:1.4}
+.letter output:empty{display:none}
+.letter div{display:flex;gap:.3rem 1.15rem;align-items:center;flex-wrap:wrap}
+.letter button{font-weight:530;font-size:.97rem;min-height:44px}
+.letter button[type=submit]{background:#102035;color:#fff;border-radius:2rem;padding:.7rem 1.25rem}
+.letter button:hover{color:#9e4215}
+.letter button[type=submit]:hover{background:#2d455b;color:white}
+@media(prefers-reduced-motion:no-preference){
+ .demo-picture.is-on .reslot path{stroke-dasharray:155;animation:rebook 1.25s ease both}
+ .demo-picture.is-on .window-line:after,.demo-picture.is-on .ledger-bars>div{transform-origin:left;animation:catch-up 1s ease both}
+ .demo-picture.is-on :is(.reslot span:last-child,.cancelled strong,.handoff strong,.ledger-bars>div:last-child){animation:signal-in .64s .55s ease backwards}
+ .demo-picture.is-on .ledger-bars>div:last-child{animation:catch-up .85s .34s ease backwards}
+ .demo-picture.is-on p{animation:signal-in .56s .97s ease backwards}
+ @keyframes rebook{from{stroke-dashoffset:155}}
+ @keyframes catch-up{from{transform:scaleX(0)}}
+ @keyframes signal-in{from{opacity:0;transform:translateY(5px)}}
+}
+@media(max-width:850px){
+ .write-nick,.portrait-demo{grid-template-columns:1fr;gap:1.5rem}
+ .write-nick{padding:7.5rem var(--edge) 3rem;align-content:center}
+ .portrait-demo{padding:2.35rem 5%;border-radius:1.1rem}
+ .demo-picture{grid-area:auto;align-self:start;gap:1rem}
+ .demo-open.plain-action{margin:0}
+ .demo-copy :is(h1,h2){max-width:20ch;font-size:clamp(2.4rem,7.4vw,3.65rem)}
+ .demo-copy p,.demo-picture p,.write-nick p{max-width:46ch}
+ .demo-coda{grid-template-columns:1fr}
+ .field-guide a{font-size:.96rem;padding-inline:.87rem}
+ .field-guide nav{gap:.4rem}
+}
+@media(max-width:410px){
+ .demo-picture{padding:1.1rem}
+ .reslot small,.window-line small{font-size:.9rem}
+ .field-guide nav a{font-size:.9rem;padding-inline:.65rem}
+ .reslot,.window-line{gap:.5rem}
+ .letter div{justify-content:center}
+ .letter button[type=submit]{width:100%}
+}

@@ -1,13 +1,15 @@
 ---
 import Agency from '../../layouts/Agency.astro';
 import FieldLandscape from '../../components/FieldLandscape.astro';
+import {newNotes} from '../../agency/editorial';
 import {notes} from '../../agency/services';
 import {guides} from '../../agency/guides';
 const order=['choosing-a-first-project','time-saved','automation-cost','ai-pilot','company-memory','search-to-customer','ad-cost-after-returns','matching-payments','check-an-import','before-an-agent-replies'];
-const ordered=[...notes].sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug));
+const ordered=[...newNotes.map(n=>({...n,topic:'Decisions'})),
+  ...notes.map(n=>({...n,topic:guides[n.slug].topic,label:guides[n.slug].label})).sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug))];
 ---
-<Agency collection={ordered} title="Field notes and AI cost calculators | Dudley Development" type="CollectionPage" description="Compare the time an agent saves with the time you spend checking its work. Estimate costs and decide which task to automate first.">
-  <FieldLandscape art="divide" title="Field notes" intro="Use your own numbers to estimate hours saved, compare costs and find your break-even point." directory/>
+<Agency collection={ordered} title="Field notes and AI cost calculators | Dudley Development" type="CollectionPage" description="Find practical guides to CRM, sales, reporting and AI agents. Estimate time saved and compare project costs.">
+  <FieldLandscape art="divide" title="Field notes" intro="Find where leads stall, clean up your CRM or compare the cost of a new tool with the hours it could save." directory/>
   <div class="shelf">
     <div class="filters" role="group" aria-label="Show field notes by type" hidden>
       {['All','Calculators','Decisions'].map((filter,i)=>
@@ -15,9 +17,9 @@ const ordered=[...notes].sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug)
       )}
     </div>
     <nav id="guides" aria-label="Field notes">
-      {ordered.map((n,i)=><a href={'/field-notes/'+n.slug+'/'} data-kind={guides[n.slug].topic}>
+      {ordered.map((n,i)=><a href={'/field-notes/'+n.slug+'/'} data-kind={n.topic}>
         <img src={'/assets/road/'+n.art+'.webp'} alt="" width="280" height="170" loading={i<2?'eager':'lazy'}/>
-        <div><h2>{n.title}</h2><p>{guides[n.slug].label}</p></div>
+        <div><h2>{n.title}</h2><p>{n.label}</p></div>
         <svg viewBox="0 0 25 26" width="24" height="24" aria-hidden="true"><path d="M3 13h18M12 4l9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       </a>)}
     </nav>

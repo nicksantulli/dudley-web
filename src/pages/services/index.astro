@@ -1,10 +1,38 @@
 ---
 import Agency from '../../layouts/Agency.astro';
-import Atlas from '../../components/Atlas.astro';
-import {decisions} from '../../agency/decisions';
-import {catalog,serviceUrl} from '../../agency/solutions';
-const links=catalog.map(o=>({name:o.label,url:serviceUrl(o.slug),art:decisions[o.slug].art,question:decisions[o.slug].headline}));
 ---
-<Agency type="CollectionPage" title="AI agents, software and integration services | Dudley Development" description="Dudley builds AI teammates, connects your software and runs ongoing checks. Get help with sales strategy, HubSpot and call coaching.">
-  <Atlas title="What would you like to improve?" id="services" links={links} other="Browse by industry" href="/industries/"/>
+<Agency title={"AI, software and go-to-market services | Dudley Development"} description={"Explore AI teammates, company knowledge, custom software, data and integration, CRM management, call coaching and sales strategy."} type="CollectionPage">
+<div id="services" class="sc-atlas"><div><h1>Our services</h1>
+<a class="sc-action" href="/industries/">Browse by industry</a></div>
+<section class="sc-directory"><h2>AI and software</h2>
+<div><a href="/services/ai-agents/"><img src="/assets/road/switchboard.webp" loading="lazy" alt="" width="110" height="80"><div><h3>AI teammates</h3>
+<p>Put the busywork in good hands.</p>
+</div></a><a href="/services/company-knowledge/"><img src="/assets/road/archive.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Company knowledge</h3>
+<p>Give your team a company brain.</p>
+</div></a><a href="/services/systems-integration/"><img src="/assets/road/basin.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Systems integration</h3>
+<p>Make one update count everywhere.</p>
+</div></a><a href="/services/custom-software/"><img src="/assets/road/studio.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Custom software</h3>
+<p>Build what your team wishes existed.</p>
+</div></a><a href="/services/managed-automation/"><img src="/assets/road/divide.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Launch and support</h3>
+<p>Keep your systems working as you grow.</p>
+</div></a></div>
+</section><section class="sc-directory"><h2>Go-To-Market</h2>
+<div><a href="/services/crm-revenue-operations/"><img src="/assets/road/pass.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Go-To-Market overview</h3>
+<p>Turn more good conversations into business.</p>
+</div></a><a href="/services/go-to-market/"><img src="/assets/road/pass.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Go-to-market consulting</h3>
+<p>Decide where to spend your next sales hour.</p>
+</div></a><a href="/services/crm/"><img src="/assets/road/studio.webp" loading="lazy" alt="" width="110" height="80"><div><h3>CRM setup and management</h3>
+<p>Give every customer a clear next step.</p>
+</div></a><a href="/services/hubspot/"><img src="/assets/road/archive.webp" loading="lazy" alt="" width="110" height="80"><div><h3>HubSpot services</h3>
+<p>Make HubSpot fit the way you sell.</p>
+</div></a><a href="/services/call-coaching/"><img src="/assets/road/switchboard.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Call Insights</h3>
+<p>Coach the moment that mattered.</p>
+</div></a></div>
+</section><section class="sc-directory"><h2>Data and growth</h2>
+<div><a href="/services/growth-analysis/"><img src="/assets/road/signal.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Growth analysis</h3>
+<p>See where your next customer comes from.</p>
+</div></a><a href="/services/report-reconciliation/"><img src="/assets/road/plotter.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Data and reporting</h3>
+<p>Spot a change. Know what drove it.</p>
+</div></a></div>
+</section></div>
 </Agency>

@@ -9,8 +9,8 @@ import {CONTACT_EMAIL} from '../consts';
     <Scenery shot="switchboard" large/>
     <div>
       <h1>Talk to Nick</h1>
-      <p>Tell me one task you’d like off your plate. I’ll tell you what I’d change first and whether the tools you own can do it.</p>
-      <a class="plain-action" href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+      <p>What would you like to change? I’ll tell you where I’d start and what you can do with the tools you already own.</p>
+      <a class="contact-address" href={'mailto:'+CONTACT_EMAIL}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 6l9 7 9-7"/></svg>{CONTACT_EMAIL}</a>
     </div>
     <div class="inquiry-form"><ContactForm compact /></div>
   </section>

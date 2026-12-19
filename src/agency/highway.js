@@ -55,33 +55,49 @@ function draw(){
   ctx.clearRect(0,0,width,height);
   const clock = elapsed/65;
   const choices = [];
-  for(let i=0;i<7;i++){
+  for(let i=0;i<9;i++){
     for (const outbound of [true,false]){
-      const phase = outbound ? .263+clock+i/7 : .975-clock-i/7;
+      const phase = outbound ? .263+clock+i/9 : .975-clock-i/9;
       const point = car(modulo(phase,1),outbound);
       lamps(point,outbound);
-      choices.push({...point,outbound,index:modulo(i+(outbound?0:1),tags.length)});
+      choices.push({...point,outbound,index:modulo(i+(outbound?0:4),tags.length)});
     }
   }
-  // Labels sit outside their respective lanes. Freeze the car under the pointer.
-  const used = new Set();
-  for (const outbound of [true,false]){
-    const target=outbound ? (tall.matches ? .39 : .56) : (tall.matches ? .78 : .79);
-    const candidates = choices.filter(({x,y,fade,index,outbound:dir})=>{
-      const half = sizes[index]/2;
-      const high = y-(dir ? -13:74);
-      return outbound===dir && !used.has(index) && fade>.75 && x>half+18 && x<width-half-18 &&
-        (x-half>safe.right || high>safe.bottom+16) && high>100 && high+44<height-76;
-    });
-    const best=candidates.sort((a,b)=>Math.abs(a.x-target*width)-Math.abs(b.x-target*width))[0];
-    if(!best) continue;
-    const tag=tags[best.index];
-    tag.style.transform='translate3d('+best.x+'px,'+best.y+'px,0) translate(-50%,'+(outbound?'14px':'-70px')+')';
-    tag.classList.toggle('incoming',!outbound);
-    used.add(best.index);
+  // Keep tags anchored to moving headlights. Reserve space on both
+  // sides of the lane so two labels never meet or cover a control.
+  const used=new Set(), boxes=[]
+  const portrait=tall.matches
+  const targets=portrait?[.70,.26,.50,.87]:[.79,.50,.32,.67]
+  const max=width<650?3:4
+  const margin=width<600?8:16
+  for(const target of targets){
+    if(used.size>=max)break
+    const candidates=[]
+    for(const c of choices){
+      const {x,y,index,fade,outbound}=c
+      if(used.has(index)||fade<.84)continue
+      const half=sizes[index]*.5
+      const top=y+(outbound?14:-70),bottom=top+46
+      const center=Math.max(half+margin,Math.min(width-half-margin,x))
+      const left=center-half,right=center+half
+      if(Math.abs(x-center)>half-16 || top<100 || bottom>height-80)continue
+      if(top<safe.bottom+10&&left<(top>safe.top-6?safe.action:safe.right))continue
+      if(boxes.some(b=>left<b.right+10&&right>b.left-10&&top<b.bottom+5&&bottom>b.top-5))continue
+      const score=Math.abs(target*width-x)+(boxes.length===1&&boxes[0].outbound===outbound?width*.25:0)
+      candidates.push({left,right,top,bottom,index,center,x,score,outbound})
+    }
+    const best=candidates.sort((a,b)=>a.score-b.score)[0]
+    if(!best)continue
+    const tag=tags[best.index]
+    tag.style.transform='translate3d('+best.left+'px,'+best.top+'px,0)'
+    tag.style.setProperty('--stem',(best.x-best.left)+'px')
+    tag.classList.toggle('incoming',!best.outbound)
+    boxes.push(best)
+    used.add(best.index)
   }
-  tags.forEach((tag,i)=>tag.hidden=!used.has(i));
+  tags.forEach((tag,i)=>tag.hidden=!used.has(i))
 }
+
 function resize(){
   width=canvas.clientWidth; height=canvas.clientHeight;
   const density=Math.min(devicePixelRatio||1,2);
@@ -94,14 +110,15 @@ function resize(){
   dx=(width-scale*w)*(portrait ? .60 : .74);
   dy=(height-scale*h)*(portrait ? .76 : .51);
   const box=vista.querySelector('.opening').getBoundingClientRect();
-  safe={right:box.right+20,bottom:box.bottom-vista.getBoundingClientRect().top};
+  const action=vista.querySelector(".main-action").getBoundingClientRect();
+  safe={right:box.right+14,action:action.right+10,top:action.top-vista.getBoundingClientRect().top,bottom:Math.max(box.bottom,action.bottom)-vista.getBoundingClientRect().top};
   sizes=tags.map(tag=>{tag.hidden=false;return tag.offsetWidth});
   draw();
 }
 function tick(now){
   frame=0;
   if(now-last>=1000/30){
-    if(last && !locked) elapsed+=Math.min(.08,(now-last)/1000);
+    if(last && !locked && !document.querySelector("dialog[open]")) elapsed+=Math.min(.08,(now-last)/1000);
     last=now;
     if(!locked) draw();
   }
@@ -128,3 +145,85 @@ reduced.addEventListener('change',()=>{paused=reduced.matches;animate()});
 document.addEventListener('visibilitychange',animate);
 new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>0.01;animate()},{threshold:.01}).observe(vista);
 animate();
+
+// A small original score. All sound is made here, only after a user gesture.
+(() => {
+  const button=document.getElementById('audio');
+  const Engine=window.AudioContext||window.webkitAudioContext;
+  if (!Engine) {button.hidden=true; return}
+  button.hidden=false;
+  let ac, bus, timer, nextBar=0, on=false;
+  function init() {
+    ac=new Engine();
+    const master=ac.createGain();
+    master.gain.value=.28;
+    master.connect(ac.destination);
+    bus=ac.createGain();
+    bus.connect(master);
+    // A long, soft return for a plucked string.
+    const delay=ac.createDelay(), trail=ac.createGain(), tone=ac.createBiquadFilter();
+    delay.delayTime.value=.615; trail.gain.value=.43; tone.frequency.value=1200;
+    bus.connect(delay).connect(tone).connect(trail);
+    trail.connect(master);trail.connect(delay);
+    const air=ac.createBuffer(1,ac.sampleRate*7,ac.sampleRate);
+    const samples=air.getChannelData(0);
+    for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
+    const wind=ac.createBufferSource(), hills=ac.createBiquadFilter();
+    wind.loop=true;wind.buffer=air;
+    hills.type='bandpass';hills.frequency.value=210;hills.Q.value=.67;
+    const breeze=ac.createOscillator(), drift=ac.createGain();
+    breeze.frequency.value=.073;drift.gain.value=100;
+    breeze.connect(drift).connect(hills.frequency);breeze.start();
+    wind.connect(hills).connect(master);wind.start();
+    score();
+  }
+  function pluck(pitch,when,slide) {
+    // Gently stagger the harmonics so the high notes lose their edge first.
+    [1,2.002,3.004,4.013].forEach((partial,j)=>{
+      const osc=ac.createOscillator(), vol=ac.createGain();
+      const f=440*Math.pow(2,(pitch-69)/12)*partial;
+      osc.frequency.setValueAtTime(slide ? .892*f:f,when);
+      osc.frequency.exponentialRampToValueAtTime(f,when+(slide ? .58:.03));
+      vol.gain.setValueAtTime(.00001,when);
+      vol.gain.exponentialRampToValueAtTime([.16,.053,.026,.009][j],when+(slide ? .43:.022));
+      vol.gain.exponentialRampToValueAtTime(.00001,when+8/(1+j*.53));
+      osc.connect(vol).connect(bus);osc.start(when);osc.stop(when+8.1);
+    });
+  }
+  function score(){
+    const bar=ac.currentTime+.08;
+    [[38,0],[57,.2],[64,1,1],[62,3.9],[43,7],[50,7.18],[59,8.2,1],
+     [57,10.6],[38,14.2],[54,14.48],[62,15.8],[69,16.5,1],[64,19.8],
+     [45,22],[52,22.3],[61,23.1,1],[57,26.2]].forEach(([p,t,bend])=>pluck(p,bar+t,bend));
+    nextBar=ac.currentTime+32;
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if(ac.state==='running') timer=setTimeout(score,Math.max(0,(nextBar-ac.currentTime)*1000));
+  }
+  async function update(){
+    if(!ac) return;
+    if(on&&!document.hidden) await ac.resume();
+    else await ac.suspend();
+    schedule();
+    button.setAttribute('aria-pressed',String(on));
+    button.querySelector('span').textContent=on?'Sound on':'Sound off';
+  }
+  button.addEventListener('click',async()=>{
+    try{
+      if(!ac)init();
+      on=!on;await update();
+    }catch{
+      if(ac) ac.close().catch(()=>{});
+      clearTimeout(timer); button.hidden=true;ac=null;
+    }
+  });
+  new IntersectionObserver(([entry])=>{
+    if(entry.intersectionRatio<.08 && on){
+      on=false;
+      update();
+    }
+  },{threshold:.08}).observe(document.querySelector('.horizon'));
+  document.addEventListener('visibilitychange',update);
+})();

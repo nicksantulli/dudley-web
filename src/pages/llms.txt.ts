@@ -1,9 +1,9 @@
 import {prices,matches,support,dollars,terms} from '../agency/prices.mjs';
 import { industries, industryUrl } from '../agency/solutions';
-import { decisions } from '../agency/decisions';
-import { studies } from '../agency/studies';
+import { sectorPages } from '../agency/catalog';
+import { allCases as studies,allNotes as notes } from '../agency/editorial';
 import { examples } from '../agency/examples';
-import { services, notes } from '../agency/services';
+import { services } from '../agency/services';
 import { abs, CONTACT_EMAIL } from '../consts';
 
 export async function GET() {
@@ -18,7 +18,7 @@ Describe a business or a task. A company name or domain is optional. The browser
 ## [Project pricing](${abs('/pricing/')})
 
 ${Object.values(prices).map(p=>'- '+p.name+' '+dollars(p.fee)+' · '+p.time+'. '+p.scope).join('\n')}
-- Go-to-market consulting, CRM management, HubSpot projects and call coaching are quoted separately.
+- Go-to-market consulting, CRM management, HubSpot services and Call Insights are scoped separately. Combined projects in sales and marketing, company knowledge and custom operations are quoted by scope.
 - Lower estimates apply only when Dudley can reuse a tested setup. ${Object.entries(matches).map(([key,m])=>prices[key].name+' '+dollars(m.fee)+'. To qualify, '+m.fit).join(' ')}
 - Optional service for one connected workflow or agent. One plan per month. Extra work needs approval. No subscription required.
 ${Object.values(support).map(p=>'- '+p.name+' '+dollars(p.fee)+' per month. '+p.scope).join('\n')}
@@ -30,7 +30,7 @@ ${services.map(item=>`- [${item.name}](${abs('/services/'+item.slug+'/')}): ${it
 
 ## [Industries](${abs('/industries/')})
 
-${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${decisions[i.slug].method}`).join('\n')}
+${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${sectorPages[i.slug].description}`).join('\n')}
 
 ## [Resources](${abs('/resources/')})
 
@@ -39,7 +39,7 @@ ${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${decisions[i.s
 
 ## [Case studies](${abs('/case-studies/')})
 
-Nick Santulli built a commission tool that lets reps trace a change in pay to a sale. He and his team also introduced a daily sales list. The interactive tools use sample records.
+Nick Santulli built a commission tool that lets reps trace a change in pay to a sale. He and his team also introduced a daily sales list. Other studies cover account transitions, project approvals, customer feedback and team reporting. The examples use sample records.
 
 ${studies.map(s=>`- [${s.title}](${abs('/case-studies/'+s.slug+'/')}): ${s.intro}`).join('\n')}
 
