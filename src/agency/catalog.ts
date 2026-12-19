@@ -5,7 +5,7 @@ export const servicePages = {
     "title": "Put the busywork in good hands.",
     "description": "Your AI agent reads requests, checks records and drafts replies in the tools you already use. You decide what it can handle on its own.",
     "shot": "switchboard",
-    "second": "What do I owe the client?",
+    "second": "What did I promise on that call?",
     "rows": [
       [
         "Face the inbox once.",
@@ -25,7 +25,7 @@ export const servicePages = {
     ],
     "note": "before-an-agent-replies",
     "meta": "AI teammates and custom agents | Dudley Development",
-    "answer": "Your meeting notes say you promised a quote by Friday. The agent adds the deadline to your calendar and drafts the follow-up. You review it before it goes out."
+    "answer": "A revised quote by Friday. Your agent pulls the deadline from your notes, adds a reminder and drafts the follow-up. You check the price before you send it."
   },
   "company-knowledge": {
     "slug": "company-knowledge",
@@ -33,7 +33,7 @@ export const servicePages = {
     "title": "Give your team a company brain.",
     "description": "Give your team one place to ask about policies, projects and past decisions. Each answer links to the source and respects the reader’s access.",
     "shot": "archive",
-    "second": "Which policy applies here?",
+    "second": "Can I take this return after 30 days?",
     "rows": [
       [
         "Bring new hires up to speed.",
@@ -53,7 +53,7 @@ export const servicePages = {
     ],
     "note": "company-memory",
     "meta": "Company brain and AI knowledge management | Dudley Development",
-    "answer": "A new hire asks about a late return. The answer links to the current policy and names the manager who can make an exception. The manager’s private notes stay private."
+    "answer": "Your new hire sees the exception in the returns policy and the name of the manager who can approve it. The manager’s private notes stay private."
   },
   "systems-integration": {
     "slug": "systems-integration",
@@ -117,7 +117,7 @@ export const servicePages = {
     "title": "See where your next customer comes from.",
     "description": "Trace ad spend, search traffic and referrals through to paying customers. We show you where buyers drop off, what they were looking for and where to invest next.",
     "shot": "signal",
-    "second": "Which ad brought us repeat buyers?",
+    "second": "Which ad brought buyers back?",
     "rows": [
       [
         "Get found for the right questions.",
@@ -137,7 +137,7 @@ export const servicePages = {
     ],
     "note": "ad-cost-after-returns",
     "meta": "Growth analysis | Dudley Development",
-    "answer": "A campaign with cheaper clicks can cost more per customer. Match orders, returns and repeat purchases to each ad before you decide what to run again."
+    "answer": "The cheaper ad brought more first orders. The other brought repeat buyers who kept their purchases. You can compare earnings after refunds before you renew either campaign."
   },
   "report-reconciliation": {
     "slug": "report-reconciliation",
@@ -200,8 +200,8 @@ export const servicePages = {
     "name": "Go-To-Market",
     "title": "Find the right buyers. Keep deals moving.",
     "description": "We compare who buys, what you earn and how much time it takes to win each sale. You get a plan for reaching the right buyers and a way to see where deals stall.",
-    "shot": "pass",
-    "second": "Who should get our next sales call?",
+    "shot": "basin",
+    "second": "Who gets the next sales call?",
     "rows": [
       [
         "Decide who to reach first.",
@@ -226,7 +226,7 @@ export const servicePages = {
     ],
     "note": "gtm-leak",
     "meta": "Go-To-Market consulting and revenue operations | Dudley Development",
-    "answer": "A large account can take months to win. Compare profit with the time your reps spend on each kind of buyer, then give them a shortlist for the week."
+    "answer": "A large contract can take months to win. Compare profit per hour of selling time across accounts, then give reps a shortlist of buyers like the ones that paid off."
   },
   "crm": {
     "slug": "crm",
@@ -265,7 +265,7 @@ export const servicePages = {
     "slug": "call-coaching",
     "name": "Call Insights",
     "title": "Coach the part of the call that matters.",
-    "description": "Turn calls you have permission to review into coaching notes, scorecards and follow-ups. Your managers can go straight to the moments worth hearing.",
+    "description": "Coach reps without listening to hours of calls. We turn approved recordings into scorecards, follow-ups and links to the moments worth hearing.",
     "shot": "switchboard",
     "second": "What did the rep promise?",
     "rows": [
@@ -287,7 +287,7 @@ export const servicePages = {
     ],
     "note": "call-insights",
     "meta": "Call Insights, coaching and scoring | Dudley Development",
-    "answer": "A buyer asks for a quote by three. Hear the rep agree, then see that the follow-up is set for tomorrow. Your manager can catch the mix-up while there’s still time."
+    "answer": "The rep promised a quote by three. The CRM says tomorrow. Your manager sees the mismatch with a link to the exact moment on the call."
   }
 } as const;
 export const sectorPages = {
@@ -297,7 +297,7 @@ export const sectorPages = {
     "title": "Keep client work profitable.",
     "description": "Give your team the full picture before a client call. Bring proposals, time entries, project changes and invoices together so extra work gets priced before it starts.",
     "shot": "archive",
-    "second": "Is that change in scope?",
+    "second": "Is another revision included?",
     "rows": [
       [
         "Pick the right projects.",
@@ -322,15 +322,15 @@ export const sectorPages = {
     ],
     "note": "time-saved",
     "meta": "AI and software for professional services | Dudley Development",
-    "answer": "A client asks for another round of edits. Check the signed agreement against the revisions already delivered, then send a price for the extra work before it starts."
+    "answer": "The contract covers two rounds, and the client has used both. You see the signed terms and the last two approvals before you price a third round."
   },
   "construction-and-trades": {
     "slug": "construction-and-trades",
     "name": "Construction and trades",
     "title": "Keep the crew moving.",
     "description": "Give the crew the latest plans and the office a live view of the job. Your estimates, change orders and schedules stay together.",
-    "shot": "dispatch",
-    "second": "Did anyone tell the crew?",
+    "shot": "divide",
+    "second": "Did the crew get the change?",
     "rows": [
       [
         "Follow up on open estimates.",
@@ -355,7 +355,7 @@ export const sectorPages = {
     ],
     "note": "before-an-agent-replies",
     "meta": "AI and software for construction and trades | Dudley Development",
-    "answer": "The customer changes which way the door opens. The signed change reaches the packing list before the truck leaves, saving a second trip."
+    "answer": "The customer changed the door swing. The approved change reaches the packing list while the truck is still at the shop, saving a second trip."
   },
   "retail-and-ecommerce": {
     "slug": "retail-and-ecommerce",
@@ -363,7 +363,7 @@ export const sectorPages = {
     "title": "Give shoppers a straight answer.",
     "description": "Bring store, warehouse and carrier updates together. Your support team can explain a delay, check a return or find the right replacement while the shopper is still there.",
     "shot": "switchboard",
-    "second": "Can I still change my address?",
+    "second": "Can I still change the address?",
     "rows": [
       [
         "Find customers who come back.",
@@ -388,7 +388,7 @@ export const sectorPages = {
     ],
     "note": "ad-cost-after-returns",
     "meta": "AI and software for retail and e-commerce | Dudley Development",
-    "answer": "Your support team sees whether the package is still on the shelf or already with the carrier. They can check the options while the shopper is on the line."
+    "answer": "The label is printed, but the carrier hasn’t picked up the package. Your support rep can ask the warehouse to hold it and confirm the new address with the shopper."
   },
   "manufacturing-and-distribution": {
     "slug": "manufacturing-and-distribution",
@@ -421,7 +421,7 @@ export const sectorPages = {
     ],
     "note": "check-an-import",
     "meta": "AI and software for manufacturing and distribution | Dudley Development",
-    "answer": "Your rep sees which parts are reserved for other jobs and when the next shipment is due. They can offer a split delivery while purchasing confirms the balance."
+    "answer": "The warehouse has 80 parts. Another job has a claim on 30. Your rep can offer the first 50 now and check the next shipment before promising the rest."
   },
   "software-and-technology": {
     "slug": "software-and-technology",
@@ -454,7 +454,7 @@ export const sectorPages = {
     ],
     "note": "search-to-customer",
     "meta": "AI and software for software and technology | Dudley Development",
-    "answer": "Your account lead can see which invitations expired. Send fresh links to the people who need them and spare the rest of the team another reminder."
+    "answer": "Half the invitations expired. Your account lead gets the names and can send fresh links to just those people. Everyone who signed in skips another reminder."
   },
   "nonprofits-and-foundations": {
     "slug": "nonprofits-and-foundations",
@@ -487,6 +487,6 @@ export const sectorPages = {
     ],
     "note": "company-memory",
     "meta": "AI and software for nonprofits and foundations | Dudley Development",
-    "answer": "An amendment moves the progress report to July. The finance team keeps its June deadline, with a link to the grant terms beside it."
+    "answer": "The grant amendment moves the progress report to July. The financial report is still due in June. Both teams see their own date with a link to the signed terms."
   }
 } as const;

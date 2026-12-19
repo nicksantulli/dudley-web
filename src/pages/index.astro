@@ -89,14 +89,14 @@ const roadLabels=[
   <Needs/>
   <IndustryRoutes/>
   <section class="journal">
-    <div class="section-heading"><h2>Before you invest in AI</h2><a class="plain-action" href="/field-notes/">All field notes</a></div>
+    <h2>Field notes</h2>
     <div class="journal-grid">
       {newNotes.map(n=><a href={'/field-notes/'+n.slug+'/'}>
         <img width="760" height="480" loading="lazy" alt="" src={'/assets/road/'+n.art+'.webp'}/>
         <h3>{n.title}</h3>
       </a>)}
     </div>
-
+    <a class="plain-action" href="/field-notes/">More field notes</a>
   </section>
   <script>
     import '../agency/highway.js';

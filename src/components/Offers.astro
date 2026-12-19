@@ -5,14 +5,14 @@ import '../agency/handoffs.css';
 
 const offers = [...demonstrations].sort((a,b)=>Number(b.slug==='systems-integration')-Number(a.slug==='systems-integration'));
 const promises = {
-  'systems-integration': ['One trip to the right door.', 'Your customer changes the address. The driver gets the new route before the van leaves.'],
-  'ai-agents': ['Offer a time on the first call.', 'Your AI teammate checks the crew’s calendar and finds an opening for Friday at nine.'],
-  'company-knowledge': ['A new hire can answer that.', 'A customer wants a late return. Your new hire gets the exact rule and the name of the manager who can approve it.'],
-  'go-to-market': ['Who should we call first?', 'Your sales plan tells reps which accounts to pursue and gives them a reason to start there.'],
-  'custom-software': ['Build from the right plans.', 'The client signs off in your portal. The approved drawing goes straight to the crew on site.'],
-  'growth-analysis': ['Which ad should we keep?', 'Trace a click all the way to a paid job before you spend another dollar.'],
-  'report-reconciliation': ['Why did our margin fall?', 'Go from a change in your monthly report to the orders behind it.'],
-  'managed-automation': ['Ready for the morning shift.', 'An overnight transfer stops. The system retries only the missing orders before the warehouse opens.']
+  'systems-integration': ['One call changes the route.', 'Your customer gives you a new address. Save it in the order and the driver gets the right stop before the truck leaves.'],
+  'ai-agents': ['Book the visit on the first call.', 'While you talk, your agent finds a crew nearby with a Friday opening. Pick the time and the confirmation is ready to send.'],
+  'company-knowledge': ['A first day without the guesswork.', 'A shopper wants a late return. Your new hire sees the current policy, the exception and who can approve it.'],
+  'go-to-market': ['Know who to call on Monday.', 'One property manager sends you work at six buildings. Your sales plan identifies similar buyers and gives your reps a place to start.'],
+  'custom-software': ['The crew has the latest plans.', 'Your client approves a drawing in your portal. It replaces the old version on site so the crew builds from the right plans.'],
+  'growth-analysis': ['Which ad brings buyers back?', 'One campaign brings cheap clicks. Another brings repeat orders. See what each earns after returns before you renew either one.'],
+  'report-reconciliation': ['Sales rose. Where did the profit go?', 'Open the freight line in your report. Two rush shipments went out on one order, but you only billed for one.'],
+  'managed-automation': ['Orders ready by opening time.', 'An overnight transfer cuts out. Your system checks what arrived, recovers missing orders and flags any that need you.']
 } as const;
 ---
 <section class="showroom" id="services" aria-labelledby="what">

@@ -7,7 +7,15 @@ const toggle = area.querySelector(".rotate");
 const rail = area.querySelector(".scene-tabs");
 let active = 0, enabled = !reduced.matches, visible = false, hover = false, start = 0, elapsed = 0, frame = 0;
 const interval = 4700;
-let pointerX;
+// Shade only edges that have more choices beyond them.
+function updateEdges() {
+  rail.toggleAttribute('data-before', rail.scrollLeft > 1);
+  rail.toggleAttribute('data-after', rail.scrollWidth - rail.clientWidth - rail.scrollLeft > 1);
+}
+rail.addEventListener('scroll', updateEdges, {passive:true});
+new ResizeObserver(updateEdges).observe(rail);
+document.fonts.ready.then(updateEdges);
+let pointerX, touch;
 let panFrame = 0, panSpeed = 0, panTime = 0, panPosition = 0;
 function stopPan() {
   cancelAnimationFrame(panFrame);
@@ -60,25 +68,9 @@ function run(now) {
   toggle.style.setProperty("--progress", elapsed / interval * 360 + "deg");
   frame = requestAnimationFrame(run);
 }
-// Selecting a tab stops rotation but still plays its one-shot scene.
-const films = [...area.querySelectorAll("video")];
-let playSelection = false;
-function syncFilms() {
-  for (const film of films) {
-    const selected = slides[active].contains(film);
-    if (selected && visible && (enabled || playSelection) && !document.hidden &&
-        !reduced.matches && !document.querySelector("dialog[open]")) {
-      if (film.paused && !film.ended) film.play().catch(() => {});
-    } else {
-      film.pause();
-      if ((!selected || reduced.matches) && film.readyState > 0) film.load();
-    }
-  }
-}
 function play() {
-  syncFilms();
   cancelAnimationFrame(frame);
-  const playing = enabled && visible && !document.hidden && !document.querySelector("dialog[open]") && !hover && pointerX === void 0;
+  const playing = enabled && !touch && visible && !document.hidden && !document.querySelector("dialog[open]") && !hover && pointerX === void 0;
   toggle.dataset.live = String(enabled);
   toggle.setAttribute("aria-label", enabled ? "Pause examples" : "Play examples");
   area.classList.toggle("still", !playing);
@@ -94,7 +86,6 @@ function show(target, manual = false) {
     enabled = false;
     play();
   }
-  playSelection = manual;
   active = (target + slides.length) % slides.length;
   slides.forEach((el, i) => {
     // Hidden stories reserve layout space. Keep their links out of the focus order.
@@ -102,15 +93,16 @@ function show(target, manual = false) {
     el.hidden = i !== active;
     links[i].setAttribute("aria-current", String(i === active));
   });
-  syncFilms();
   const a = links[active];
   if (manual) {
     const heading = slides[active].querySelector("h3").textContent;
     area.querySelector("[data-announcement]").textContent = active + 1 + " of " + slides.length + ". " + a.textContent + ". " + heading;
   }
   const x = a.getBoundingClientRect().left - rail.getBoundingClientRect().left;
-  if (x < 0 || x + a.offsetWidth > rail.clientWidth)
-    rail.scrollBy({ left: x + (a.offsetWidth - rail.clientWidth) / 2, behavior: reduced.matches ? "instant" : "smooth" });
+  // Expose the next choice without re-centering the whole rail at every step.
+  const edge = Math.min(48, rail.clientWidth * .12);
+  const delta = x < edge ? x - edge : Math.max(0, x + a.offsetWidth + edge - rail.clientWidth);
+  if (delta) rail.scrollBy({left:delta, behavior:reduced.matches ? "instant" : "smooth"});
   elapsed = 0;
   toggle.style.setProperty("--progress", "0deg");
 }
@@ -129,7 +121,6 @@ rail.addEventListener("keydown", stopPan);
 window.addEventListener("blur", leaveRail);
 window.addEventListener("resize", leaveRail);
 toggle.addEventListener("click", () => {
-  playSelection = false;
   enabled = !enabled;
   play();
 });
@@ -155,21 +146,23 @@ area.addEventListener("mouseleave", () => {
   hover = false;
   play();
 });
-let touch;
 stage.addEventListener("touchstart", (e) => {
   touch = e.touches.length === 1 ? e.touches[0] : void 0;
+  play();
 }, { passive: true });
 stage.addEventListener("touchend", (e) => {
   if (!touch) return;
   const dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
   touch = void 0;
   if (Math.abs(dx) > 42 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(active + (dx < 0 ? 1 : -1), true);
+  else play();
 }, { passive: true });
 stage.addEventListener("touchcancel", () => {
   touch = void 0;
+  play();
 });
 new IntersectionObserver((entries) => {
-  visible = entries[0].isIntersecting;
+  visible = entries[0].intersectionRatio >= 0.18;
   play();
 }, { threshold: 0.18 }).observe(stage);
 document.addEventListener("visibilitychange", () => {

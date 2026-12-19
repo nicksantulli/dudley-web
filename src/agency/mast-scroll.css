@@ -1,0 +1,100 @@
+/* Keep the same footprint as the road passes beneath the mast. */
+html:has(.studio > .mast) {
+  scroll-padding-top: calc(var(--bar-height, 5rem) + .75rem);
+}
+/* The pricing anchors used a fixed offset before the shared header tracked its own height. */
+#main :is(#support, #after, .dd-projects [id], .dd-projects article) {
+  scroll-margin-top:0;
+}
+.studio > .mast {
+  --gutter-l: max(var(--edge), env(safe-area-inset-left, 0px));
+  --gutter-r: max(var(--edge), env(safe-area-inset-right, 0px));
+  --bar-pad: clamp(.8rem, 1.28vw, 1.35rem);
+  position: fixed;
+  z-index: 20;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--bar-pad)) var(--gutter-r) var(--bar-pad) var(--gutter-l);
+}
+.studio > .skip:focus { z-index: 31 }
+.studio > .mast[data-scrolled],
+.studio > .mast:has(details[open]),
+.nav-open .studio > .mast {
+  background-color: var(--night);
+  box-shadow: 0 1px #fff1dc1a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.nav-open) .studio > .mast:not(:has(details[open])) {
+    transition: background-color .18s ease-out, box-shadow .18s ease-out;
+  }
+}
+.mast-curtain { display:none }
+@media (min-width:761px) {
+  .mast #browse summary { padding-block:0 }
+  .studio > .mast #browse > a[href='/about/'] { display:inline-flex }
+  .mast #browse .flyout {
+    top: 100%;
+    max-height: calc(100dvh - 100%);
+    right: var(--gutter-r);
+    max-width: calc(100% - var(--gutter-l) - var(--gutter-r));
+    border-radius: 0 0 1.2rem 1.2rem;
+    scroll-padding: 1rem;
+  }
+}
+@media (max-width:760px) {
+  /* Article and example introductions have a fixed top gap. Reserve the notch
+     separately here. The other introductions include it in their own padding. */
+  .studio > #main:has(> :is(.study-desk, .story-reader, .field-note, .landscape.directory, .field-show, .showcase.journey)) {
+    padding-top:env(safe-area-inset-top, 0px);
+  }
+  .studio > .mast { --bar-pad: .66rem }
+  .studio > .mast .contact-top { min-height: 44px }
+  .nav-open .studio > .mast::before { content:none }
+  .nav-open .mast-curtain {
+    display:block;
+    position:absolute;
+    inset:100% 0 auto;
+    height:100dvh;
+    background:#02071399;
+  }
+  .mast #pocket {
+    height: auto;
+    max-height: calc(100dvh - 100%);
+    background:var(--night);
+    padding: .375rem var(--gutter-r) max(.65rem, env(safe-area-inset-bottom, 0px)) var(--gutter-l);
+    border-radius: 0 0 1.3rem 1.3rem;
+    scroll-padding: .65rem;
+  }
+  .studio > .mast #pocket .destinations {
+    display:grid;
+    grid-template-columns: repeat(3, auto) minmax(3.3rem,auto);
+    gap: .2rem;
+    justify-content:stretch;
+    margin:0 -.35rem;
+  }
+  .studio > .mast #pocket .destinations button {
+    font-size:clamp(.8rem,3.66vw,1rem);
+    min-height:44px;
+    transition:none;
+    padding: .15rem .28rem;
+  }
+  .studio > .mast #pocket .destinations button[aria-pressed=true] {
+    color:var(--night);
+    background-color:var(--cream);
+    opacity:1;
+  }
+  .mast #pocket .pocket-links { padding-block: .65rem }
+  .mast #pocket .pocket-links a:not(:last-child),
+  .mast #pane-3 a:last-child {
+    min-height:clamp(46px,6svh,55px);
+    font:390 clamp(1.25rem,5.45vw,1.5rem)/1.15 var(--serif);
+    color:var(--cream);
+    padding-block:.58rem;
+  }
+  .mast #pane-3 a:last-child::after { content:none }
+  .mast #pocket .pocket-end { padding-top:.36rem }
+}
+@media (max-width:360px) {
+  .studio > .mast #pocket .destinations button { font-size:.77rem;padding-inline:.1rem }
+}
+@media (max-width:760px) and (scripting:enabled) {
+  .studio > .mast #browse { display:none }
+}

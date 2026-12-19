@@ -5,11 +5,12 @@ import {sectorPages} from '../../agency/catalog';
 <Agency title="AI and software by industry | Dudley Development" description="Explore how AI agents, custom software and integrated systems can help your field crews, service teams, stores and program staff." type="CollectionPage">
   <div id="industries" class="sc-atlas">
     <div><h1>Industries</h1><a class="sc-action" href="/services/">Browse by service</a></div>
-    <section class="sc-directory">
-      <h2>Explore industries</h2>
+    <nav class="sc-sectors" aria-label="Explore industries">
       <div>{Object.values(sectorPages).map(item => <a href={'/industries/'+item.slug+'/'}>
-        <div><h3>{item.name}</h3><p>{item.title}</p></div>
+        <img width="760" height="480" alt="" src={'/assets/road/'+item.shot+'.webp'} loading="lazy"/>
+        <div><h2>{item.name.replace('e-commerce','e‑commerce')}</h2><p>{item.title}</p></div>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
       </a>)}</div>
-    </section>
+    </nav>
   </div>
 </Agency>

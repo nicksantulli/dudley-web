@@ -1296,10 +1296,8 @@ test('readers can see the same answers as search engines without opening an acco
         const lead=main.split('id="example"')[1].split('</section>')[0];
         assert.doesNotMatch(main, /sc-visual|sc-chart|sc-caption|sc-wave|sc-calendar|od-crates|od-mail|od-grid/,path);
         const playsFilm=['/services/systems-integration/', '/services/custom-software/'].includes(path);
-        const textOnly = ['/services/growth-analysis/','/services/report-reconciliation/','/industries/professional-services/',
-          '/industries/retail-and-ecommerce/','/industries/software-and-technology/','/industries/nonprofits-and-foundations/'].includes(path);
         assert.equal((lead.match(/<video /g)||[]).length,Number(playsFilm),path);
-        assert.equal((lead.match(/<img /g)||[]).length,Number(!playsFilm&&!textOnly),path);
+        assert.equal((lead.match(/<img /g)||[]).length,Number(!playsFilm),path);
         if (playsFilm) assert.match(lead, /<figcaption[^>]*>[^<]{55,}/,path);
         assert.ok(lead.includes('id="benefit"') && lead.includes('Get my free audit'),path);
         assert.match(main, /<h2 id="offers">[^<]+\?<\/h2>/,path);
@@ -1623,21 +1621,27 @@ test('each home outcome has its own explanation and service link without autopla
   const page = readFileSync(join(DIST, 'index.html'), 'utf8');
   const reel = page.split('class="projections"')[1].split('</section>')[0];
   assert.equal(reel.match(/class="projection"/g)?.length, 8);
-  assert.equal(reel.match(/class="impact-art still"/g)?.length,3);
-  assert.equal(reel.match(/class="impact-art film"/g)?.length,2);
-  assert.equal(reel.match(/class="impact-answer"/g)?.length,3);
+  assert.equal(reel.match(/class="impact-art"/g)?.length,8);
+  const photos = [...reel.matchAll(/<img [^>]*src="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(photos).size,8);
+  assert.doesNotMatch(reel,/<video|impact-answer/);
+  for (const photo of photos) assert.ok(readFileSync(join(DIST,photo)).length < 200000);
   assert.doesNotMatch(reel,/job-units|yield-chart|packages|class="ledger"|<canvas|<table/);
   assert.ok(!/class="dialogue"|autoplay/.test(reel));
   for (const slide of reel.split('<article ').slice(1)) {
     const name = slide.match(/id="demo-([^"]+)"/)[1];
     assert.ok(slide.includes('href="/services/' + name + '/"'));
     assert.ok(slide.includes('<h3>') && slide.includes('<p>'));
-    assert.equal(slide.match(/class="impact-(?:art |answer")/g)?.length,1,name);
+    assert.equal(slide.match(/class="impact-art"/g)?.length,1,name);
+    assert.match(slide, /<p>[^<]{75,165}<\/p>/,name);
+    assert.match(slide, /<img [^>]*loading="lazy"/,name);
     assert.equal(slide.match(/<svg /g)?.length,1,'Only the service link needs an arrow on '+name);
   }
-  assert.ok(reel.includes('preload="none"') && reel.includes('poster="/assets/road/pine.webp"'));
-  assert.ok(reel.includes('poster="/assets/road/build.webp"'));
-  assert.equal(reel.match(/<video /g)?.length,2);
+  for (const [route,poster] of [['systems-integration','pine'],['custom-software','build']]) {
+    const detail = readFileSync(join(DIST,'services',route,'index.html'),'utf8');
+    assert.ok(detail.includes('preload="none"') && detail.includes('poster="/assets/road/'+poster+'.webp"'));
+    assert.equal(detail.match(/<video /g)?.length,1);
+  }
   for (const name of ['build','pine']) for (const ext of ['webp','mp4']) {
     const bytes = readFileSync(join(DIST,'assets/road/'+ name + '.' + ext)).length;
     assert.ok(bytes > 5000 && bytes < (ext === 'mp4' ? 1300000 : 120000));
@@ -1657,4 +1661,55 @@ test('agents at work gives the outcome in the page text without mock charts', ()
       assert.match(content,/class="plain-action demo-open" href="\/(work|services)\//);
     }
   }
+});
+
+test('home navigation keeps each industry reachable and places More after the three Field notes',()=>{
+  const main = readFileSync(join(DIST,'index.html'),'utf8').split('<main')[1].split('</main>')[0];
+  const industries = main.split('id="industries-heading"')[1].split('</section>')[0];
+  assert.equal((industries.match(/<a /g)||[]).length,industryPaths.length);
+  for(const path of industryPaths) assert.equal(industries.split('href="'+path+'"').length,2,path);
+  const journal = main.split('class="journal"')[1].split('</section>')[0];
+  const links = [...journal.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(links.length,4);
+  assert.equal(links.pop(),'/field-notes/');
+  assert.equal(new Set(links).size,3);
+  for (const link of links) assert.match(link,/^\/field-notes\/[^/]+\/$/);
+});
+
+test('every service and industry page connects the specific example to a related field note',()=>{
+  for(const path of [...industryPaths,...servicePaths.slice(1)]) {
+    const page=readFileSync(join(DIST,path,'index.html'),'utf8');
+    const note=page.split('class="sc-read"')[1]?.split('</a>')[0];
+    assert.ok(note,path);
+    const file=note.match(/href="(\/field-notes\/[^"]+\/)"/)?.[1];
+    const art=note.match(/src="(\/assets\/road\/[^"]+\.webp)"/)?.[1];
+    assert.ok(file,path);
+    assert.ok(readFileSync(join(DIST,file,'index.html')).length>0,path);
+    if (art) {
+      assert.ok(readFileSync(join(DIST,art)).length>0,path);
+      assert.ok(!page.split('id="example"')[1].split('</section>')[0].includes(art),path);
+    } else {
+      assert.match(note,/<p>[^<]{55,}<\/p>/,path);
+    }
+  }
+});
+
+test('contact confirmation needs a response and native validation remains available', () => {
+  const page = readFileSync(resolve('dist/contact/index.html'), 'utf8');
+  const form = page.match(/<form [^>]*cf-form[\s\S]*?<\/form>/)?.[0] ?? '';
+  assert.match(form, /name="_honey"/);
+  assert.match(form, /type="email"[^>]*required/);
+  assert.match(form, /<textarea[^>]*required/);
+  assert.doesNotMatch(form, /novalidate|name="_(captcha|next)"/);
+  assert.match(form, /class="cf-success" hidden/);
+  assert.match(form, /Message submitted/);
+  assert.doesNotMatch(page, /sent=1/);
+});
+
+test('slow replies keep a single inquiry open with a private copy option', () => {
+  const page = readFileSync(resolve('dist/contact/index.html'), 'utf8');
+  assert.match(page, /class="cf-copy" type="button" hidden/);
+  assert.match(page, /class="cf-wait" hidden/);
+  assert.match(page, /Your message may still arrive/);
+  assert.doesNotMatch(page, /mailto:[^"]+[?]/);
 });

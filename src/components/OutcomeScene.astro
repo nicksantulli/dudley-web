@@ -1,21 +1,19 @@
 ---
-import ResultFilm from './ResultFilm.astro';
 import type {demonstrations} from '../agency/solutions';
 interface Props { slug: typeof demonstrations[number]['slug'] }
 const {slug}=Astro.props;
-const photos = {
-  'ai-agents':'switchboard',
-  'company-knowledge':'archive',
-  'managed-automation':'dispatch',
+const scenes = {
+  'systems-integration':['dispatch',88],
+  'ai-agents':['switchboard',85],
+  'company-knowledge':['archive',78],
+  'go-to-market':['basin',85],
+  'custom-software':['studio',86],
+  'growth-analysis':['signal',90],
+  'report-reconciliation':['plotter',56],
+  'managed-automation':['divide',85],
 } as const;
-const answers = {
-  'go-to-market':'“Start with property managers. One conversation can cover several buildings.”',
-  'growth-analysis':'“Keep the repair ad. The other ad draws calls from outside your service area.”',
-  'report-reconciliation':'“We split the rush orders into two shipments. We paid for express freight twice and billed for it once.”'
-} as const;
+const [photo,focus]=scenes[slug];
 ---
-{slug==='systems-integration'||slug==='custom-software'
-  ? <div class="impact-art film"><ResultFilm slug={slug}/></div>
-  : slug==='ai-agents'||slug==='company-knowledge'||slug==='managed-automation'
-  ? <div class="impact-art still"><img src={'/assets/road/'+photos[slug]+'.webp'} width="900" height="540" alt="" loading="lazy"/></div>
-  : <p class="impact-answer">{answers[slug]}</p>}
+<div class="impact-art" style={'--subject:'+focus+'%'}>
+  <img src={'/assets/road/'+photo+'.webp'} width="1200" height="720" alt="" loading="lazy"/>
+</div>

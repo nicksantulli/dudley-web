@@ -12,7 +12,7 @@ const clamp = x => Math.max(0,Math.min(x,1));
 const pass = [[-175,1643,76],[0,1545,49],[149,1464,37],[287,1389,23],[393,1339,16],[501,1299,11],[625,1257,6],[720,1227,3],[766,1211,1.6]];
 const basin = [[-100,988,51],[210,876,43],[475,786,32],[705,702,23],[914,634,15],[1035,596,11],[1168,555,7],[1320,512,4],[1432,479,2.7],[1488,460,2],[1506,449,1.1]];
 let width, height, scale, dx, dy, road;
-let elapsed = 0, paused = reduced.matches, locked = false;
+let elapsed = 0, paused = reduced.matches, hovered = false, focused = false;
 let frame = 0, last = 0, visible = true;
 const modulo = (x,n) => (x%n+n)%n;
 function car(phase,outbound) {
@@ -27,12 +27,12 @@ function car(phase,outbound) {
   const size = Math.min(1.8,Math.max(.32,Math.sqrt(lane*scale)*.36));
   return {x:x*scale+dx,y:y*scale+dy,size,fade:clamp((1-phase)*9)*clamp(phase*28)};
 }
-function lamps({x,y,size,fade},outbound){
-  if(x<-20||x>width+20||y>height+20) return;
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.scale(size,size);
-  ctx.globalAlpha = fade;
+// Paint the headlights once. Reusing them keeps the animation light on phones.
+function headlights(outbound){
+  const light = document.createElement('canvas');
+  light.width=light.height=128;
+  const ctx=light.getContext('2d');
+  ctx.setTransform(4,0,0,4,64,64);
   const color = outbound?'255,61,20':'255,203,131';
   const glow = ctx.createRadialGradient(0,0,1,0,0,16);
   glow.addColorStop(0,'rgba('+color+',.72)');
@@ -42,86 +42,154 @@ function lamps({x,y,size,fade},outbound){
   ctx.fillRect(-16,-16,32,32);
   ctx.fillStyle = outbound?'#ff9f76':'#fffce3';
   ctx.shadowColor = 'rgb('+color+')';
-  ctx.shadowBlur = 4;
+  ctx.shadowBlur = 10;
   for(const offset of [-1,1]){
     ctx.beginPath();
     ctx.ellipse(offset*1.75,offset*.35,1.1,.84,0,0,Math.PI*2);
     ctx.fill();
   }
-  ctx.restore();
+  return light;
 }
-let safe, sizes;
+const lights = [headlights(false), headlights(true)];
+const vehicles = Array.from({length:9},(_,i)=>[true,false].map(outbound=>({
+  outbound,
+  start:outbound ? .215+i/9 : .942-i/9,
+  index:modulo(i+(outbound?0:2),tags.length)
+}))).flat();
+function position(vehicle,time){
+  return car(modulo(vehicle.start+(vehicle.outbound?time:-time)/65,1),vehicle.outbound);
+}
+
+let sizes, obstacles, slots=[], checkAt=0;
+const lastSeen=tags.map(()=>-Infinity);
+const fadeTime=.65;
+function label(vehicle,time){
+  const {x,y,fade}=position(vehicle,time);
+  const {width:w,height:h}=sizes[vehicle.index];
+  const margin=width<600 ? 8 : 16;
+  const left=Math.max(margin,Math.min(width-w-margin,x-w/2));
+  const top=y+(vehicle.outbound ? 14 : -h-24);
+  return {x,top,left,right:left+w,bottom:top+h,fade};
+}
+function overlaps(a,b){
+  return a.left<b.right+12 && a.right>b.left-12 && a.top<b.bottom+12 && a.bottom>b.top-12;
+}
+
+// Reserve the road ahead once, when a tag appears. A label follows the same
+// vehicle until it fades. Never transfer it to a better-scoring car mid-trip.
+function room(vehicle,duration){
+  for(let t=0;t<=duration;t+=.2){
+    const at=elapsed+t;
+    const box=label(vehicle,at);
+    if(box.fade<.86 || box.x<box.left+16 || box.x>box.right-16 ||
+       box.top<100 || box.bottom>height-12 || obstacles.some(b=>overlaps(box,b)) ||
+       slots.some(s=>s.end>=at && overlaps(box,label(s.vehicle,at))))return Math.max(0,t-.2);
+  }
+  return duration;
+}
+function choose(initial){
+  const targets=tall.matches ? [.70,.26,.50,.87] : [.79,.50,.32,.67];
+  const limit=width<650 ? 3 : 4;
+  // Bring the next label in while the last one fades away, if there is room.
+  const active=slots.filter(s=>s.end>elapsed+fadeTime);
+  for(const target of targets){
+    if(active.length>=limit)break;
+    if(active.some(s=>s.target===target))continue;
+    let next, min=Infinity;
+    for(const vehicle of vehicles){
+      if(slots.some(s=>s.vehicle.index===vehicle.index)) continue;
+      const age=elapsed-lastSeen[vehicle.index];
+      if(age<3)continue;
+      let duration=room(vehicle,initial?11+4*active.length:16);
+      while(duration>6.5 && active.some(s=>Math.abs(elapsed+duration-s.end)<1.4))duration-=1.5;
+      if(duration<5) continue;
+      const side=slots.length>0 && slots.every(s=>s.vehicle.outbound===vehicle.outbound);
+      const score=Math.abs(target-position(vehicle,elapsed).x/width)
+        + (side ? .35 : 0) + (duration<9 ? .55 : 0) + (age<30 ? .4 : 0);
+      if(score<min){
+        next={vehicle,target,start:initial?elapsed-fadeTime:elapsed,end:elapsed+duration};
+        min=score;
+      }
+    }
+    if(next){
+      slots.push(next);
+      active.push(next);
+    }
+  }
+  checkAt=Math.min(
+    ...slots.map(s=>s.end),
+    ...active.map(s=>s.end-fadeTime),
+    active.length<limit?elapsed+.35:Infinity
+  );
+}
 function draw(){
   ctx.clearRect(0,0,width,height);
-  const clock = elapsed/65;
-  const choices = [];
-  for(let i=0;i<9;i++){
-    for (const outbound of [true,false]){
-      const phase = outbound ? .263+clock+i/9 : .975-clock-i/9;
-      const point = car(modulo(phase,1),outbound);
-      lamps(point,outbound);
-      choices.push({...point,outbound,index:modulo(i+(outbound?0:4),tags.length)});
-    }
+  for(const vehicle of vehicles){
+    const {x,y,size,fade}=position(vehicle,elapsed);
+    const r=size*16;
+    if(x < -r || x > width+r || y>height+r)continue;
+    ctx.globalAlpha=fade;
+    ctx.drawImage(lights[Number(vehicle.outbound)],x-r,y-r,2*r,2*r);
   }
-  // Keep tags anchored to moving headlights. Reserve space on both
-  // sides of the lane so two labels never meet or cover a control.
-  const used=new Set(), boxes=[]
-  const portrait=tall.matches
-  const targets=portrait?[.70,.26,.50,.87]:[.79,.50,.32,.67]
-  const max=width<650?3:4
-  const margin=width<600?8:16
-  for(const target of targets){
-    if(used.size>=max)break
-    const candidates=[]
-    for(const c of choices){
-      const {x,y,index,fade,outbound}=c
-      if(used.has(index)||fade<.84)continue
-      const half=sizes[index]*.5
-      const top=y+(outbound?14:-70),bottom=top+46
-      const center=Math.max(half+margin,Math.min(width-half-margin,x))
-      const left=center-half,right=center+half
-      if(Math.abs(x-center)>half-16 || top<100 || bottom>height-80)continue
-      if(top<safe.bottom+10&&left<(top>safe.top-6?safe.action:safe.right))continue
-      if(boxes.some(b=>left<b.right+10&&right>b.left-10&&top<b.bottom+5&&bottom>b.top-5))continue
-      const score=Math.abs(target*width-x)+(boxes.length===1&&boxes[0].outbound===outbound?width*.25:0)
-      candidates.push({left,right,top,bottom,index,center,x,score,outbound})
-    }
-    const best=candidates.sort((a,b)=>a.score-b.score)[0]
-    if(!best)continue
-    const tag=tags[best.index]
-    tag.style.transform='translate3d('+best.left+'px,'+best.top+'px,0)'
-    tag.style.setProperty('--stem',(best.x-best.left)+'px')
-    tag.classList.toggle('incoming',!best.outbound)
-    boxes.push(best)
-    used.add(best.index)
+  if(elapsed>=checkAt){
+    slots=slots.filter(s=>{
+      if(s.end>elapsed)return true;
+      tags[s.vehicle.index].hidden=true;
+      lastSeen[s.vehicle.index]=elapsed;
+      return false;
+    });
+    choose(false);
   }
-  tags.forEach((tag,i)=>tag.hidden=!used.has(i))
+  for(const {vehicle,start,end} of slots){
+    const tag=tags[vehicle.index];
+    const {left,top,x}=label(vehicle,elapsed);
+    const opacity=clamp(Math.min(elapsed-start,end-elapsed)/fadeTime);
+    if(tag.hidden)tag.hidden=false;
+    tag.style.transform='translate3d('+left+'px,'+top+'px,0)';
+    const stem=(x-left).toFixed(2)+'px';
+    if(tag.style.getPropertyValue('--stem')!==stem)tag.style.setProperty('--stem',stem);
+    tag.style.opacity=String(opacity);
+    tag.classList.toggle('incoming',!vehicle.outbound);
+    if(tag.inert!==(opacity<.5))tag.inert=opacity<.5;
+  }
 }
 
 function resize(){
+  const portrait=tall.matches;
+  const rect=vista.getBoundingClientRect();
   width=canvas.clientWidth; height=canvas.clientHeight;
   const density=Math.min(devicePixelRatio||1,2);
   canvas.width=width*density; canvas.height=height*density;
   ctx.setTransform(density,0,0,density,0,0);
-  const portrait=tall.matches;
   const [w,h] = portrait?[863,1823]:[1774,887];
   road=portrait?pass:basin;
   scale=Math.max(width/w,height/h);
   dx=(width-scale*w)*(portrait ? .60 : .74);
   dy=(height-scale*h)*(portrait ? .76 : .51);
-  const box=vista.querySelector('.opening').getBoundingClientRect();
-  const action=vista.querySelector(".main-action").getBoundingClientRect();
-  safe={right:box.right+14,action:action.right+10,top:action.top-vista.getBoundingClientRect().top,bottom:Math.max(box.bottom,action.bottom)-vista.getBoundingClientRect().top};
-  sizes=tags.map(tag=>{tag.hidden=false;return tag.offsetWidth});
+  obstacles=[...vista.querySelectorAll('.opening h1,.opening p,.main-action,.instruments')].map(el=>{
+    const r=el.getBoundingClientRect();
+    return {left:r.left-rect.left,right:r.right-rect.left,top:r.top-rect.top,bottom:r.bottom-rect.top};
+  });
+  tags.forEach(tag=>tag.hidden=false);
+  sizes=tags.map(tag=>({width:tag.offsetWidth,height:tag.offsetHeight}));
+  const previous=slots;
+  slots=[];
+  // Preserve assignments through a font swap or changes to the browser chrome.
+  for(const slot of previous){
+    const remaining=room(slot.vehicle,slot.end-elapsed);
+    if(remaining>0)slots.push({...slot,end:elapsed+remaining});
+  }
+  choose(true);
+  tags.forEach((tag,index)=>tag.hidden=!slots.some(s=>s.vehicle.index===index));
   draw();
 }
 function tick(now){
   frame=0;
-  if(now-last>=1000/30){
-    if(last && !locked && !document.querySelector("dialog[open]")) elapsed+=Math.min(.08,(now-last)/1000);
-    last=now;
-    if(!locked) draw();
+  if(!hovered && !focused && !document.querySelector('dialog[open]')){
+    if(last)elapsed+=Math.min(.05,(now-last)/1000);
+    draw();
   }
+  last=now;
   if(!paused && !document.hidden && visible) frame=requestAnimationFrame(tick);
 }
 function animate(){
@@ -134,8 +202,11 @@ function animate(){
 }
 motion.addEventListener('click',()=>{paused=!paused;animate()});
 for(const tag of tags){
-  for(const event of ['pointerenter','focus','pointerdown']) tag.addEventListener(event,()=>{locked=true});
-  for(const event of ['pointerleave','blur','pointercancel','click']) tag.addEventListener(event,()=>{locked=false});
+  tag.addEventListener('pointerenter',()=>{hovered=true});
+  tag.addEventListener('pointerleave',()=>{hovered=false});
+  tag.addEventListener('pointercancel',()=>{hovered=false});
+  tag.addEventListener('focus',()=>{focused=true});
+  tag.addEventListener('blur',()=>{focused=false});
 }
 resize();
 document.fonts.ready.then(resize);

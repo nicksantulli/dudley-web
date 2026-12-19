@@ -4,16 +4,16 @@ import {sales} from '../../agency/services';
 import {servicePages as s} from '../../agency/catalog';
 import {serviceUrl} from '../../agency/solutions';
 const groups = [
-  ['AI and software', [s['ai-agents'], s['company-knowledge'], s['systems-integration'], s['custom-software'], s['managed-automation']]],
-  ['Sales and revenue', sales],
-  ['Data and growth', [s['growth-analysis'], s['report-reconciliation']]]
+  ['AI and software', 'studio', [s['ai-agents'], s['company-knowledge'], s['systems-integration'], s['custom-software'], s['managed-automation']]],
+  ['Sales and revenue', 'switchboard', sales],
+  ['Data and growth', 'signal', [s['growth-analysis'], s['report-reconciliation']]]
 ] as const;
 ---
 <Agency title="AI, software and go-to-market services | Dudley Development" description="Explore AI teammates, company knowledge, custom software, data and integration, CRM management, call coaching and sales strategy." type="CollectionPage">
   <div id="services" class="sc-atlas">
     <div><h1>Our services</h1><a class="sc-action" href="/industries/">Browse by industry</a></div>
-    {groups.map(([heading, entries]) => <section class="sc-directory">
-      <h2>{heading}</h2>
+    {groups.map(([heading, image, entries]) => <section class="sc-directory">
+      <div class="sc-chapter"><h2>{heading}</h2><img loading="lazy" alt="" width="760" height="440" src={'/assets/road/'+image+'.webp'}/></div>
       <div>{entries.map(item => <a href={serviceUrl(item.slug)}>
         <div><h3>{item.name}</h3><p>{item.title}</p></div>
       </a>)}</div>

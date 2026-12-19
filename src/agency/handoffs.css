@@ -1,58 +1,71 @@
-/* Keep the service rail steady while stories of different lengths rotate. */
-.showroom .projections {
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  --story-gap:clamp(1.8rem,5.2vw,6rem);
+/* Every scene shares a horizon and a resting place for the link. */
+.home .showroom {padding-block:clamp(2rem,6svh,5rem);scroll-margin-top:-.75rem}
+.showroom .scene-tabs {
+  --edge-fade:min(48px,12%);
+  --left:0px;--right:0px;
+  mask-image:linear-gradient(90deg,transparent,#000 var(--left),#000 calc(100% - var(--right)),transparent);
+  scroll-padding-inline:var(--edge-fade);
 }
+.showroom .scene-tabs[data-before] {--left:var(--edge-fade)}
+.showroom .scene-tabs[data-after] {--right:var(--edge-fade)}
+.showroom .projections {display:grid;grid-template-columns:minmax(0,1fr)}
 .showroom .projection {
   display:grid;
-  grid-template-columns:minmax(0,40fr) minmax(0,60fr);
-  align-items:center;
-  gap:var(--story-gap);
-  overflow:visible;
-  border-radius:0;
-  padding-block:1.6rem;
+  grid-template-columns:minmax(0,1fr);
+  position:relative;
+  align-items:end;
+  min-height:clamp(23rem,min(39vw,53svh),35rem);
+  border-radius:1.25rem;
+  overflow:hidden;
+  background:#101e2e;
 }
-.showroom .projections:has([hidden]) .projection {
-  grid-area:1/1;
-  margin:0;
-}
+.showroom .projections:has([hidden]) .projection {grid-area:1/1;margin:0}
 .showroom .projections .projection[hidden] {
   display:grid!important;
   visibility:hidden;
+  opacity:0;
   pointer-events:none;
 }
-.impact-copy {display:flex;flex-direction:column;align-items:start;justify-content:center}
-.impact-copy h3 {font-size:clamp(2.45rem,4.1vw,4.7rem);line-height:1.01;letter-spacing:-.044em;text-wrap:pretty}
-.impact-copy p {font:400 clamp(1.02rem,1.32vw,1.37rem)/1.52 Inter,sans-serif;letter-spacing:-.018em;margin:1rem 0 1.55rem;color:#e2e0df;text-wrap:pretty;max-width:40ch}
-.impact-copy a {display:inline-flex;align-items:center;gap:.85em;border-radius:2em;font-size:clamp(.97rem,1.1vw,1.2rem);font-weight:490;padding:.68em 1.15em;background:var(--cream);color:var(--night);min-height:44px}
-.impact-copy a:hover,.impact-copy a:focus-visible {background:var(--sun)}
-.impact-copy a svg {fill:none;stroke:currentColor;stroke-width:1.7}
-.impact-art {position:relative;isolation:isolate;overflow:hidden;aspect-ratio:5/3;border-radius:1rem;width:100%;min-width:0}
-.impact-art img {width:100%;height:100%;object-fit:cover;object-position:75% 53%}
-.impact-answer {max-width:26ch;margin:auto;font:380 clamp(2rem,3.25vw,3.52rem)/1.12 var(--serif);color:var(--sun);text-wrap:pretty;letter-spacing:-.03em}
-@media(min-width:741px) {
-  .impact-copy {align-self:stretch;justify-content:flex-end;padding-block:clamp(.45rem,1.7vw,1.75rem)}
+.impact-art,.impact-art::after,.impact-art img {position:absolute;inset:0;width:100%;height:100%}
+.impact-art {z-index:-1}
+.impact-art img {object-fit:cover;object-position:var(--subject) 55%}
+.impact-art::after {content:"";background:linear-gradient(90deg,#050e1df7,#071322cc 33%,#0713220a 76%),linear-gradient(transparent 51%,#060f1b80)}
+.impact-copy {
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  width:55%;
+  padding:clamp(2rem,4.4vw,4.8rem) 0 clamp(2rem,4.4vw,4.8rem) clamp(2rem,4.4vw,4.8rem);
 }
+.impact-copy h3 {font-size:clamp(2.28rem,4.1vw,4.35rem);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.impact-copy p {font:400 clamp(1rem,1.22vw,1.24rem)/1.5 Inter,sans-serif;letter-spacing:-.014em;margin:.95rem 0 1.6rem;color:#f4eee6;text-wrap:pretty;max-width:39ch}
+.impact-copy a {display:inline-flex;align-items:center;gap:.85em;border-radius:2em;font-size:clamp(.96rem,1.1vw,1.1rem);font-weight:500;padding:.7em 1.15em;background:var(--cream);color:var(--night);min-height:44px}
+.impact-copy a:hover,.impact-copy a:focus-visible {background:var(--sun)}
+.impact-copy a svg {fill:none;stroke:currentColor;stroke-width:1.65}
 @media(max-width:740px) {
-  .showroom .projection {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:1.6rem;align-items:start;padding-block:.35rem .75rem}
-  .impact-art {grid-row:1}
-  .impact-copy {align-self:stretch}
+  .showroom .projection {--height:clamp(10rem,48vw,18rem);padding-top:var(--height);border-radius:1rem}
+  .impact-art {height:calc(var(--height) + 4rem)}
+  .impact-art::after {background:linear-gradient(transparent 44%,#101e2eef 82%,#101e2e)}
+  .impact-copy {width:100%;padding:0 clamp(1.1rem,5vw,2.25rem) 1.45rem;align-self:stretch}
+  .impact-copy h3 {font-size:clamp(1.95rem,7.8vw,3rem);text-wrap:pretty}
+  .impact-copy p {font-size:1rem;line-height:1.46;margin:.72rem 0 1.2rem;max-width:50ch}
   .impact-copy a {margin-top:auto}
-  .showroom .projection:has(.impact-answer) {
-    grid-template-rows:auto 1fr auto auto;
-    justify-items:start;
-    gap:1.35rem;
-  }
-  .projection:has(.impact-answer) .impact-copy {display:contents}
-  .projection:has(.impact-answer) .impact-copy p {grid-row:3;margin:0;max-width:34ch}
-  .projection:has(.impact-answer) .impact-copy a {grid-row:4}
-  .projection:has(.impact-answer) .impact-answer {grid-row:2}
-  .impact-answer {align-self:center;font-size:clamp(1.95rem,8.3vw,3.6rem);margin:0;max-width:26ch}
-  .impact-copy h3 {font-size:clamp(2.05rem,8vw,3.15rem)}
-  .impact-copy p {font-size:1.03rem;line-height:1.48;margin:.7rem 0 1.15rem}
+}
+@media(max-width:740px) and (max-height:735px) {
+  .home .showroom {padding-block:1.5rem 2rem}
+  .home .showroom .scene-tabs {margin-block:1rem}
+  .home .showroom .projection {--height:clamp(8rem,21svh,10rem)}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .showroom .projection:not([hidden]) :is(.impact-art,.impact-answer){animation:cut-in .28s ease-out}
+  .showroom .projections:has([hidden]) .projection {transition:opacity .35s ease}
+  .showroom .projections .projection[hidden] {transition:opacity .17s,visibility 0s .17s}
 }
-@keyframes cut-in{from{opacity:.35}}
+@media(max-width:740px) and (max-height:625px) {
+  .home .showroom {padding-top:.85rem}
+  .home .showroom .showroom-top h2 {font-size:1.8rem}
+  .home .showroom .scene-tabs {margin-block:.7rem}
+  .home .showroom .projection {--height:6.45rem;min-height:0}
+  .home .showroom .impact-copy {padding:0 1rem 1rem}
+  .home .showroom .impact-copy h3 {font-size:1.7rem}
+  .home .showroom .impact-copy p {line-height:1.39;margin:.56rem 0 .85rem}
+}

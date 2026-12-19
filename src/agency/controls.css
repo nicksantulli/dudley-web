@@ -25,14 +25,14 @@ main .main-action{background:var(--sun);gap:.85em}
 .instruments #motion{margin-left:.45rem;width:44px}
 .instruments :is(#audio,#motion):hover{background:#233244}
 main .line,main .line:last-child,.journal-grid a{border:none}
-main :is(.line,.workplaces .route):after,main .line:last-child:after{
+main .line:after,main .line:last-child:after{
   display:block;content:"";clip-path:none;background:var(--outbound) center/17px 17px no-repeat;
   width:40px;height:40px;border:1px solid #ffc58766;border-radius:50%;align-self:center;
   flex:none;margin:0;transition:background-color .2s;
 }
-main :is(.line,.workplaces .route):hover:after{background-color:#714121;transform:none}
+main .line:hover:after{background-color:#714121;transform:none}
 .journal-grid img{border-radius:1rem}
-.journal-grid a:hover h3,.next-read:hover h2,.workplaces .route:hover span{color:var(--sun)}
+.journal-grid a:hover h3,.next-read:hover h2{color:var(--sun)}
 .more-notes{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}
 main .more-notes .line{line-height:1.2;padding:.75em 0;min-height:64px}
 .journal-grid h3{text-wrap:pretty;line-height:1.14}
@@ -72,7 +72,7 @@ body .mast .flyout .menu-title{border:none}
   .origin.origin-story{padding:calc(7.25rem + env(safe-area-inset-top)) var(--edge) 6rem;min-height:unset}
   .origin-story p{font-size:1.08rem;max-width:35ch}
   .origin-story h1{font-size:clamp(2.8rem,11vw,4rem)}
-  main :is(.line,.workplaces .route):after,main .line:last-child:after{width:35px;height:35px}
+  main .line:after,main .line:last-child:after{width:35px;height:35px}
   .mast .destinations button{font-size:clamp(.81rem,3.7vw,1.02rem)}
 }
 @media(max-width:360px){

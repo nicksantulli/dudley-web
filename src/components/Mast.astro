@@ -1,4 +1,5 @@
 ---
+import '../agency/mast-scroll.css';
 import {offers,industries,serviceUrl,industryUrl} from '../agency/solutions';
 import {sales} from '../agency/services';
 import {scenes} from '../agency/scenes';
@@ -8,7 +9,8 @@ const path = Astro.url.pathname;
   <a href="/" class="ranch"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="184" height="44"/></a>
   <div class="mast-tools">
     <button hidden type="button" class="menu-toggle" aria-expanded="false" aria-controls="pocket">Menu</button>
-    <div id="pocket" hidden>
+    <div class="mast-curtain" aria-hidden="true"></div>
+    <div id="pocket" role="navigation" aria-label="Main" hidden>
       <div class="destinations" role="group" aria-label="Browse">
         {['Services','Industries','Resources','GTM'].map((name,index)=><button type="button" aria-pressed={String(index===0)} aria-controls={'pane-'+index}>{name}</button>)}
       </div>
@@ -82,7 +84,21 @@ const path = Astro.url.pathname;
   @media(max-width:370px){.destinations button{font-size:.82rem}}
 </style>
 <script>
-  const bar = document.querySelector('.mast')!;
+  const bar = document.querySelector<HTMLElement>('.mast')!;
+  // Fixed from the first frame. Only change the tint as the page passes under it.
+  let solid = false;
+  function tint() {
+    const next = window.scrollY > (solid ? 1 : 12);
+    if (solid === next) return;
+    solid = next;
+    bar.toggleAttribute('data-scrolled',solid);
+  }
+  tint();
+  window.addEventListener('scroll',tint,{passive:true});
+  window.addEventListener('pageshow',tint);
+  new ResizeObserver(()=>{
+    document.documentElement.style.setProperty('--bar-height',bar.offsetHeight+'px');
+  }).observe(bar);
   const button = bar.querySelector<HTMLButtonElement>('.menu-toggle')!;
   const groups = [...bar.querySelectorAll('details')];
   const mobile = matchMedia('(max-width: 760px)');
@@ -96,6 +112,8 @@ const path = Astro.url.pathname;
     });
   }
   tabs.forEach((b,i)=>b.onclick=()=>panel(i));
+  const curtain=bar.querySelector<HTMLElement>('.mast-curtain')!;
+  curtain.addEventListener('click',()=>{closeNav();button.focus({preventScroll:true})});
   function setNav(open:boolean) {
     drawer.hidden=!open;
     document.documentElement.classList.toggle('nav-open',open);
@@ -122,6 +140,12 @@ const path = Astro.url.pathname;
   });
   document.addEventListener('click',e=>{
     if(e.target instanceof Element && (!bar.contains(e.target)||e.target.closest('a'))) closeNav();
+  });
+  bar.addEventListener('focusin',e=>{
+    const target=e.target;
+    if(!(target instanceof Element))return;
+    groups.forEach(d=>{if(d.open&&!d.contains(target))d.open=false});
+    if(!drawer.hidden && target!==button && !drawer.contains(target))setNav(false);
   });
   bar.addEventListener('focusout',e=>{
     if(e.relatedTarget instanceof Node && !bar.contains(e.relatedTarget)) closeNav();
