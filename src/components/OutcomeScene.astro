@@ -1,0 +1,19 @@
+---
+import type {demonstrations} from '../agency/solutions';
+interface Props { slug: typeof demonstrations[number]['slug'] }
+const {slug}=Astro.props;
+const scenes = {
+  'systems-integration':['dispatch',88],
+  'ai-agents':['switchboard',85],
+  'company-knowledge':['archive',78],
+  'go-to-market':['basin',85],
+  'custom-software':['studio',86],
+  'growth-analysis':['signal',90],
+  'report-reconciliation':['plotter',56],
+  'managed-automation':['divide',85],
+} as const;
+const [photo,focus]=scenes[slug];
+---
+<div class="impact-art" style={'--subject:'+focus+'%'}>
+  <img src={'/assets/road/'+photo+'.webp'} width="1200" height="720" alt="" loading="lazy"/>
+</div>

@@ -1,0 +1,155 @@
+---
+import '../agency/mast-scroll.css';
+import {offers,industries,serviceUrl,industryUrl} from '../agency/solutions';
+import {sales} from '../agency/services';
+import {scenes} from '../agency/scenes';
+const path = Astro.url.pathname;
+---
+<header class="mast">
+  <a href="/" class="ranch"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="184" height="44"/></a>
+  <div class="mast-tools">
+    <button hidden type="button" class="menu-toggle" aria-expanded="false" aria-controls="pocket">Menu</button>
+    <div class="mast-curtain" aria-hidden="true"></div>
+    <div id="pocket" role="navigation" aria-label="Main" hidden>
+      <div class="destinations" role="group" aria-label="Browse">
+        {['Services','Industries','Resources','GTM'].map((name,index)=><button type="button" aria-pressed={String(index===0)} aria-controls={'pane-'+index}>{name}</button>)}
+      </div>
+      <div class="pocket-links" id="pane-0">
+        {offers.map(o=><a href={serviceUrl(o.slug)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={scenes[o.slug].icon}/></svg>{o.label}</a>)}
+        <a href="/services/">All services</a>
+      </div>
+      <div class="pocket-links" id="pane-1" hidden>
+        {industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}
+        <a href="/industries/">All industries</a>
+      </div>
+      <div class="pocket-links" id="pane-2" hidden>
+        <a href="/field-notes/">Field notes</a><a href="/case-studies/">Case studies</a>
+        <a href="/work/">Agents at work</a><a href="/approach/">How we work</a>
+        <a href="/resources/">All resources</a>
+      </div>
+      <div class="pocket-links" id="pane-3" hidden>
+        {sales.map(s=><a href={serviceUrl(s.slug)}>{s.name}</a>)}
+      </div>
+      <div class="pocket-end"><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact Nick</a></div>
+    </div>
+    <nav id="browse" aria-label="Main">
+      <details name="site-nav">
+        <summary>Solutions</summary>
+        <div class="flyout solutions-nav">
+          <div id="by-service"><a class="menu-title" href="/services/">By service</a>
+            <div class="routes">
+            {['For your team','For your systems'].map((label,i)=><div><h3>{label}</h3>
+              {(i?[2,3,6]:[0,1,4,5]).map(idx=>offers[idx]).map(o=>
+                <a href={serviceUrl(o.slug)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={scenes[o.slug].icon}/></svg>{o.label}</a>)}
+            </div>)}
+            </div>
+          </div>
+          <div class="revenue-nav">
+            <a class="menu-title" href={serviceUrl(sales[0].slug)} aria-label="Go-To-Market consulting">{sales[0].name}<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+            {sales.slice(1).map(s=><a href={serviceUrl(s.slug)}>{s.name}</a>)}
+          </div>
+          <div id="by-industry"><a class="menu-title" href="/industries/">By industry</a>
+            {industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}
+          </div>
+          <a class="feature" href="/#needs"><img src="/assets/road/switchboard.webp" alt="" width="400" height="240" loading="lazy"/><strong>Where could AI help?</strong><span>Get a free audit</span></a>
+        </div>
+      </details>
+      <details name="site-nav">
+        <summary>Resources</summary>
+        <div class="flyout resource-nav">
+          <div><h3>See what changes</h3>
+            <a href="/work/">Agents at work</a><a href="/case-studies/">Case studies</a><a href="/work/order/">What’s left of a sale?</a></div>
+          <div><h3>Plan a project</h3><a href="/field-notes/">Field notes</a><a href="/approach/">How we work</a><a href="/resources/">All resources</a></div>
+          <a class="feature" href="/field-notes/choosing-a-first-project/"><img alt="" src="/assets/road/signal.webp" width="400" height="240" loading="lazy"/><strong>Which task is worth automating?</strong><span>Read the guide</span></a>
+        </div>
+      </details>
+      <a href="/pricing/" aria-current={path==='/pricing/'?'page':undefined}>Pricing</a>
+      <a href="/contact/">Contact</a>
+      <a href="/about/" aria-current={path==='/about/'?'page':undefined}>About</a>
+    </nav>
+    <a class="contact-top" href="/#needs">Free audit</a>
+  </div>
+</header>
+<style is:global>
+  @media(min-width:761px){
+    .solutions-nav{grid-template-columns:1.84fr 1fr 1fr .9fr;max-height:calc(100dvh - 9rem);overflow:auto}
+    .revenue-nav a.menu-title{color:var(--sun);text-wrap:balance}
+  }
+  @media(min-width:761px) and (max-width:1190px){
+    .solutions-nav{grid-template-columns:1.75fr 1fr 1fr;width:93vw;gap:1rem}
+    .mast nav .solutions-nav .feature{grid-column:1/-1;flex-direction:row;align-items:center;border-left:none;padding:0}
+    .solutions-nav .feature img{width:80px;aspect-ratio:1.8}
+    .solutions-nav .feature span{margin-left:auto}
+  }
+  @media(max-width:370px){.destinations button{font-size:.82rem}}
+</style>
+<script>
+  const bar = document.querySelector<HTMLElement>('.mast')!;
+  // Fixed from the first frame. Only change the tint as the page passes under it.
+  let solid = false;
+  function tint() {
+    const next = window.scrollY > (solid ? 1 : 12);
+    if (solid === next) return;
+    solid = next;
+    bar.toggleAttribute('data-scrolled',solid);
+  }
+  tint();
+  window.addEventListener('scroll',tint,{passive:true});
+  window.addEventListener('pageshow',tint);
+  new ResizeObserver(()=>{
+    document.documentElement.style.setProperty('--bar-height',bar.offsetHeight+'px');
+  }).observe(bar);
+  const button = bar.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const groups = [...bar.querySelectorAll('details')];
+  const mobile = matchMedia('(max-width: 760px)');
+  const drawer = bar.querySelector<HTMLElement>('#pocket')!;
+  const desktop = bar.querySelector<HTMLElement>('#browse')!;
+  const tabs = [...drawer.querySelectorAll('button')];
+  function panel(current:number) {
+    tabs.forEach((b,i)=>{
+      document.getElementById(b.getAttribute('aria-controls')!)!.hidden=i!==current;
+      b.setAttribute('aria-pressed',String(i===current));
+    });
+  }
+  tabs.forEach((b,i)=>b.onclick=()=>panel(i));
+  const curtain=bar.querySelector<HTMLElement>('.mast-curtain')!;
+  curtain.addEventListener('click',()=>{closeNav();button.focus({preventScroll:true})});
+  function setNav(open:boolean) {
+    drawer.hidden=!open;
+    document.documentElement.classList.toggle('nav-open',open);
+    button.textContent=open?'Close':'Menu';
+    button.setAttribute('aria-expanded',String(open));
+    if(open)drawer.scrollTop=0;
+  }
+  function closeNav() {
+    groups.forEach(d=>d.open=false);
+    setNav(false);
+  }
+  function applySize(){
+    closeNav();panel(0);
+    desktop.hidden=mobile.matches;
+    button.hidden=!mobile.matches;
+  }
+  applySize();
+  button.addEventListener('click',()=>setNav(drawer.hidden));
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape') return;
+    const opened = groups.find(d=>d.open);
+    if(opened) { opened.open=false; opened.querySelector('summary')?.focus(); }
+    else if(button.getAttribute('aria-expanded')==='true') { closeNav();button.focus(); }
+  });
+  document.addEventListener('click',e=>{
+    if(e.target instanceof Element && (!bar.contains(e.target)||e.target.closest('a'))) closeNav();
+  });
+  bar.addEventListener('focusin',e=>{
+    const target=e.target;
+    if(!(target instanceof Element))return;
+    groups.forEach(d=>{if(d.open&&!d.contains(target))d.open=false});
+    if(!drawer.hidden && target!==button && !drawer.contains(target))setNav(false);
+  });
+  bar.addEventListener('focusout',e=>{
+    if(e.relatedTarget instanceof Node && !bar.contains(e.relatedTarget)) closeNav();
+  });
+  mobile.addEventListener('change',applySize);
+  window.addEventListener('pageshow',closeNav);
+</script>

@@ -1,0 +1,29 @@
+---
+interface Props { art:string; title:string; intro:string; directory?:boolean }
+const {art,title,intro,directory=false}=Astro.props;
+---
+<div class:list={['landscape',{directory}]}>
+  <img src={'/assets/road/'+art+'.webp'} fetchpriority="high" alt="" />
+  <div class="copy">
+    <h1>{title}</h1>
+    <p>{intro}</p>
+  </div>
+</div>
+<style>
+  .landscape{position:relative;isolation:isolate;background:#14253b;padding:clamp(8.2rem,10vw,11rem) var(--in) clamp(2.4rem,4vw,4.8rem);color:#fff1dc}
+  .landscape img,.landscape:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  .landscape img{object-fit:cover;object-position:63% 53%}
+  .landscape:after{content:"";background:linear-gradient(90deg,#091424e6,transparent 88%),linear-gradient(#07101e92,transparent 55%,#07101e6b)}
+  .copy{max-width:51rem}
+  .copy h1{font:400 clamp(3.8rem,5.75vw,6.75rem)/.99 Newsreader,Georgia,serif;max-width:17ch;letter-spacing:-.044em}
+  .copy p{margin:1rem 0 0;max-width:46ch;color:#fff7ea;font-size:clamp(1.02rem,1.26vw,1.34rem);line-height:1.46;text-shadow:0 1px 8px #07111db0}
+  .directory h1{font-size:clamp(4rem,7.5vw,8rem)}
+  @media(max-width:760px){
+    .landscape{padding-top:7.25rem;padding-bottom:1.8rem}
+    .landscape img{object-position:70% 55%}
+    .landscape:after{background:linear-gradient(90deg,#081221ae,#08122116),linear-gradient(#07101e92,#07101e30 42%,#07101ec9)}
+    .copy h1{font-size:clamp(2.42rem,10vw,4rem);line-height:1.01;max-width:20ch}
+    .directory h1{font-size:clamp(3.6rem,12vw,5rem)}
+    .copy p{margin-top:.72rem;font-size:1rem;line-height:1.41}
+  }
+</style>

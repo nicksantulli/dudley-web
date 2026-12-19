@@ -1,0 +1,42 @@
+---
+import Scenery from './Scenery.astro';
+import Trace from './Trace.astro';
+import {examples} from '../agency/examples';
+import {order} from '../agency/order';
+const {root=false}=Astro.props;
+const steps = root ? order : examples;
+---
+<section class="showcase journey" id="services" aria-label="Explore examples of agents at work">
+  <div class="switches">
+    <h1>{root?"What’s left of a $1,500 sale?":"Agents at work"}</h1>
+    <nav aria-label="Agent examples">{steps.map((e,i)=>
+      <a href={'#'+e.slug} aria-current={i===0?'true':undefined}>{e.area}</a>
+    )}</nav>
+  </div>
+  <div class="reel" aria-label="Swipe through the examples" role="region" tabindex="0">
+    {steps.map((e,i)=>
+      <article class={'panel '+e.shot} aria-label={e.agent}>
+        <!-- With scripts enabled, the controls own horizontal movement. WebKit can otherwise
+             restore the original fragment after a visitor has chosen another step. -->
+        <noscript><span id={e.slug} style="position:absolute;inset:0;pointer-events:none"></span></noscript>
+        <Scenery shot={e.shot} large={i===0}/>
+        <div class="frame"><Trace item={e}/></div>
+      </article>
+    )}
+  </div>
+</section>
+<script>
+  import '../agency/swipe.js';
+</script>
+
+<style>
+  .journey .switches nav{gap:.35rem}
+  .journey .switches nav a{min-height:44px;border:1px solid #fff1dc55;background:#07142788;justify-content:center;padding:.6rem clamp(.45rem,1.55vw,1.55rem);border-radius:2rem;color:var(--cream);font-size:1rem}
+  .journey .switches nav a[aria-current=true]{background:var(--cream);color:var(--night)}
+  .journey .switches nav a:hover{border-color:var(--sun)}
+  .journey .switches nav a:after{display:none}
+  @media(max-width:760px){
+    .journey .switches{gap:.75rem}
+    .journey .switches nav a{flex:auto;font-size:clamp(.84rem,3.8vw,1rem)}
+  }
+</style>

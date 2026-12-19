@@ -22,7 +22,7 @@ export interface Props {
 }
 
 const { title, description, path, ogImage = '/assets/og-home.png', schema = null, robots, breadcrumbLeaf, appBannerId } = Astro.props;
-// Owner call, 2026-12-08: every page carries a Safari Smart App Banner. A page for
+// The app studio keeps Safari Smart App Banners. Agency.astro serves the business pages separately. A page for
 // another live app keeps that app's banner; every other page shows Table Talk.
 const TABLE_TALK_APP_ID = '6780714565';
 const bannerAppId = appBannerId ?? TABLE_TALK_APP_ID;
@@ -57,8 +57,6 @@ const CRUMB_LABELS: Record<string, string> = {
   archetypes: 'Archetypes', support: 'Support', privacy: 'Privacy',
   about: 'About', tags: 'Tags', contact: 'Contact', terms: 'Terms',
 };
-// Segments without a dedicated index page point at the closest real destination.
-const CRUMB_HREF: Record<string, string> = { apps: '/#apps' };
 // Intermediate segments with no page and no stand-in are left out of the trail.
 const CRUMB_SKIP = new Set(['terms', 'connectors', 'archetypes']);
 const titleCase = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
@@ -79,7 +77,7 @@ if (segs.length > 0 && !robots?.includes('noindex')) {
       '@type': 'ListItem',
       position: itemListElement.length + 1,
       name: isLeaf ? crumbLeaf : (CRUMB_LABELS[seg] ?? titleCase(seg)),
-      item: abs(CRUMB_HREF[seg] ?? acc + '/'),
+      item: abs(acc + '/'),
     });
   });
   breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement };
@@ -90,7 +88,7 @@ if (segs.length > 0 && !robots?.includes('noindex')) {
 // "Explore" column, so they can never drift. `match` marks the current page.
 const nav = [
   { href: rel('/'), label: 'Home', match: '/' },
-  { href: rel('/#apps'), label: 'Apps', match: '/#apps' },
+  { href: rel('/apps/'), label: 'Apps', match: '/apps/' },
   { href: rel('/blog/'), label: 'Blog', match: '/blog' },
   { href: rel('/about/'), label: 'About', match: '/about' },
   { href: rel('/support/'), label: 'Support', match: '/support' },

@@ -102,22 +102,22 @@ The form has no backend of its own — it's a static site. It POSTs to
 no account and no API key: you POST form fields at `https://formsubmit.co/<address>`
 (or its `/ajax/<address>` JSON variant) and FormSubmit emails them to `<address>`.
 
-- **Target address:** `support@dudleyapps.com`, which forwards into the Owner mailbox,
-  where an automated bridge turns each email into a support ticket for the team. So a
-  contact-form submission becomes a ticket the same way a direct support email does.
-- **With JavaScript** (the common case): the form's submit handler `fetch()`s
-  `https://formsubmit.co/ajax/support@dudleyapps.com` with a JSON body and shows an
-  inline success or error state without leaving the page.
-- **Without JavaScript:** the `<form>` itself is a real `method="POST"` to
-  `https://formsubmit.co/support@dudleyapps.com`, with `_next` set to
-  `https://dudleyapps.com/contact/?sent=1`. FormSubmit emails the submission and
-  redirects the browser back to that URL; the page then shows the success state on
-  load by checking for `?sent=1`.
-- **Spam control:** `_captcha=false` (no CAPTCHA friction) plus a hidden honeypot field
-  (`_honey`) that real visitors never see or fill.
-- **Which app? dropdown:** built from the `apps` content collection
-  (`getCollection('apps')`) plus static `General` / `Partnerships & press` / `Other`
-  options — it can't go stale as apps ship, get renamed, or get added.
+The agency form submits to support@dudleyapps.com. Direct email links open
+hello@dudleyapps.com. Check each route in the dedicated mailbox. The old ticket
+processor was retired. A successful response does not verify delivery.
+
+The browser checks required fields before posting. With JavaScript, a positive
+response from FormSubmit shows a confirmation. An unclear outcome keeps the
+message visible, including if the 120 second wait ends. After 12 seconds the
+form explains the delay and offers a local copy. Only a click copies the
+message. The email link carries no contact fields. A late success closes
+the waiting notice. No retry occurs automatically. Avoid resubmitting a
+real inquiry as a test. The earlier request may already have arrived.
+
+Without JavaScript, the provider handles the response. Do not treat a return
+link as a receipt. Keep the hidden spam trap and leave provider protections
+enabled on the HTML form. Verify the result of each approved test in the
+inbox before marking the route ready.
 
 ### One-time activation (required before the form actually delivers mail)
 

@@ -1,0 +1,64 @@
+---
+const orders=[
+  {name:'Canyon Supply',date:'May 4',sale:18000,credit:0},
+  {name:'Silver Creek',date:'May 16',sale:20000,credit:6000},
+  {name:'Red Rock',date:'May 22',sale:10000,credit:0}
+];
+const money=(n:number)=>'$'+n.toLocaleString('en-US');
+const rate=.05;
+const before=orders.reduce((total,d)=>total+d.sale,0);
+const returns=orders.reduce((total,d)=>total+d.credit,0);
+---
+<div class="statement">
+  <section>
+    <h3>May commission</h3>
+    <small>Sample statement · Three orders</small>
+    <output id="total" aria-live="polite">{money((before-returns)*rate)}</output>
+    <p id="math">{money(before-returns)} in net sales × 5%</p>
+    <div class="footline" hidden>
+      <p role="status" id="difference">Silver Creek’s return cut your May commission by $300.</p>
+      <button type="button" id="compare">Before the return</button>
+    </div>
+  </section>
+  <section class="orders" data-before={before} data-credit={returns} data-rate={rate}>
+    {orders.map(row=><section class="sale" data-adjusted={row.credit>0?"true":undefined}>
+      <h4><span>{row.name}</span><span class="earned">{money((row.sale-row.credit)*rate)}</span></h4>
+      <p>{row.date} · {money(row.sale)} sale</p>
+      {row.credit>0 && <p class="credit-line">May 28 · {money(row.credit)} returned</p>}
+      <p class="formula" data-sale={row.sale}>{money(row.sale-row.credit)} × 5% = {money((row.sale-row.credit)*rate)}</p>
+    </section>)}
+  </section>
+</div>
+<script>
+  const orders=document.querySelector<HTMLElement>('.orders')!;
+  const {before,credit,rate}=orders.dataset;
+  const format=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  const money=(n:number)=>format.format(n);
+  const returned=orders.querySelector<HTMLElement>('.credit-line')!;
+  const entry=returned.closest<HTMLElement>('.sale')!;
+  const math=entry.querySelector<HTMLElement>('.formula')!;
+  const button=document.querySelector<HTMLButtonElement>('#compare')!;
+  button.parentElement!.hidden=false;
+  button.addEventListener('click',()=>{
+    returned.hidden=!returned.hidden;
+    const deduction=returned.hidden?0:Number(credit);
+    const net=Number(before)-deduction;
+    const item=Number(math.dataset.sale)-deduction;
+    const percent=Number(rate)*100+'%';
+
+    document.getElementById('total')!.textContent=money(net*Number(rate));
+    document.getElementById('math')!.textContent=money(net)+' in net sales × '+percent;
+    entry.dataset.adjusted=String(!returned.hidden);
+    entry.querySelector<HTMLElement>('.earned')!.textContent=money(item*Number(rate));
+    math.textContent=money(item)+' × '+percent+' = '+money(item*Number(rate));
+    document.getElementById('difference')!.textContent=returned.hidden?'Your original estimate included the full Silver Creek sale.':'Silver Creek’s return cut your May commission by '+money(deduction*Number(rate))+'.';
+    button.textContent=returned.hidden?'After the return':'Before the return';
+  });
+</script>
+
+<style>
+  .statement small{margin:.45rem 0}
+  .statement .orders .sale{padding-inline:.7rem}
+  .sale[data-adjusted=true]{background:#ecdec7}
+  .sale[data-adjusted=true] h4{color:#813717}
+</style>

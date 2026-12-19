@@ -1,16 +1,13 @@
 ---
-// Reusable contact form — used on /contact/ today, and embeddable on /support (or a
-// per-app support page, via `defaultApp`) later without any changes here.
-//
 // Transport: FormSubmit.co (https://formsubmit.co) — a free forms-as-a-service backend
 // that needs no account and no API key. We POST to their AJAX endpoint on submit; with
 // JS disabled the plain <form> still works via FormSubmit's own redirect flow. See
 // PUBLISHING.md → "Contact form" for the full write-up, and
 // scripts/activate-contact-form.py for the one-time activation step FormSubmit requires
 // before it will actually deliver mail to a brand-new target address.
-import { getCollection } from 'astro:content';
-import { rel, abs, SUPPORT_EMAIL, CONTACT_EMAIL } from '../consts';
-import { byCatalogOrder, listedApps } from '../lib/liveApps.mjs';
+
+import { rel, SUPPORT_EMAIL, CONTACT_EMAIL } from '../consts';
+
 
 export interface Props {
   // Heading rendered above the form. Omit to render no heading at all (e.g. when the
@@ -19,12 +16,9 @@ export interface Props {
   // Tighter spacing + no heading margin, for embedding inside an existing card/section
   // (e.g. a future /support embed) rather than as the page's main event.
   compact?: boolean;
-  // Preselect an app in the "Which app?" dropdown by its content-collection slug
-  // (e.g. "vibe-rater"). Falls back to "general" when omitted or unrecognized.
-  defaultApp?: string;
 }
 
-const { heading, compact = false, defaultApp } = Astro.props;
+const { heading, compact = false } = Astro.props;
 
 // FormSubmit target address. This is deliberately a standalone literal (not imported
 // from consts.ts, which this component does not own) so it can be swapped independently
@@ -39,21 +33,6 @@ const FORMSUBMIT_TARGET = 'support@dudleyapps.com';
 // here needs to change.
 const formAction = `https://formsubmit.co/${FORMSUBMIT_TARGET}`;
 const ajaxEndpoint = `https://formsubmit.co/ajax/${FORMSUBMIT_TARGET}`;
-const redirectBackTo = abs('/contact/?sent=1');
-
-// "Which app?" options — data-driven off the same content collection that powers the
-// app cards, /apps/<slug>/ pages, and the support index, so this list can't drift as
-// apps ship, get renamed, or get added. Unlisted apps (see liveApps.mjs) stay out; their
-// users pick "General".
-const contentApps = listedApps(await getCollection('apps')).sort(byCatalogOrder);
-const appOptions = [
-  { value: 'general', label: 'General' },
-  ...contentApps.map((a) => ({ value: a.id, label: a.data.name })),
-  { value: 'build-an-app', label: 'Build an app for us (custom development)' },
-  { value: 'partnerships', label: 'Partnerships & press' },
-  { value: 'other', label: 'Other' },
-];
-const selectedApp = appOptions.some((o) => o.value === defaultApp) ? defaultApp : 'general';
 
 // Scope element ids per-instance so this component can be embedded more than once on a
 // page (e.g. a future /support embed) without id collisions.
@@ -68,12 +47,9 @@ const id = (base: string) => `cf-${base}-${uid}`;
     method="POST"
     action={formAction}
     data-ajax-endpoint={ajaxEndpoint}
-    novalidate
   >
-    <input type="hidden" name="_captcha" value="false" />
     <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="_subject" value="Website contact form" />
-    <input type="hidden" name="_next" value={redirectBackTo} />
     {/* Honeypot: real visitors never see or fill this field. Left blank, it's a no-op;
         FormSubmit (and our own JS below) treat a filled value as a bot signal. */}
     <div class="cf-honey" aria-hidden="true">
@@ -92,33 +68,15 @@ const id = (base: string) => `cf-${base}-${uid}`;
       </div>
     </div>
 
+    <input type="hidden" name="app" value="general" />
+    <input type="hidden" name="subject" value="Workflow inquiry" />
     <div class="cf-field">
-      <label for={id('app')}>What's this about?</label>
-      <select id={id('app')} name="app">
-        {appOptions.map((o) => (
-          <option value={o.value} selected={o.value === selectedApp}>{o.label}</option>
-        ))}
-      </select>
-      <p class="cf-hint" data-hint-for="build-an-app" hidden>
-        Want us to build an app for your brand? Tell us what it should do, who it's for, your
-        rough timeline, and a budget range if you have one. We design, build, and ship iPhone
-        apps end to end.
-      </p>
-    </div>
-
-    <div class="cf-field">
-      <label for={id('subject')}>Subject</label>
-      <input id={id('subject')} name="subject" type="text" required autocomplete="off" />
-    </div>
-
-    <div class="cf-field">
-      <label for={id('message')}>Message</label>
-      <textarea id={id('message')} name="message" rows="6" required></textarea>
+      <label for={id('message')}>What would you like help with?</label>
+      <textarea id={id('message')} name="message" rows="4" maxlength="1600" placeholder="We type the same order into three systems." required></textarea>
     </div>
 
     <p class="cf-privacy">
-      FormSubmit.co delivers this form to {SUPPORT_EMAIL}. We use what you send to answer your request
-      and keep a record of the conversation. Please do not include passwords or other sensitive details.
+      Leave out passwords and private details. FormSubmit.co delivers this form to {SUPPORT_EMAIL}. We use what you send to answer your request and keep a record of the conversation.
       See our <a href={rel('/privacy/#website-contact')}>Privacy policy</a>.
     </p>
 
@@ -130,39 +88,58 @@ const id = (base: string) => `cf-${base}-${uid}`;
 
     <div class="cf-success" hidden>
       <p>
-        <strong>Message sent.</strong> Replies come from an @dudleyapps.com address. Many common
-        questions are answered on <a href={rel('/support/')}>Support</a>.
+        <strong>Message submitted.</strong> Replies come from an @dudleyapps.com address.
       </p>
     </div>
 
+    <div class="cf-wait" hidden>
+      <p>Still waiting for confirmation. Keep this page open so you can see the result.</p>
+    </div>
     <div class="cf-error" hidden>
       <p>
-        Your message did not send. Please try again, or email
-        {' '}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. For help with an app, email
-        {' '}<a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+        <span class="cf-note">We couldn’t confirm delivery. Your message may still arrive. You can also email</span>
+        {' '}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
     </div>
+    <button class="cf-copy" type="button" hidden>Copy message</button>
   </form>
 </section>
 
 <script>
-  // Progressive enhancement only. Without this script (or with it failing to load),
-  // the <form> above still works: it's a real POST to FormSubmit's non-AJAX endpoint,
-  // which emails the target address and redirects the browser back to `_next`
-  // (/contact/?sent=1) — the block below then renders the success state on load.
-  //
-  // Multiple ContactForm instances can exist on one page, so everything below is
-  // scoped per-<form> via querySelectorAll rather than assuming a single instance.
+  // A bookmark or forwarded URL cannot establish submission. With scripting
+  // unavailable the provider owns the response to a regular form submission.
   function initContactForms() {
     const forms = document.querySelectorAll<HTMLFormElement>('.contact-form .cf-form');
 
-    // No-JS fallback path: FormSubmit redirected back here after a real POST.
-    if (new URLSearchParams(window.location.search).get('sent') === '1') {
-      forms.forEach((form) => showSuccess(form));
-    }
-
     forms.forEach((form) => {
-      wireTopic(form);
+
+      const copy = form.querySelector<HTMLButtonElement>('.cf-copy');
+      const message = form.querySelector<HTMLTextAreaElement>('[name="message"]');
+      copy?.addEventListener('click', async () => {
+        if (!message || !message.value || form.dataset.submitted) return;
+        const text = message.value;
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch {
+          // Clipboard permission may be denied. Offer native selection instead.
+        }
+        if (copy.hidden || message.value !== text || form.dataset.submitted) return;
+        if (!copied) {
+          message.focus();
+          message.select();
+        }
+        copy.textContent = copied ? 'Message copied' : 'Text selected. Choose Copy.';
+        setStatus(form, copy.textContent);
+      });
+      form.addEventListener('input', (event) => {
+        if (copy && !copy.hidden) copy.textContent = 'Copy message';
+        const field = event.target;
+        if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+          field.setCustomValidity('');
+        }
+      });
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         void handleSubmit(form);
@@ -176,46 +153,51 @@ const id = (base: string) => `cf-${base}-${uid}`;
   }
 
   function showSuccess(form: HTMLFormElement) {
+    form.dataset.submitted = 'true';
+    showFallback(form, false, false);
     form.querySelectorAll('.cf-field, .cf-row, .cf-privacy, .cf-submit').forEach((el) => {
       (el as HTMLElement).hidden = true;
     });
     const success = form.querySelector<HTMLElement>('.cf-success');
-    if (success) success.hidden = false;
+    if (success) {
+      success.hidden = false;
+      success.scrollIntoView({ block: 'nearest' });
+    }
     const error = form.querySelector<HTMLElement>('.cf-error');
     if (error) error.hidden = true;
-    setStatus(form, 'Message sent.');
+    setStatus(form, 'Message submitted.');
   }
 
-  function showError(form: HTMLFormElement) {
+  function showFallback(form: HTMLFormElement, waiting: boolean, allowCopy: boolean) {
+    const wait = form.querySelector<HTMLElement>('.cf-wait');
+    const copy = form.querySelector<HTMLButtonElement>('.cf-copy');
+    if (wait) wait.hidden = !waiting;
+    if (copy) {
+      copy.hidden = !allowCopy;
+      copy.textContent = 'Copy message';
+    }
+  }
+
+  function showError(form: HTMLFormElement, blocked = false) {
+    const note = form.querySelector<HTMLElement>('.cf-note');
+    const detail = blocked
+      ? 'We couldn’t submit this form. Copy your message and email'
+      : 'We couldn’t confirm delivery. Your message may still arrive. You can also email';
+    if (note) note.textContent = detail;
+    showFallback(form, false, true);
     const error = form.querySelector<HTMLElement>('.cf-error');
-    if (error) error.hidden = false;
-    setStatus(form, 'Something went wrong sending your message.');
-  }
-
-  // Tag the email subject by topic so inbound messages triage at a glance.
-  function subjectPrefix(topic: string): string {
-    if (topic === 'build-an-app') return 'Website inquiry [Build an app]: ';
-    if (topic === 'partnerships') return 'Website inquiry [Partnerships]: ';
-    return 'Website contact: ';
-  }
-
-  // Show topic-specific helper text and honor ?topic=<value> deep links
-  // (e.g. /contact/?topic=build-an-app from the home page's client-work section).
-  function wireTopic(form: HTMLFormElement) {
-    const select = form.querySelector<HTMLSelectElement>('select[name="app"]');
-    if (!select) return;
-    const wanted = new URLSearchParams(window.location.search).get('topic');
-    if (wanted && Array.from(select.options).some((o) => o.value === wanted)) select.value = wanted;
-    const sync = () => {
-      form.querySelectorAll<HTMLElement>('[data-hint-for]').forEach((el) => {
-        el.hidden = el.dataset.hintFor !== select.value;
-      });
-    };
-    select.addEventListener('change', sync);
-    sync();
+    if (error) {
+      error.hidden = false;
+      error.scrollIntoView({ block: 'nearest' });
+    }
+    setStatus(form, detail + ' ' + (form.querySelector('.cf-error a')?.textContent || 'us'));
   }
 
   async function handleSubmit(form: HTMLFormElement) {
+    if (form.querySelector('.cf-submit[aria-busy=true]') || form.dataset.submitted) return;
+    for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]')) {
+      field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
+    }
     if (!form.reportValidity()) return;
 
     const honey = form.querySelector<HTMLInputElement>('input[name="_honey"]');
@@ -223,10 +205,9 @@ const id = (base: string) => `cf-${base}-${uid}`;
     const submitBtn = form.querySelector<HTMLButtonElement>('.cf-submit');
     const submitLabel = form.querySelector<HTMLElement>('.cf-submit-label');
 
-    // Honeypot tripped — a bot filled a field real users never see. Pretend it worked
-    // (don't tip off the bot) without actually sending anything.
+    // Fail closed and preserve the draft even if autofill touched the hidden trap.
     if (honey && honey.value.trim() !== '') {
-      showSuccess(form);
+      showError(form, true);
       return;
     }
 
@@ -237,11 +218,25 @@ const id = (base: string) => `cf-${base}-${uid}`;
       app: data.get('app'),
       subject: subjectValue,
       message: data.get('message'),
-      _subject: subjectPrefix(String(data.get('app') || '')) + (subjectValue || 'Website contact form'),
+      _subject: 'Website contact: Workflow inquiry',
       _template: 'table',
       _honey: '',
     };
 
+    const controller = new AbortController();
+    const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]');
+    // A slow receipt can still be successful. Never start a second request automatically.
+    const reminder = window.setTimeout(() => {
+      showFallback(form, true, true);
+      if (submitLabel) submitLabel.textContent = 'Still waiting…';
+      setStatus(form, 'Still waiting for confirmation. Keep this page open. You can copy your message below.');
+    }, 12000);
+    const timer = window.setTimeout(() => controller.abort(), 120000);
+    showFallback(form, false, false);
+    fields.forEach(field => { field.readOnly = true; });
+    submitBtn?.setAttribute('aria-busy', 'true');
+    const error = form.querySelector<HTMLElement>('.cf-error');
+    if (error) error.hidden = true;
     if (submitBtn) submitBtn.disabled = true;
     if (submitLabel) submitLabel.textContent = 'Sending…';
     setStatus(form, 'Sending your message…');
@@ -252,12 +247,15 @@ const id = (base: string) => `cf-${base}-${uid}`;
 
       const res = await fetch(endpoint, {
         method: 'POST',
+        signal: controller.signal,
+        credentials: 'omit',
+        referrerPolicy: 'origin',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
       });
       const json = await res.json().catch(() => null);
 
-      if (res.ok && json && String(json.success) === 'true') {
+      if (res.ok && json && (json.success === true || json.success === 'true')) {
         showSuccess(form);
       } else {
         throw new Error('FormSubmit returned an error');
@@ -265,7 +263,12 @@ const id = (base: string) => `cf-${base}-${uid}`;
     } catch {
       showError(form);
       if (submitBtn) submitBtn.disabled = false;
-      if (submitLabel) submitLabel.textContent = 'Send message';
+      if (submitLabel) submitLabel.textContent = 'Try again';
+    } finally {
+      window.clearTimeout(reminder);
+      window.clearTimeout(timer);
+      fields.forEach(field => { field.readOnly = false; });
+      submitBtn?.removeAttribute('aria-busy');
     }
   }
 
@@ -354,6 +357,11 @@ const id = (base: string) => `cf-${base}-${uid}`;
     min-height: 130px;
   }
 
+  .cf-field textarea::placeholder {
+    color: #6a6864;
+    opacity: 1;
+  }
+
   .cf-field input:focus,
   .cf-field select:focus,
   .cf-field textarea:focus {
@@ -431,4 +439,58 @@ const id = (base: string) => `cf-${base}-${uid}`;
   .cf-error p {
     margin: 0;
   }
+
+  /* The surrounding photograph uses light text. Both notices live on paper. */
+  .contact-form .cf-form :is(.cf-success, .cf-error) p,
+  .contact-form .cf-form :is(.cf-success, .cf-error) :is(a, strong) {
+    color: #172638;
+    overflow-wrap: anywhere;
+  }
+  .contact-form .cf-form .cf-error a {
+    display: inline;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-weight: 600;
+  }
+  .contact-form .cf-form .cf-error a:focus-visible {
+    outline: 2px solid #172638;
+    outline-offset: 2px;
+  }
+  .contact-form .cf-form :is(.cf-error,.cf-wait,.cf-success) p {
+    max-width: none;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: #172638;
+    overflow-wrap: anywhere;
+  }
+  .cf-wait { margin-top: 1rem; }
+  .contact-form .cf-form .cf-error a {
+    display: inline-flex;
+    align-items: center;
+    margin-top: .4rem;
+    padding: .35rem .6rem;
+    min-height: 44px;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: .94rem;
+    border: 1px solid #845e43;
+    border-radius: 2rem;
+  }
+  .contact-form .cf-form .cf-copy {
+    border-radius: 2rem;
+    background: transparent;
+    border: 1px solid #776a59;
+    color: #162539;
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: .75rem;
+    min-height: 46px;
+    padding: .55rem 1rem;
+  }
+  .cf-copy:focus-visible {outline: 2px solid #87421a;outline-offset: 3px}
+  .cf-copy:hover {border-color: #162539;}
+  .contact-form .cf-form [hidden] { display: none !important; }
 </style>

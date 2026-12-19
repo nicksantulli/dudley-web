@@ -1,74 +1,17 @@
 ---
-import Base from '../layouts/Base.astro';
+import Agency from '../layouts/Agency.astro';
+import Scenery from '../components/Scenery.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { rel, abs, STUDIO, SUPPORT_EMAIL, CONTACT_EMAIL } from '../consts';
-
-const description =
-  'Contact Dudley Development about app support, bug reports, client projects, partnerships, or press. Email hello@dudleyapps.com or support@dudleyapps.com, or use the form.';
-
-// ContactPage JSON-LD — mirrors the org contactPoint Base.astro already emits site-wide,
-// scoped to this page so AI answer engines and search can point directly at /contact/
-// for "how do I reach Dudley Development".
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  name: 'Contact Dudley Development',
-  url: abs('/contact/'),
-  description,
-  mainEntity: {
-    '@type': 'Organization',
-    name: STUDIO,
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        email: SUPPORT_EMAIL,
-        contactType: 'customer support',
-      },
-      {
-        '@type': 'ContactPoint',
-        email: CONTACT_EMAIL,
-        contactType: 'general inquiry',
-      },
-    ],
-  },
-};
+import {CONTACT_EMAIL} from '../consts';
 ---
-<Base title="Contact" description={description} path="/contact/" schema={schema}>
-  <main class="contact-page wrap">
-    <div class="contact-layout">
-      <div class="contact-lead">
-        <h1>Contact Dudley</h1>
-        <p>Have an app question, a project in mind, or a partnership idea? Send us a message.</p>
-      </div>
-      <div class="form-panel">
-        <ContactForm heading="Send a message" />
-      </div>
-      <aside aria-label="Other ways to reach us">
-        <h2>App support</h2>
-        <p><a href={rel('/support/')}>Find help for your app</a> or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
-        <h2>Projects, partnerships &amp; press</h2>
-        <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-      </aside>
+<Agency title="Contact Nick Santulli | Dudley Development" type="ContactPage" description="Tell Nick Santulli which task slows your team down. He’ll check what your software already does and tell you what he’d change first.">
+  <section class="origin inquiry">
+    <Scenery shot="switchboard" large/>
+    <div>
+      <h1>Talk to Nick</h1>
+      <p>What would you like to change? I’ll tell you where I’d start and what you can do with the tools you already own.</p>
+      <a class="contact-address" href={'mailto:'+CONTACT_EMAIL}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 6l9 7 9-7"/></svg>{CONTACT_EMAIL}</a>
     </div>
-  </main>
-</Base>
-
-<style>
-  .contact-page { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
-  .contact-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; gap: 2rem clamp(2rem, 7vw, 6rem); align-items: start; }
-  .contact-lead h1 { margin: 0; max-width: 9ch; font-size: clamp(3rem, 7.4vw, 6.8rem); letter-spacing: -.055em; line-height: .98; }
-  .contact-lead p { font-size: var(--step-1); max-width: 28ch; line-height: 1.4; margin: 1.25rem 0 0; }
-  .form-panel { grid-column: 2; grid-row: 1 / span 2; min-width: 0; border-top: .55rem solid #ffd54a; }
-  .form-panel :global(.contact-form) { background: var(--paper-bright); border: 0; border-radius: 0; padding: clamp(1rem, 3vw, 2.25rem); }
-  .form-panel :global(.contact-form h2) { margin: 0 0 1.25rem; font-size: var(--step-1); }
-  aside { width: 100%; max-width: 28rem; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
-  aside h2 { margin: 0; font-size: 1rem; }
-  aside p { margin: .25rem 0 1.25rem; overflow-wrap: anywhere; }
-  aside a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-  @media (max-width: 740px) {
-    .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-    .form-panel { grid-column: auto; grid-row: auto; }
-    .contact-lead h1 { max-width: none; }
-    .contact-lead p { max-width: 38ch; }
-  }
-</style>
+    <div class="inquiry-form"><ContactForm compact /></div>
+  </section>
+</Agency>

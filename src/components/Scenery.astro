@@ -1,0 +1,5 @@
+---
+interface Props {shot:string; large?:boolean; alt?:string}
+const {shot,large=false,alt=''}=Astro.props;
+---
+<img class="scenery" src={'/assets/road/'+shot+'.webp'} alt={alt} fetchpriority={large?'high':'auto'} loading={large?'eager':'lazy'} decoding="async" />

@@ -1,0 +1,76 @@
+---
+import '../agency/journey.css';
+import type {Example} from '../agency/examples';
+import type {OrderStep} from '../agency/order';
+const {item,full=false}=Astro.props as {item:Example | OrderStep,full?:boolean};
+---
+<div class="trace" data-agent={item.slug}>
+  <div class="drama" aria-live="polite" aria-atomic="true">
+    {item.states.map((state,i)=>
+      <div class="case" hidden={i>0}>
+        {full ? <h2>{state.headline}</h2> : <h3>{state.headline}</h3>}
+        <p>{state.summary}</p>
+        <div class="track">
+          <svg class="route-path" viewBox="0 0 960 94" preserveAspectRatio="none" aria-hidden="true">
+            <path class="asphalt" d="M0 64 C185 64 260 18 480 18 S790 64 960 64"/>
+            <path class="paint" d="M0 64 C185 64 260 18 480 18 S790 64 960 64"/>
+            <path class="sweep" pathLength="1" d="M0 64 C185 64 260 18 480 18 S790 64 960 64"/>
+          </svg>
+          <ol>{item.stages.map((stage,j)=><li><span>{stage}</span><b>{state.trail[j]}</b></li>)}</ol>
+        </div>
+      </div>
+    )}
+  </div>
+  {'link' in item && item.slug==='reporting' && <p class="costs" aria-live="polite">$900 parts + $60 delivery + $90 ads</p>}
+  <div class="try">
+    <button hidden type="button" data-revert={item.reset} data-change={item.change} aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 28 24"><path d="M1 6h7c6 0 6 12 12 12h7M1 18h7c6 0 6-12 12-12h7"/></svg>
+      <span>{item.change}</span>
+    </button>
+    {full ? <a href="#reason">See why</a> : 'link' in item ? <a href={item.link}>{item.label}</a> : <a href={'/work/'+item.slug+'/'}>How it works</a>}
+  </div>
+  <noscript><p>{item.states[1].summary}</p></noscript>
+</div>
+<script>
+  const breakdown = document.querySelector('.costs');
+  function showEstimate(){
+    if(!breakdown)return;
+    const changed=(id:string)=>document.querySelector(`[data-agent="${id}"] .try button`)?.getAttribute('aria-pressed')==='true';
+    const quote=changed('quote')?1350:1500;
+    const shipping=changed('delivery')?180:60;
+    const ad=changed('reporting')?180:90;
+    const cost=900+shipping+ad;
+    const dollars=(n:number)=>'$'+n.toLocaleString('en-US');
+    breakdown.textContent='$900 parts + '+dollars(shipping)+' delivery + '+dollars(ad)+' ads';
+    const values=[quote,cost,quote-cost].map(dollars);
+    for(const row of document.querySelectorAll('[data-agent="reporting"] .track')) {
+      row.querySelectorAll('b').forEach((b,i)=>b.textContent=values[i]);
+    }
+  }
+  for (const el of document.querySelectorAll<HTMLElement>('.trace')) {
+    const button=el.querySelector('button')!;
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      const swapped=button.getAttribute('aria-pressed')!=='true';
+      button.setAttribute('aria-pressed',String(swapped));
+      button.querySelector('span')!.textContent=(swapped?button.dataset.revert:button.dataset.change)!;
+      showEstimate();
+      for(const area of [el,document.getElementById('reason')]){
+        area?.querySelectorAll<HTMLElement>('.case').forEach((view,i)=>view.hidden=Number(swapped)!==i);
+      }
+    });
+  }
+  const seen=new IntersectionObserver(entries=>{
+    for (const entry of entries) if(entry.isIntersecting) entry.target.classList.add('ran');
+  },{threshold:.3});
+  document.querySelectorAll('.case').forEach(el=>seen.observe(el));
+</script>
+
+<style>
+  .trace .try button{border-radius:2rem}
+  .trace .try button svg{flex:none}
+  @media(max-width:480px){
+    .trace .try{row-gap:.55rem}
+    .trace .try button{line-height:1.26}
+  }
+</style>

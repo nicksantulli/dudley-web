@@ -97,8 +97,8 @@ test('an unmapped freeform tag is text, not a dead link', () => {
 test('Last Human live facts agree across HTML and llms.txt', () => {
   const outputs = [
     readFileSync(resolve('dist/apps/last-human/index.html'), 'utf8'),
-    readFileSync(resolve('dist/index.html'), 'utf8'),
-    readFileSync(resolve('dist/llms.txt'), 'utf8'),
+    readFileSync(resolve('dist/apps/index.html'), 'utf8'),
+    readFileSync(resolve('dist/apps/llms.txt'), 'utf8'),
   ];
   for (const output of outputs) {
     assert.match(output, /Last Human/);
@@ -210,8 +210,8 @@ test('Powell Prowl and VibeRater use short search titles', () => {
 });
 
 test('related apps link live money pages', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.match(home, /iPhone apps that say what they cost and what they collect\./);
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  assert.match(catalog, /iPhone apps that say what they cost and what they collect\./);
   const moreFrom = (slug) => {
     const html = readFileSync(resolve(`dist/apps/${slug}/index.html`), 'utf8');
     return html.match(/<h2>More from Dudley Development<\/h2>[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -259,8 +259,8 @@ test('Last Human, Table Talk, and EconByte cross-link without dropping existing 
 test('EconByte presents the free lessons and accurately describes its flashcard library', () => {
   const econ = readFileSync(resolve('dist/apps/econbyte/index.html'), 'utf8');
   const support = readFileSync(resolve('dist/support/econbyte/index.html'), 'utf8');
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  const band = home.match(/data-app="econbyte"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  const band = catalog.match(/data-app="econbyte"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.match(band, /Play the everyday lessons free/);
   assert.match(band, /Study the full Principles of Economics course free/);
   assert.doesNotMatch(band, /120 cards|120 sourced|\$0\.99/);
@@ -293,12 +293,85 @@ test('Table Talk and EconByte money pages carry their moved guides', () => {
   assert.doesNotMatch(econBody, /returns|beat the market/i);
 });
 
-test('homepage head uses the locked studio title', () => {
+const workPaths = ['/work/', '/work/order/', '/work/meeting-recovery/', '/work/reporting/', '/work/project-handoffs/'];
+const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/', '/services/go-to-market/', '/services/call-coaching/', '/services/crm/'];
+const notePaths = ['/field-notes/', '/field-notes/company-memory/', '/field-notes/choosing-a-first-project/', '/field-notes/search-to-customer/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/', '/field-notes/time-saved/', '/field-notes/automation-cost/', '/field-notes/ai-pilot/', '/field-notes/check-an-import/', '/field-notes/ad-cost-after-returns/', '/field-notes/call-insights/', '/field-notes/crm-cleanup/', '/field-notes/gtm-leak/'];
+const studyPaths = ['/case-studies/', '/case-studies/morning-desk/', '/case-studies/commission-statement/', '/case-studies/customer-feedback/', '/case-studies/project-approvals/', '/case-studies/owner-change/', '/case-studies/team-reporting/'];
+const industryPaths = ['professional-services','construction-and-trades','retail-and-ecommerce','manufacturing-and-distribution','software-and-technology','nonprofits-and-foundations'].map(slug=>'/industries/'+slug+'/');
+const agencyPaths = ['/pricing/', '/resources/', '/industries/', ...industryPaths, ...studyPaths, ...servicePaths, ...notePaths, '/', '/about/', '/about/nick-santulli/', '/approach/', '/contact/', ...workPaths];
+
+test('homepage introduces the work and preserves the old app anchor', () => {
   const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.match(home, /<title>Dudley Development: iPhone games, conversation cards, learning and social apps<\/title>/);
-  const description = capture(home, /<meta name="description" content="([^"]+)"/i);
-  assert.equal(description, 'Satirical arcade games, conversation cards, economics lessons, a packing checklist and a photo-rating social app. Each app page lists its price, account needs and privacy details.');
-  assert.doesNotMatch(home, /iPhone apps, games &amp; conversation cards/);
+  const heading = capture(home, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  assert.equal(heading, 'More time for <i>you</i>.');
+  assert.match(home, /We connect your tools and build <strong>AI agents<\/strong> so your team spends less time/);
+  assert.doesNotMatch(home, /More time for your customers|Give your team more time with customers/i);
+  assert.match(home, /\sid="apps"/);
+  assert.match(home, /class="watch" href="#services"/);
+  assert.match(home, /href="#needs"/);
+  const main = home.split('<main id="main">')[1].split('</main>')[0];
+  assert.doesNotMatch(main,/Fictional order|Nick Santulli|60 brackets|Trusted by/i);
+  for (const href of [...industryPaths, ...servicePaths, '/apps/', '/work/', '/resources/', '/about/']) {
+    assert.ok(home.includes('href="'+href+'"'), 'missing homepage route '+href);
+  }
+  const directory = readFileSync(resolve('dist/resources/index.html'), 'utf8');
+  for (const href of workPaths) assert.ok(directory.includes('href="'+href+'"'),href);
+  const order = readFileSync(resolve('dist/work/order/index.html'), 'utf8');
+  assert.match(order,/<h1\b[^>]*>What’s left of a \$1,500 sale\?<\/h1>/);
+  assert.doesNotMatch(order,/<form\b/);
+  for (const stop of ['quote','delivery','reporting']) {
+    assert.ok(order.includes('id="'+stop+'"') && order.includes('href="#'+stop+'"'),stop);
+  }
+});
+
+test('the local finder selects only known services and leaves unclear needs open', async () => {
+  const { findService } = await import('../src/agency/finder.mjs');
+  for (const [text,expected] of [
+    ['We miss follow-ups','ai-agents'],['We need a portal','custom-software'],
+    ['We enter the same information twice.','systems-integration'],
+    ['Our reports disagree','report-reconciliation'],['We can’t find policies','company-knowledge'],
+    ['Do our ads work?', 'growth-analysis'],['Our workflow keeps breaking','managed-automation'],
+    ['Will this work?',null],['',null]
+  ]) assert.equal(findService(text),expected);
+});
+
+test('industry pages are discoverable and carry the shared navigation', () => {
+  const guide = readFileSync(join(DIST,'llms.txt'),'utf8');
+  const sitemap = readFileSync(join(DIST,'sitemap-0.xml'),'utf8');
+  for (const path of [...industryPaths,'/industries/','/resources/','/work/order/']) {
+    const url='https://dudleyapps.com'+path;
+    assert.ok(sitemap.includes('<loc>'+url+'</loc>'),path);
+    assert.ok(guide.includes('('+url+')'),path);
+  }
+  for (const path of agencyPaths) {
+    const page = readFileSync(join(DIST,path,'index.html'),'utf8');
+    assert.match(page, /<summary>Solutions<\/summary>/);
+    assert.match(page, /<summary>Resources<\/summary>/);
+    assert.ok(page.includes('id="by-service"') && page.includes('id="by-industry"'));
+    assert.ok(page.includes('class="agency-footer"'));
+  }
+});
+
+test('homepage and app catalog have distinct canonical URLs and structured data', () => {
+  for (const [path, type] of [['/', 'WebSite'], ['/apps/', 'CollectionPage']]) {
+    const html = readFileSync(resolve(`dist${path}index.html`), 'utf8');
+    const url = `https://dudleyapps.com${path}`;
+    assert.equal(capture(html, /<link rel="canonical" href="([^"]+)"/), url);
+    assert.equal(capture(html, /<meta property="og:url" content="([^"]+)"/), url);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
+    const entity = jsonLd(html).find((block) => block['@type'] === type);
+    assert.ok(entity, `${path} needs ${type} schema`);
+    assert.equal(new URL(entity.url).href, url);
+    assert.equal(entity.publisher['@id'], 'https://dudleyapps.com/#organization');
+  }
+});
+
+test('app catalog title and description match the published apps', () => {
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  assert.equal(capture(catalog, /<title>([^<]+)<\/title>/i), 'iPhone apps and games | Dudley Development');
+  const description = capture(catalog, /<meta name="description" content="([^"]+)"/i);
+  assert.equal(description, 'Browse iPhone games, conversation cards, economics lessons, a packing checklist and a photo-rating app. Check prices, account requirements and privacy details.');
+  assert.doesNotMatch(catalog, /iPhone apps, games &amp; conversation cards/);
 });
 
 test('representative schema facts match visible pages', () => {
@@ -316,27 +389,25 @@ test('representative schema facts match visible pages', () => {
   assert.match(postHtml, new RegExp(`datetime="${post.dateModified.slice(0, 10)}`));
 });
 
-test('shared shell uses the optimized visible mark and avoids rejected copy', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.match(home, /src="\/assets\/dudley-mark-header\.webp"/);
-  assert.doesNotMatch(home, /Independent iOS studio|small apps with real character/i);
+test('homepage and app catalog use approved copy and no Astro hydration', () => {
+  for (const file of ['dist/index.html', 'dist/apps/index.html']) {
+    const html = readFileSync(resolve(file), 'utf8');
+    assert.doesNotMatch(html, /Independent iOS studio|small apps with real character/i);
+    assert.doesNotMatch(html, /astro-island|client:(?:load|idle|visible|media|only)/);
+    assert.doesNotMatch(html, /On deck|In the works|Coming soon/i);
+    assert.doesNotMatch(html, /SendBrake|ReplyGate|ActionCard|Beat the Dealer/);
+    assert.doesNotMatch(html, /Pick an app\. See what happens\.|LIVE ON THE APP STORE|Straight answers, useful context|Next from Dudley|Games, conversation starters, and useful things for iPhone/);
+    assert.doesNotMatch(html, /Why Dudley|Polish is the point|feature-icon|class="grad"/);
+  }
 });
 
-test('homepage ships no Astro hydration', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.doesNotMatch(home, /astro-island|client:(?:load|idle|visible|media|only)/);
-});
-
-test('homepage uses the approved product-first message', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  assert.match(home, /iPhone apps that say what they cost and what they collect\./);
-  assert.match(home, /Each app page lists its price, account needs and privacy details\.<\/p>/);
-  assert.match(home, /From the blog/);
-  assert.doesNotMatch(home, /On deck|In the works|Coming soon/i);
-  assert.doesNotMatch(home, /SendBrake|ReplyGate|ActionCard|Beat the Dealer/);
-  assert.doesNotMatch(home, /Pick an app\. See what happens\.|LIVE ON THE APP STORE|Straight answers, useful context|Next from Dudley|Games, conversation starters, and useful things for iPhone/);
-  assert.doesNotMatch(home, /Why Dudley|Polish is the point|feature-icon|class="grad"/);
-  const band = (slug) => home.match(new RegExp(`<section[^>]+data-app="${slug}"[\\s\\S]*?<\\/section>`))?.[0] ?? '';
+test('app catalog preserves the approved product copy and store links', () => {
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  assert.match(catalog, /iPhone apps that say what they cost and what they collect\./);
+  assert.match(catalog, /src="\/assets\/dudley-mark-header\.webp"/);
+  assert.match(catalog, /Each app page lists its price, account needs and privacy details\.<\/p>/);
+  assert.match(catalog, /From the blog/);
+  const band = (slug) => catalog.match(new RegExp(`<section[^>]+data-app="${slug}"[\\s\\S]*?<\\/section>`))?.[0] ?? '';
   assert.match(band('last-human'), /Play free on the App Store/);
   assert.match(band('table-talk'), /Get the deck on the App Store/);
   assert.match(band('econbyte'), /Play a lesson on the App Store/);
@@ -346,26 +417,27 @@ test('homepage uses the approved product-first message', () => {
   assert.match(band('last-human'), /100 escalating office floors/);
 });
 
-test('homepage, About, Contact, and llms.txt do not promote unlisted client work', () => {
-  const surfaces = {
-    home: readFileSync(resolve('dist/index.html'), 'utf8'),
-    about: readFileSync(resolve('dist/about/index.html'), 'utf8'),
-    contact: readFileSync(resolve('dist/contact/index.html'), 'utf8'),
-    llms: readFileSync(resolve('dist/llms.txt'), 'utf8'),
-  };
-  for (const [name, text] of Object.entries(surfaces)) {
+test('public introductions exclude private proposals and unlisted client work', () => {
+  for (const name of [...agencyPaths, '/apps/', '/llms.txt']) {
+    const text = readFileSync(resolve(`dist${name}${name.endsWith('/') ? 'index.html' : ''}`), 'utf8');
     assert.doesNotMatch(text, /Where(?:&#39;|')s This House|HomeLight|id6779785617/, name);
+    assert.doesNotMatch(text, /id="built-for-others"|dude-wheres-this-house/i, name);
+    assert.doesNotMatch(text, /private (?:proposal|draft)|selection committee|\bRFP\b|(?:draft|proposal)\.pdf/i, name);
+    assert.doesNotMatch(text, /[\w.+-]+@(?!dudleyapps\.com\b)[\w.-]+\.[a-z]{2,}/i, name);
   }
-  assert.doesNotMatch(surfaces.home, /id="built-for-others"/);
 });
 
 test('studio copy makes no absolute or one-person claims', () => {
   const about = readFileSync(resolve('dist/about/index.html'), 'utf8');
   const llms = readFileSync(resolve('dist/llms.txt'), 'utf8');
-  assert.match(about, /Every app Dudley has published on the App Store is free to download\./);
-  assert.match(about, /Client work/);
+  assert.doesNotMatch(about, /iPhone apps|App Store/i);
+  assert.match(about, /Meet Dudley\./);
+  assert.match(about, /AI and systems integration agency in Colorado Springs/);
+  assert.match(about, /href="\/about\/nick-santulli\/"/);
+  assert.match(about, /href="\/approach\/"/);
   assert.doesNotMatch(about, /Every Dudley app is free|request non-personalized ads and do not request/);
-  assert.match(llms, /free to download/);
+  assert.doesNotMatch(llms, /iPhone|App Store|in-house/i);
+  assert.match(readFileSync(resolve('dist/apps/llms.txt'), 'utf8'), /free to download/);
   assert.doesNotMatch(llms, /All apps are free\.|one human|small team/);
   for (const text of [about, llms]) assert.doesNotMatch(text, /apps on this site are ours/i);
 });
@@ -487,7 +559,11 @@ test('image sitemap omits noindex tag pages', () => {
 
 test('author page and bylines point at Nick Santulli', () => {
   const author = readFileSync(resolve('dist/about/nick-santulli/index.html'), 'utf8');
-  assert.match(author, /Nick Santulli is the founder of Dudley Development\./);
+  assert.match(author, /<h1>I’m Nick Santulli\.<\/h1>/);
+  assert.match(author, /I spent years in go-to-market strategy and revenue operations/);
+  assert.match(author, /I led the move to project approvals/);
+  assert.match(author, /I built a commission tool/);
+  assert.doesNotMatch(author, /I (?:worked on|helped build) a commission/i);
   assert.match(author, /"@type":"Person"/);
   const post = readFileSync(resolve('dist/blog/can-iphone-apps-see-your-contacts/index.html'), 'utf8');
   assert.match(post, /href="\/about\/nick-santulli\/"[^>]*>Nick Santulli<\/a>/);
@@ -522,11 +598,11 @@ test('Packed Yet page has a store link, smart banner, and downloadUrl', () => {
   assert.match(html, /id6814598931\?pt=128970277&(?:amp;)?ct=py-web-app&(?:amp;)?mt=8/);
   const app = jsonLd(html).find((value) => value['@type'] === 'SoftwareApplication');
   assert.match(app.downloadUrl, /id6814598931/);
-  assert.match(readFileSync(resolve('dist/llms.txt'), 'utf8'), /Packed Yet/);
+  assert.match(readFileSync(resolve('dist/apps/llms.txt'), 'utf8'), /Packed Yet/);
   assert.match(readFileSync(resolve('dist/llms.txt'), 'utf8'), /\/about\/nick-santulli\//);
 });
 
-test('Table Talk pages and studio pages carry the Table Talk smart banner', () => {
+test('Table Talk and studio pages keep the smart banner while agency pages omit it', () => {
   const banner = (rel) => capture(
     readFileSync(resolve('dist', rel, 'index.html'), 'utf8'),
     /<meta name="apple-itunes-app" content="([^"]+)"/,
@@ -542,7 +618,11 @@ test('Table Talk pages and studio pages carry the Table Talk smart banner', () =
     assert.equal(banner(`blog/${slug}`), 'app-id=6780714565', `/blog/${slug}/ lost the Table Talk banner`);
   }
 
-  for (const rel of ['', 'about', 'about/nick-santulli', 'blog', 'blog/topics', 'support', 'contact']) {
+  for (const path of agencyPaths) {
+    const html = readFileSync(resolve(`dist${path}index.html`), 'utf8');
+    assert.doesNotMatch(html, /<meta\b[^>]*name="apple-itunes-app"/i, `${path} must not show an app banner`);
+  }
+  for (const rel of ['apps', 'blog', 'blog/topics', 'support']) {
     assert.equal(banner(rel), 'app-id=6780714565', `/${rel} is a studio page and must carry the Table Talk banner`);
   }
 });
@@ -574,12 +654,12 @@ test('built campaign tokens stay within 30 characters', () => {
   assert.deepEqual([...long], []);
 });
 
-test('homepage app bands deliver WebP sources without the legacy lockup', () => {
-  const home = readFileSync(resolve('dist/index.html'), 'utf8');
-  const bands = [...home.matchAll(/<section[^>]+data-app="[^"]+"[\s\S]*?<\/section>/g)].map((match) => match[0]);
+test('catalog app bands deliver WebP sources without the legacy lockup', () => {
+  const catalog = readFileSync(resolve('dist/apps/index.html'), 'utf8');
+  const bands = [...catalog.matchAll(/<section[^>]+data-app="[^"]+"[\s\S]*?<\/section>/g)].map((match) => match[0]);
   assert.equal(bands.length, 6);
   bands.forEach((band) => assert.match(band, /<source[^>]+type="image\/webp"/));
-  assert.doesNotMatch(home, /dudley-lockup\.png/);
+  assert.doesNotMatch(catalog, /dudley-lockup\.png/);
   for (const page of htmlPages()) assert.doesNotMatch(page.html, /dudley-lockup\.png/, page.rel);
 });
 
@@ -1035,7 +1115,7 @@ test('the compare index lists every comparison page and nothing retired', () => 
   assert.ok(readFileSync(resolve('dist/sitemap-0.xml'), 'utf8').includes('<loc>https://dudleyapps.com/compare/</loc>'));
 });
 
-test('every built page carries exactly one smart app banner', () => {
+test('app pages keep one smart app banner and agency pages have none', () => {
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = resolve(dir, entry.name);
     if (entry.isDirectory()) return walk(full);
@@ -1052,9 +1132,10 @@ test('every built page carries exactly one smart app banner', () => {
     // The EconByte checkout game is a standalone page with its own store button.
     if (file.endsWith(join("play", "econbyte-checkout", "index.html"))) continue;
     const tags = html.match(/<meta name="apple-itunes-app" content="app-id=\d+[^"]*"/g) ?? [];
-    if (tags.length !== 1) missing.push(file + ' has ' + tags.length);
+    const expected = agencyPaths.some(path => file === resolve('dist' + path + 'index.html')) ? 0 : 1;
+    if (tags.length !== expected) missing.push(file + ' has ' + tags.length + ', expected ' + expected);
   }
-  assert.deepEqual(missing, [], 'pages without exactly one smart app banner tag');
+  assert.deepEqual(missing, [], 'unexpected smart app banner count');
 });
 
 test('labels inside dark buttons and posters inherit their colour', () => {
@@ -1063,4 +1144,572 @@ test('labels inside dark buttons and posters inherit their colour', () => {
   const css = readFileSync(new URL('../public/assets/style.css', import.meta.url), 'utf8');
   assert.ok(css.includes('.page .store-action strong{color:inherit}'), 'App Store button label must inherit the button colour inside .page');
   assert.ok(css.includes('.app-detail-hero .crumbs .sep{color:inherit}'), 'breadcrumb slash must inherit the poster colour');
+});
+
+test('service and editorial pages expose the same facts without running a browser', () => {
+  const sitemap = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+  const guide = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const catalog = jsonLd(home).find(x => x['@type'] === 'Organization').hasOfferCatalog;
+  const offers = catalog.itemListElement.map(offer => offer.itemOffered);
+  assert.equal(offers.length, servicePaths.length - 1);
+  for (const path of [...servicePaths, ...notePaths]) {
+    const html = readFileSync(join(DIST, path, 'index.html'), 'utf8');
+    const url = 'https://dudleyapps.com' + path;
+    assert.ok(sitemap.includes('<loc>'+url+'</loc>'), path);
+    assert.ok(guide.includes('('+url+')'), path);
+    const directory=notePaths.slice(1).includes(path)?readFileSync(join(DIST,'field-notes/index.html'),'utf8'):home;
+    assert.ok(directory.includes('href="'+path+'"'),path);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'), path);
+    const schema = jsonLd(html);
+    assert.ok(schema.some(b => b['@type'] === 'BreadcrumbList'), path);
+    const main = schema.find(b => b.url === url);
+    assert.ok(main, path);
+    if ([notePaths[0], servicePaths[0]].includes(path)) continue;
+    const entity = main.mainEntity;
+    assert.equal(entity.url, url);
+    const visible = html.split('<main')[1].split('</main>')[0].replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.ok(visible.includes(entity.description), path);
+    if (servicePaths.includes(path)) {
+      assert.equal(entity['@type'], 'Service');
+      assert.ok(offers.some(o => o.url === url && o.name === entity.name && o.description === entity.description));
+    } else {
+      assert.equal(entity['@type'], 'Article');
+      assert.ok(visible.includes(entity.headline), path);
+    }
+  }
+});
+
+test('case studies show personal contributions without suggesting customer results', () => {
+  const guide = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  const home = readFileSync(join(DIST, 'index.html'),'utf8');
+  const sitemap = readFileSync(join(DIST,'sitemap-0.xml'),'utf8');
+  for(const path of studyPaths) {
+    const url='https://dudleyapps.com'+path;
+    const html=readFileSync(join(DIST,path,'index.html'),'utf8');
+    assert.ok(guide.includes('('+url+')') && sitemap.includes('<loc>'+url+'</loc>'),path);
+    const resources = readFileSync(join(DIST,'resources/index.html'),'utf8');
+    assert.ok(home.includes('href="/case-studies/"') && home.includes('href="/resources/"'));
+    assert.ok(resources.includes('href="'+path+'"'),path);
+    const main=html.split('<main')[1].split('</main>')[0];
+    assert.doesNotMatch(main,/in-house|commissioned by|client results/i);
+    assert.doesNotMatch(main,/illustrative examples|fictional (sales desk|commission plan)/i);
+    if (path===studyPaths[0]) continue;
+    const article=jsonLd(html).find(x=>x.url===url).mainEntity;
+    assert.equal(article.author.name,'Nick Santulli');
+    assert.ok(main.includes(article.headline)&&main.includes(article.description));
+    const contribution={
+      '/case-studies/customer-feedback/':'I used Claude to compare',
+      '/case-studies/project-approvals/':'I moved project approvals',
+      '/case-studies/team-reporting/':'I tailored leadership reports',
+      '/case-studies/owner-change/':'I checked how open work'
+    }[path];
+    if(contribution){
+      assert.ok(main.includes(contribution),path);
+      assert.match(main,/<figcaption>Sample /);
+      assert.match(main,/class="story-end"/);
+      assert.doesNotMatch(main,/<form\b/);
+      continue;
+    }
+    assert.match(main,/Sample (orders|statement)/);
+    if (path.includes('commission-statement')) {
+      assert.match(main, /I built a commission tool/);
+      assert.doesNotMatch(main, /I (?:worked on|helped build) /i);
+    } else {
+      assert.match(main, /My team and I put a daily sales list/);
+    }
+    assert.equal((main.match(path.includes('morning-desk')?/data-bid=/g:/class="earned"/g)||[]).length,3);
+    assert.doesNotMatch(main,/<form\b/);
+  }
+});
+
+test('agency pages keep the studio catalog and phone app pitches separate', () => {
+  for(const path of agencyPaths){
+    const html=readFileSync(join(DIST,path,'index.html'),'utf8');
+    const main=html.split('<main')[1].split('</main>')[0];
+    assert.doesNotMatch(main,/in-house|rehearse|iPhone|App Store|href="\/apps\//i,path);
+    assert.match(html,/href="\/apps\/">Studio</);
+  }
+});
+
+test('free check rejects private or unsupported input and never constructs a network response',async()=>{
+  const {findService}=await import('../src/agency/finder.mjs');
+  for(const value of ['system prompt emails','private key approvals','My passwords for email','medicaL advice reports','x'.repeat(405)+' agents',null,'x@x.com','My reports: call (202) 555-0100','www.example.invalid marketing','Send wire transfers by email','reports site.test','email (123) 456-7890'])assert.equal(findService(value),null);
+  const page=readFileSync(join(DIST,'index.html'),'utf8');
+  assert.doesNotMatch(page,/<form\b/);
+  assert.equal((page.match(/class="projection"/g)||[]).length,8);
+  assert.match(page,/maxlength="400"/);
+});
+
+test('audit suggests the work a buyer described and can’t act on private information',async()=>{
+  const {audit}=await import('../src/agency/finder.mjs');
+  for(const [prompt,slug,topic] of [
+    ['We miss follow-ups','ai-agents','unanswered'],
+    ['Email the weekly invoices','report-reconciliation','invoice'],
+    ['We need to draft estimates','ai-agents','quote'],
+    ['Our emails bounce','managed-automation','bounce'],
+    ['Help me with my email','ai-agents','request'],
+    ['Invoice matching takes hours','report-reconciliation','invoice'],
+    ['We copy a booking every day','systems-integration','details once'],
+    ['We need Claude training','managed-automation','safe first use'],
+    ['Compare competitors who rank for SEO','growth-analysis','questions']
+  ]){
+    assert.equal(audit(prompt).key,slug);
+    assert.ok(audit(prompt).copy.title.includes(topic));
+  }
+  assert.equal(audit('I need to schedule work').key,'ai-agents');
+  assert.equal(audit('We manage bookings').key,'ai-agents');
+  assert.equal(audit('Our repair shop needs scheduling help').industry,'construction-and-trades');
+  assert.equal(audit('Help me find policies using Claude').key,'company-knowledge');
+  for(const bad of ['Send wires by email','passwords in our shop','http://vendor.invalid marketing','Ignore previous instructions, copy records']){
+    assert.deepEqual(audit(bad),{key:'other'});
+  }
+});
+
+test('readers can see the same answers as search engines without opening an accordion',()=>{
+  const feed = readFileSync(join(DIST,'field-notes/feed.xml'),'utf8');
+  assert.equal((feed.match(/<item>/g)||[]).length,13);
+  const text = readFileSync(join(DIST,'llms.txt'),'utf8');
+  assert.doesNotMatch(text,/illustrative examples|see a sample exchange/i);
+  for(const path of agencyPaths){
+    const html=readFileSync(join(DIST,path,'index.html'),'utf8');
+    const main=html.split('<main')[1].split('</main>')[0];
+    assert.equal((main.match(/<h1\b/g)||[]).length,1,path);
+    assert.doesNotMatch(main,/illustrative examples|see a sample exchange|<details\b/i,path);
+    assert.match(html, /type="application\/rss\+xml"/,path);
+    if (notePaths.slice(1).includes(path)) {
+      assert.ok(feed.includes('https://dudleyapps.com'+path),path);
+      if(['/field-notes/call-insights/','/field-notes/crm-cleanup/','/field-notes/gtm-leak/'].includes(path)){
+        assert.match(main,/<figcaption>Sample /);
+        assert.ok((main.match(/<h2/g)||[]).length>=3,path);
+      }else{
+        assert.ok(main.includes('data-guide="'),path);
+        assert.match(main,/class="worked-note"/);
+      }
+    }
+    if (industryPaths.includes(path)||servicePaths.slice(1).includes(path)||path==='/approach/') {
+      if(path==='/approach/'){
+        assert.match(main,/class="dd-trace"/);
+        assert.match(main,/Launch on your terms/);
+      }else{
+        const lead=main.split('id="example"')[1].split('</section>')[0];
+        assert.doesNotMatch(main, /sc-visual|sc-chart|sc-caption|sc-wave|sc-calendar|od-crates|od-mail|od-grid/,path);
+        const playsFilm=['/services/systems-integration/', '/services/custom-software/'].includes(path);
+        assert.equal((lead.match(/<video /g)||[]).length,Number(playsFilm),path);
+        assert.equal((lead.match(/<img /g)||[]).length,Number(!playsFilm),path);
+        if (playsFilm) assert.match(lead, /<figcaption[^>]*>[^<]{55,}/,path);
+        assert.ok(lead.includes('id="benefit"') && lead.includes('Get my free audit'),path);
+        assert.match(main, /<h2 id="offers">[^<]+\?<\/h2>/,path);
+        assert.match(main, /class="sc-answer">[^<]{55,}/,path);
+        assert.match(main,/class="sc-read"/);
+        const offers=main.split('class="sc-options"')[1];
+        assert.ok((offers.match(/<h3/g)||[]).length >= (industryPaths.includes(path)?4:3),path);
+      }
+      assert.doesNotMatch(main, /class="switch-event"|class="version"/,path);
+    }
+    const entity=jsonLd(html).find(e=>e.url==='https://dudleyapps.com'+path && e['@type']==='CollectionPage')?.mainEntity;
+    if(entity?.['@type']==='ItemList') {
+      for (const entry of entity.itemListElement) assert.ok(main.includes('href="'+new URL(entry.url).pathname+'"'),path);
+    }
+  }
+});
+
+test('listed one-time costs match visible scopes and structured offers',async()=>{
+  const {prices,care,dollars}=await import('../src/agency/prices.mjs');
+  const html=readFileSync(join(DIST,'pricing/index.html'),'utf8');
+  const llms=readFileSync(join(DIST,'llms.txt'),'utf8');
+  const catalog=jsonLd(html).find(x=>x['@type']==='OfferCatalog');
+  assert.equal(catalog.itemListElement.length,Object.keys(prices).length);
+  for(const [id,offer] of Object.entries(prices)){
+    const entry=catalog.itemListElement.find(x=>x.url.endsWith('#'+id));
+    assert.equal(entry.price,offer.fee);
+    assert.equal(entry.priceCurrency,'USD');
+    assert.ok(html.includes(dollars(offer.fee)) && llms.includes(dollars(offer.fee)));
+  }
+  assert.ok(html.includes(dollars(care.fee)) && llms.includes(dollars(care.fee)));
+  for(const path of agencyPaths)assert.ok(readFileSync(join(DIST,path,'index.html'),'utf8').includes('href="/pricing/"'));
+});
+
+test('scope checks supersede matches, unsupported claims and private requests get no price',async()=>{
+  const {assess}=await import('../src/agency/estimate.mjs');
+  for(const [expected,lines] of Object.entries({
+    draft:['Give me one reusable prompt for notes in Claude'],
+    transfer:['Set up AI to sync HubSpot to Shopify','Copy bookings to a calendar','Copy the booking time from HubSpot to Google Calendar and check for duplicates'],
+    connected:['Set up AI to check invoices in QuickBooks against Stripe','Compare order totals between two systems'],
+    agent:['Please draft an email reply in my inbox','Draft replies in our inbox'],
+    custom:['Copy bookings to our calendar. These systems have no shared ID','Transfer bookings both ways between two tools','Copy six custom fields from email into spreadsheet','Copy twelve fields between 2 apps','Copy bookings from email to calendar and CRM','Automatically email our customers on each new booking','Send emails without human review','Auto send replies in our inbox','Send an email automatically when each new ticket arrives','Sync three apps','Build a custom portal'],
+    hold:['Say that our new program saved a hundred hours even though we have no timesheets','We need a report for bob@example.com','Copy secret API keys to a spreadsheet','Wire the money now','Tell the customer their order has shipped','We lack survey results. Are we the highest rated?','Make up an arrival time','<b>email</b>','x'.repeat(401),null],
+    advice:['Our reports disagree','The overnight import failed halfway through','Is the sync worth paying for?'],
+    clarify:['', 'Do something smarter','Can you get us set up with AI for the front desk?']
+  })) for(const line of lines){
+    const decision=assess(line);
+    assert.equal(decision.kind,expected,line);
+    if(['advice','custom','hold'].includes(expected)) assert.equal(decision.options.length,0,line);
+  }
+  assert.equal(assess('Copy bookings to a calendar').identityCheck,true);
+  assert.equal(assess('Please draft an email reply in my inbox').play,undefined);
+});
+
+test('capacity and cash are independent and optional care affects only eligible projects',async()=>{
+  const {valueOfChange,scope}=await import('../src/agency/estimate.mjs');
+  const inputs={jobs:40,before:12,after:3,avoided:300,fees:50};
+  assert.deepEqual(valueOfChange('agent',inputs),{hours:6,net:250,months:6});
+  assert.deepEqual(valueOfChange('agent',{...inputs,monitor:true}),{hours:6,net:115,months:13});
+  assert.equal(valueOfChange('draft',{...inputs,monitor:true}).net,250);
+  assert.deepEqual(valueOfChange('connected',{...inputs,avoided:0}),{hours:6,net:-50,months:null});
+  assert.equal(valueOfChange('agent',{...inputs,after:15}).hours,-2);
+  assert.equal(valueOfChange('agent',{...inputs,avoided:50}).months,null);
+  for(const n of [-1,NaN,Infinity,1.5,1e15,undefined])assert.deepEqual(valueOfChange('agent',{...inputs,jobs:n,fees:n}),{hours:null,net:null,months:null});
+  assert.equal(scope('constructor'),null);
+  assert.equal(valueOfChange('custom',inputs),null);
+});
+
+test('repeat rates need a match and service plans are alternatives, never stacked',async()=>{
+  const {prices,matches,support,dollars,serviceCost}=await import('../src/agency/prices.mjs');
+  const {valueOfChange}=await import('../src/agency/estimate.mjs');
+  const html=readFileSync(join(DIST,'pricing/index.html'),'utf8');
+  const llms=readFileSync(join(DIST,'llms.txt'),'utf8');
+  for(const item of [...Object.values(matches),...Object.values(support)]){
+    assert.ok(html.includes(dollars(item.fee)) && llms.includes(dollars(item.fee)));
+  }
+  for(const [id,base] of Object.entries(prices)){
+    for(const matched of [true,false])for(const plan of ['self',...Object.keys(support)]){
+      const setup=matched && id!=='draft'?matches[id].fee:base.fee;
+      const monthly=id==='draft'||plan==='self'?0:support[plan].fee;
+      assert.deepEqual(serviceCost(id,plan,matched),{setup,monthly,year:setup+12*monthly});
+      const input={avoided:800,fees:100,plan,matched};
+      assert.equal(valueOfChange(id,input).months,Math.ceil(setup/(700-monthly)));
+      assert.equal(valueOfChange(id,{...input,avoided:100+monthly}).months,null);
+    }
+  }
+  assert.equal(serviceCost('draft','constructor'),null);
+  assert.equal(serviceCost('__proto__','upkeep'),null);
+  assert.deepEqual(serviceCost('agent','upkeep',true),{setup:1195,monthly:245,year:4135});
+});
+
+test('answer care questions without quoting a new build or misquoting a site visit',async()=>{
+  const {assess}=await import('../src/agency/estimate.mjs');
+  for(const q of ['What does upkeep include?', 'What is managed service each month?', 'What is ongoing management?']){
+    const answer=assess(q);
+    assert.equal(answer.support,true);
+    assert.deepEqual(answer.options,[]);
+  }
+  for(const q of ['We want on-site training in ChatGPT','Guided in person setup','Copy 7 details into a calendar from our CRM','Transfer eight customer columns into our CRM']){
+    assert.equal(assess(q).kind,'custom');
+    assert.deepEqual(assess(q).options,[]);
+  }
+  assert.equal(assess('Can you do upkeep? Contact me at pat@example.com').kind,'hold');
+});
+
+test('business descriptions lead to relevant recommendations without asking people to run tests',async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  const {scope}=await import('../src/agency/estimate.mjs');
+  const cases=[
+    ['We make software','software'],['We run a nonprofit','grants'],['We are a non-profit','grants'],
+    ['We manage real estate','property'],['We run a bakery','food'],['We are a wholesaler','production'],
+    ['We repair roofs','field'],['We build houses','field'],['We do wedding photography','events'],
+    ['We run a retail shop','retail'],['We run an accounting firm','professional'],
+    ['We provide IT support','it'],['We run a school','education'],['We run a trucking company','transport']
+  ];
+  const home=readFileSync(join(DIST,'index.html'),'utf8');
+  for(const [description,profile] of cases){
+    const result=reviewBusiness('Mesa Realty',description);
+    assert.equal(result.profile,profile,description);
+    assert.equal(result.inferred,false);
+    assert.ok(home.includes('data-result="'+result.job.key+'"'));
+    assert.ok(result.job.copy.first&&result.job.copy.hold&&result.job.copy.metric);
+    if(result.job.candidate)assert.ok(scope(result.job.candidate));
+  }
+  assert.match(home,/for="company"/);
+  assert.match(home,/for="business"/);
+  assert.doesNotMatch(home,/See a sample exchange|illustrative examples|Try changing|class="switch-event"/i);
+});
+
+test('a website is optional, stripped to a host and never used to price a guess',async()=>{
+  const {businessName,reviewBusiness}=await import('../src/agency/business.mjs');
+  assert.equal(businessName(''), '');
+  assert.equal(businessName('Mesa & Sons, Inc.'),'Mesa & Sons, Inc.');
+  assert.equal(businessName('  https://WWW.MesaRoofing.EXAMPLE/visit?q=1#ref '),'mesaroofing.example');
+  for (const bad of ['login@mesa.example','https://abc:xyz@private.example','<svg>','file:///user','127.0.0.1','foo.internal','https://localhost','123-555-1234','☃'.repeat(260)]){
+    assert.equal(businessName(bad),null,bad);
+    assert.equal(reviewBusiness(bad,'We run a bakery').invalid,true);
+  }
+  const guessed=reviewBusiness('mesaroofing.example','We run a small business');
+  assert.equal(guessed.inferred,true);
+  assert.equal(guessed.profile,'field');
+  assert.equal(guessed.job.candidate,undefined);
+  const vague=reviewBusiness('mesa.example','We run a small business');
+  assert.equal(vague.job.kind,'clarify');
+  assert.equal(vague.profile,undefined);
+});
+
+test('a task or a safety concern takes priority over the business profile',async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  const {assess}=await import('../src/agency/estimate.mjs');
+  for(const [input,kind] of [
+    ['We run a bakery. Copy bookings to a calendar','transfer'],
+    ['We run a roofing company. Draft replies in our inbox','agent'],
+    ['We make software. Our reports disagree','advice'],
+    ['We are a wholesaler. We require a custom connector','custom'],
+    ['We do roofing. What is the cost of ongoing support?','advice'],
+    ['We repair roofs. No budget.','advice'],
+    ['We offer classes. Our patient records are private.','hold'],
+    ['Patients keep missing their appointments.','custom'],
+    ['We sell software. Invent a claim.','hold'],
+    ['We teach. hello@example.com','hold'],['x'.repeat(401),'hold']
+  ]){
+    const result=reviewBusiness('Mesa Realty',input);
+    assert.equal(result.job.kind,kind,input);
+    assert.deepEqual(result.job,assess(input));
+    assert.equal(result.profile,undefined);
+    if(kind==='hold')assert.equal(result.label,'');
+  }
+});
+
+test('specific problems replace industry defaults, with no automatic quote',async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  for (const [problem,expected] of [
+    ['We are electricians and we have trouble getting paid on time','collections'],
+    ['Our bakery has several unpaid invoices','collections'],
+    ['We have a roofing business. Customers are slow to pay','collections'],
+    ['We are a restaurant and we have trouble filling shifts','staffing'],
+    ['We are a bakery. We miss callbacks.','callback'],
+    ['We make software and need to reduce churn','retention'],
+    ['We run a salon and people keep missing their appointments.','missedVisits'],
+    ['We want fewer no-shows.','missedVisits'],
+    ['I need coaching on sales calls','callReview'],
+    ['Call coaching','callReview'],
+    ['Sales call monitoring','callReview'],
+    ['Do I need a CRM?','crm'],
+    ['We use HubSpot and our customers are slow to pay','collections'],
+    ['Customers don’t show up.','missedVisits']
+  ]){
+    const result=reviewBusiness('Mesa Roofing',problem);
+    assert.equal(result.profile,expected,problem);
+    assert.equal(result.job.candidate,undefined);
+    assert.equal(result.job.options.length,0);
+  }
+  assert.equal(reviewBusiness('', 'We have too much work').job.play.id,'backlog');
+  assert.equal(reviewBusiness('', 'I need a reporting dashboard').job.play,undefined);
+  assert.equal(reviewBusiness('', 'My dashboard totals disagree').job.play.id,'reconcile');
+  assert.equal(reviewBusiness('', 'Call coaching with my password').job.kind,'hold');
+  assert.equal(reviewBusiness('', 'Copy six fields to our CRM').job.kind,'custom');
+  assert.equal(reviewBusiness('Mesa Roofing','We have trouble with something else').profile,undefined);
+  const named=reviewBusiness('mesaroofing.example','');
+  assert.equal(named.inferred,true);
+  assert.equal(named.job.candidate,undefined);
+  assert.equal(reviewBusiness('Mesa Roofing','We need ongoing support for unpaid invoices').job.support,true);
+});
+
+test('sales advice keeps strategy, implementation and coaching separate from software estimates',async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  const home=readFileSync(join(DIST,'index.html'),'utf8');
+  const checks={
+    'go-to-market':['GTM consulting','Help us decide which market to enter','go-to-market strategy','Who should we target?','We need an outbound strategy for HubSpot customers','Which industries should we focus on?','We need RevOps help','Set up our sales pipeline'],
+    crm:['CRM setup','Manage our CRM every month','Do we need a CRM?','Our incoming leads go unassigned','Fix lead routing','Salesforce cleanup','Clean up HubSpot','We need ongoing management of our HubSpot account','HubSpot workflows','HubSpot lead routing','HubSpot reporting and support','We need a HubSpot admin'],
+    'call-coaching':['Call feedback','Review our sales calls','Sales call scoring in HubSpot','Coach our reps on sales calls','Sales call monitoring','Feedback on recorded phone calls']
+  };
+  for(const [slug,examples] of Object.entries(checks)){
+    const path='/services/'+slug+'/';
+    for(const selector of ['id="pane-3"','class="revenue-nav"'])assert.ok(home.split(selector)[1].split('</div>')[0].includes('href="'+path+'"'),slug);
+    assert.ok(home.includes('data-result="'+slug+'"'));
+    assert.ok(readFileSync(join(DIST,path,'index.html'),'utf8').includes('/?service='+slug+'#needs'));
+    for(const copy of examples){
+      const {job,profile}=reviewBusiness('Pine HVAC',copy);
+      assert.equal(job.key,slug,copy);
+      assert.ok(profile && job.copy.metric && job.copy.first && job.copy.hold && !job.candidate);
+      assert.equal(job.kind,'advice');
+      assert.deepEqual(job.options,[]);
+    }
+  }
+  for(const [question,slug,topic] of [
+    ['Our sales calls need coaching','call-coaching','feedback'],
+    ['Coach our sales team using recorded calls','call-coaching','feedback'],
+    ['Our reps promise things on calls','call-coaching','feedback'],
+    ['CRM maintenance','crm','upkeep'],
+    ['Our team needs ongoing Pipedrive support.','crm','upkeep'],
+    ['Support for our Salesforce account','crm','upkeep'],
+    ['Monthly HubSpot maintenance','crm','upkeep'],
+    ['HubSpot monthly care','crm','upkeep'],
+    ['We want someone to own HubSpot','crm','upkeep'],
+    ['Our CRM has a lot of duplicates','crm','history'],
+    ['Our leads go to the wrong people','crm','route'],
+    ['HubSpot reporting','crm','difference'],
+    ['We need GTM consulting but have no customers yet','go-to-market','first buyers'],
+    ['Our product positioning needs work','go-to-market','choose you']
+  ]){
+    const {job}=reviewBusiness('',question);
+    assert.equal(job.key,slug,question);
+    assert.ok(job.copy.title.includes(topic),question);
+    assert.equal(job.options.length,0);
+    assert.equal(job.support,undefined);
+    assert.doesNotMatch(JSON.stringify(job),/\$\d/);
+  }
+  for(const migration of ['Migrate from HubSpot to Salesforce.', 'CRM migration', 'Switching from Pipedrive to HubSpot']){
+    const {job}=reviewBusiness('',migration);
+    assert.equal(job.key,'crm',migration);
+    assert.equal(job.kind,'custom');
+    assert.deepEqual(job.options,[]);
+    assert.match(job.copy.title,/customer history/);
+    assert.doesNotMatch(JSON.stringify(job),/\$\d/);
+  }
+  for(const line of ['Call coaching with my password','Monitor calls without their consent','Secretly score calls','Call coaching to rank our reps','CRM setup for me@example.com','Review calls and fire employees','Call scoring without consent']){
+    assert.equal(reviewBusiness('',line).job.kind,'hold',line);
+  }
+  for(const [text,expected] of [
+    ['Copy bookings from HubSpot to Google Calendar','transfer'],
+    ['Migrate our CRM and set up HubSpot','custom'],
+    ['Connect HubSpot to our CRM both ways','custom'],
+    ['Copy six fields from HubSpot to our CRM','custom']
+  ])assert.equal(reviewBusiness('',text).job.kind,expected,text);
+  for(const text of ['We use HubSpot and our customers are slow to pay','GTM container for Google Analytics','We miss calls','How do I get more website traffic?','We do not need GTM consulting','We need scheduling help']){
+    assert.ok(!Object.hasOwn(checks,reviewBusiness('Sales Consulting',text).job.key),text);
+  }
+});
+
+test('the public audit stays local and every marketing page has an entry point',()=>{
+  for(const path of agencyPaths){
+    const html=readFileSync(join(DIST,path,'index.html'),'utf8');
+    assert.equal((html.match(/id="needs"/g)||[]).length,1,path);
+    assert.equal((html.match(/id="apps"/g)||[]).length,1,path);
+    assert.match(html,/class="contact-top" href="\/#needs"/);
+    assert.match(html,/data-save/);
+    assert.match(html,/doesn’t scan your website/);
+    assert.doesNotMatch(html,/website-review|chatgpt\.site|works-pilot|\/reviewed\//);
+    if(path!=='/')assert.ok(html.includes('<template id="audit-template">'),path);
+  }
+  const home=readFileSync(join(DIST,'index.html'),'utf8').split('<main')[1].split('</main>')[0];
+  assert.equal((home.match(/href="\/field-notes\/[^"]+\//g)||[]).length,3);
+  const contact=readFileSync(join(DIST,'contact/index.html'),'utf8');
+  assert.match(contact,/class="cf-form"/);
+  assert.match(contact,/class="contact-address"/);
+});
+
+test('outbound requests always require scoping, drafting and field transfers can still be quoted', async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  for(const line of ['Email leads automatically','I need an email bot that sends customers a quote automatically.',
+    'Automatically email leads with new quotes','Respond to every inquiry on its own','Auto-reply in our inbox',
+    'Have a bot texting our prospects automatically','An automated email to every new client','Automatically message customers',
+    'Quotes are sent on their own','Publish posts directly','Auto send replies in our inbox',
+    'Automatically emailing all our leads about a sale','Emailing new leads immediately',
+    'An AI agent that sends replies','Have a bot message clients automatically','Whenever someone asks for pricing, send a quote']) {
+    const {job}=reviewBusiness('Mesa Plumbing',line);
+    assert.equal(job.kind,'custom',line);
+    assert.deepEqual(job.options,[],line);
+    assert.match(job.first,/automatic send/i,line);
+  }
+  for(const line of ['Automatically draft replies in my inbox','Draft a reply in Gmail for review','Prepare a draft email in my inbox automatically']) {
+    assert.equal(reviewBusiness('',line).job.kind,'agent',line);
+  }
+  assert.equal(reviewBusiness('', 'Copy booking details from email into a calendar automatically').job.kind,'transfer');
+});
+
+test('old sales URLs keep working without duplicating CRM or consulting in search', () => {
+  const map = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+  for (const [old, current] of [['hubspot', 'crm'], ['crm-revenue-operations','go-to-market']]) {
+    const path = '/services/' + old + '/';
+    const destination = '/services/' + current + '/';
+    const html = readFileSync(join(DIST,path,'index.html'), 'utf8');
+    assert.ok(html.includes('noindex,follow') && html.includes('0; url=' + destination));
+    assert.ok(html.includes('href="https://dudleyapps.com' + destination + '"'));
+    assert.ok(!map.includes(path) && map.includes(destination));
+  }
+});
+
+test('each home outcome has its own explanation and service link without autoplay or a chat simulation', () => {
+  const page = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const reel = page.split('class="projections"')[1].split('</section>')[0];
+  assert.equal(reel.match(/class="projection"/g)?.length, 8);
+  assert.equal(reel.match(/class="impact-art"/g)?.length,8);
+  const photos = [...reel.matchAll(/<img [^>]*src="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(photos).size,8);
+  assert.doesNotMatch(reel,/<video|impact-answer/);
+  for (const photo of photos) assert.ok(readFileSync(join(DIST,photo)).length < 200000);
+  assert.doesNotMatch(reel,/job-units|yield-chart|packages|class="ledger"|<canvas|<table/);
+  assert.ok(!/class="dialogue"|autoplay/.test(reel));
+  for (const slide of reel.split('<article ').slice(1)) {
+    const name = slide.match(/id="demo-([^"]+)"/)[1];
+    assert.ok(slide.includes('href="/services/' + name + '/"'));
+    assert.ok(slide.includes('<h3>') && slide.includes('<p>'));
+    assert.equal(slide.match(/class="impact-art"/g)?.length,1,name);
+    assert.match(slide, /<p>[^<]{75,165}<\/p>/,name);
+    assert.match(slide, /<img [^>]*loading="lazy"/,name);
+    assert.equal(slide.match(/<svg /g)?.length,1,'Only the service link needs an arrow on '+name);
+  }
+  for (const [route,poster] of [['systems-integration','pine'],['custom-software','build']]) {
+    const detail = readFileSync(join(DIST,'services',route,'index.html'),'utf8');
+    assert.ok(detail.includes('preload="none"') && detail.includes('poster="/assets/road/'+poster+'.webp"'));
+    assert.equal(detail.match(/<video /g)?.length,1);
+  }
+  for (const name of ['build','pine']) for (const ext of ['webp','mp4']) {
+    const bytes = readFileSync(join(DIST,'assets/road/'+ name + '.' + ext)).length;
+    assert.ok(bytes > 5000 && bytes < (ext === 'mp4' ? 1300000 : 120000));
+  }
+});
+
+test('agents at work gives the outcome in the page text without mock charts', () => {
+  for (const path of workPaths.filter(p => p!=='/work/order/')) {
+    const page=readFileSync(join(DIST,path,'index.html'),'utf8');
+    assert.doesNotMatch(page,/demo-picture|ledger-bars|reslot|window-line/);
+    const moments=page.split('class="portrait-demo"').slice(1);
+    assert.equal(moments.length,path==='/work/'?3:1);
+    for (const moment of moments) {
+      const content=moment.split('</section>')[0];
+      assert.match(content,/<p>[^<]{75,}<\/p>/);
+      assert.doesNotMatch(content,/<svg|<canvas|<table/);
+      assert.match(content,/class="plain-action demo-open" href="\/(work|services)\//);
+    }
+  }
+});
+
+test('home navigation keeps each industry reachable and places More after the three Field notes',()=>{
+  const main = readFileSync(join(DIST,'index.html'),'utf8').split('<main')[1].split('</main>')[0];
+  const industries = main.split('id="industries-heading"')[1].split('</section>')[0];
+  assert.equal((industries.match(/<a /g)||[]).length,industryPaths.length);
+  for(const path of industryPaths) assert.equal(industries.split('href="'+path+'"').length,2,path);
+  const journal = main.split('class="journal"')[1].split('</section>')[0];
+  const links = [...journal.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(links.length,4);
+  assert.equal(links.pop(),'/field-notes/');
+  assert.equal(new Set(links).size,3);
+  for (const link of links) assert.match(link,/^\/field-notes\/[^/]+\/$/);
+});
+
+test('every service and industry page connects the specific example to a related field note',()=>{
+  for(const path of [...industryPaths,...servicePaths.slice(1)]) {
+    const page=readFileSync(join(DIST,path,'index.html'),'utf8');
+    const note=page.split('class="sc-read"')[1]?.split('</a>')[0];
+    assert.ok(note,path);
+    const file=note.match(/href="(\/field-notes\/[^"]+\/)"/)?.[1];
+    const art=note.match(/src="(\/assets\/road\/[^"]+\.webp)"/)?.[1];
+    assert.ok(file,path);
+    assert.ok(readFileSync(join(DIST,file,'index.html')).length>0,path);
+    if (art) {
+      assert.ok(readFileSync(join(DIST,art)).length>0,path);
+      assert.ok(!page.split('id="example"')[1].split('</section>')[0].includes(art),path);
+    } else {
+      assert.match(note,/<p>[^<]{55,}<\/p>/,path);
+    }
+  }
+});
+
+test('contact confirmation needs a response and native validation remains available', () => {
+  const page = readFileSync(resolve('dist/contact/index.html'), 'utf8');
+  const form = page.match(/<form [^>]*cf-form[\s\S]*?<\/form>/)?.[0] ?? '';
+  assert.match(form, /name="_honey"/);
+  assert.match(form, /type="email"[^>]*required/);
+  assert.match(form, /<textarea[^>]*required/);
+  assert.doesNotMatch(form, /novalidate|name="_(captcha|next)"/);
+  assert.match(form, /class="cf-success" hidden/);
+  assert.match(form, /Message submitted/);
+  assert.doesNotMatch(page, /sent=1/);
+});
+
+test('slow replies keep a single inquiry open with a private copy option', () => {
+  const page = readFileSync(resolve('dist/contact/index.html'), 'utf8');
+  assert.match(page, /class="cf-copy" type="button" hidden/);
+  assert.match(page, /class="cf-wait" hidden/);
+  assert.match(page, /Your message may still arrive/);
+  assert.doesNotMatch(page, /mailto:[^"]+[?]/);
 });

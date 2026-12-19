@@ -1,0 +1,55 @@
+---
+const items = [
+  {account:'Mesa Steel',due:'8:30',label:'New price',title:'Your quote is $180 short',why:'Your team approved a new price of $28 per bracket, up from $25. For 60 brackets, the total goes from $1,500 to $1,680.',recipient:'For the customer',draft:'We can supply 60 brackets at $28 each. Your revised total is $1,680 before tax.'},
+  {account:'Twin Pines',due:'9:00',label:'Missing price',title:'You still need the insert price',why:'You have the housing price and shipping confirmation. Once the supplier prices 80 inserts, you can quote the full job.',recipient:'For the supplier',draft:'We have the housings and shipping covered. Can you send the unit price for 80 inserts before 9 this morning?'},
+  {account:'West Fork',due:'9:30',label:'Discount',title:'A 10% discount needs approval',why:'You can approve up to 5% off. The sales lead can decide whether to offer the full 10% before the 9:30 deadline.',recipient:'For the sales lead',draft:'West Fork asked for 10% off. Can you approve that or suggest a different offer by 9:30?'},
+];
+---
+<div class="sales-inbox">
+  <p class="example-date">Morning bids · Sample orders</p>
+  <div class="accounts" role="group" aria-label="Bids by deadline" hidden>
+    {items.map((r,i)=><button type="button" data-bid={i} aria-pressed={i===0} aria-controls={'bid'+i}>
+      <time>{r.due}</time><span>{r.account}</span><small>{r.label}</small>
+    </button>)}
+  </div>
+  <div class="proposals" aria-live="polite" aria-atomic="true">
+    {items.map((r,i)=><section id={'bid'+i} data-panel={i}>
+      <noscript>{r.account} · {r.due}</noscript>
+      <h3>{r.title}</h3><p>{r.why}</p>
+      <blockquote><b>{r.recipient} · Draft</b>"{r.draft}"</blockquote>
+    </section>)}
+  </div>
+</div>
+<script>
+  const desk=document.querySelector<HTMLElement>('.sales-inbox')!;
+  const bids=Array.from(desk.querySelectorAll<HTMLButtonElement>('[data-bid]'));
+  const proposals=Array.from(desk.querySelectorAll<HTMLElement>('[data-panel]'));
+  function openBid(index:number){
+    bids.forEach((b,j)=>{
+      b.setAttribute('aria-pressed',String(index===j));
+      proposals[j].hidden=index!==j;
+    });
+  }
+  bids.forEach((button,i)=>button.addEventListener('click',()=>openBid(i)));
+  openBid(0);
+  desk.querySelector<HTMLElement>('.accounts')!.hidden=false;
+</script>
+<style>
+  .sales-inbox .example-date{font-size:.96rem;margin:0 0 1rem}
+  .accounts{display:grid;gap:.55rem}
+  .accounts button{display:flex;align-items:center;gap:.65rem;background:#ede1ce;color:var(--ink);padding:.77rem 1.2rem;min-height:48px;border-radius:2.5rem;font-size:1rem;line-height:1.25;text-align:left}
+  .accounts time{min-width:2.7rem;font-variant-numeric:tabular-nums}
+  .accounts span{font-weight:540}
+  .sales-inbox .accounts small{margin:0 0 0 auto;color:inherit;text-align:right;font-size:.9rem}
+  .accounts button[aria-pressed=true]{background:var(--ink);color:#fff5e4}
+  .accounts button:hover{background:#813717;color:white}
+  .sales-inbox .proposals h3{font-size:clamp(1.8rem,2.55vw,2.9rem);margin:1.8rem 0 .65rem}
+  .proposals blockquote{margin:1.15rem 0 0;border-top:1px solid var(--line);padding-top:1rem;line-height:1.48;font-size:clamp(1rem,1.12vw,1.25rem)}
+  .proposals b{display:block;color:var(--rust);font-size:.95rem;font-weight:560;margin-bottom:.42rem}
+  @media(max-width:480px){
+    .accounts button{font-size:.92rem;padding:.66rem .88rem;gap:.32rem}
+    .sales-inbox .accounts small{font-size:.8rem}
+    .accounts time{min-width:2.45rem}
+    .sales-inbox .proposals h3{margin-top:1.28rem}
+  }
+</style>

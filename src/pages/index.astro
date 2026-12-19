@@ -1,123 +1,105 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import AppPosterBand from '../components/AppPosterBand.astro';
-import AnswerCard from '../components/AnswerCard.astro';
-import { ORIGIN, SUPPORT_EMAIL, abs, rel } from '../consts';
-import { listedApps, liveApps, storeUrlForLiveApp } from '../lib/liveApps.mjs';
-import { getPublishedPosts } from '../lib/blog';
-
-const allApps = await getCollection('apps');
-const live = liveApps(allApps);
-const ownedLive = live.filter((app) => !app.data.developedFor);
-const clientApps = listedApps(allApps)
-  .filter((app) => app.data.developedFor)
-  .sort((a, b) => a.data.order - b.data.order);
-
-const storeUrlFor = (app: any): string => storeUrlForLiveApp(app);
-
-const posts = (await getPublishedPosts()).slice(0, 4);
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': abs('/#website'),
-  name: 'Dudley Development',
-  url: ORIGIN,
-  publisher: { '@id': abs('/#organization') },
-};
-const description = 'Satirical arcade games, conversation cards, economics lessons, a packing checklist and a photo-rating social app. Each app page lists its price, account needs and privacy details.';
+import Agency from '../layouts/Agency.astro';
+import Needs from '../components/Needs.astro';
+import Offers from '../components/Offers.astro';
+import IndustryRoutes from '../components/IndustryRoutes.astro';
+import {serviceUrl} from '../agency/solutions';
+import {newNotes} from '../agency/editorial';
+const roadLabels=[
+  [
+    "ai-agents",
+    "AI teammates"
+  ],
+  [
+    "company-knowledge",
+    "Company brain"
+  ],
+  [
+    "systems-integration",
+    "Integration"
+  ],
+  [
+    "custom-software",
+    "Custom software"
+  ],
+  [
+    "growth-analysis",
+    "Growth analysis"
+  ],
+  [
+    "report-reconciliation",
+    "Reporting"
+  ],
+  [
+    "managed-automation",
+    "Launch and support"
+  ],
+  [
+    "crm",
+    "CRM"
+  ],
+  [
+    "call-coaching",
+    "Call Insights"
+  ]
+] as const;
 ---
-<Base title="Dudley Development: iPhone games, conversation cards, learning and social apps" description={description} path="/" schema={schema}>
-  <main>
-    <section class="home-intro">
-      <div class="wrap home-intro-inner">
-        <h1>iPhone apps that say what they cost and what they collect.</h1>
-        <p>{description}</p>
+<Agency title="Dudley Development | AI agents, custom software and integration"
+  description="Dudley Development connects your tools and builds AI agents and custom software to save your team time on follow-ups, data entry and reporting.">
+  <script is:inline>
+    function followLegacyLink() {
+      if (location.hash === '#apps') location.replace('/apps/' + location.search);
+      if (['#quote', '#delivery', '#reporting'].includes(location.hash)) {
+        location.replace('/work/order/' + location.search + location.hash);
+      }
+    }
+    window.addEventListener('hashchange', followLegacyLink);
+    followLegacyLink();
+  </script>
+  <div class="horizon">
+    <section class="vista" aria-labelledby="headline">
+      <div class="plate" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio:11/10)" srcset="/assets/road/pass.webp"/>
+          <img fetchpriority="high" src="/assets/road/basin.webp" alt="" width="1774" height="887"/>
+        </picture>
+        <canvas></canvas>
       </div>
-    </section>
-
-    <div id="apps" class="poster-wall">
-      {ownedLive.map((app, index) => (
-        <AppPosterBand
-          slug={app.id}
-          name={app.data.name}
-          headline={app.data.posterHeadline}
-          description={app.data.description}
-          icon={app.data.icon}
-          facts={app.data.posterFacts}
-          status={app.data.status}
-          storeHref={storeUrlFor(app)}
-          detailHref={`/apps/${app.id}/`}
-          art={app.data.ogImage}
-          reverse={index % 2 === 1}
-          priority={index === 0}
-        />
-      ))}
-    </div>
-
-    {posts.length > 0 && (
-      <section class="answers-band" aria-labelledby="latest-answers">
-        <div class="wrap">
-          <div class="editorial-head">
-            <div>
-              <p class="section-label">The Dudley Blog</p>
-              <h2 id="latest-answers">From the blog</h2>
-            </div>
-            <a href={rel('/blog/')}>Read the blog</a>
-          </div>
-          <div class="answer-grid">
-            {posts.map((post) => (
-              <AnswerCard
-                title={post.data.title}
-                description={post.data.answerSummary ?? post.data.description}
-                href={`/blog/${post.id}/`}
-                date={post.data.publishDate}
-                topic={post.data.category}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
-    {clientApps.length > 0 && (
-      <section class="catalog-heading client-heading" aria-labelledby="built-for-others">
-        <div class="wrap">
-          <p class="section-label">Client work</p>
-          <h2 id="built-for-others">Built for others</h2>
-          <p>Products designed and built for partners under their brand.</p>
-        </div>
-      </section>
-    )}
-    {clientApps.map((app, index) => (
-      <AppPosterBand
-        slug={app.id}
-        name={app.data.name}
-        headline={app.data.posterHeadline}
-        description={app.data.description}
-        icon={app.data.icon}
-        facts={app.data.posterFacts}
-        status={app.data.status}
-        storeHref={storeUrlFor(app)}
-        detailHref={app.data.landingPage === false ? undefined : `/apps/${app.id}/`}
-        developedFor={app.data.developedFor}
-        art={app.data.ogImage}
-        reverse={index % 2 === 1}
-      />
-    ))}
-
-    <section class="home-help" aria-labelledby="need-a-hand">
-      <div class="wrap home-help-inner">
+      <div class="opening">
+        <h1 id="headline">More time for <i>you</i>.</h1>
+        <p>We connect your tools and build <strong>AI agents</strong> so your team spends less time chasing updates, copying data and piecing together reports.</p>
+        <a class="main-action" href="#needs">Get my free audit</a>
+      </div>
+      {roadLabels.map(([slug,label])=><a hidden href={serviceUrl(slug)} class="waypoint"><span>{label}</span></a>)}
+      <div class="instruments">
         <div>
-          <p class="section-label">Support</p>
-          <h2 id="need-a-hand">Need help with an app, or want one built?</h2>
+          <button id="audio" type="button" aria-pressed="false" hidden>
+            <svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 9v4M7 4v14M12 1v20M17 6v10M22 4v14M26 10v2"/></svg>
+            <span>Sound off</span>
+          </button>
+          <button id="motion" type="button" aria-label="Pause traffic" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
+          </button>
         </div>
-        <div class="home-help-actions">
-          <a href={rel('/support/')}>Get app support</a>
-          <a href={rel('/contact/')}>Start a conversation</a>
-          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
-        </div>
+        <a class="watch" href="#services">See it in action</a>
       </div>
     </section>
-  </main>
-</Base>
+  </div>
+  <Offers/>
+  <Needs/>
+  <IndustryRoutes/>
+  <section class="journal">
+    <h2>Field notes</h2>
+    <div class="journal-grid">
+      {newNotes.map(n=><a href={'/field-notes/'+n.slug+'/'}>
+        <img width="760" height="480" loading="lazy" alt="" src={'/assets/road/'+n.art+'.webp'}/>
+        <h3>{n.title}</h3>
+      </a>)}
+    </div>
+    <a class="plain-action" href="/field-notes/">More field notes</a>
+  </section>
+  <script>
+    import '../agency/highway.js';
+
+  </script>
+</Agency>

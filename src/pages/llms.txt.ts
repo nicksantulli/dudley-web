@@ -1,67 +1,67 @@
-import { getCollection } from 'astro:content';
-import { abs, SUPPORT_EMAIL, CONTACT_EMAIL } from '../consts';
-import { appStoreCampaignUrl, LLMS_APP_STORE_TOKENS } from '../lib/campaignLinks.mjs';
-import { englishList, liveApps } from '../lib/liveApps.mjs';
-import { getPublishedPosts } from '../lib/blog';
-import { eligibleTopicHubs } from '../lib/topics';
+import {prices,matches,support,dollars,terms} from '../agency/prices.mjs';
+import { industries, industryUrl } from '../agency/solutions';
+import { sectorPages } from '../agency/catalog';
+import { allCases as studies,allNotes as notes } from '../agency/editorial';
+import { examples } from '../agency/examples';
+import { services } from '../agency/services';
+import { abs, CONTACT_EMAIL } from '../consts';
 
 export async function GET() {
-  const posts = await getPublishedPosts();
-  const apps = liveApps(await getCollection('apps'));
-
-  const appLines = apps.map((app) => {
-    const data = app.data;
-    const ownedPage = !data.developedFor && data.landingPage !== false ? abs(`/apps/${app.id}/`) : '';
-    const name = ownedPage ? `[${data.name}](${ownedPage})` : data.name;
-    const token = LLMS_APP_STORE_TOKENS[data.appStoreId];
-    if (!token) throw new Error(`Missing llms.txt campaign token for ${data.name} (${data.appStoreId})`);
-    const store = ` [Download on the App Store](${appStoreCampaignUrl(data.appStoreId, token)}).`;
-    return `- ${name}: ${data.description} Live on the App Store. ${data.operatingSystem}. ${data.accountSummary} ${data.offlineSummary} ${data.pricingSummary}${store}`;
-  }).join('\n');
-
-  const liveCatalog = englishList(
-    apps
-      .filter((app) => !app.data.developedFor && app.data.landingPage !== false)
-      .map((app) => app.data.name),
-  );
-
-  const topicLines = eligibleTopicHubs(posts)
-    .map((hub) => `- [${hub.title}](${abs(`/blog/topics/${hub.slug}/`)}): ${hub.description} ${hub.posts.length} articles.`)
-    .join('\n');
-
-  const blogLines = posts
-    .slice(0, 12)
-    .map((p) => `- [${p.data.title}](${abs(`/blog/${p.id}/`)}): ${p.data.description}`)
-    .join('\n');
-
   const body = `# Dudley Development
 
-> Dudley Development, LLC builds and publishes iPhone games, conversation cards, plain-language learning apps, and everyday utilities. The live catalog includes ${liveCatalog}. Each app page states its release status, price model, account requirement, offline behavior, and privacy boundary.
+> Get answers to customers sooner, find missed work and check the numbers behind a decision. Dudley Development in Colorado Springs builds and manages AI agents, connects existing software and develops custom tools for US businesses. Sales teams can get help with go-to-market strategy and revenue operations, CRM setup and management, and call scoring and coaching. Compare setup estimates and optional support below.
 
-## Apps
+## [Free business audit](${abs('/#needs')})
 
-${appLines}
+Describe a business or a task. A company name or domain is optional. The browser uses the supplied description to suggest a first project. It never visits the domain or sends an inquiry. Where a scope fits, compare setup costs, optional monthly care and cash payback.
 
-## Blog topics
+## [Project pricing](${abs('/pricing/')})
 
-${topicLines}
+${Object.values(prices).map(p=>'- '+p.name+' '+dollars(p.fee)+' · '+p.time+'. '+p.scope).join('\n')}
+- Go-To-Market, CRM and Call Insights are scoped separately. Combined projects in sales and marketing, company knowledge and custom operations are quoted by scope.
+- Lower estimates apply only when Dudley can reuse a tested setup. ${Object.entries(matches).map(([key,m])=>prices[key].name+' '+dollars(m.fee)+'. To qualify, '+m.fit).join(' ')}
+- Optional service for one connected workflow or agent. One plan per month. Extra work needs approval. No subscription required.
+${Object.values(support).map(p=>'- '+p.name+' '+dollars(p.fee)+' per month. '+p.scope).join('\n')}
+- ${terms} Confirm scope and price before starting.
 
-## Recent articles
+## [Services](${abs('/services/')})
 
-The Dudley Blog publishes sourced articles on App Store mechanics, iPhone privacy and AI media. Full index: ${abs('/blog/')} (RSS: ${abs('/blog/rss.xml')}).
+${services.map(item=>`- [${item.name}](${abs('/services/'+item.slug+'/')}): ${item.description}`).join('\n')}
 
-${blogLines}
+## [Industries](${abs('/industries/')})
 
-## About
+${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${sectorPages[i.slug].description}`).join('\n')}
 
-Dudley Development is the public-facing studio name of Dudley Development, LLC. [Nick Santulli](${abs('/about/nick-santulli/')}) is the founder of Dudley Development. Every app Dudley has published on the App Store is free to download; optional purchases are described on each app page. Client work built for other brands is identified as client work and is not part of the Dudley catalog. Account needs, cloud storage, analytics, advertising, and tracking behavior vary by app and are disclosed in each app's privacy policy. Dudley Development does not sell personal information.
+## [Resources](${abs('/resources/')})
+
+- [See what’s left of a sale after costs and returns](${abs('/work/order/')})
+- [Free business audit](${abs('/#needs')}): Get a first recommendation with a safeguard, a measure of success and a budget when the work fits a listed project. The check uses local rules and never submits the description.
+
+## [Case studies](${abs('/case-studies/')})
+
+Nick Santulli built a commission tool that lets reps trace a change in pay to a sale. He and his team also introduced a daily sales list. Other studies cover account transitions, project approvals, customer feedback and team reporting. The examples use sample records.
+
+${studies.map(s=>`- [${s.title}](${abs('/case-studies/'+s.slug+'/')}): ${s.intro}`).join('\n')}
+
+## [Field notes](${abs('/field-notes/')})
+
+${notes.map(item=>`- [${item.title}](${abs('/field-notes/'+item.slug+'/')}): ${item.intro}`).join('\n')}
+
+[Field notes RSS feed](${abs('/field-notes/feed.xml')})
+
+## Business workflows
+
+- [Approach and access](${abs('/approach/')})
+- [Agents at work](${abs('/work/')})
+${examples.map(e=>`- [${e.agent}](${abs('/work/'+e.slug+'/')}): ${e.prompt}`).join('\n')}
+- [Meet Nick Santulli](${abs('/about/nick-santulli/')})
+- [Project inquiries](${abs('/contact/')})
 
 ## Contact
 
-- Support: ${SUPPORT_EMAIL}
-- General: ${CONTACT_EMAIL}
-- Privacy policies: ${abs('/privacy/')}
-- Website: ${abs('/')}
+- Project inquiries: ${CONTACT_EMAIL}
+- Privacy: ${abs('/privacy/')}
+- [Studio](${abs('/apps/')})
 `;
 
   return new Response(body, {

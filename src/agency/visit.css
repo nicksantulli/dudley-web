@@ -1,0 +1,87 @@
+@import './examples.css';
+@import './offer.css';
+@import './scenes.css';
+@import './stories.css';
+/* Shared chrome */
+.mast .revenue-nav a.menu-title{white-space:nowrap}
+.mast #pocket .destinations{display:grid;grid-template-columns:repeat(4,auto);gap:.15rem}
+.mast #pocket .destinations button{padding-inline:.38em;font-size:clamp(.82rem,3.7vw,.98rem)}
+.mast .revenue-nav>a:not(.menu-title){line-height:1.24}
+.agency-footer{padding:2rem 0 1rem;margin-inline:var(--in)}
+.agency-footer .foot-map{display:grid;grid-template-columns:1.14fr 1.12fr .94fr .84fr;gap:1.1rem;margin:1.3rem 0 1.6rem}
+.agency-footer .foot-map nav a{min-height:2.1rem;font-size:.925rem;line-height:1.25;padding:.3rem 0}
+.agency-footer .foot-map nav a:first-child{font:420 1.42rem/1.12 var(--serif);margin-bottom:.25rem}
+.agency-footer .footer-intro .ranch img{width:9.55rem}
+.agency-footer .footer-intro>a[href^="mailto"]{font-size:1rem}
+.agency-footer .fine{padding:.5rem 0 0;gap:.25rem;font-size:.86rem}
+.agency-footer .fine a{font-size:.88rem}
+@media(max-width:760px){
+ .agency-footer{margin-inline:var(--edge);padding:1.6rem 0 .75rem}
+ .agency-footer .footer-intro{display:flex;flex-wrap:wrap;gap:.55rem 1rem}
+ .agency-footer .footer-intro .ranch img{width:8rem}
+ .agency-footer .footer-intro>a[href^="mailto"]{font-size:.9rem}
+ .agency-footer .foot-map{grid-template-columns:1.12fr 1fr;gap:1.25rem .62rem}
+ .agency-footer .foot-map nav a{min-height:2.32rem;font-size:.92rem}
+ .agency-footer .foot-map nav a:first-child{min-height:auto;font-size:1.3rem}
+ .agency-footer .fine{padding-top:1rem}
+}
+@media(max-width:355px){
+ .mast #pocket .destinations{display:flex;flex-wrap:wrap}
+ .mast #pocket .destinations button{padding-inline:.25rem;font-size:.79rem}
+ .agency-footer .foot-map nav a{overflow-wrap:anywhere}
+}
+@media(min-width:761px) and (max-width:950px){.mast .solutions-nav{grid-template-columns:1.65fr 1.08fr 1fr;gap:.85rem}.mast .solutions-nav a.menu-title{font-size:1.4rem}}
+
+/* The audit is the same one already on the page. Its scroll stays inside the dialog. */
+html:has(.audit-window[open]){overflow:hidden}
+.audit-window{background:#efe5d5;color:#132132;width:min(44rem,94vw);max-width:none;max-height:92vh;max-height:92dvh;border:0;border-radius:1.85rem;box-shadow:0 20px 90px #0006;padding:0;margin:auto;overflow:hidden;color-scheme:light}
+.audit-window[open]{display:flex;flex-direction:column}
+.audit-window::backdrop{background:rgba(3,9,19,.79)}
+.audit-window .audit-top{display:flex;align-items:center;gap:.75rem;font-weight:560;padding:.75rem 1rem 0 1.75rem;flex:none}
+.audit-window .audit-top img{filter:brightness(.23);width:2rem;height:auto}
+.audit-window .audit-top button{margin-left:auto;border:1px solid #14213144;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.audit-window .audit-top button:hover{background:#172433;color:white}
+.audit-window :focus-visible{outline-color:#85441c}
+.audit-window .audit-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;scroll-padding:1rem}
+.audit-window .checkup{margin:0 auto;max-width:none;padding:1.25rem 2rem 2rem;text-align:left}
+.audit-window .checkup h2{font-size:clamp(2rem,5.2vw,3.28rem);letter-spacing:-.035em;line-height:1.04;text-align:left}
+.audit-window .checkup>p{max-width:52ch;margin:.7rem 0;font-size:1rem}
+.audit-window .lookup{margin:1.35rem 0 0}
+.audit-window .profile-fields input,.audit-window .profile-fields textarea{min-width:0}
+.audit-window .profile-fields textarea{min-height:5.6rem}
+.audit-window .answers h3{font-size:clamp(1.85rem,4vw,2.7rem)}
+.audit-window .failed-form{color:#132132;padding:2rem}
+@media(max-width:560px){
+ .audit-window{border-radius:1.4rem}
+ .audit-window .checkup{padding:.8rem 1rem 1.4rem}
+ .audit-window .audit-top{padding:.5rem .7rem 0 1rem;font-size:.92rem}
+ .audit-window .audit-top button:focus-visible{outline-offset:-4px}
+ .audit-window .checkup>p{font-size:.95rem;line-height:1.38}
+ .audit-window .lookup{margin-top:1rem}
+ .audit-window #needs .profile-fields{padding:.9rem}
+ .audit-window .checkup .choices{flex-wrap:wrap}
+ .audit-window .checkup .answers,.audit-window .checkup #research-result{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+ .audit-window[open]{animation:appear .22s ease-out}
+ @keyframes appear{from{transform:translateY(8px) scale(.995)}}
+}
+
+/* Highway, industry index and selected writing */
+.vista .waypoint:before{left:var(--stem,50%)}
+.vista .waypoint span{position:relative;text-shadow:0 1px 4px #000,0 0 10px #070b12,0 0 22px #070b12}
+.vista .waypoint:hover span,.vista .waypoint:focus-visible span{color:var(--sun)}
+.home .journal{padding-block:clamp(2.3rem,4.5vw,4.2rem)}
+.home .journal h2 {font-size:clamp(2.35rem,4.6vw,4.85rem);margin-bottom:.68em}
+.home .journal-grid h3{font-size:clamp(1.5rem,2.16vw,2.42rem)}
+.home .journal .plain-action{margin:clamp(1.6rem,2.8vw,2.7rem) 0 0}
+@media(max-width:800px){
+ .home .journal{margin-inline:var(--edge)}
+ .home .journal-grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+ .home .journal-grid a{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:1rem;padding:0;border:0}
+ .home .journal-grid img{height:auto;aspect-ratio:1.38;object-fit:cover}
+ .home .journal-grid h3{margin:0;font-size:clamp(1.24rem,5.3vw,1.85rem);line-height:1.1}
+}
+
+.study-desk .case-context{font-size:clamp(1rem,1.38vw,1.25rem);line-height:1.48;color:var(--silver);margin:-.4rem 0 clamp(1.25rem,2.7vw,2.75rem)}
+.audit-window .loading-form{padding:2rem 1.7rem}
