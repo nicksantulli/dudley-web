@@ -2,9 +2,9 @@
 import Agency from '../../layouts/Agency.astro';
 import Atlas from '../../components/Atlas.astro';
 import {decisions} from '../../agency/decisions';
-import {offers,serviceUrl} from '../../agency/solutions';
-const links=offers.map(o=>({name:o.label,url:serviceUrl(o.slug),art:decisions[o.slug].art,question:decisions[o.slug].headline}));
+import {catalog,serviceUrl} from '../../agency/solutions';
+const links=catalog.map(o=>({name:o.label,url:serviceUrl(o.slug),art:decisions[o.slug].art,question:decisions[o.slug].headline}));
 ---
-<Agency type="CollectionPage" title="AI agents, software and integration services | Dudley Development" description="Dudley builds AI teammates, connects your software and runs ongoing checks. Compare seven ways to put those tools to work.">
-  <Atlas title="What takes up your team’s time?" id="services" links={links} other="Browse by industry" href="/industries/"/>
+<Agency type="CollectionPage" title="AI agents, software and integration services | Dudley Development" description="Dudley builds AI teammates, connects your software and runs ongoing checks. Get help with sales strategy, HubSpot and call coaching.">
+  <Atlas title="What would you like to improve?" id="services" links={links} other="Browse by industry" href="/industries/"/>
 </Agency>

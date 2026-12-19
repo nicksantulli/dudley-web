@@ -7,7 +7,7 @@ import '../agency/edition.css';
 import '../agency/controls.css';
 import Mast from '../components/Mast.astro';
 import AgencyFooter from '../components/AgencyFooter.astro';
-import {offers,industries} from '../agency/solutions';
+import {catalog,industries} from '../agency/solutions';
 import {studies} from '../agency/studies';
 import {examples} from '../agency/examples';
 import {decisions} from '../agency/decisions';
@@ -37,7 +37,7 @@ const org = {
   email: CONTACT_EMAIL, areaServed: 'United States', founder: { '@type':'Person', name:'Nick Santulli', url:abs('/about/nick-santulli/') },
 };
 const collections:Record<string,readonly {slug:string;title:string}[]> = {
-  '/services/':offers.map(o=>({slug:o.slug,title:o.label})),
+  '/services/':catalog.map(o=>({slug:o.slug,title:o.label})),
   '/industries/':industries.map(i=>({slug:i.slug,title:i.name})),
   '/case-studies/':studies,
   '/work/':[{slug:'order',title:'What’s left of a $1,500 sale?'},...examples]

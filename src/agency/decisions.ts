@@ -1,6 +1,7 @@
+import type { sales } from './services';
 import type { offers, industries } from './solutions';
 
-type Slug = 'approach' | (typeof offers)[number]['slug'] | (typeof industries)[number]['slug'];
+type Slug = (typeof sales)[number]['slug'] | 'approach' | (typeof offers)[number]['slug'] | (typeof industries)[number]['slug'];
 type Evidence = [source: string, detail: string];
 type Story = {
   headline: string;
@@ -16,6 +17,61 @@ type Story = {
 };
 
 export const decisions = {
+  'crm-revenue-operations': {
+    headline: 'Give every lead an owner.',
+    subject: '"Who’s calling the buyer back?"',
+    result: 'The quote is still open.',
+    message: 'The rep changed territories. The buyer asked for a revised quote yesterday. Your manager sees the request and can assign it before the morning meeting.',
+    records: [
+      ['Last customer reply', 'Yesterday, 4 pm'],
+      ['Next call', 'Today by 10 am'],
+      ['New owner', 'Awaiting assignment']
+    ],
+    payoff: 'Start the day with the deals that need you.',
+    method: 'We map how a lead becomes a sale, set the rules for assigning work and build a daily view of exceptions. If you want ongoing help, we check for missed handoffs, fix approved issues and show you what changed each month.',
+    art: 'dispatch'
+  },
+  'go-to-market': {
+    headline: 'Who should you sell to next?',
+    subject: 'Two ways to sell the same service',
+    result: 'Property managers paid for more jobs.',
+    message: 'Homeowners sent twice as many inquiries. In this sample, each group had 30 days to turn an inquiry into a paid job.',
+    records: [
+      ['Homeowners', '4 jobs from 40 inquiries'],
+      ['Property managers', '6 jobs from 20 inquiries']
+    ],
+    payoff: 'Leave with a plan your team can run.',
+    method: 'We compare what each job earned after delivery costs and how long it took to win. You get one target group, an offer, a first message and a weekly scorecard. After 30 days, compare paid jobs and earnings after delivery costs per sales hour before you spend more.',
+    art: 'pass'
+  },
+  'hubspot': {
+    headline: 'Get the next lead to the right rep.',
+    subject: '"Why is this demo request still waiting?"',
+    result: 'The state didn’t match.',
+    message: 'Your form uses a state abbreviation. The rule expects the full name. We test both versions and flag any leads that still need a rep.',
+    records: [
+      ['Demo form', 'CO'],
+      ['Territory rule', 'Colorado'],
+      ['After the fix', 'Mountain sales team']
+    ],
+    payoff: 'See what needs attention each morning.',
+    method: 'We build your pipeline, agree on what counts as a qualified lead and trace each handoff. Before we change a live workflow, you see a sample lead take the right route. Monthly management can cover duplicate checks, routing changes and reporting.',
+    art: 'archive'
+  },
+  'call-coaching': {
+    headline: 'Catch the mix-up before the deadline.',
+    subject: '"I’ll get that quote to you by 3 pm today."',
+    result: 'The reminder says tomorrow.',
+    message: 'The rep gave a clear deadline. The agent flags the mismatch for review. Your manager can check the quote before asking the rep to follow up.',
+    records: [
+      ['Call at 10 am', 'Quote by 3 pm today'],
+      ['CRM reminder', 'Tomorrow at 9 am'],
+      ['Quote sent', 'Unconfirmed']
+    ],
+    payoff: 'Coach one habit at a time.',
+    method: 'We start with calls you have permission to use. You choose what to score, like whether the rep agreed on a next step. The agent cites the moment and suggests one change. Your manager can correct the score. If the evidence is unclear, we leave it unscored.',
+    art: 'switchboard'
+  },
   approach: {
     headline: 'See your agent work before you switch.',
     subject: '"A new client signed. When can we meet?"',

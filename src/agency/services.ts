@@ -1,3 +1,23 @@
+// Advisory projects have their own scope and never inherit a software package price.
+export const sales = [
+  {
+    slug:'crm-revenue-operations', name:'CRM & Revenue Operations', note:'before-an-agent-replies',
+    description:'We set up and manage your CRM so new leads reach the right rep, open deals have a next step and managers can spot missed follow-ups.'
+  },
+  {
+    slug:'go-to-market', name:'Go-to-market consulting', note:'search-to-customer',
+    description:'Decide who to sell to, what to offer and how to reach them. We compare recent wins with lost deals and give your team a 30-day sales plan.'
+  },
+  {
+    slug:'hubspot', name:'HubSpot setup and management', note:'check-an-import',
+    description:'We set up or clean up your HubSpot account, fix lead routing and build reports your team can check. We can manage it each month, too.'
+  },
+  {
+    slug:'call-coaching', name:'Call coaching and scoring', note:'before-an-agent-replies',
+    description:'Give reps feedback they can use on the next call. We compare approved call notes or recordings with the follow-up in your CRM.'
+  }
+] as const;
+
 export const services = [
   {
     slug:'ai-agents', name:'AI teammates', short:'AI agents', shot:'switchboard', demo:0,
@@ -75,7 +95,8 @@ export const services = [
       ['Try it on a sample bid','We build a working example with sample prices. You can change a cost and see when the bid needs a second look.'],
       ['Give the right people access','We test who can change a price, who can approve it and what a customer can see before anyone uses it on a live bid.']
     ],note:'choosing-a-first-project'
-  }
+  },
+  ...sales
 ] as const;
 export const notes = [
   {

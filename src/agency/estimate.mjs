@@ -1,6 +1,7 @@
 import { prices, serviceCost, support, dollars } from './prices.mjs';
 import { safeText, audit } from './finder.mjs';
 import { classify, blocked } from './audit-rules.mjs';
+import { salesAdvice } from './sales-audit.mjs';
 import { plays } from './audit-plays.mjs';
 
 // Job and scope are separate. A topic is never enough evidence for a quote.
@@ -44,6 +45,7 @@ export function assess(raw) {
   const normalized=raw.normalize('NFKC').replace(/[\p{Cf}]/gu,'').replace(/\s+/g,' ').trim().replace(/\bnon[- ]profits?\b/gi,'nonprofit');
   if(!normalized)return decision('clarify');
   const text=safeText(normalized);
+  if (text && /\b(?:secretly|covertly|without (?:telling|notifying|their knowledge|their consent)|rank (?:our |my |the )?(?:reps|salespeople|staff)|fire (?:our |my |the )?(?:rep|reps|staff)|auto(?:matically)? (?:discipline|penalize))\b/.test(text)) return decision('hold');
   if (text && /\b(?:already connected|actually built|paying client|100 (?:percent )?accurate|stays? (?:on|private)|signed off budget|cover every|promise that)\b/.test(text))
     return decision('hold','limits');
   if(!text || blocked(normalized) || restricted.test(text)) return decision('hold');
@@ -64,6 +66,8 @@ export function assess(raw) {
   const tools = new Set(text.match(toolNames)||[]).size;
   const complex=tools>2 || highRisk.test(text) || /\b(?:[6-9]|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|a dozen|\d{2,}) (?:(?:custom|data|different|new|customer|contact|standard) ){0,2}(?:fields|details|columns|attributes|properties|values)\b/.test(text);
   if (complex) return decision('custom');
+  const advisory=salesAdvice(text);
+  if (advisory) return advisory;
   if (/\b(?:upkeep|maintenance|managed service\w*|ongoing (?:support|management|care)|support plans?|monthly (?:care|management|support)|monitoring (?:costs?|plans?|pricing|options))\b/.test(text)
       && !/\b(?:down|outage|failed|broken|stuck|problem)\b/.test(text))
     return {...decision('advice','upkeep'), support:true};

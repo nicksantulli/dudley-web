@@ -1,5 +1,6 @@
 ---
 import {offers,industries,resources,industryUrl,serviceUrl} from '../agency/solutions';
+import {sales} from '../agency/services';
 import {CONTACT_EMAIL} from '../consts';
 ---
 <footer class="agency-footer">
@@ -10,7 +11,8 @@ import {CONTACT_EMAIL} from '../consts';
   <div class="foot-map">
     <nav aria-label="Services"><a href="/services/">Services</a>{offers.map(o=><a href={serviceUrl(o.slug)}>{o.label}</a>)}</nav>
     <nav aria-label="Industries"><a href="/industries/">Industries</a>{industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}</nav>
-    <nav aria-label="Resources"><a href="/resources/">Resources</a>{resources.map(([label,url])=><a href={url}>{label}</a>)}</nav>
+    <div><nav aria-label="Sales"><a href={serviceUrl(sales[0].slug)}>Sales</a>{sales.slice(1).map(s=><a href={serviceUrl(s.slug)}>{s.name}</a>)}</nav>
+    <nav aria-label="Resources" style="margin-top:1.3rem"><a href="/resources/">Resources</a>{resources.map(([label,url])=><a href={url}>{label}</a>)}</nav></div>
     <nav aria-label="Company"><a href="/about/">About Dudley</a><a href="/pricing/">Pricing</a><a href="/approach/">How we work</a><a href="/about/nick-santulli/">Meet Nick</a><a href="/contact/">Contact</a><a id="apps" href="/apps/">Studio</a></nav>
   </div>
   <div class="fine">

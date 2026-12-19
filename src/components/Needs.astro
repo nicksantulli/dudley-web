@@ -1,18 +1,19 @@
 ---
 import {offers,serviceUrl} from '../agency/solutions';
+import {sales} from '../agency/services';
 import {scenes} from '../agency/scenes';
 import {support, dollars, terms} from '../agency/prices.mjs';
 ---
 <section id="needs" class="checkup" aria-labelledby="need-title">
   <h2 id="need-title">Tell us about your business.</h2>
-  <p data-intro>Describe a task. Get a first step and a setup estimate if the work fits a listed project. No email required.</p>
+  <p data-intro>Tell us what you want to change. Get a first step and a price if the work fits a listed project. No email required.</p>
   <noscript><a href="/pricing/">Compare project prices</a></noscript>
   <div class="lookup" hidden>
     <div class="notebook">
       <div class="profile-fields">
         <label for="company">Company name or website <span>Optional</span></label>
         <input id="company" type="text" maxlength="254" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="local-note" placeholder="Mesa Heating or mesa.example"/>
-        <label for="business">Where do you lose the most time?</label>
+        <label for="business">What would you like to improve?</label>
         <textarea id="business" rows="3" maxlength="400" aria-describedby="local-note" autocomplete="off" spellcheck="false" placeholder="We install heating systems. We call each customer three times to get the job details."></textarea>
       </div>
       <div class="audit-bar">
@@ -28,6 +29,14 @@ import {support, dollars, terms} from '../agency/prices.mjs';
         <p data-copy="hold">{scenes[o.slug].hold}</p>
         <p class="measure" data-copy="metric" hidden>{scenes[o.slug].metric}</p>
         <a href={serviceUrl(o.slug)} class="example">{scenes[o.slug].link}</a>
+      </article>)}
+      {sales.map(s=><article hidden data-result={s.slug}>
+        <h3 data-copy="title"></h3>
+        <p data-copy="first"></p>
+        <p data-copy="hold"></p>
+        <p class="measure" data-copy="metric" hidden></p>
+        <p class="scope-note">We’ll agree on the work and quote it separately.</p>
+        <a class="example" href={serviceUrl(s.slug)}>{s.name}</a>
       </article>)}
       <article hidden data-result="other">
         <h3 data-copy="title"></h3>
@@ -269,5 +278,16 @@ import {support, dollars, terms} from '../agency/prices.mjs';
   get('[data-edit]').addEventListener('click',()=>{reset();input.focus()});
   function clearPrivateInput(){company.value='';input.value='';reset()}
   window.addEventListener('pagehide',clearPrivateInput);
-  window.addEventListener('pageshow',clearPrivateInput);
+  // An allowlisted starting question only. No visitor input goes in the URL.
+  const questions=new Map([
+    ['go-to-market','Which customers should we target and how should we reach them?'],
+    ['crm-revenue-operations','How do we fix lead routing and catch deals with no next step?'],
+    ['hubspot','We need help with HubSpot setup and ongoing management.'],
+    ['call-coaching','How can we coach our reps on sales calls?']
+  ]);
+  window.addEventListener('pageshow',event=>{
+    clearPrivateInput();
+    if(event.persisted || location.hash!=='#needs')return;
+    input.value=questions.get(new URLSearchParams(location.search).get('service')??'')??'';
+  });
 </script>

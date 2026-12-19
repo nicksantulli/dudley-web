@@ -9,7 +9,7 @@ import { abs, CONTACT_EMAIL } from '../consts';
 export async function GET() {
   const body = `# Dudley Development
 
-> Get answers to customers sooner, find missed work and check the numbers behind a decision. Dudley Development in Colorado Springs builds and manages AI agents, connects existing software and develops custom tools for US businesses. Compare setup estimates and optional support below.
+> Get answers to customers sooner, find missed work and check the numbers behind a decision. Dudley Development in Colorado Springs builds and manages AI agents, connects existing software and develops custom tools for US businesses. Dudley also advises sales teams on go-to-market strategy, CRM operations, HubSpot and call coaching. Compare setup estimates and optional support below.
 
 ## [Free business audit](${abs('/#needs')})
 
@@ -18,6 +18,7 @@ Describe a business or a task. A company name or domain is optional. The browser
 ## [Project pricing](${abs('/pricing/')})
 
 ${Object.values(prices).map(p=>'- '+p.name+' '+dollars(p.fee)+' · '+p.time+'. '+p.scope).join('\n')}
+- Go-to-market consulting, CRM management, HubSpot projects and call coaching are quoted separately.
 - Lower estimates apply only when Dudley can reuse a tested setup. ${Object.entries(matches).map(([key,m])=>prices[key].name+' '+dollars(m.fee)+'. To qualify, '+m.fit).join(' ')}
 - Optional service for one connected workflow or agent. One plan per month. Extra work needs approval. No subscription required.
 ${Object.values(support).map(p=>'- '+p.name+' '+dollars(p.fee)+' per month. '+p.scope).join('\n')}

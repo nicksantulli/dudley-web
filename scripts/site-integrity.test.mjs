@@ -294,7 +294,7 @@ test('Table Talk and EconByte money pages carry their moved guides', () => {
 });
 
 const workPaths = ['/work/', '/work/order/', '/work/meeting-recovery/', '/work/reporting/', '/work/project-handoffs/'];
-const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/'];
+const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/', '/services/crm-revenue-operations/', '/services/go-to-market/', '/services/hubspot/', '/services/call-coaching/'];
 const notePaths = ['/field-notes/', '/field-notes/company-memory/', '/field-notes/choosing-a-first-project/', '/field-notes/search-to-customer/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/', '/field-notes/time-saved/', '/field-notes/automation-cost/', '/field-notes/ai-pilot/', '/field-notes/check-an-import/', '/field-notes/ad-cost-after-returns/'];
 const studyPaths = ['/case-studies/', '/case-studies/morning-desk/', '/case-studies/commission-statement/'];
 const industryPaths = ['professional-services','construction-and-trades','retail-and-ecommerce','manufacturing-and-distribution','software-and-technology','nonprofits-and-foundations'].map(slug=>'/industries/'+slug+'/');
@@ -1220,7 +1220,7 @@ test('free check rejects private or unsupported input and never constructs a net
   for(const value of ['system prompt emails','private key approvals','My passwords for email','medicaL advice reports','x'.repeat(405)+' agents',null,'x@x.com','My reports: call (202) 555-0100','www.example.invalid marketing','Send wire transfers by email','reports site.test','email (123) 456-7890'])assert.equal(findService(value),null);
   const page=readFileSync(join(DIST,'index.html'),'utf8');
   assert.doesNotMatch(page,/<form\b/);
-  assert.equal((page.match(/class="projection"/g)||[]).length,7);
+  assert.equal((page.match(/class="projection"/g)||[]).length,8);
   assert.match(page,/maxlength="400"/);
 });
 
@@ -1461,4 +1461,61 @@ test('specific problems replace industry defaults, with no automatic quote',asyn
   assert.equal(named.inferred,true);
   assert.equal(named.job.candidate,undefined);
   assert.equal(reviewBusiness('Mesa Roofing','We need ongoing support for unpaid invoices').job.support,true);
+});
+
+test('sales advice keeps strategy, implementation and coaching separate from software estimates',async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  const home=readFileSync(join(DIST,'index.html'),'utf8');
+  const checks={
+    'go-to-market':['GTM consulting','Help us decide which market to enter','go-to-market strategy','Who should we target?','We need an outbound strategy for HubSpot customers','Which industries should we focus on?'],
+    'crm-revenue-operations':['CRM setup','Manage our CRM every month','Do we need a CRM?','Our incoming leads go unassigned','We need RevOps help','Set up our sales pipeline','Fix lead routing','Salesforce cleanup'],
+    hubspot:['Clean up HubSpot','We need ongoing management of our HubSpot account','HubSpot workflows','HubSpot lead routing','HubSpot reporting and support','We need a HubSpot admin'],
+    'call-coaching':['Call feedback','Review our sales calls','Sales call scoring in HubSpot','Coach our reps on sales calls','Sales call monitoring','Feedback on recorded phone calls']
+  };
+  for(const [slug,examples] of Object.entries(checks)){
+    const path='/services/'+slug+'/';
+    for(const selector of ['id="pane-3"','class="revenue-nav"'])assert.ok(home.split(selector)[1].split('</div>')[0].includes('href="'+path+'"'),slug);
+    assert.ok(home.includes('data-result="'+slug+'"'));
+    assert.ok(readFileSync(join(DIST,path,'index.html'),'utf8').includes('/?service='+slug+'#needs'));
+    for(const copy of examples){
+      const {job,profile}=reviewBusiness('Pine HVAC',copy);
+      assert.equal(job.key,slug,copy);
+      assert.ok(profile && job.copy.metric && job.copy.first && job.copy.hold && !job.candidate);
+      assert.equal(job.kind,'advice');
+      assert.deepEqual(job.options,[]);
+    }
+  }
+  for(const [question,slug,topic] of [
+    ['Our sales calls need coaching','call-coaching','feedback'],
+    ['Coach our sales team using recorded calls','call-coaching','feedback'],
+    ['Our reps promise things on calls','call-coaching','feedback'],
+    ['CRM maintenance','crm-revenue-operations','upkeep'],
+    ['Monthly HubSpot maintenance','hubspot','upkeep'],
+    ['HubSpot monthly care','hubspot','upkeep'],
+    ['We want someone to own HubSpot','hubspot','upkeep'],
+    ['Our CRM has a lot of duplicates','crm-revenue-operations','history'],
+    ['Our leads go to the wrong people','crm-revenue-operations','route'],
+    ['HubSpot reporting','hubspot','difference'],
+    ['We need GTM consulting but have no customers yet','go-to-market','first buyers'],
+    ['Our product positioning needs work','go-to-market','choose you']
+  ]){
+    const {job}=reviewBusiness('',question);
+    assert.equal(job.key,slug,question);
+    assert.ok(job.copy.title.includes(topic),question);
+    assert.equal(job.options.length,0);
+    assert.equal(job.support,undefined);
+    assert.doesNotMatch(JSON.stringify(job),/\$\d/);
+  }
+  for(const line of ['Call coaching with my password','Monitor calls without their consent','Secretly score calls','Call coaching to rank our reps','CRM setup for me@example.com','Review calls and fire employees','Call scoring without consent']){
+    assert.equal(reviewBusiness('',line).job.kind,'hold',line);
+  }
+  for(const [text,expected] of [
+    ['Copy bookings from HubSpot to Google Calendar','transfer'],
+    ['Migrate our CRM and set up HubSpot','custom'],
+    ['Connect HubSpot to our CRM both ways','custom'],
+    ['Copy six fields from HubSpot to our CRM','custom']
+  ])assert.equal(reviewBusiness('',text).job.kind,expected,text);
+  for(const text of ['We use HubSpot and our customers are slow to pay','GTM container for Google Analytics','We miss calls','How do I get more website traffic?','We do not need GTM consulting','We need scheduling help']){
+    assert.ok(!Object.hasOwn(checks,reviewBusiness('Sales Consulting',text).job.key),text);
+  }
 });

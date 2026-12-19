@@ -1,4 +1,4 @@
-import { services } from './services';
+import { sales, services } from './services';
 
 type Service = typeof services[number]['slug'];
 export const serviceUrl = (slug: Service) => '/services/' + slug + '/';
@@ -27,6 +27,9 @@ export const offers = [
     copy:'Get help when work goes missing between tools or an update changes how your software works.',
     start:'You’ll know who gets an alert, which records need a second look and how to keep working if an update fails.'}
 ] as const satisfies ReadonlyArray<{slug:Service;label:string;shot:string;copy:string;start:string}>;
+
+export const catalog = [...offers,...sales.map(s=>({slug:s.slug,label:s.name}))];
+export const demonstrations = [...offers.slice(0,2),{slug:'crm-revenue-operations',label:'Sales operations'} as const,...offers.slice(2)];
 
 export const industries = [
   {slug:'professional-services',name:'Professional services',shot:'archive',

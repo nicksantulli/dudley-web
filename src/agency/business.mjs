@@ -108,14 +108,6 @@ const profiles = [
 // Stated problems outrank a typical use for an industry. None of these descriptions alone sets a price.
 const problems = [
   {
-    id:'callReview',area:'company-knowledge',
-    words:/\b(?:calls? (?:coaching|reviews?|feedback|monitoring|scoring)|(?:coach(?:ing)?|review(?:ing)?|feedback on|monitor(?:ing)?|scor(?:e|ing)) (?:our |my |your |the |on )*(?:sales |support |customer )?calls?)\b/,
-    title:'Give your reps one thing to try on the next call.',
-    first:'Compare an approved call summary with your coaching guide. A manager can see where the customer raised a concern and whether the rep agreed on a next step.',
-    output:'The manager checks the notes and gives the feedback. You can start with sample notes without recording anyone.',
-    metric:'How often your team leaves a call with a clear next step and a date.'
-  },
-  {
     id:'missedVisits',area:'ai-agents',
     words:/\b(?:no ?shows?|(?:miss(?:ed|ing|es)?|skip(?:ped|ping)?) (?:the |an? |their |our |scheduled )*(?:appointments?|visits?|consultations?|meetings?|sessions?|bookings?)|(?:not|don t|doesn t|didn t|aren t|never|stop) show(?:ing)? up)\b/,
     title:'Follow up only with people who still need a time.',
@@ -154,14 +146,6 @@ const problems = [
     first:'An agent can match missed calls with recent replies and new bookings.',
     output:'Your team gets a short list with the original request and the person responsible. A customer who already rebooked stays off it.',
     metric:'Calls still waiting for a response at the end of the day.'
-  },
-  {
-    id:'crm',area:'custom-software',
-    words:/^(?:crm|hubspot|salesforce)$|\b(?:crm|hubspot|salesforce) (?:setup|set up|cleanup|management|optimization)\b|\b(?:need|choose|set up|manage|optimize|clean up|help with) (?:a |our |my |new |the )*(?:crm|hubspot|salesforce)\b/,
-    title:'See which sales conversations need attention.',
-    first:'Start with a view in your current tools that shows each open opportunity, the last reply and who owes the next step.',
-    output:'If you can already find every customer waiting on you, a new CRM may not be worth the switch. Check where your team still needs a separate spreadsheet.',
-    metric:'Open opportunities without an owner or a next step at the end of each week.'
   }
 ];
 
@@ -187,6 +171,7 @@ export function reviewBusiness(identity, description) {
   if (label===null) return {invalid:true};
   const job=assess(description);
   if (job.kind==='hold') return {label:'',job};
+  if (job.profile) return {label,profile:job.profile,job};
   // A specific request, an exception or an uncertain scope always takes precedence.
   const line=safeText(description)||'';
   if (job.kind==='custom'||job.support) return {label,job};
@@ -194,11 +179,9 @@ export function reviewBusiness(identity, description) {
   const unresolved=job.key==='other' && job.kind==='clarify';
   const lateInvoice=problem?.id==='collections' && job.key==='report-reconciliation' &&
     (job.kind==='advice'||job.kind==='clarify') && !/\b(?:copy|draft|transfer|sync|match|reconcile|approve|report|remind\w*|email\w*)\b/.test(line);
-  const genericMonitoring=problem?.id==='callReview' && job.key==='managed-automation' &&
-    job.kind==='advice' && !job.play && !job.copy;
   const missedVisit=problem?.id==='missedVisits' && job.key==='ai-agents' &&
     (job.kind==='clarify'||job.kind==='advice') && !/\b(?:copy|transfer|sync|match|import|export)\b/.test(line);
-  if(problem && !job.identityCheck && (unresolved||lateInvoice||missedVisit||genericMonitoring) && !['incident','permissions'].includes(job.play?.id)){
+  if(problem && !job.identityCheck && (unresolved||lateInvoice||missedVisit) && !['incident','permissions'].includes(job.play?.id)){
     const {title,first,output,metric}=problem;
     return {label,profile:problem.id,job:{key:problem.area,kind:'advice',options:[],copy:{title,first,hold:output,metric}}};
   }
