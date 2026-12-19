@@ -12,15 +12,16 @@ const returns=orders.reduce((total,d)=>total+d.credit,0);
 <div class="statement">
   <section>
     <h3>May commission</h3>
+    <small>Sample statement · Three orders</small>
     <output id="total" aria-live="polite">{money((before-returns)*rate)}</output>
     <p id="math">{money(before-returns)} in net sales × 5%</p>
     <div class="footline" hidden>
-      <p role="status" id="difference">The return reduced May commission by $300.</p>
-      <button type="button" id="compare">See May before the return</button>
+      <p role="status" id="difference">Silver Creek’s return lowered May pay by $300.</p>
+      <button type="button" id="compare">Before the return</button>
     </div>
   </section>
   <section class="orders" data-before={before} data-credit={returns} data-rate={rate}>
-    {orders.map(row=><section class="sale">
+    {orders.map(row=><section class="sale" data-adjusted={row.credit>0?"true":undefined}>
       <h4><span>{row.name}</span><span class="earned">{money((row.sale-row.credit)*rate)}</span></h4>
       <p>{row.date} · {money(row.sale)} sale</p>
       {row.credit>0 && <p class="credit-line">May 28 · {money(row.credit)} returned</p>}
@@ -34,7 +35,7 @@ const returns=orders.reduce((total,d)=>total+d.credit,0);
   const format=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
   const money=(n:number)=>format.format(n);
   const returned=orders.querySelector<HTMLElement>('.credit-line')!;
-  const entry=returned.closest('.sale')!;
+  const entry=returned.closest<HTMLElement>('.sale')!;
   const math=entry.querySelector<HTMLElement>('.formula')!;
   const button=document.querySelector<HTMLButtonElement>('#compare')!;
   button.parentElement!.hidden=false;
@@ -47,9 +48,17 @@ const returns=orders.reduce((total,d)=>total+d.credit,0);
 
     document.getElementById('total')!.textContent=money(net*Number(rate));
     document.getElementById('math')!.textContent=money(net)+' in net sales × '+percent;
+    entry.dataset.adjusted=String(!returned.hidden);
     entry.querySelector<HTMLElement>('.earned')!.textContent=money(item*Number(rate));
     math.textContent=money(item)+' × '+percent+' = '+money(item*Number(rate));
-    document.getElementById('difference')!.textContent=returned.hidden?'The original estimate counted the full sale.':'The return reduced May commission by '+money(deduction*Number(rate))+'.';
-    button.textContent=returned.hidden?'Apply the return':'See May before the return';
+    document.getElementById('difference')!.textContent=returned.hidden?'The original estimate included the full Silver Creek sale.':'Silver Creek’s return lowered May pay by '+money(deduction*Number(rate))+'.';
+    button.textContent=returned.hidden?'After the return':'Before the return';
   });
 </script>
+
+<style>
+  .statement small{margin:.45rem 0}
+  .statement .orders .sale{padding-inline:.7rem}
+  .sale[data-adjusted=true]{background:#ecdec7}
+  .sale[data-adjusted=true] h4{color:#813717}
+</style>

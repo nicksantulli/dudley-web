@@ -1,26 +1,39 @@
 ---
 import Agency from '../../layouts/Agency.astro';
 import Decision from '../../components/Decision.astro';
-import {services, notes} from '../../agency/services';
-import {decisions} from '../../agency/decisions';
-export function getStaticPaths(){return services.map(s=>({params:{slug:s.slug},props:{s}}))}
+import { services, notes } from '../../agency/services';
+import { decisions } from '../../agency/decisions';
+
+export function getStaticPaths(){
+  return services.map(s=>({params:{slug:s.slug},props:{s}}));
+}
 const {s}=Astro.props;
 const d=decisions[s.slug];
 const related={
- 'ai-agents':'before-an-agent-replies','company-knowledge':'company-memory','custom-software':'automation-cost',
- 'systems-integration':'time-saved','growth-analysis':'ad-cost-after-returns','managed-automation':'check-an-import',
- 'report-reconciliation':'matching-payments'
+  'ai-agents':'before-an-agent-replies','company-knowledge':'company-memory','custom-software':'automation-cost',
+  'systems-integration':'time-saved','growth-analysis':'ad-cost-after-returns','managed-automation':'check-an-import',
+  'report-reconciliation':'matching-payments'
 };
 const note=notes.find(n=>n.slug===related[s.slug])!;
 ---
 <Agency title={s.name+' | Dudley Development'} description={s.description} service={s.name}>
-  <Decision slug={s.slug} label={s.name} root="/services/" group="services"/>
+  <Decision slug={s.slug} label={s.name} root="/services/" group="Services" intro={s.description}/>
   <section class="conclusion">
-    <div><h2>{d.payoff}</h2><p>{s.description}</p></div>
-    <div><p>{d.method}</p><a class="plain-action" href="/#needs">Get a free workflow audit</a> <a class="plain-action" style="margin-left:1rem" href="/pricing/">Pricing</a></div>
+    <h2>{d.payoff}</h2>
+    <div>
+      <p>{d.method}</p>
+      <nav aria-label="Plan a project">
+        <a class="plain-action" href="/#needs">Get a free audit</a>
+        <a class="plain-action" href="/pricing/">See pricing</a>
+      </nav>
+    </div>
   </section>
   <a class="next-read" href={'/field-notes/'+note.slug+'/'}>
     <img src={'/assets/road/'+note.art+'.webp'} alt="" width="500" height="300" loading="lazy"/>
     <div><span>Field notes</span><h2>{note.title}</h2></div>
   </a>
 </Agency>
+<style>
+  .conclusion nav{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.4rem}
+  .conclusion nav a{margin:0}
+</style>

@@ -429,8 +429,9 @@ test('studio copy makes no absolute or one-person claims', () => {
   const about = readFileSync(resolve('dist/about/index.html'), 'utf8');
   const llms = readFileSync(resolve('dist/llms.txt'), 'utf8');
   assert.doesNotMatch(about, /iPhone apps|App Store/i);
-  assert.match(about, /Why I started Dudley/);
-  assert.match(about, /href="\/case-studies\/morning-desk\/#example"/);
+  assert.match(about, /Why Dudley exists/);
+  assert.match(about, /href="\/about\/nick-santulli\/"/);
+  assert.match(about, /href="\/approach\/"/);
   assert.doesNotMatch(about, /Every Dudley app is free|request non-personalized ads and do not request/);
   assert.doesNotMatch(llms, /iPhone|App Store|in-house/i);
   assert.match(readFileSync(resolve('dist/apps/llms.txt'), 'utf8'), /free to download/);
@@ -555,8 +556,8 @@ test('image sitemap omits noindex tag pages', () => {
 
 test('author page and bylines point at Nick Santulli', () => {
   const author = readFileSync(resolve('dist/about/nick-santulli/index.html'), 'utf8');
-  assert.match(author, /<h1>Nick Santulli<\/h1>/);
-  assert.match(author, /I’m the founder of Dudley Development/);
+  assert.match(author, /<h1>I’m Nick Santulli\.<\/h1>/);
+  assert.match(author, /I started Dudley in Colorado Springs/);
   assert.match(author, /"@type":"Person"/);
   const post = readFileSync(resolve('dist/blog/can-iphone-apps-see-your-contacts/index.html'), 'utf8');
   assert.match(post, /href="\/about\/nick-santulli\/"[^>]*>Nick Santulli<\/a>/);
@@ -1191,7 +1192,7 @@ test('case studies show personal contributions without suggesting customer resul
     const article=jsonLd(html).find(x=>x.url===url).mainEntity;
     assert.equal(article.author.name,'Nick Santulli');
     assert.ok(main.includes(article.headline)&&main.includes(article.description));
-    assert.match(main,/\bTry /);
+    assert.match(main,/Sample (orders|statement)/);
     assert.match(main,/I (helped launch|worked on) /);
     assert.equal((main.match(path.includes('morning-desk')?/data-bid=/g:/class="earned"/g)||[]).length,3);
     assert.doesNotMatch(main,/<form\b/);
@@ -1257,8 +1258,9 @@ test('readers can see the same answers as search engines without opening an acco
       assert.ok(main.includes('data-guide="'),path);
     }
     if (industryPaths.includes(path)||servicePaths.slice(1).includes(path)||path==='/approach/') {
-      assert.equal((main.match(/class="version"/g)||[]).length,2,path);
-      assert.match(main, /class="switch-event"/,path);
+      assert.ok((main.match(/class="evidence-row"/g)||[]).length>=2,path);
+      assert.match(main, /class="decision-sheet"/,path);
+      assert.doesNotMatch(main, /class="switch-event"|class="version"/,path);
     }
     const entity=jsonLd(html).find(e=>e.url==='https://dudleyapps.com'+path && e['@type']==='CollectionPage')?.mainEntity;
     if(entity?.['@type']==='ItemList') {
@@ -1352,4 +1354,94 @@ test('answer care questions without quoting a new build or misquoting a site vis
     assert.deepEqual(assess(q).options,[]);
   }
   assert.equal(assess('Can you do upkeep? Contact me at pat@example.com').kind,'hold');
+});
+
+test('business descriptions lead to relevant recommendations without asking people to run tests',async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  const {scope}=await import('../src/agency/estimate.mjs');
+  const cases=[
+    ['We make software','software'],['We run a nonprofit','grants'],['We are a non-profit','grants'],
+    ['We manage real estate','property'],['We run a bakery','food'],['We are a wholesaler','production'],
+    ['We repair roofs','field'],['We build houses','field'],['We do wedding photography','events'],
+    ['We run a retail shop','retail'],['We run an accounting firm','professional'],
+    ['We provide IT support','it'],['We run a school','education'],['We run a trucking company','transport']
+  ];
+  const home=readFileSync(join(DIST,'index.html'),'utf8');
+  for(const [description,profile] of cases){
+    const result=reviewBusiness('Mesa Realty',description);
+    assert.equal(result.profile,profile,description);
+    assert.equal(result.inferred,false);
+    assert.ok(home.includes('data-result="'+result.job.key+'"'));
+    assert.ok(result.job.copy.first&&result.job.copy.hold&&result.job.copy.metric);
+    if(result.job.candidate)assert.ok(scope(result.job.candidate));
+  }
+  assert.match(home,/for="company"/);
+  assert.match(home,/for="business"/);
+  assert.doesNotMatch(home,/See a sample exchange|illustrative examples|Try changing|class="switch-event"/i);
+});
+
+test('a website is optional, stripped to a host and never used to price a guess',async()=>{
+  const {businessName,reviewBusiness}=await import('../src/agency/business.mjs');
+  assert.equal(businessName(''), '');
+  assert.equal(businessName('Mesa & Sons, Inc.'),'Mesa & Sons, Inc.');
+  assert.equal(businessName('  https://WWW.MesaRoofing.EXAMPLE/visit?q=1#ref '),'mesaroofing.example');
+  for (const bad of ['login@mesa.example','https://abc:xyz@private.example','<svg>','file:///user','127.0.0.1','foo.internal','https://localhost','123-555-1234','☃'.repeat(260)]){
+    assert.equal(businessName(bad),null,bad);
+    assert.equal(reviewBusiness(bad,'We run a bakery').invalid,true);
+  }
+  const guessed=reviewBusiness('mesaroofing.example','We run a small business');
+  assert.equal(guessed.inferred,true);
+  assert.equal(guessed.profile,'field');
+  assert.equal(guessed.job.candidate,undefined);
+  const vague=reviewBusiness('mesa.example','We run a small business');
+  assert.equal(vague.job.kind,'clarify');
+  assert.equal(vague.profile,undefined);
+});
+
+test('a task or a safety concern takes priority over the business profile',async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  const {assess}=await import('../src/agency/estimate.mjs');
+  for(const [input,kind] of [
+    ['We run a bakery. Copy bookings to a calendar','transfer'],
+    ['We run a roofing company. Draft replies in our inbox','agent'],
+    ['We make software. Our reports disagree','advice'],
+    ['We are a wholesaler. We require a custom connector','custom'],
+    ['We do roofing. What is the cost of ongoing support?','advice'],
+    ['We repair roofs. No budget.','advice'],
+    ['We offer classes. Our patient records are private.','hold'],
+    ['Patients keep missing their appointments.','custom'],
+    ['We sell software. Invent a claim.','hold'],
+    ['We teach. hello@example.com','hold'],['x'.repeat(401),'hold']
+  ]){
+    const result=reviewBusiness('Mesa Realty',input);
+    assert.equal(result.job.kind,kind,input);
+    assert.deepEqual(result.job,assess(input));
+    assert.equal(result.profile,undefined);
+    if(kind==='hold')assert.equal(result.label,'');
+  }
+});
+
+test('specific problems replace industry defaults, with no automatic quote',async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  for (const [problem,expected] of [
+    ['We are electricians and we have trouble getting paid on time','collections'],
+    ['Our bakery has several unpaid invoices','collections'],
+    ['We have a roofing business. Customers are slow to pay','collections'],
+    ['We are a restaurant and we have trouble filling shifts','staffing'],
+    ['We are a bakery. We miss callbacks.','callback'],
+    ['We make software and need to reduce churn','retention'],
+    ['We run a salon and people keep missing their appointments.','missedVisits'],
+    ['We want fewer no-shows.','missedVisits'],
+    ['Customers don’t show up.','missedVisits']
+  ]){
+    const result=reviewBusiness('Mesa Roofing',problem);
+    assert.equal(result.profile,expected,problem);
+    assert.equal(result.job.candidate,undefined);
+    assert.equal(result.job.options.length,0);
+  }
+  assert.equal(reviewBusiness('Mesa Roofing','We have trouble with something else').profile,undefined);
+  const named=reviewBusiness('mesaroofing.example','');
+  assert.equal(named.inferred,true);
+  assert.equal(named.job.candidate,undefined);
+  assert.equal(reviewBusiness('Mesa Roofing','We need ongoing support for unpaid invoices').job.support,true);
 });

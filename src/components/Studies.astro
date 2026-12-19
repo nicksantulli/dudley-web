@@ -5,7 +5,7 @@ const {index=false}=Astro.props;
 <section class:list={['reading','studies',{index}]}>
   <div>
     {index ? <h1>Case studies</h1> : <h2><a href="/case-studies/">Case studies</a></h2>}
-    <p>These examples draw on our founder’s work in revenue operations. The bids, orders and pay figures are fictional.</p>
+    <p>Two projects from Nick’s work in revenue operations. We’ve recreated the decisions with sample records so you can see what each person gets.</p>
   </div>
   <nav aria-label="Case studies">
     {studies.map(s=><a class="line" href={'/case-studies/'+s.slug+'/'}><div>{s.title}<p>{s.preview}</p></div></a>)}

@@ -10,7 +10,7 @@ export function getStaticPaths(){
 const {e,next}=Astro.props;
 const service=services.find(s=>s.slug===e.related)!;
 ---
-<Agency title={e.agent+' example | Dudley Development'} description={e.prompt}>
+<Agency title={e.title+' | Dudley Development'} description={e.prompt}>
   <article class="journey">
     <section class={'panel single '+e.shot}>
       <Scenery shot={e.shot} large/>
@@ -20,15 +20,15 @@ const service=services.find(s=>s.slug===e.related)!;
       </div>
     </section>
     <section class="split" id="reason">
-      <div><h2>Why this answer?</h2>
+      <div><h2>What the agent found</h2>
         {e.states.map((state,i)=><div class="case" hidden={i>0}><p>{state.evidence}</p><p>{state.result}</p></div>)}
       </div>
       <div class="steps">
-        <h3>Who decides?</h3><p>{e.rule}</p>
-        <h3>What to measure</h3><p>{e.metric}</p>
+        <h3>Who makes the call?</h3><p>{e.rule}</p>
+        <h3>How to tell if it helps</h3><p>{e.metric}</p>
         <a class="link" href={'/services/'+e.related+'/'}>{service.name}</a>
       </div>
     </section>
-    <div class="trail"><a href="/work/">All examples</a><a href={'/work/'+next.slug+'/'}>Next example · {next.area}</a></div>
+    <div class="trail"><a href="/work/">All examples</a><a href={'/work/'+next.slug+'/'}>{next.title}</a></div>
   </article>
 </Agency>

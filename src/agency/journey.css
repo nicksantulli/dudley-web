@@ -68,7 +68,7 @@
 }
 @media(max-width:480px){
   .journey .try button{width:100%;justify-content:center}
-  .journey .try a{margin:auto;min-height:44px;border:0}
+  .journey .try a{margin:auto;min-height:44px}
   .journey .try{gap:.2rem}
 }
 @media(max-height:720px) and (max-width:760px){

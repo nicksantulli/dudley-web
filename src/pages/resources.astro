@@ -6,7 +6,7 @@ import {examples} from '../agency/examples';
 import {notes} from '../agency/services';
 const links=[
  ...studies.map(s=>({name:'Case study',question:s.title,art:s.shot,url:'/case-studies/'+s.slug+'/'})),
- {name:'Interactive order',question:'What’s left of a $1,500 sale?',art:'dispatch',url:'/work/order/'},
+ {name:'One order, three teams',question:'What’s left of a $1,500 sale?',art:'dispatch',url:'/work/order/'},
  ...examples.map(e=>({name:e.area,question:e.title,art:e.shot,url:'/work/'+e.slug+'/'})),
  ...notes.filter(n=>['time-saved','automation-cost','company-memory'].includes(n.slug)).map(n=>({name:'Field notes',question:n.title,art:n.art,url:'/field-notes/'+n.slug+'/'}))
 ];

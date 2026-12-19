@@ -5,20 +5,23 @@ import {support, dollars, terms} from '../agency/prices.mjs';
 ---
 <section id="needs" class="checkup" aria-labelledby="need-title">
   <h2 id="need-title">Tell us about your business.</h2>
-  <p>Describe one job. Get a free first step and a project estimate when the scope is clear.</p>
+  <p>A sentence is enough. See what an AI teammate could do for you and what setup could cost.</p>
   <noscript><a href="/pricing/">Compare project prices</a></noscript>
   <div class="lookup" hidden>
     <div class="notebook">
-      <textarea aria-label="What job takes too long?" aria-describedby="local-note" rows="3" maxlength="400" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="We run a repair shop. We copy each booking from email into a calendar."></textarea>
+      <div class="profile-fields">
+        <label for="company">Company name or website <span>Optional</span></label>
+        <input id="company" type="text" maxlength="254" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="local-note" placeholder="Mesa Heating or mesa.example"/>
+        <label for="business">What do you do? Where do you lose time?</label>
+        <textarea id="business" rows="3" maxlength="400" aria-describedby="local-note" autocomplete="off" spellcheck="false" placeholder="We install heating systems. It takes three calls to get all the job details."></textarea>
+      </div>
       <div class="audit-bar">
-        <div class="suggest">
-          {['Draft replies in our inbox','Our reports disagree','Copy bookings to a calendar'].map(t=><button type="button">{t}</button>)}
-        </div>
-        <button class="find-action" type="button">Run free audit</button>
+        <button class="find-action" type="button">Get my free audit</button>
       </div>
     </div>
-    <small id="local-note">This guide uses rules on your device. No sign-up or upload. Leave out names and private details. <a href="/pricing/">See pricing</a></small>
+    <small id="local-note">Your plan is based on what you type. Nothing is sent to us and no website is scanned.</small>
     <div class="answers" tabindex="-1" hidden>
+      <p data-assumption hidden>This idea is based on the business name. Add a description to narrow it down.</p>
       {offers.map(o=><article hidden data-result={o.slug}>
         <h3 data-copy="title">{scenes[o.slug].title}</h3>
         <p data-copy="first">{scenes[o.slug].first}</p>
@@ -29,7 +32,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
       <article hidden data-result="other">
         <h3 data-copy="title"></h3>
         <p data-copy="first"></p>
-        <button class="see-plan" type="button" data-edit>Change my question</button>
+
         <a href="/pricing/" class="example" data-rates>See project pricing</a>
       </article>
       <section class="follow" hidden>
@@ -39,6 +42,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
         </div>
         <p aria-live="polite"></p>
       </section>
+      <button type="button" data-range hidden>See a setup estimate</button>
       <section class="quote" aria-label="Project estimate">
         <h4 data-title></h4>
         <div class="choices" data-options></div>
@@ -51,7 +55,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
         <p data-check></p>
         <a href="/pricing/" class="example">Compare project prices</a>
       </section>
-      <div class="weigh" hidden><strong>What to track</strong><p></p></div>
+      <div class="weigh" hidden><strong>How to tell if it helps</strong><p></p></div>
       <button class="math-link" aria-expanded="false" aria-controls="worth" hidden>Would it pay for itself?</button>
       <section id="worth" hidden>
         <h4>What you’d pay Dudley</h4>
@@ -83,18 +87,22 @@ import {support, dollars, terms} from '../agency/prices.mjs';
         <output data-return></output>
       </section>
       <div class="plan-links">
-        <a href="/contact/" class="see-plan">Ask Nick about this job</a>
+        <a href="/contact/" class="see-plan">Talk to Nick</a>
+        <button type="button" data-edit>Edit details</button>
         <button type="button" class="clear-need">Start over</button>
       </div>
     </div>
   </div>
 </section>
 <script>
-  import {assess, scope, valueOfChange} from '../agency/estimate.mjs';
+  import { reviewBusiness } from '../agency/business.mjs';
+  import {scope, valueOfChange} from '../agency/estimate.mjs';
   import {dollars,matches,serviceCost,support} from '../agency/prices.mjs';
   const box = document.querySelector<HTMLElement>('.lookup')!;
   const get=(selector:string)=>box.querySelector<HTMLElement>(selector)!;
   const input = box.querySelector('textarea')!;
+  const company=box.querySelector<HTMLInputElement>('#company')!;
+  const range=box.querySelector<HTMLButtonElement>('[data-range]')!;
   const answers=get('.answers');
   const defaults=new Map([...answers.querySelectorAll('[data-copy]')].map(node=>[node,node.textContent]));
   const fields=Array.from(box.querySelectorAll<HTMLInputElement>('[data-input]'));
@@ -115,6 +123,9 @@ import {support, dollars, terms} from '../agency/prices.mjs';
     get('.notebook').hidden=false;
     get('#local-note').hidden=false;
     input.setCustomValidity('');
+    company.setCustomValidity('');
+    range.hidden=true;
+    range.onclick=null;
     fields.forEach(f=>{f.value=''});
     resetPlan();
     get('#worth').hidden=true;
@@ -132,10 +143,10 @@ import {support, dollars, terms} from '../agency/prices.mjs';
       (cost.monthly?' plus '+dollars(cost.monthly)+' a month. With 12 months of care, '+dollars(cost.year)+' in total.':' with no monthly fee.')+
       ' Software and usage are separate.';
     const {hours,net,months}=result;
-    get('[data-hours]').textContent=hours===null?'Enter the monthly count and both times.':
+    get('[data-hours]').textContent=hours===null?'Fill in all three numbers to compare hours.':
       hours===0?'The time per job stays the same.':Math.abs(hours).toLocaleString('en-US',{maximumFractionDigits:2})+' hours '+(hours>0?'freed up':'added')+' per month.';
-    get('[data-return]').textContent=net===null?'Enter both monthly amounts in whole dollars.':
-      net<=0?'No cash payback at these costs. Try the manual fix first.':
+    get('[data-return]').textContent=net===null?'Enter both costs in whole dollars to see when the setup would pay for itself.':
+      net<=0?'At these costs, the change wouldn’t pay for itself in cash.':
       dollars(net)+' less to spend each month. At that rate you’d cover '+dollars(cost.setup)+' in '+months+' month'+(months===1?'':'s')+'.';
   }
   function select(id:string){
@@ -159,10 +170,27 @@ import {support, dollars, terms} from '../agency/prices.mjs';
     compute();
   }
   function search(){
-    if(!input.value.trim()||input.value.length>400){
-      input.setCustomValidity('Use one short sentence or choose a job.');input.reportValidity();return;
+    const review=reviewBusiness(company.value,input.value);
+    if((!input.value.trim() && !review.inferred)||input.value.length>400){
+      input.setCustomValidity('Tell us what your business does or describe one task.');input.reportValidity();return;
     }
-    const result=assess(input.value);
+    if(review.invalid||!review.job){
+      company.setCustomValidity('Use a company name or a website like mesa.example. Leave out email addresses and private details.');
+      company.reportValidity();return;
+    }
+    if (company.value && review.label) company.value=review.label;
+    const result=review.job;
+    const profile=!!review.profile;
+    get('[data-assumption]').hidden=!review.inferred;
+    const option='candidate' in result ? result.candidate:undefined;
+    range.hidden=!option;
+    range.onclick=option?()=>{
+      range.hidden=true;
+      get('.quote').hidden=false;
+      get('[data-title]').textContent='Estimated setup cost';
+      select(option);
+      get('.quote').scrollIntoView({block:'nearest'});
+    }:null;
     const {key,kind,options}=result;
     const copy=key==='other'?result:result.copy;
     for(const item of answers.querySelectorAll('article'))item.hidden=item.dataset.result!==key;
@@ -194,7 +222,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
         };
       });
     }
-    get('.quote').hidden=key==='other';
+    get('.quote').hidden=key==='other'||profile;
     get('[data-budget]').hidden=true;
     get('[data-title]').textContent=options.length?(kind==='clarify'?'What should it do?':'Estimated setup cost'):'Before you spend';
     get('[data-options]').hidden=false;
@@ -213,9 +241,11 @@ import {support, dollars, terms} from '../agency/prices.mjs';
     if(result.play&&!options.length)get('[data-title]').textContent='Before you spend';
     get('.notebook').hidden=true;
     get('#local-note').hidden=true;
-    document.getElementById('need-title')!.textContent=key==='other'?'Your request':'Your free audit';
+    document.getElementById('need-title')!.textContent=review.label
+      ?'For '+review.label
+      :key==='other'?'Your request':'Your free audit';
     answers.hidden=false;
-    input.value=kind==='hold'?'':input.value;
+    if(kind==='hold'){input.value='';company.value=''}
     answers.focus({preventScroll:true});
     box.closest('section')!.scrollIntoView({block:'start'});
   }
@@ -228,15 +258,13 @@ import {support, dollars, terms} from '../agency/prices.mjs';
   box.hidden=false;
   get('.find-action').addEventListener('click',search);
   input.addEventListener('input',reset);
-  input.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();search()}
+  company.addEventListener('input',reset);
+  company.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();input.focus()}
   });
-  box.querySelectorAll('.suggest button').forEach(b=>b.addEventListener('click',()=>{
-    reset();input.value=b.textContent||'';search();
-  }));
-  get('.clear-need').addEventListener('click',()=>{input.value='';reset();input.focus()});
+  get('.clear-need').addEventListener('click',()=>{clearPrivateInput();company.focus()});
   get('[data-edit]').addEventListener('click',()=>{reset();input.focus()});
-  function clearPrivateInput(){input.value='';reset()}
+  function clearPrivateInput(){company.value='';input.value='';reset()}
   window.addEventListener('pagehide',clearPrivateInput);
   window.addEventListener('pageshow',clearPrivateInput);
 </script>

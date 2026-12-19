@@ -11,6 +11,10 @@ export async function GET() {
 
 > Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. See project scopes and one-time estimates in USD below. Ongoing support is optional.
 
+## [Free business audit](${abs('/#needs')})
+
+Describe a business or a task. A company name or domain is optional. The browser uses the supplied description to suggest a first project. It never visits the domain or sends an inquiry. Where a scope fits, compare setup costs, optional monthly care and cash payback.
+
 ## [Project pricing](${abs('/pricing/')})
 
 ${Object.values(prices).map(p=>'- '+p.name+' '+dollars(p.fee)+' · '+p.time+'. '+p.scope).join('\n')}
@@ -32,7 +36,7 @@ ${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${decisions[i.s
 - [Interactive order example](${abs('/work/order/')})
 - [Free workflow audit](${abs('/#needs')}): Get a first recommendation with a safeguard, a measure of success and a budget when the work fits a listed project. The check uses local rules and never submits the description.
 
-Try changing a price, a pickup time or a return. These calculations run in your browser and leave your business records untouched.
+See how a price change, a late pickup or a return affects an order. Calculations run in the browser.
 
 ## [Case studies](${abs('/case-studies/')})
 
@@ -49,9 +53,9 @@ ${notes.map(item=>`- [${item.title}](${abs('/field-notes/'+item.slug+'/')}): ${i
 ## Business workflows
 
 - [Approach and access](${abs('/approach/')})
-- [Try a business workflow](${abs('/work/')})
+- [Agents at work](${abs('/work/')})
 ${examples.map(e=>`- [${e.agent}](${abs('/work/'+e.slug+'/')}): ${e.prompt}`).join('\n')}
-- [Founder](${abs('/about/nick-santulli/')})
+- [Meet Nick Santulli](${abs('/about/nick-santulli/')})
 - [Project inquiries](${abs('/contact/')})
 
 ## Contact

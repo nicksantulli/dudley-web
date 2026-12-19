@@ -15,7 +15,7 @@ const catalog = {
   <script type="application/ld+json" set:html={JSON.stringify(catalog)} />
   <section class="opening">
     <img src="/assets/road/pass.webp" alt="" fetchpriority="high" />
-    <div><h1>What would<br/>it cost?</h1>
+    <div><h1>What does it cost?</h1>
     <p>Pay once for the setup. Run it yourself or have us look after it for you.</p>
     <a class="estimate" href="/#needs">Get a free estimate</a><a class="care-link" href="#support">Compare monthly care</a></div>
   </section>
@@ -50,6 +50,7 @@ const catalog = {
   .opening{position:relative;isolation:isolate;padding:clamp(9rem,14vw,15rem) var(--in) clamp(3.6rem,7vw,7rem)}
   .opening img,.opening:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
   .opening:after{content:"";z-index:-1;background:linear-gradient(90deg,#060f1fee,transparent 96%),linear-gradient(#0610219c,transparent 65%,#08111e)}
+  .opening h1{max-width:12ch}
   .opening p{margin:1.2rem 0 1.65rem;max-width:38ch}
   .estimate{display:inline-flex;align-items:center;background:var(--cream);color:var(--night);border-radius:2rem;min-height:48px;padding:.7em 1.35em;font-weight:500}
   .estimate:hover{background:var(--sun)}
@@ -63,7 +64,7 @@ const catalog = {
   .terms{display:grid;gap:6vw;grid-template-columns:1fr 1fr}
   .terms{border-top:1px solid var(--line);padding-top:1.5rem}
   .keep{background:#efe5d5;color:#132132;padding:var(--gap) var(--in)}
-   .care-link{display:inline-flex;align-items:center;min-height:46px;margin:.6rem 1.2rem;border-bottom:1px solid var(--sun)}
+   .care-link{display:inline-flex;align-items:center;min-height:46px;margin:.6rem 1.2rem;border:1px solid #fff1dc66;border-radius:99px;padding:.65rem 1.25rem}
   .fee{text-align:right}
   .fee span{display:block;font-size:.92rem;color:var(--cream);margin-top:.5rem}
   .fit b{color:var(--cream);font-weight:500}

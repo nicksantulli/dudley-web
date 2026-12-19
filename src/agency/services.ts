@@ -84,7 +84,7 @@ export const notes = [
     intro:'A good first job comes up often and gives someone time to catch a mistake. Sorting an inbox is one place to start.',
     sections:[
       ['Where would a simple rule work?', 'A shipping desk can copy an order number straight from a form. Reading an email about a late parcel and spotting a change of address takes a different kind of judgment.'],
-      ['How do you test the difference?', 'Try both methods on the same past requests. Count missed address changes and false alarms. Include the time a dispatcher spends checking each suggestion.']
+      ['Which approach works better?', 'We compare both methods on the same past requests. The deciding factors are missed changes, false alarms and the time a dispatcher spends checking each suggestion.']
     ]
   },
   {
@@ -138,7 +138,7 @@ export const notes = [
     intro:'Compare a one-time setup cost and ongoing fees with monthly expenses the change could actually remove.',
     sections:[
       ['Which savings belong here?', 'Count expenses that would go away, such as a retired subscription or fewer paid overtime hours. Only count a change once. Time freed in a salaried week can have value without reducing spending.'],
-      ['What could push the date back?', 'Include training and setup time in the initial cost. Add support, usage fees and regular maintenance to monthly costs. Try a quiet month before relying on a busy one.']
+      ['What could push the date back?', 'Include training and setup time in the initial cost. Add support, usage fees and regular maintenance to monthly costs. A quiet month will show how much the answer depends on volume.']
     ]
   },
   {
@@ -146,8 +146,8 @@ export const notes = [
     title:'Is your AI pilot ready for more people?',
     intro:'Before a second team starts, check how the first team handles mistakes, sensitive actions and a pause in service.',
     sections:[
-      ['What should a trial include?', 'Try a routine request, a duplicate, a missing detail and a request the agent has no authority to handle. Keep a record of what a person expected and what actually happened.'],
-      ['Who can stop the rollout?', 'A named lead needs a tested way to pause new work, locate anything unfinished and return it to the original queue. Try the pause while a request is open.']
+      ['What can go wrong?', 'A request arrives twice, an address is missing or a customer asks for a refund. We check each case against what your staff would do before the agent handles live requests.'],
+      ['Who can stop the rollout?', 'Your lead can pause the agent. We check that every open request gets back to a person, including one that arrived during the pause.']
     ]
   },
   {

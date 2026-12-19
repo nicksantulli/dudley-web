@@ -21,7 +21,7 @@ const path = Astro.url.pathname;
       </div>
       <div class="pocket-links" id="pane-2" hidden>
         <a href="/field-notes/">Field notes</a><a href="/case-studies/">Case studies</a>
-        <a href="/work/">Interactive tools</a><a href="/approach/">Our approach</a>
+        <a href="/work/">Agents at work</a><a href="/approach/">How we work</a>
         <a href="/resources/">All resources</a>
       </div>
       <div class="pocket-end"><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact Nick</a></div>
@@ -41,15 +41,15 @@ const path = Astro.url.pathname;
           <div id="by-industry"><a class="menu-title" href="/industries/">By industry</a>
             {industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}
           </div>
-          <a class="feature" href="/#needs"><img src="/assets/road/switchboard.webp" alt="" width="400" height="240" loading="lazy"/><strong>A first step in seconds.</strong><span>Try the free audit</span></a>
+          <a class="feature" href="/#needs"><img src="/assets/road/switchboard.webp" alt="" width="400" height="240" loading="lazy"/><strong>Where could AI help?</strong><span>Get a free audit</span></a>
         </div>
       </details>
       <details name="site-nav">
         <summary>Resources</summary>
         <div class="flyout resource-nav">
-          <div><h3>Try it</h3>
-            <a href="/work/">Interactive examples</a><a href="/case-studies/">Case studies</a><a href="/work/order/">Follow one order</a></div>
-          <div><h3>Learn</h3><a href="/field-notes/">Field notes</a><a href="/approach/">Our approach</a><a href="/resources/">All resources</a></div>
+          <div><h3>See the work</h3>
+            <a href="/work/">Agents at work</a><a href="/case-studies/">Case studies</a><a href="/work/order/">One order, three teams</a></div>
+          <div><h3>Learn</h3><a href="/field-notes/">Field notes</a><a href="/approach/">How we work</a><a href="/resources/">All resources</a></div>
           <a class="feature" href="/field-notes/choosing-a-first-project/"><img alt="" src="/assets/road/signal.webp" width="400" height="240" loading="lazy"/><strong>Which job should you give AI first?</strong><span>Read the guide</span></a>
         </div>
       </details>

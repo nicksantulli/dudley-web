@@ -1,18 +1,25 @@
 ---
 import Agency from '../../layouts/Agency.astro';
 import Decision from '../../components/Decision.astro';
-import {industries,serviceName,serviceUrl} from '../../agency/solutions';
-import {decisions} from '../../agency/decisions';
-export function getStaticPaths(){return industries.map(i=>({params:{slug:i.slug},props:{i}}))}
+import { industries, serviceName, serviceUrl } from '../../agency/solutions';
+import { decisions } from '../../agency/decisions';
+
+export function getStaticPaths(){
+  return industries.map(i=>({params:{slug:i.slug},props:{i}}));
+}
 const {i}=Astro.props;
 const d=decisions[i.slug];
 ---
 <Agency title={'AI for '+i.name+' | Dudley Development'} description={d.method}>
-  <Decision slug={i.slug} label={i.name} root="/industries/" group="industries"/>
+  <Decision slug={i.slug} label={i.name} root="/industries/" group="Industries" intro={d.method}/>
   <section class="conclusion">
-    <div><h2>{d.payoff}</h2><p>{d.method}</p><a href="/#needs" class="plain-action">Get a free workflow audit</a></div>
-    <nav aria-label="Related services">{i.links.map(key=><a class="line" href={serviceUrl(key)}>{serviceName(key)}</a>)}
-      {i.slug==='manufacturing-and-distribution'&&<a class="line" href="/work/order/">Follow one order</a>}
+    <div>
+      <h2>{d.payoff}</h2>
+      <a href="/#needs" class="plain-action">Get a free audit</a>
+    </div>
+    <nav aria-label="Related services">
+      {i.links.map(key=><a class="line" href={serviceUrl(key)}>{serviceName(key)}</a>)}
+      {i.slug==='manufacturing-and-distribution'&&<a class="line" href="/work/order/">From quote to delivery</a>}
     </nav>
   </section>
 </Agency>

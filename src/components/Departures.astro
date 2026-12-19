@@ -8,7 +8,7 @@ const steps = root ? order : examples;
 ---
 <section class="showcase journey" id="services" aria-label="Explore examples of agents at work">
   <div class="switches">
-    <h1>{root?"Follow one order":"Try an AI agent"}</h1>
+    <h1>{root?"One order, three teams":"Agents at work"}</h1>
     <nav aria-label="Agent examples">{steps.map((e,i)=>
       <a href={'#'+e.slug} aria-current={i===0?'true':undefined}>{e.area}</a>
     )}</nav>
@@ -28,3 +28,15 @@ const steps = root ? order : examples;
 <script>
   import '../agency/swipe.js';
 </script>
+
+<style>
+  .journey .switches nav{gap:.35rem}
+  .journey .switches nav a{min-height:44px;border:1px solid #fff1dc55;background:#07142788;justify-content:center;padding:.6rem clamp(.45rem,1.55vw,1.55rem);border-radius:2rem;color:var(--cream);font-size:1rem}
+  .journey .switches nav a[aria-current=true]{background:var(--cream);color:var(--night)}
+  .journey .switches nav a:hover{border-color:var(--sun)}
+  .journey .switches nav a:after{display:none}
+  @media(max-width:760px){
+    .journey .switches{gap:.75rem}
+    .journey .switches nav a{flex:auto;font-size:clamp(.84rem,3.8vw,1rem)}
+  }
+</style>

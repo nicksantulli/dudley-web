@@ -28,63 +28,63 @@ const atCost=(cost:number,kept:number)=>kept?money(cost/kept):'No orders kept';
 
 export const guides:Record<Slug,Guide>={
   'choosing-a-first-project':{
-    topic:'Decisions',label:'Pick a task',next:'time-saved',reference:criterion,
+    topic:'Decisions',label:'Work your team could hand off',next:'time-saved',reference:criterion,
     fields:[
-      choice('What takes the time?', 'Reading requests', 'Copying a field', 'Settling exceptions'),
+      choice('The task', 'Reading requests', 'Copying a field', 'Making exceptions'),
       choice('How often?', 'Most days', 'Occasionally'),
-      choice('Who checks the result?', 'A reviewer', 'Nobody yet')
+      choice('Who checks the result?', 'A teammate', 'Nobody yet')
     ],
     evaluate:([work,frequency,review])=>{
-      if(work===2)return result('Keep the decision with a person','Put the relevant policy and the customer’s request side by side. A manager can decide when to make an exception.',['Useful first step','Gather the facts'],['Decision','Manager']);
-      if(frequency)return result('Try a checklist first','A short checklist may be enough for occasional work. Record time spent and mistakes before paying for a new tool.',['Trial','Next few requests'],['Watch for','Repeated steps']);
-      if(review)return result('Test on finished work','Compare suggestions with past decisions. Pick someone who can check misses before a live trial.',['Access','Copies only'],['Live changes','On hold']);
-      return work?result('Try a direct connection','If both records share an order number, test copying one field on a small batch. Flag any mismatch for the reviewer.',['Input','Order number'],['Review','Unmatched records']):
-        result('Try sorting the inbox','Have an agent suggest who should reply and highlight the words that led to its choice. Let a reviewer route each message.',['Agent','Suggests a team'],['Reviewer','Confirms the handoff']);
+      if(work===2)return result('A manager decides','An agent can put the customer’s request beside the policy and flag where they differ.',['Agent’s role','Gathers the facts'],['Decision','Manager']);
+      if(frequency)return result('A checklist may be enough','For occasional work, a shared checklist can catch a missed step without adding software.',['Start with','Next few requests'],['Watch for','Repeated steps']);
+      if(review)return result('Keep live work with the team','An agent can suggest changes on past requests. Someone needs to check its suggestions before it can handle new work.',['Access','Copies only'],['Live changes','On hold']);
+      return work?result('Copy the field automatically','When two apps share an order number, a simple connection can copy the field. Anything that fails to match goes to a reviewer.',['Input','Order number'],['Review','Unmatched records']):
+        result('Give the agent the first read','The agent can spot a changed delivery address and suggest dispatch as the right team. A teammate confirms where to send it.',['Agent','Suggests a team'],['Reviewer','Confirms the handoff']);
     }
   },
   'company-memory':{
-    topic:'Decisions',label:'Test a permission',next:'ai-pilot',
+    topic:'Decisions',label:'Who has access',next:'ai-pilot',
     reference:['NIST on limiting access','https://csrc.nist.gov/glossary/term/least_privilege'],
     fields:[choice('Who is asking?', 'Sales rep', 'Note author', 'Former team member'),choice('Where are they looking?', 'Search results', 'Saved answer', 'Original file')],
     evaluate:([role,place])=>{
-      const spot=['search preview','saved answer','file'][place];
-      const title=role===0?'Only the approved price':role===1?'Both records are available':'Neither record should open';
-      const detail=role===0?'The rep can see the pricing policy. If the '+spot+' reveals the private reasoning, pause sharing and check its permissions.':
-        role===1?'The author has access to both records. Sharing the approved price should leave the notebook private.':
-        'After the role ends, test the '+spot+' again. Remove any remaining access to team prices and private notes.';
-      return result(title,detail,['Sales price',role===2?'Restricted':'Visible'],['Manager’s notes',role===1?'Visible':'Restricted']);
+      const spot=['Search results','Saved answers','Files'][place];
+      const title=role===0?'The rep sees the price':role===1?'The author can see both':'Access ends with the role';
+      const detail=role===0?spot+' should show the approved price and keep the manager’s private notes out of view.':
+        role===1?spot+' can include the manager’s own notes. Sharing the price with a rep leaves those notes private.':
+        spot+' should stop showing team prices and notes once access is revoked.';
+      return result(title,detail,['Approved price',role===2?'Restricted':'Visible'],['Manager’s notes',role===1?'Visible':'Restricted']);
     }
   },
   'search-to-customer':{
-    topic:'Calculators',label:'Compare two pages',next:'ad-cost-after-returns',
+    topic:'Calculators',label:'From inquiry to paid job',next:'ad-cost-after-returns',
     reference:['Google on measuring search traffic','https://support.google.com/webmasters/answer/7576553?hl=en'],
-    fields:[qty('Product inquiries',80),qty('Paid product jobs',8),qty('Weekend inquiries',30),qty('Paid weekend jobs',9)],
+    fields:[qty('Product page inquiries',80),qty('Product inquiries won',8),qty('Weekend service inquiries',30),qty('Weekend inquiries won',9)],
     evaluate:([a,b,c,d])=>{
       if(!a||!c)return blank('Each page needs at least one inquiry for a comparison.');
       if(b>a||d>c)return blank('Count each inquiry that led to paid work once, even if it produced several jobs.');
       const x=b/a,y=d/c;
-      return result(x===y?'The rates are tied':(x>y?'Product':'Weekend')+' inquiries convert more often',
-        'Of the inquiries in each group, '+amount(b)+' of '+amount(a)+' product inquiries and '+amount(d)+' of '+amount(c)+' weekend inquiries led to paid work.',
+      return result(x===y?'Both pages win work at the same rate':(x>y?'The product page':'The weekend page')+' wins a higher share of inquiries',
+        amount(b)+' of '+amount(a)+' product inquiries led to paid work, compared with '+amount(d)+' of '+amount(c)+' weekend inquiries.',
         ['Product page',pct(x),x],['Weekend page',pct(y),y]);
     }
   },
   'matching-payments':{
-    topic:'Decisions',label:'Match a receipt',next:'check-an-import',reference:quality,
-    fields:[choice('Invoice on the receipt','Missing','Job 104','Job 105'),choice('Payment reference','First appearance','Already recorded')],
-    evaluate:([job,repeat])=>repeat?result('Keep the existing payment','Accounting can compare the two copies using the receipt number. A repeat should leave both jobs as they were.',['New payment','$0'],['Job status','Unchanged']):
-      !job?result('Keep both jobs on hold','The buyer and amount match twice. Accounting needs the invoice reference before assigning the deposit.',['Job 104','$600 due'],['Job 105','$600 due']):
-      result('Check job '+(103+job),'The receipt points to one invoice. Accounting confirms the deposit before dispatch sees a change. The other job stays open.',['Job 104',job===1?'Match to verify':'$600 due'],['Job 105',job===2?'Match to verify':'$600 due'])
+    topic:'Decisions',label:'Payment details',next:'check-an-import',reference:quality,
+    fields:[choice('Invoice on the receipt','Missing','Job 104','Job 105'),choice('Payment reference','New receipt','Already recorded')],
+    evaluate:([job,repeat])=>repeat?result('Already recorded','The receipt number is already on file. Neither balance changes.',['New payment','$0'],['Job status','Unchanged']):
+      !job?result('Either job could be the match','Both jobs have the same buyer and deposit. Accounting needs the invoice number to apply the payment.',['Job 104','$600 due'],['Job 105','$600 due']):
+      result('The receipt points to job '+(103+job),'Accounting can confirm that deposit for dispatch. The other job still needs its own payment.',['Job 104',job===1?'Match to verify':'$600 due'],['Job 105',job===2?'Match to verify':'$600 due'])
   },
   'before-an-agent-replies':{
-    topic:'Decisions',label:'Check the booking',next:'ai-pilot',reference:['A missed meeting and a new booking','/work/meeting-recovery/'],
+    topic:'Decisions',label:'Dispatch calendar',next:'ai-pilot',reference:['A missed meeting and a new booking','/work/meeting-recovery/'],
     fields:[choice('Friday’s booking','Confirmed at 9 am','Moved to 10 am','Requested only'),choice('Calendar status','Up to date','Updates stopped')],
-    evaluate:([time,stale])=>stale?result('Hold the confirmation','The calendar may have changed since the last update. Dispatch should verify the current time before a reply leaves.',['Last request','Friday at 9 am'],['Booking','Needs verification']):
-      time===0?result('Draft for review','“We have you booked for Friday at 9 am.” Dispatch checks the booking again before sending.',['Request','Friday at 9 am'],['Booking','Friday at 9 am']):
-      time===1?result('Pull the old draft','The confirmed time has moved. Send the change to dispatch to settle with the customer before confirming a new time.',['Request','Friday at 9 am'],['Booking','Friday at 10 am']):
-      result('A booking is still missing','A requested time can go into a note for dispatch. Keep it out of any confirmation until a crew has the appointment.',['Request','Friday at 9 am'],['Booking','None'])
+    evaluate:([time,stale])=>stale?result('The calendar is out of date','The agent leaves the reply on hold until dispatch confirms the time.',['Last request','Friday at 9 am'],['Booking','Needs verification']):
+      time===0?result('Ready for dispatch to review','“We have you booked for Friday at 9 am.” Dispatch checks the booking again before sending.',['Request','Friday at 9 am'],['Booking','Friday at 9 am']):
+      time===1?result('Friday’s visit moved to 10','The agent withdraws the 9 am draft so dispatch can confirm the new time with the customer.',['Request','Friday at 9 am'],['Booking','Friday at 10 am']):
+      result('The customer requested 9 am','No crew has the booking yet. The agent passes the request to dispatch and holds the confirmation.',['Request','Friday at 9 am'],['Booking','None'])
   },
   'time-saved':{
-    topic:'Calculators',label:'Estimate weekly time',next:'automation-cost',reference:['How we test an agent','/approach/'],
+    topic:'Calculators',label:'Weekly workload',next:'automation-cost',reference:['How we work','/approach/'],
     fields:[qty('Tasks per week',50),qty('Minutes per task now',10,.1),qty('Minutes with AI',3,.1),qty('Extra review minutes per task',2,.1)],
     evaluate:([n,b,w,r])=>{
       const before=n*b,after=n*(w+r),change=Math.round((before-after)*10)/10;
@@ -94,7 +94,7 @@ export const guides:Record<Slug,Guide>={
     }
   },
   'automation-cost':{
-    topic:'Calculators',label:'Estimate payback',next:'ai-pilot',reference:['Time saved after review','/field-notes/time-saved/'],
+    topic:'Calculators',label:'Project costs',next:'ai-pilot',reference:['Time saved after review','/field-notes/time-saved/'],
     fields:[qty('Setup cost ($)',1500,.01),qty('Monthly expenses removed ($)',550,.01),qty('Monthly costs added ($)',250,.01)],
     evaluate:([setup,removed,added])=>{
       const net=Math.round((removed-added)*100),cents=Math.round(setup*100),months=net>0?Math.ceil(cents/net):0;
@@ -105,37 +105,37 @@ export const guides:Record<Slug,Guide>={
     }
   },
   'ai-pilot':{
-    topic:'Decisions',label:'Check rollout readiness',next:'before-an-agent-replies',reference:criterion,
-    fields:[choice('Difficult cases','Still untested','Passed review','A mistake got through'),choice('Sensitive actions','Need approval','Can skip review'),choice('Pause and recovery','Tested by the lead','Untested')],
+    topic:'Decisions',label:'What the first team learned',next:'before-an-agent-replies',reference:criterion,
+    fields:[choice('Unusual requests','None reviewed yet','Handled correctly','A mistake got through'),choice('Sensitive actions','Need approval','Can skip review'),choice('Can staff take over?','Yes','Not yet')],
     evaluate:([test,risk,pause])=>{
-      const [title,detail]=risk?['Close the approval gap','Keep sensitive actions disabled until a reviewer can block them. Repeat the test with a request beyond the agent’s authority.']:
-      test===2?['Stay with the current group','Pause the affected task. Turn the mistake into a repeatable test and have the lead verify the fix.']:
-      test===0?['Try an exception first','Change a booking while the reply is waiting for approval. The old confirmation should disappear before anyone can send it.']:
-      pause?['Practice stopping work','Pause with a request in progress. Have the lead locate the open request and finish it manually, just once.']:
-      ['Consider a small expansion','The lead can invite one more team with similar permissions. Watch corrections and missed work before expanding further.'];
-      return result(title,detail,['Approval',risk?'Gap to fix':'Required'],['Recovery',pause?'Still untested':'Tested']);
+      const [title,detail]=risk?['A reviewer needs the final say','The agent can prepare the work. A person should approve a refund, price change or customer message before it goes through.']:
+      test===2?['Fix the missed case first','The team can pause the affected task and use the missed request to check the fix before inviting more people.']:
+      test===0?['A late change could slip through','A customer might reschedule while a reply waits for approval. The agent should pull the old confirmation before anyone sends it.']:
+      pause?['Staff need a way to take over','If the system stops, the team needs to see every open request and finish the work by hand.']:
+      ['A second team could start','A team with similar access is a natural next step. Track how often people correct the work and which requests slip through.'];
+      return result(title,detail,['Approval',risk?'Gap to fix':'Required'],['Manual backup',pause?'Missing':'Available']);
     }
   },
   'check-an-import':{
-    topic:'Calculators',label:'Check an order file',next:'matching-payments',reference:quality,
-    fields:[qty('Expected order numbers',100),qty('Rows received',100),qty('Distinct order numbers received',99),qty('Distinct expected numbers found',99)],
+    topic:'Calculators',label:'Order counts',next:'matching-payments',reference:quality,
+    fields:[qty('Expected order numbers',100),qty('Rows received',100),qty('Unique order numbers',99),qty('Expected numbers found',99)],
     evaluate:([expected,rows,distinct,matched])=>{
       if(distinct>rows||matched>Math.min(distinct,expected)||(!distinct&&rows))return blank('Each row needs a number. Distinct numbers cannot exceed rows, and matches must be in both lists.');
       const missing=expected-matched,extra=distinct-matched,repeats=rows-distinct;
-      return result(!expected?'Check the source list':missing||extra||repeats?'Review before importing':'The order numbers line up',
-        !expected?'Confirm the source really had no orders in this period.':missing||extra||repeats?'Keep the original file. Compare the flagged rows by order number before deciding which ones belong.':'Check amounts and dates on a sample before replacing anything.',
+      return result(!expected?'Check the source list':missing||extra||repeats?'The order lists differ':'The order numbers line up',
+        !expected?'Confirm the source really had no orders in this period.':missing||extra||repeats?'The counts below show what needs a closer look. The order number tells you which rows to compare.':'Check amounts and dates on a sample before replacing anything.',
         ['Missing',amount(missing),missing],['Unexpected',amount(extra),extra],['Repeated rows',amount(repeats),repeats]);
     }
   },
   'ad-cost-after-returns':{
-    topic:'Calculators',label:'Adjust for returns',next:'search-to-customer',
+    topic:'Calculators',label:'Campaign costs',next:'search-to-customer',
     reference:['Google Ads on adjusting conversions','https://support.google.com/google-ads/answer/7686447?hl=en'],
     fields:[qty('Campaign spend ($)',1200,.01),qty('Paid orders',60),qty('Orders fully returned',12)],
     evaluate:([cost,orders,returns])=>{
       if(!orders||returns>orders)return blank('Use at least one paid order. Full returns cannot exceed paid orders.');
       const kept=orders-returns;
       return result(kept?atCost(cost,kept)+' per kept order':'No orders kept',
-        kept?amount(kept)+' of '+amount(orders)+' orders remained after the full return period. This covers ad spend alone.':'The campaign still cost '+money(cost)+'. With no kept orders, a cost per kept order is undefined.',
+        kept?amount(kept)+' of '+amount(orders)+' orders remained after the full return period. This covers ad spend alone.':'The ads still cost '+money(cost)+'. Every order came back.',
         ['Before returns',atCost(cost,orders),cost/orders],['After returns',atCost(cost,kept),kept?cost/kept:0]);
     }
   }
@@ -144,6 +144,7 @@ export const guides:Record<Slug,Guide>={
 export function readGuide(guide:Guide, values:number[]){
   for (const [i,f] of guide.fields.entries()){
     const v=values[i],step=f.step??1;
+    if(f.choices && !f.choices[v])return blank('Choose one of the listed options.');
     if(!Number.isFinite(v)||v<0||v>99999999||Math.abs(v/step-Math.round(v/step))>0.00001)
       return blank('Enter '+(step===1?'a whole number':step===.1?'minutes to one decimal place':'a dollar amount to the nearest cent')+' from 0 to 99,999,999 for “'+f.label+'”.');
   }

@@ -5,6 +5,6 @@ import {decisions} from '../../agency/decisions';
 import {offers,serviceUrl} from '../../agency/solutions';
 const links=offers.map(o=>({name:o.label,url:serviceUrl(o.slug),art:decisions[o.slug].art,question:decisions[o.slug].headline}));
 ---
-<Agency type="CollectionPage" title="AI agents, software and integration services | Dudley Development" description="Try seven business decisions, from a rescheduled call to a disputed report. See how custom AI agents, connected software and shared knowledge can help your team.">
+<Agency type="CollectionPage" title="AI agents, software and integration services | Dudley Development" description="See how AI teammates and connected software handle rescheduled calls and disputed reports. Compare seven services.">
   <Atlas title="Services" id="services" links={links} other="Browse by industry" href="/industries/"/>
 </Agency>

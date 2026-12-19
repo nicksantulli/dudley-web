@@ -2,7 +2,8 @@
 import Agency from '../layouts/Agency.astro';
 import Needs from '../components/Needs.astro';
 import Offers from '../components/Offers.astro';
-import {offers,industries,industryUrl,serviceUrl} from '../agency/solutions';
+import IndustryRoutes from '../components/IndustryRoutes.astro';
+import {offers,serviceUrl} from '../agency/solutions';
 import {notes} from '../agency/services';
 ---
 <Agency title="Dudley Development | AI agents, custom software and integration"
@@ -28,8 +29,8 @@ import {notes} from '../agency/services';
       </div>
       <div class="opening">
         <h1 id="headline">AI built for<br/> the way <i>you</i> work.</h1>
-        <p>We build and run <strong>AI teammates</strong> that find answers, check records and draft follow-ups for your approval in the tools you already use.</p>
-        <a class="main-action" href="#needs">Get a free audit</a>
+        <p>We build and run <strong>AI teammates</strong> that search your files, check your numbers and draft replies in the tools you already use.</p>
+        <a class="main-action" href="#needs">Get my free audit</a>
       </div>
       {offers.map(o=><a hidden href={serviceUrl(o.slug)} class="waypoint"><span>{o.label}</span></a>)}
       <div class="instruments">
@@ -42,19 +43,13 @@ import {notes} from '../agency/services';
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
           </button>
         </div>
-        <a class="watch" href="#services">Explore services</a>
+        <a class="watch" href="#services">Services</a>
       </div>
     </section>
   </div>
   <Offers/>
   <Needs/>
-  <section class="explore-pair">
-    <div><h2>What would change in your business?</h2>
-      <p>Try changing an order, a contract or a deadline. See who gets an update and what still needs a decision.</p>
-      <a class="plain-action" href="/industries/">Explore industries</a>
-    </div>
-    <div>{industries.map(i=><a class="line" href={industryUrl(i.slug)}>{i.name}</a>)}</div>
-  </section>
+  <IndustryRoutes/>
   <section class="journal">
     <div class="section-heading"><h2>Field notes</h2><a class="plain-action" href="/field-notes/">All field notes</a></div>
     <div class="journal-grid">

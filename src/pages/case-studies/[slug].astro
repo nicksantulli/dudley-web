@@ -5,12 +5,10 @@ import '../../agency/study-book.css';
 import SalesDesk from '../../components/SalesDesk.astro';
 import Earnings from '../../components/Earnings.astro';
 import {studies} from '../../agency/studies';
-import {services} from '../../agency/services';
 export function getStaticPaths(){
   return studies.map((s,i)=>({params:{slug:s.slug},props:{s,next:studies[(i+1)%studies.length]}}));
 }
 const {s,next}=Astro.props;
-const service=services.find(v=>v.slug===s.service)!;
 ---
 <Agency title={s.title+' | Dudley Development'} description={s.intro} article>
   <article class="casebook">
@@ -25,8 +23,8 @@ const service=services.find(v=>v.slug===s.service)!;
       </section>
     </div>
     <section class="split">
-      <div><h2>{s.story}</h2><a class="link" href={'/services/'+s.service+'/'}>{service.name}</a></div>
-      <div><p>{s.detail}</p><p>{s.note}</p><p class="credit"><a href="/about/nick-santulli/">Nick Santulli</a></p></div>
+      <div><h2>{s.story}</h2><a class="link" href={'/services/'+s.service+'/'}>{s.slug==='morning-desk'?'AI for your sales team':'Reporting for your team'}</a></div>
+      <div><p>{s.detail}</p><p>{s.note}</p><p class="credit"><a class="link" href="/about/nick-santulli/">Meet Nick Santulli</a></p></div>
     </section>
     <div class="trail"><a href="/case-studies/">All case studies</a><a href={'/case-studies/'+next.slug+'/'}>{s.next}</a></div>
   </article>

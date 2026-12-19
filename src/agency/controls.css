@@ -1,0 +1,120 @@
+/* Shared links for the agency pages. Reading links use a round arrow. Actions carry a full label. */
+:root{
+  --outbound:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc587' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19 19 5M6 5h13v13'/%3E%3C/svg%3E");
+  --forward:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23112132' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7'/%3E%3C/svg%3E");
+}
+main :is(.plain-action,.trail a,.link,.more,.try a),main .trail a:first-child,
+.instruments .watch,.opening .care-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:.75rem;
+  max-width:100%;min-height:46px;border:1px solid #efd8b680;
+  padding:.68em 1.12em;border-radius:100px;font:480 clamp(.96rem,1.14vw,1.14rem)/1.3 Inter,sans-serif;
+  letter-spacing:-.02em;color:var(--cream);text-align:center;background:#07132280;text-decoration:none;
+}
+main :is(.plain-action,.link,.more,.try a,.trail a):after,.opening .care-link:after,.instruments .watch:after{
+  content:"";display:block;width:1.04em;height:1.04em;flex:none;background:var(--outbound) center/contain no-repeat;clip-path:none;
+}
+main :is(.plain-action,.trail a,.link,.more,.try a):hover,.instruments .watch:hover,.opening .care-link:hover{
+  background:#283043;border-color:var(--sun);color:white
+}
+main .main-action{background:var(--sun);gap:.85em}
+.main-action:after{content:"";width:1.16em;height:1.16em;background:var(--forward) center/contain no-repeat}
+.main-action:hover{background:var(--cream)}
+.instruments .watch:after{transform:rotate(135deg)}
+.instruments :is(#audio,#motion){background:#08111e77;border:1px solid #fff1dc55;border-radius:5rem}
+.instruments #audio{padding:0 1em;gap:.55rem}
+.instruments #motion{margin-left:.45rem;width:44px}
+.instruments :is(#audio,#motion):hover{background:#233244}
+main .line,main .line:last-child,.journal-grid a{border:none}
+main :is(.line,.workplaces .route):after,main .line:last-child:after{
+  display:block;content:"";clip-path:none;background:var(--outbound) center/17px 17px no-repeat;
+  width:40px;height:40px;border:1px solid #ffc58766;border-radius:50%;align-self:center;
+  flex:none;margin:0;transition:background-color .2s;
+}
+main :is(.line,.workplaces .route):hover:after{background-color:#714121;transform:none}
+.journal-grid img{border-radius:1rem}
+.journal-grid a:hover h3,.next-read:hover h2,.workplaces .route:hover span{color:var(--sun)}
+.more-notes{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}
+main .more-notes .line{line-height:1.2;padding:.75em 0;min-height:64px}
+.journal-grid h3{text-wrap:pretty;line-height:1.14}
+main .trail{justify-content:flex-start;gap:.7rem;flex-wrap:wrap}
+body .inquiry-form .contact-form .cf-submit{border:none;min-height:46px}
+body .inquiry-form a{display:inline-flex;align-items:center;min-height:42px;padding:.25rem .7rem;border-radius:2rem;background:#eee0cb;text-decoration:none}
+body .mast .flyout .menu-title{border:none}
+/* The timer belongs to the play control, leaving service names readable. */
+.showroom .rotate{position:relative;color:var(--cream);background-color:#142031}
+.rotate:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--sun) var(--progress,0deg),#fff1dc40 0);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0)}
+.showroom .scene-tabs{gap:.35rem;justify-content:flex-start;border:none}
+.showroom .scene-tabs a{border:none;min-height:44px;padding:0 .9em;border-radius:3rem;line-height:1.25;color:#efece5;background:#142032}
+.showroom .scene-tabs a[aria-current=true]{background:var(--cream);color:var(--night)}
+.showroom .scene-tabs a:hover{background:var(--sun);color:var(--night)}
+.scene-tabs a:focus-visible{outline-offset:-4px;outline-color:var(--sun)}
+.scene-tabs a[aria-current=true]:focus-visible{outline-color:#813817}
+.consequence h3{border:none;margin-top:.4rem;padding-top:.4rem}
+.consequence h3 svg{width:38px;height:38px;padding:9px;color:var(--sun);border:1px solid #ffcf965c;border-radius:50%;background:#08111ea8}
+.mast .destinations button[aria-pressed=true]{background:var(--cream);color:var(--night);border-radius:3rem}
+.mast .destinations button:after{display:none}
+.mast .destinations{gap:0;justify-content:space-between;border:0}
+.mast .destinations button{padding-inline:.65em}
+.origin-story{padding-bottom:clamp(6rem,10vw,13rem);min-height:min(86svh,950px)}
+.origin-story h1{max-width:15ch}
+.origin-story p{max-width:39ch}
+.origin-story p+p{margin-top:.85rem}
+.behind{margin:clamp(2rem,6vw,6rem) var(--in) var(--gap);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw}
+.behind img{display:block;width:100%;height:100%;max-height:34rem;object-fit:cover;object-position:64% 48%;border-radius:1rem}
+.behind p{color:#e9e0d5;margin-top:1rem;max-width:42ch}
+@media(max-width:760px){
+  .instruments .watch,.instruments #audio{min-height:44px;padding:.58em .85em;font-size:.92rem}
+  .instruments .watch{gap:.52rem}
+  .instruments #motion{margin-left:.32rem}
+  .more-notes,.behind{grid-template-columns:1fr}
+  .behind{gap:1.7rem;margin:0 var(--edge) 3.6rem}
+  .behind img{height:auto;aspect-ratio:1.72}
+  .origin.origin-story{padding:calc(7.25rem + env(safe-area-inset-top)) var(--edge) 6rem;min-height:unset}
+  .origin-story p{font-size:1.08rem;max-width:35ch}
+  .origin-story h1{font-size:clamp(2.8rem,11vw,4rem)}
+  main :is(.line,.workplaces .route):after,main .line:last-child:after{width:35px;height:35px}
+  .mast .destinations button{font-size:clamp(.81rem,3.7vw,1.02rem)}
+}
+@media(max-width:360px){
+  .instruments #audio,.instruments .watch{padding-inline:.65em;gap:.35rem;font-size:.85rem}
+  .instruments #audio svg{width:17px}
+  .instruments #motion{margin-left:.24rem}
+}
+
+/* The brief and the recommendation share the same space. */
+.checkup .lookup{margin-top:1.85rem}
+.checkup #need-title{overflow-wrap:anywhere}
+.checkup .notebook{border-radius:1.55rem;background:#fffaf2}
+.profile-fields{padding:clamp(1.05rem,2.6vw,1.85rem) clamp(1.1rem,2.6vw,1.85rem) .85rem}
+.profile-fields label{display:block;font:550 1rem/1.42 Inter,sans-serif;letter-spacing:-.02em}
+.profile-fields label span{font-size:.85em;color:#68645f;font-weight:420;margin-left:.3em}
+.profile-fields #company,.profile-fields textarea{
+  display:block;width:100%;min-width:0;font:400 clamp(1rem,1.46vw,1.23rem)/1.5 Inter,sans-serif;
+  letter-spacing:-.018em;border:0;border-radius:0;padding:.45rem .2rem;color:inherit;margin-top:.35rem;background:transparent
+}
+.profile-fields textarea{min-height:5.5rem}
+.profile-fields #company{border-bottom:1px solid #c8c0b7;margin-bottom:1.05rem;padding-bottom:1rem}
+.profile-fields :is(#company,textarea):focus{outline:2px solid #90471c;outline-offset:3px;border-radius:.3rem}
+.profile-fields #company::placeholder,.profile-fields textarea::placeholder{color:#6a6864;opacity:1}
+.notebook .audit-bar{justify-content:flex-end;padding:.25rem 1rem 1rem}
+.notebook .find-action{gap:.7em}
+.notebook .find-action:after{content:"";background:var(--cream);mask:var(--forward) center/contain no-repeat;width:1.25em;height:1.25em}
+.checkup #local-note{max-width:60ch;text-wrap:pretty}
+.answers a.example,.answers button:is(.math-link,[data-edit],[data-range],.clear-need){
+  display:inline-flex;align-items:center;justify-content:center;border:1px solid #947d667d;
+  border-radius:5rem;min-height:44px;line-height:1.3;font-size:1rem;color:#192839;
+  gap:.72rem;padding:.64rem 1rem;max-width:100%;text-align:center
+}
+.answers a.example:after{content:"";flex:none;mask:var(--outbound) center/contain no-repeat;background:currentColor;width:1em;height:1em}
+.answers a.example,.answers button[data-range]{margin-top:1rem;margin-right:.5rem}
+.answers button[data-range],.answers button.math-link{background:#162739;color:#fff7ec}
+.answers a.example:hover,.answers button:is([data-edit],[data-range],.math-link,.clear-need):hover{background:#71391f;color:white}
+.answers .plan-links{justify-content:start;gap:.55rem}
+@media(max-width:540px){
+  .answers :is(a.example,button[data-range]){margin-right:0}
+  .answers .plan-links>*{flex:auto}
+  .answers .plan-links .see-plan{margin:0}
+  .checkup .notebook .audit-bar{padding:0 .75rem .75rem}
+}
+
+.answers [data-assumption]{margin:0 0 1.2rem;color:#76391f}

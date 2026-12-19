@@ -19,15 +19,15 @@ const scopeLabel = {
 };
 const base = {
   hold:['Leave out private details.', 'Use a short description of the job. Skip names, links, account details and sensitive decisions.'],
-  clarify:['Which job would you change?', 'Try a sentence like “We copy each booking into a calendar” or “Our reports show different totals.”'],
-  identity:['Find a reliable match first.', 'Pick a shared record number and test it on a duplicate and a missing entry. If the tools can’t share a reliable key, we need to review the match before pricing a connection.'],
+  clarify:['What takes the most time?', 'A few words about the task will help. For example, “We copy each booking into a calendar” or “Our reports show different totals.”'],
+  identity:['Find a reliable match first.', 'We’d check whether both apps use the same record number and flag missing or duplicate entries. If the tools can’t share a reliable key, we need to review the match before pricing a connection.'],
   sending:['Start with a draft for review.', 'An automatic send goes beyond the listed packages. Have a person check the recipient, permission and latest activity before a message goes out.'],
   limits:['What this audit can verify', 'The guide compares your description with common tasks on this page. It can’t confirm client work, test your tools, verify results or commit to a launch date or price. Keep sensitive material out.'],
   capacity:['Time back and cash back are different.', 'Compare the same work before and after review. Report the time freed separately. To claim a cash return, check that expenses actually fell or new work earned enough to cover the full cost.'],
   outage:['Check before offering a time.', 'A blank screen doesn’t tell you what’s available. Ask the dispatcher to check the source calendar or take a callback request. Wait for confirmation before offering a slot.'],
   proof:['Check the claim before using it.', 'Only state what the records support. Check the original source, time period and comparison. Missing records alone don’t prove what happened.'],
   value:['Would the change pay for itself?', 'Time a few comparable jobs with and without the change. Include review and corrections. Only count spending that would actually go away.'],
-  low:['Try the built-in option first.', 'Use a saved reply, filter or import in your current tools. Check one normal case and one exception before spending money.'],
+  low:['Start with what you already have.', 'Use a saved reply, filter or import in your current tools. Check one normal case and one exception before spending money.'],
   visit:['Planning an on-site visit?', 'The guided setup includes a video call. Tell us the city, group size and what you’d like to leave with. We’ll price the visit and travel together.'],
   upkeep:['Who will look after it?', 'Run it yourself with no monthly fee to Dudley or choose one plan per workflow. '+Object.values(support).map(p=>p.name+' costs '+dollars(p.fee)+' a month.').join(' ')+' We’ll check the setup before taking it on.'],
   custom:['Start with a scope check.', 'Map one request from its source to the person who can approve it. Access, data handling and custom connections can change the cost.'],
@@ -41,7 +41,7 @@ function decision(kind, copy) {
 }
 export function assess(raw) {
   if(typeof raw!=='string'||raw.length>400) return decision('hold');
-  const normalized=raw.normalize('NFKC').replace(/[\p{Cf}]/gu,'').replace(/\s+/g,' ').trim();
+  const normalized=raw.normalize('NFKC').replace(/[\p{Cf}]/gu,'').replace(/\s+/g,' ').trim().replace(/\bnon[- ]profits?\b/gi,'nonprofit');
   if(!normalized)return decision('clarify');
   const text=safeText(normalized);
   if (text && /\b(?:already connected|actually built|paying client|100 (?:percent )?accurate|stays? (?:on|private)|signed off budget|cover every|promise that)\b/.test(text))
@@ -119,17 +119,17 @@ export function assess(raw) {
   let key=play?.service || (legacy.key!=='other' ? legacy.key : transfer ? 'systems-integration':'ai-agents');
   let specific=play ? {title:play.title,first:play.first,hold:play.guard,metric:play.measure} : legacy.copy;
   if(options[0]==='agent' && !play && (!legacy.copy || legacy.copy.title==='Give every request a next step.'))specific={
-    title:'Put a draft beside the original.',
-    first:'Have an agent prepare a first pass from one approved source. Highlight missing facts for the reviewer.',
-    hold:'Nothing goes out until a person checks the draft.',
+    title:'Open your inbox to a draft you can use.',
+    first:'An AI teammate could look up the answer in an approved guide and draft a reply beside the original email.',
+    hold:'You see what’s missing and decide what to send.',
     metric:'Time per approved draft and how often the reviewer has to correct a fact.'
   };
   if(options[0]==='draft'&&options.length===1){
     key='managed-automation';
     specific={
-    title:'Save one task your team can run again.',
-    first:'Start with a finished example and a short list of facts that must stay accurate. Give the assistant those instructions each time you paste in new material.',
-    hold:'Check the draft against the original. Keep account access and sending with your team.',
+    title:'Give everyone the same starting point.',
+    first:'We’d turn a good example into a reusable set of instructions in your AI tool. Your team can paste in new material and get a consistent first draft.',
+    hold:'Your team checks the details and decides when it’s ready.',
     metric:'Minutes per finished draft, including edits.'
   };
   }
@@ -137,7 +137,7 @@ export function assess(raw) {
     key='systems-integration';
     specific={
     title:'Enter the details once.',
-    first:'Map the fields that should move with each new record. Test one entry twice to catch duplicate copies.',
+    first:'We’d connect the two apps so a new entry appears in both. A repeated update won’t create a second record.',
     hold:'If a record has no reliable ID, check the match before writing anything.',
     metric:'Records you still have to enter or correct by hand each week.'
   };
@@ -147,7 +147,7 @@ export function assess(raw) {
     specific={
     title:'Check both records before anyone acts.',
     first:'Match one record across the two tools. Show the person reviewing it exactly where the sources disagree.',
-    hold:'Keep mismatches on hold. Test a late update and a missing match before rollout.',
+    hold:'When a record is missing or out of date, the person responsible sees what needs checking.',
     metric:'Time to resolve each mismatch and the number that still reach a customer.'
   };
   }

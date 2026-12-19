@@ -11,7 +11,7 @@ import {CONTACT_EMAIL} from '../consts';
     <nav aria-label="Services"><a href="/services/">Services</a>{offers.map(o=><a href={serviceUrl(o.slug)}>{o.label}</a>)}</nav>
     <nav aria-label="Industries"><a href="/industries/">Industries</a>{industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}</nav>
     <nav aria-label="Resources"><a href="/resources/">Resources</a>{resources.map(([label,url])=><a href={url}>{label}</a>)}</nav>
-    <nav aria-label="Company"><a href="/about/">About Dudley</a><a href="/pricing/">Pricing</a><a href="/approach/">How we work</a><a href="/about/nick-santulli/">Founder</a><a href="/contact/">Contact</a><a id="apps" href="/apps/">Studio</a></nav>
+    <nav aria-label="Company"><a href="/about/">About Dudley</a><a href="/pricing/">Pricing</a><a href="/approach/">How we work</a><a href="/about/nick-santulli/">Meet Nick</a><a href="/contact/">Contact</a><a id="apps" href="/apps/">Studio</a></nav>
   </div>
   <div class="fine">
     <span>© {new Date().getFullYear()} Dudley Development<span class="location">Colorado Springs, CO</span></span>

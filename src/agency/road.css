@@ -24,7 +24,7 @@ small{display:block;color:var(--silver);font-size:.9rem;max-width:38ch}
 button,a,summary{touch-action:manipulation;cursor:pointer;color:inherit;transition:color .22s}
 button{border:0;background:none;font:inherit;letter-spacing:inherit;padding:0}
 a{text-decoration:none}
-p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+p a{font-weight:550}
 a:hover,button:hover,summary:hover,a[aria-current=page]{color:var(--sun)}
 .skip:not(:focus),.sr{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
 .skip:focus{position:fixed;top:1em;left:1em;z-index:12;background:var(--night);padding:.5em}

@@ -4,19 +4,17 @@ import Scenery from '../../components/Scenery.astro';
 import {studies} from '../../agency/studies';
 import '../../agency/study-book.css';
 ---
-<Agency type="CollectionPage" title="Sales and reporting case studies | Dudley Development" description="Try a supplier’s new price or apply a return to a commission. Follow both changes through the numbers.">
+<Agency type="CollectionPage" title="Sales and reporting case studies | Dudley Development" description="A revised quote before a deadline and a commission statement that explains a change in pay. Two systems for sales teams.">
   <div class="casebook">
     <h1>Case studies</h1>
     <div class="pairing">
       {studies.map((s,i)=>
         <section>
           <Scenery shot={s.shot} large/>
-          <h2><a href={'/case-studies/'+s.slug+'/'}>{i?'A commission after a return':'A quote before the deadline'}</a></h2>
+          <h2>{s.title}</h2>
           <div class="replay">
-            <output aria-live="polite">{i?'$2,400':'$1,500'}</output>
-            <p>{i?'5% of $48,000 in May sales':'60 brackets at $25 each'}</p>
-            <button type="button" aria-pressed="false" hidden>{i?'Try a $6,000 return':'Try $28 each'}</button>
-            <a class="link" href={'/case-studies/'+s.slug+'/'}>{i?'Check the statement':'Review all three bids'}</a>
+            <p>{s.preview}</p>
+            <a class="link" href={'/case-studies/'+s.slug+'/'}>{i?'Read the statement':'See the sales desk'}</a>
           </div>
         </section>
       )}
@@ -24,19 +22,7 @@ import '../../agency/study-book.css';
     <div class="trail"><a href="/work/">More examples</a><a href="/contact/">Talk to Nick</a></div>
   </div>
 </Agency>
-<script>
-  document.querySelectorAll<HTMLElement>('.replay').forEach((el,i)=>{
-    const button=el.querySelector('button')!;
-    const initial=button.textContent;
-    button.hidden=false;
-    button.addEventListener('click',()=>{
-      const changed=button.getAttribute('aria-pressed')!=='true';
-      const value=i?48000-(changed?6000:0):changed?28:25;
-      const dollars=(n:number)=>'$'+n.toLocaleString('en-US');
-      button.setAttribute('aria-pressed',String(changed));
-      el.querySelector('output')!.textContent=dollars(i?value*.05:value*60);
-      el.querySelector('p')!.textContent=i?'5% of '+dollars(value)+' in May sales':'60 brackets at '+dollars(value)+' each';
-      button.textContent=changed?(i?'Undo the return':'Use $25 each'):initial;
-    });
-  });
-</script>
+<style>
+  .casebook .pairing .replay p{max-width:31ch;color:var(--cream);font-size:clamp(1rem,1.25vw,1.26rem)}
+  .casebook .pairing .replay a{margin:0}
+</style>

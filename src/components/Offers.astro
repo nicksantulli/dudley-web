@@ -46,7 +46,7 @@ import {scenes} from '../agency/scenes';
   function run(now:number){
     elapsed+=Math.max(0,Math.min(160,now-start));start=now;
     if(elapsed>=interval)show(active+1);
-    links[active].style.setProperty('--played',String(elapsed/interval));
+    toggle.style.setProperty('--progress',(elapsed/interval*360)+'deg');
     frame=requestAnimationFrame(run);
   }
   function play(){
@@ -70,7 +70,7 @@ import {scenes} from '../agency/scenes';
     const x=a.getBoundingClientRect().left-rail.getBoundingClientRect().left;
     if(x<0||x+a.offsetWidth>rail.clientWidth)
       rail.scrollBy({left:x+(a.offsetWidth-rail.clientWidth)/2,behavior:reduced.matches?'instant':'smooth'});
-    elapsed=0;links.forEach(link=>link.style.setProperty('--played','0'));
+    elapsed=0;toggle.style.setProperty('--progress','0deg');
   }
   links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();a.focus({preventScroll:true});show(i,true)}));
 

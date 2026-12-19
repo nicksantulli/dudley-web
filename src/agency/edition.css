@@ -14,9 +14,7 @@
  .scene-tabs{gap:.8rem}
  .scene-tabs a{font-size:clamp(.87rem,1.41vw,.95rem)}
 }
-.scene-tabs a[aria-current=true]{border-color:#ffc58755}
-.scene-tabs a[aria-current=true]:after{content:'';height:2px;background:currentColor;position:absolute;inset:auto 0 -2px;transform:scaleX(var(--played,0));transform-origin:left}
-.still .scene-tabs a[aria-current=true]:after{transform:none}
+
 .projection{grid-template-columns:46% 54%;border-radius:1.1rem;overflow:hidden}
 .projection:focus-within{outline:2px solid var(--sun);outline-offset:4px}
 .dialogue{gap:1.3rem;min-height:clamp(23rem,31vw,29rem)}
@@ -85,8 +83,6 @@
  .consequence strong{font-size:clamp(2.4rem,9vw,3.45rem)}
  .consequence span{font-size:.96rem}
  .audit-bar{padding:.7rem}
- .suggest{gap:.4rem}
- .suggest button{padding:.4rem .5rem;font-size:.86rem}
  .lookup textarea{padding:1rem;font-size:1rem}
  .lookup .find-action{min-height:48px}
  .answers{margin:1.55rem 0 0}
@@ -115,7 +111,7 @@
 .inquiry-form .cf-field :is(input,textarea){border:1px solid #938e83}
 .inquiry-form .contact-form .cf-submit{color:var(--cream);background:var(--night);min-height:48px}
 .inquiry-form .contact-form .cf-submit:hover{background:#773e20}
-.inquiry-form a{text-decoration:underline;text-underline-offset:.2em}
+.inquiry-form a{font-weight:560}
 .inquiry-form a:focus-visible{outline-color:#87421a}
 .inquiry-form p{font-size:.92rem;max-width:none}
 .inquiry-form input,.inquiry-form textarea{font-size:1rem}
@@ -146,7 +142,7 @@
  .mast #browse>a[href='/about/']{display:none}
 }
 .checkup #local-note{max-width:58ch}
-#local-note a,.answers a.example,.answers button.math-link{border-bottom:1px solid #9d673b;color:#6e361e;font-weight:500}
+#local-note a,.answers a.example,.answers button.math-link{color:#6e361e;font-weight:500}
 .answers a.example,.answers button.math-link{display:inline-flex;align-items:center;min-height:44px;margin:0;text-align:left}
 .answers section{margin-top:1.55rem;padding:1.55rem 0 0;border-top:1px solid #28354444}
 .answers h4{font:450 clamp(1.5rem,2.28vw,2.25rem)/1.14 var(--serif);letter-spacing:-.025em;margin:0}

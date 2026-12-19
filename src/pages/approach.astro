@@ -1,13 +1,27 @@
 ---
 import Agency from '../layouts/Agency.astro';
 import Decision from '../components/Decision.astro';
+import { decisions } from '../agency/decisions';
+import { notes } from '../agency/services';
+
+const d = decisions.approach;
+const note = notes.find(n=>n.slug==='ai-pilot')!;
 ---
-<Agency title="How we test and launch AI agents | Dudley Development" description="See how Dudley checks for missing work, tests changes before launch and gives someone on your team a way to take over.">
-  <Decision slug="approach" id="plan" root="/about/" label="About Dudley" group="About Dudley"/>
+<Agency title="How Dudley builds and manages AI agents | Dudley Development" description={d.method}>
+  <Decision slug="approach" id="plan" root="/about/" label="How we work" group="About" intro={d.method}/>
   <section class="conclusion">
-    <div><h2>What would you want caught?</h2><p>Give us a recent close call. We’ll build a small working version with invented records and show you the failure, the fix and the cost.</p></div>
-    <div><p>Before going live, we agree on what the agent can read and change. We test it beside your current process and show your team how to take over if a connection breaks.</p>
-    <a class="plain-action" href="/contact/">Talk to Nick</a></div>
+    <div>
+      <h2>{d.payoff}</h2>
+      <p>We build a working version with sample records. You see the answer your team would get and what happens if a key detail is missing.</p>
+    </div>
+    <div>
+      <p>You decide what the agent can see and which actions need approval. We connect your tools, check the results alongside your team and show you how to pause it.</p>
+      <p>After launch, you can run it yourself or have us monitor it and handle changes.</p>
+      <a class="plain-action" href="/contact/">Talk to Nick</a>
+    </div>
   </section>
-  <a class="next-read" href="/field-notes/ai-pilot/"><img alt="" src="/assets/road/plotter.webp" width="440" height="264" loading="lazy"/><div><span>Field notes</span><h2>Is your AI pilot ready for more people?</h2></div></a>
+  <a class="next-read" href={'/field-notes/'+note.slug+'/'}>
+    <img alt="" src={'/assets/road/'+note.art+'.webp'} width="440" height="264" loading="lazy"/>
+    <div><span>Field notes</span><h2>{note.title}</h2></div>
+  </a>
 </Agency>

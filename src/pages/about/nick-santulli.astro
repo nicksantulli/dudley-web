@@ -2,16 +2,21 @@
 import Agency from '../../layouts/Agency.astro';
 import Scenery from '../../components/Scenery.astro';
 ---
-<Agency type="AboutPage" title="Nick Santulli, founder | Dudley Development" description="Nick Santulli founded Dudley Development in Colorado Springs. His work in revenue operations includes sales workflows, AI quality checks and commission reporting.">
-  <section class="origin">
+<Agency type="AboutPage" title="Meet Nick Santulli | Dudley Development" description="Nick Santulli runs Dudley Development in Colorado Springs. His background in revenue operations shapes how he builds AI agents, connects software and checks reporting.">
+  <section class="origin origin-story">
     <Scenery shot="studio" large/>
-    <h1>Nick Santulli</h1>
-    <p>I’m the founder of Dudley Development in Colorado Springs. When you bring us a project, I’m the person who’ll sit down with your team and build the first version.</p>
-    <a class="plain-action" href="/contact/">Get in touch</a>
+    <h1>I’m Nick Santulli.</h1>
+    <p>I started Dudley in Colorado Springs after years in revenue operations. I kept running into the same problem. A customer would ask a simple question, and the answer was spread across three different tools.</p>
+    <p>When we talk, I’ll ask about the last time that happened to you. I’ll do the digging from there.</p>
+    <a class="plain-action" href="/contact/">Talk to me</a>
   </section>
-  <section class="conclusion">
-    <div><h2>What I learned in revenue operations</h2></div>
-    <div><p>When someone asks why their commission changed, a total isn’t much help. I worked on a tool that let each person trace their pay back to the sale. That’s the standard I use for an AI answer, too. Can you see where it came from?</p>
-    <a class="plain-action" href="/case-studies/commission-statement/#example">Trace a $300 difference</a></div>
+  <section class="behind">
+    <img src="/assets/road/plotter.webp" loading="lazy" alt="" width="720" height="540"/>
+    <div>
+      <h2>“Why did my pay change?”</h2>
+      <p>I worked on a tool that let people go from a commission total to the sale that changed it. Someone could see the return, check the math and ask about the one line that looked off.</p>
+      <p>I want the same thing from an AI teammate. When it gives you an answer, you should be able to see how it got there.</p>
+      <a class="plain-action" href="/case-studies/commission-statement/#example">See the commission statement</a>
+    </div>
   </section>
 </Agency>

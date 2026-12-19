@@ -1,107 +1,55 @@
 ---
 const items = [
-  {account:'Twin Pines',due:'8:30',title:'Get the missing price',why:'The supplier quoted $18 each for 40 housings and confirmed shipping for both parts. The price for 80 inserts is missing.',draft:'Can you confirm the unit price for the 80 inserts before 8:30 this morning?',action:'Keep draft for review',done:'Draft saved for review'},
-  {account:'Mesa Steel',due:'9:00',title:'Confirm the quote',why:'The supplier confirmed 60 brackets at $25 each. The quote is valid through Friday.',draft:'Your quote for 60 brackets comes to $1,500 before tax, good through Friday.',action:'Keep draft for review',done:'Draft saved for review'},
-  {account:'West Fork',due:'9:30',title:'Ask the sales lead',why:'The customer asked for 10% off. The approved limit is 5%. The desk holds the bid for the sales lead.',draft:'West Fork asked for 10% off. Can you review their request before 9:30?',action:'Assign to sales lead',done:'Assigned to sales lead'},
+  {account:'Mesa Steel',due:'8:30',label:'New price',title:'The quote went up $180',why:'The supplier raised the price from $25 to $28. At 60 brackets, that makes the old $1,500 quote too low.',recipient:'For the customer',draft:'The supplier updated its price to $28 per bracket. For 60 brackets, your revised total is $1,680 before tax.'},
+  {account:'Twin Pines',due:'9:00',label:'Missing price',title:'One price is missing',why:'The supplier priced the housings and confirmed shipping. The rep still needs a price for 80 inserts before quoting the full job.',recipient:'For the supplier',draft:'We have the housings and shipping covered. Can you send the unit price for 80 inserts before 9 this morning?'},
+  {account:'West Fork',due:'9:30',label:'Discount',title:'The discount needs approval',why:'The customer asked for 10% off. The rep can approve up to 5%, so the desk routes this request to the sales lead.',recipient:'For the sales lead',draft:'West Fork asked for 10% off. Can you approve that or suggest a different offer by 9:30?'},
 ];
 ---
-<div class="desk">
-  <div class="docket">
-    {items.map((r,i)=><button type="button" data-bid={i} aria-pressed={i===0} aria-controls={'bid'+i} disabled>
-      <time>{r.due}</time><span>{r.account}</span><small>{r.title}</small>
+<div class="sales-inbox">
+  <p class="example-date">Morning bids · Sample orders</p>
+  <div class="accounts" role="group" aria-label="Bids by deadline" hidden>
+    {items.map((r,i)=><button type="button" data-bid={i} aria-pressed={i===0} aria-controls={'bid'+i}>
+      <time>{r.due}</time><span>{r.account}</span><small>{r.label}</small>
     </button>)}
   </div>
-  <div class="records">
-    {items.map((r,i)=><section id={'bid'+i} data-panel={i} data-done={r.done}>
+  <div class="proposals" aria-live="polite" aria-atomic="true">
+    {items.map((r,i)=><section id={'bid'+i} data-panel={i}>
+      <noscript>{r.account} · {r.due}</noscript>
       <h3>{r.title}</h3><p>{r.why}</p>
-      <label for={'draft'+i}>{i===2?'Note to the sales lead':'Edit draft'}</label>
-      <textarea rows="3" maxlength="360" spellcheck="false" autocomplete="off" id={'draft'+i}>{r.draft}</textarea>
-      <div class="operations" hidden><button class="act">{r.action}</button>
-        {i===1 && <button class="amend">Try a price change</button>}
-      </div>
+      <blockquote><b>{r.recipient} · Draft</b>“{r.draft}”</blockquote>
     </section>)}
   </div>
 </div>
-<div class="footline" hidden><p role="status" aria-live="polite" id="bid-state">3 bids need a decision.</p><button id="restart">Start over</button></div>
-<noscript>Each bid above shows a prepared draft. Enable JavaScript to work through the list.</noscript>
-<p class="local-edits">Edits stay here. Nothing gets sent.</p>
 <script>
-  const bids=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-bid]'));
-  const cases=Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
-  const labels=bids.map(b=>b.querySelector('small')!.textContent);
-  const status=document.querySelector<HTMLElement>('#bid-state')!;
-  const done=new Set<number>();
-  const actions=cases.map(panel=>panel.querySelector('.act')!.textContent);
-  function select(i:number){
+  const desk=document.querySelector<HTMLElement>('.sales-inbox')!;
+  const bids=Array.from(desk.querySelectorAll<HTMLButtonElement>('[data-bid]'));
+  const proposals=Array.from(desk.querySelectorAll<HTMLElement>('[data-panel]'));
+  function openBid(index:number){
     bids.forEach((b,j)=>{
-      b.setAttribute('aria-pressed',String(i===j));
-      cases[j].hidden=i!==j;
+      b.setAttribute('aria-pressed',String(index===j));
+      proposals[j].hidden=index!==j;
     });
   }
-  function report(note:string){
-    const left=bids.length-done.size;
-    status.textContent=note+' '+(left?left+' '+(left===1?'bid needs':'bids need')+' a decision.':'All three reviewed. No messages sent.');
-  }
-  const change=document.querySelector<HTMLButtonElement>('.amend')!;
-  const price=cases[1].querySelector('p')!;
-  const original=price.textContent;
-  function restore(i:number) {
-    const panel=cases[i];
-    const box=panel.querySelector('textarea')!;
-    box.value=box.defaultValue;
-    box.readOnly=false;
-    const act=panel.querySelector<HTMLButtonElement>('.act')!;
-    act.disabled=false;
-    act.textContent=actions[i];
-    bids[i].removeAttribute('data-reviewed');
-    panel.querySelector('h3')!.textContent=labels[i];
-    bids[i].querySelector('small')!.textContent=labels[i];
-  }
-  bids.forEach((b,i)=>{
-    b.disabled=false;
-    b.addEventListener('click',()=>select(i));
-    const panel=cases[i];
-    const box=panel.querySelector('textarea')!;
-    const action=panel.querySelector<HTMLButtonElement>('.act')!;
-    panel.querySelector<HTMLElement>('.operations')!.hidden=false;
-    box.addEventListener('input',()=>{action.disabled=!box.value.trim()});
-    action.addEventListener('click',()=>{
-      if(!box.value.trim()||done.has(i))return;
-      box.readOnly=true;
-      action.disabled=true;
-      done.add(i);
-      bids[i].setAttribute('data-reviewed','true');
-      action.textContent='Reviewed';
-      bids[i].querySelector('small')!.textContent=panel.dataset.done!;
-      panel.querySelector('h3')!.textContent=panel.dataset.done!;
-      report(b.querySelector('span')!.textContent+' · '+panel.dataset.done+'.');
-      const open=bids.findIndex((_,j)=>!done.has(j));
-      if(open!==-1){select(open);bids[open].focus({preventScroll:true})}
-      else document.getElementById('restart')!.focus({preventScroll:true});
-    });
-  });
-  change.addEventListener('click',()=>{
-    done.delete(1);
-    restore(1);
-    const quantity=60, newPrice=28;
-    const revised=(quantity*newPrice).toLocaleString('en-US');
-    price.textContent='The supplier raised the price from $25 to $28. The $1,500 draft is void. Check the revised total before using it.';
-    cases[1].querySelector('textarea')!.value='Your revised quote for '+quantity+' brackets at $'+newPrice+' each is $'+revised+' before tax, good through Friday.';
-    cases[1].querySelector('h3')!.textContent='Review the new price';
-    bids[1].querySelector('small')!.textContent='Price changed';
-    change.hidden=true;
-    report('Mesa Steel reopened.');
-    cases[1].querySelector('textarea')!.focus({preventScroll:true});
-  });
-  function reset(){
-    done.clear();
-    price.textContent=original;
-    bids.forEach((_,i)=>restore(i));
-    change.hidden=false;
-    select(0);
-    report('');
-  }
-  status.parentElement!.hidden=false;
-  document.getElementById('restart')!.addEventListener('click',()=>{reset();bids[0].focus({preventScroll:true})});
-  reset();
+  bids.forEach((button,i)=>button.addEventListener('click',()=>openBid(i)));
+  openBid(0);
+  desk.querySelector<HTMLElement>('.accounts')!.hidden=false;
 </script>
+<style>
+  .sales-inbox .example-date{font-size:.96rem;margin:0 0 1rem}
+  .accounts{display:grid;gap:.55rem}
+  .accounts button{display:flex;align-items:center;gap:.65rem;background:#ede1ce;color:var(--ink);padding:.77rem 1.2rem;min-height:48px;border-radius:2.5rem;font-size:1rem;line-height:1.25;text-align:left}
+  .accounts time{min-width:2.7rem;font-variant-numeric:tabular-nums}
+  .accounts span{font-weight:540}
+  .sales-inbox .accounts small{margin:0 0 0 auto;color:inherit;text-align:right;font-size:.9rem}
+  .accounts button[aria-pressed=true]{background:var(--ink);color:#fff5e4}
+  .accounts button:hover{background:#813717;color:white}
+  .sales-inbox .proposals h3{font-size:clamp(1.8rem,2.55vw,2.9rem);margin:1.8rem 0 .65rem}
+  .proposals blockquote{margin:1.15rem 0 0;border-top:1px solid var(--line);padding-top:1rem;line-height:1.48;font-size:clamp(1rem,1.12vw,1.25rem)}
+  .proposals b{display:block;color:var(--rust);font-size:.95rem;font-weight:560;margin-bottom:.42rem}
+  @media(max-width:480px){
+    .accounts button{font-size:.92rem;padding:.66rem .88rem;gap:.32rem}
+    .sales-inbox .accounts small{font-size:.8rem}
+    .accounts time{min-width:2.45rem}
+    .sales-inbox .proposals h3{margin-top:1.28rem}
+  }
+</style>
