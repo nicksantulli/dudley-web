@@ -1,72 +1,83 @@
 # Dudley Development
 
-> Dudley Development is a systems integration and AI development agency in Colorado Springs, Colorado. It builds and manages AI teammates, private and shared knowledge systems, growth analysis, custom software and legacy integrations for US businesses. See project scopes and one-time estimates in USD below. Ongoing support is optional.
+> Get answers to customers sooner, find missed work and check the numbers behind a decision. Dudley Development in Colorado Springs builds and manages AI agents, connects existing software and develops custom tools for US businesses. Dudley also advises sales teams on go-to-market strategy, CRM operations, HubSpot and call coaching. Compare setup estimates and optional support below.
+
+## [Free business audit](https://dudleyapps.com/#needs)
+
+Describe a business or a task. A company name or domain is optional. The browser uses the supplied description to suggest a first project. It never visits the domain or sends an inquiry. Where a scope fits, compare setup costs, optional monthly care and cash payback.
 
 ## [Project pricing](https://dudleyapps.com/pricing/)
 
-- Guided AI setup $450 · 1–2 business days. One reusable task in your existing AI tool, a test on sample text, a live walkthrough and one revision. Your team supplies the text and runs it by hand.
-- Simple connection $725 · 2–4 business days. One event copies up to five fields between two supported apps. Includes a duplicate check and a test run. Both apps must share a record ID.
-- AI teammate $1,450 · 3–5 business days. One kind of request in one workspace. The agent reads one approved source, prepares a draft and flags missing details. Your reviewer can stop it and decides what to send.
-- Connected workflow $3,450 · 5–10 business days. One workflow across two supported systems. We match records, flag duplicates, log reviews, test recovery after interruptions and show your team how to resolve exceptions.
-- Optional monitoring at $135 per month. For a connection or agent, we check one workflow each business day, alert your contact if a run fails and include up to 15 minutes of fixes per month. We agree on response times and price extra work before it starts.
+- Guided AI setup $450 · 1–2 business days. We build one reusable task in your AI tool, test it on sample text and walk you through it on a video call. We include one revision. You start each run. On-site visits cost extra.
+- Simple connection $725 · 2–4 business days. We connect two supported apps so one event copies up to five details. We test the transfer and check for duplicates. Both apps need the same record ID.
+- AI teammate $1,450 · 3–5 business days. For one kind of request in one workspace, your agent checks one approved source and drafts the reply. You see what’s missing, decide what to send and can stop the agent.
+- Connected workflow $3,450 · 5–10 business days. We connect one workflow across two supported systems, flag duplicates and mismatches, and log each review. We test recovery after interruptions and show you how to fix mismatches.
+- Go-to-market consulting, CRM management, HubSpot projects and call coaching are quoted separately.
+- Lower estimates apply only when Dudley can reuse a tested setup. Simple connection $595. To qualify, your apps, the event that starts the update and the details copied must match a connection we’ve tested. AI teammate $1,195. To qualify, your inbox type, source type and review steps must match a setup we’ve tested. Connected workflow $2,495. To qualify, both apps, the record checks and your approval steps must match a workflow we’ve tested.
+- Optional service for one connected workflow or agent. One plan per month. Extra work needs approval. No subscription required.
+- Monitoring $135 per month. We alert your chosen contact when a business-day check finds a missed or failed run. Includes up to 15 minutes of fixes a month.
+- Upkeep $245 per month. You get monitoring plus up to 45 minutes a month for fixes, small changes and tests after software updates.
+- Managed service $695 per month. You get monitoring, a monthly review and up to two hours a month for repairs, tests and improvements. You choose what comes first.
 - One-time estimates in USD. Software, hosting and usage cost extra. Timing starts once access and examples are ready. Confirm scope and price before starting.
 
 ## [Services](https://dudleyapps.com/services/)
 
-- [AI teammates](https://dudleyapps.com/services/ai-agents/): Give your team a draft that reflects what just happened. An AI teammate can check a request against your calendar and records before anyone replies.
-- [Systems integration](https://dudleyapps.com/services/systems-integration/): Enter a change once. We connect your existing software and spreadsheets so the people who need the update can see it where they work.
-- [Data and reporting](https://dudleyapps.com/services/report-reconciliation/): When two reports disagree, see the entries behind the difference. We match the records and give your team a way to check the math.
-- [Launch and ongoing support](https://dudleyapps.com/services/managed-automation/): We can set up Claude or ChatGPT for your team, connect approved sources and watch for missed work as your tools change.
-- [Company knowledge](https://dudleyapps.com/services/company-knowledge/): Ask a question and get the relevant passage from an approved document. We build shared search and personal AI assistants around who can see what.
-- [Growth analysis](https://dudleyapps.com/services/growth-analysis/): See which buyer questions your site leaves unanswered and which inquiries turn into sales. We compare search results, AI answers and ads.
-- [Custom software](https://dudleyapps.com/services/custom-software/): We build a screen where your team can review a request, see what’s missing and make a decision. A customer portal can show progress too.
+- [AI teammates](https://dudleyapps.com/services/ai-agents/): Your AI teammate checks an approved source, like your calendar, before drafting a reply. If the customer already rebooked, it sets the reminder aside.
+- [Systems integration](https://dudleyapps.com/services/systems-integration/): We connect the apps and spreadsheets your team uses. Change an address on an order and the driver gets the correction on the route.
+- [Data and reporting](https://dudleyapps.com/services/report-reconciliation/): We trace the difference between two totals to the orders, payments and credits behind them. Open the entry that changed the number.
+- [Launch and ongoing support](https://dudleyapps.com/services/managed-automation/): We set up Claude or ChatGPT with the files you approve. With monthly support, we also check that work reaches the next system and flag missed updates.
+- [Company knowledge](https://dudleyapps.com/services/company-knowledge/): Your AI assistant answers policy questions with a link to the exact passage. New hires get the rule without waiting for a manager to look it up.
+- [Growth analysis](https://dudleyapps.com/services/growth-analysis/): We compare what buyers find in search and AI answers with what’s on your site. Then we trace inquiries to sales wherever the records connect.
+- [Custom software](https://dudleyapps.com/services/custom-software/): Give clients one place to check progress and upload missing files. Your team sees which projects are ready for approval.
+- [CRM & Revenue Operations](https://dudleyapps.com/services/crm-revenue-operations/): We set up and manage your CRM so new leads reach the right rep, open deals have a next step and managers can spot missed follow-ups.
+- [Go-to-market consulting](https://dudleyapps.com/services/go-to-market/): Decide who to sell to, what to offer and how to reach them. We compare recent wins with lost deals and give your team a 30-day sales plan.
+- [HubSpot setup and management](https://dudleyapps.com/services/hubspot/): We set up or clean up your HubSpot account, fix lead routing and build reports your team can check. We can manage it each month, too.
+- [Call coaching and scoring](https://dudleyapps.com/services/call-coaching/): Give reps feedback they can use on the next call. We compare approved call notes or recordings with the follow-up in your CRM.
 
 ## [Industries](https://dudleyapps.com/industries/)
 
-- [Professional services](https://dudleyapps.com/industries/professional-services/): A project assistant can find the current terms, cite the amendment and show what changed before the next client call.
-- [Construction and trades](https://dudleyapps.com/industries/construction-and-trades/): We connect plans, signed changes and crew lists. The person loading the truck can see which revision governs the job.
-- [Retail and e-commerce](https://dudleyapps.com/industries/retail-and-ecommerce/): The support agent brings checkout, warehouse and tracking updates into the conversation. A missing scan alone never authorizes a reroute.
-- [Manufacturing and distribution](https://dudleyapps.com/industries/manufacturing-and-distribution/): We join inventory, reservations and supplier updates so sales sees what can ship now and what still needs a date.
-- [Software and technology](https://dudleyapps.com/industries/software-and-technology/): We put product events beside support questions. Your team can tell a broken invitation from a step customers don’t understand.
-- [Nonprofits and foundations](https://dudleyapps.com/industries/nonprofits-and-foundations/): A grant assistant can compare amendments with the original award and put the correct due dates on the calendar without sharing restricted attachments.
+- [Professional services](https://dudleyapps.com/industries/professional-services/): We put the signed terms next to the work you’ve delivered. When a client asks for another round, you know whether to send an estimate.
+- [Construction and trades](https://dudleyapps.com/industries/construction-and-trades/): We match signed changes to the crew’s packing list. When a part changes, the office sees what to replace before the truck leaves.
+- [Retail and e-commerce](https://dudleyapps.com/industries/retail-and-ecommerce/): We bring store, warehouse and carrier updates into your support inbox. A missing scan prompts the agent to draft a question for the warehouse.
+- [Manufacturing and distribution](https://dudleyapps.com/industries/manufacturing-and-distribution/): Your quoting screen subtracts reserved stock and shows the supplier’s latest update. You know what can ship today and which dates still need confirmation.
+- [Software and technology](https://dudleyapps.com/industries/software-and-technology/): We match signup activity to support requests so you can see where people get stuck and who needs a hand.
+- [Nonprofits and foundations](https://dudleyapps.com/industries/nonprofits-and-foundations/): We link each deadline to the signed grant terms. Staff see what they owe and when it’s due. Restricted files stay with the people you approve.
 
 ## [Resources](https://dudleyapps.com/resources/)
 
-- [Interactive order example](https://dudleyapps.com/work/order/)
-- [Free workflow audit](https://dudleyapps.com/#needs): Get a first recommendation with a safeguard, a measure of success and a budget when the work fits a listed project. The check uses local rules and never submits the description.
-
-Try changing a price, a pickup time or a return. These calculations run in your browser and leave your business records untouched.
+- [See what’s left of a sale after costs and returns](https://dudleyapps.com/work/order/)
+- [Free business audit](https://dudleyapps.com/#needs): Get a first recommendation with a safeguard, a measure of success and a budget when the work fits a listed project. The check uses local rules and never submits the description.
 
 ## [Case studies](https://dudleyapps.com/case-studies/)
 
-Nick describes his role in each project. You can try each workflow with practice data.
+Nick Santulli built a commission tool that lets reps trace a change in pay to a sale. He and his team also introduced a daily sales list. The interactive tools use sample records.
 
-- [Which bids are ready?](https://dudleyapps.com/case-studies/morning-desk/): Try a sales desk that catches missing prices and routes discount requests to the right person.
-- [Why is my commission short?](https://dudleyapps.com/case-studies/commission-statement/): Try a partial return and trace the change in monthly commission back to a single order.
+- [Catch a $180 price change](https://dudleyapps.com/case-studies/morning-desk/): Three bids need an answer this morning. One supplier raised a price, another hasn’t quoted yet and a buyer wants a discount. Start with the first deadline.
+- [Why is my commission $300 short?](https://dudleyapps.com/case-studies/commission-statement/): You expected $2,400 for May. Your statement shows $2,100. One return explains the entire difference.
 
 ## [Field notes](https://dudleyapps.com/field-notes/)
 
-- [Which job should you give AI first?](https://dudleyapps.com/field-notes/choosing-a-first-project/): A good first job comes up often and gives someone time to catch a mistake. Sorting an inbox is one place to start.
-- [Who can see a private note?](https://dudleyapps.com/field-notes/company-memory/): A manager shares a new price with sales. The reasoning behind the discount stays in a private notebook.
-- [Which searches lead to sales?](https://dudleyapps.com/field-notes/search-to-customer/): A page about weekend installation might draw fewer inquiries and win more work. Compare how often those inquiries become paid jobs.
-- [Why does a paid job look unpaid?](https://dudleyapps.com/field-notes/matching-payments/): One buyer has two open jobs with $600 deposits. A $600 receipt arrives. Which job should dispatch see as paid?
-- [When should an agent hold a reply?](https://dudleyapps.com/field-notes/before-an-agent-replies/): A customer wants Friday at nine. A confirmation needs a current booking for that exact time.
-- [How much time would AI give back?](https://dudleyapps.com/field-notes/time-saved/): A fast first draft still takes time to read and correct. Compare the full job before and after introducing an assistant.
-- [When would automation pay for itself?](https://dudleyapps.com/field-notes/automation-cost/): Compare a one-time setup cost and ongoing fees with monthly expenses the change could actually remove.
-- [Is your AI pilot ready for more people?](https://dudleyapps.com/field-notes/ai-pilot/): Before a second team starts, check how the first team handles mistakes, sensitive actions and a pause in service.
-- [Did every record make it across?](https://dudleyapps.com/field-notes/check-an-import/): A missing order and a repeated one can leave the row count unchanged. Compare unique order numbers before accepting a new file.
-- [What does a sale cost after returns?](https://dudleyapps.com/field-notes/ad-cost-after-returns/): A campaign can look affordable until orders come back. Recalculate the ad spend per order customers kept.
+- [Which job should you give AI first?](https://dudleyapps.com/field-notes/choosing-a-first-project/): Start with a task your team repeats most days. Let an agent sort incoming requests and leave exceptions to the person who knows the customer.
+- [Can you keep pricing notes private?](https://dudleyapps.com/field-notes/company-memory/): Give reps the approved price. Keep the notes behind the discount between the people who negotiated it.
+- [Which pages bring you paying customers?](https://dudleyapps.com/field-notes/search-to-customer/): Before you spend more on traffic, compare the percentage of inquiries that become paid jobs on each page.
+- [Which job did your customer pay for?](https://dudleyapps.com/field-notes/matching-payments/): One customer owes two $600 deposits. Use the invoice number to match the payment before you release either job.
+- [Can you promise Friday at nine?](https://dudleyapps.com/field-notes/before-an-agent-replies/): A customer asks for Friday at nine. Check the live booking before the agent drafts a confirmation.
+- [How much time would AI give back?](https://dudleyapps.com/field-notes/time-saved/): Compare your weekly workload with the time you’d spend using AI, reviewing drafts and making corrections.
+- [When would automation pay for itself?](https://dudleyapps.com/field-notes/automation-cost/): Estimate your break-even date using setup costs, monthly savings and the cost of software, usage and support.
+- [Is your next team ready for AI?](https://dudleyapps.com/field-notes/ai-pilot/): Before adding a second team, check how the agent handles a late change, a duplicate request and a refund.
+- [Did every order reach your team?](https://dudleyapps.com/field-notes/check-an-import/): Two files can have the same number of rows and still disagree. Match the order numbers to catch a duplicate hiding a missing shipment.
+- [What do your ads cost after returns?](https://dudleyapps.com/field-notes/ad-cost-after-returns/): Divide ad spend by the orders customers kept. Compare that cost across campaigns before moving your budget.
 
 [Field notes RSS feed](https://dudleyapps.com/field-notes/feed.xml)
 
 ## Business workflows
 
 - [Approach and access](https://dudleyapps.com/approach/)
-- [Try a business workflow](https://dudleyapps.com/work/)
-- [Sales agent](https://dudleyapps.com/work/meeting-recovery/): A customer misses a meeting. Try removing the new booking to see when the sales agent would draft a follow-up.
-- [Operations agent](https://dudleyapps.com/work/project-handoffs/): A rush order needs a pickup and the usual coordinator is out. Change the truck schedule to see who gets the next call.
-- [Reporting agent](https://dudleyapps.com/work/reporting/): Compare a sales report with the accounting records for the same month. Remove one invoice number to see why a match might need a second look.
-- [Founder](https://dudleyapps.com/about/nick-santulli/)
+- [Agents at work](https://dudleyapps.com/work/)
+- [Sales agent](https://dudleyapps.com/work/meeting-recovery/): Spend your time on customers who still need a call. A calendar check catches new bookings before you email someone twice.
+- [Operations agent](https://dudleyapps.com/work/project-handoffs/): Keep a rush order on track when your coordinator is out. The person covering the shift gets the pickup deadline and packing time together.
+- [Reporting agent](https://dudleyapps.com/work/reporting/): Go straight to the invoice behind a $6,000 reporting gap and see how a correction would change your monthly total.
+- [Meet Nick Santulli](https://dudleyapps.com/about/nick-santulli/)
 - [Project inquiries](https://dudleyapps.com/contact/)
 
 ## Contact
