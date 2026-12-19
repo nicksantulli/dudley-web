@@ -1566,3 +1566,22 @@ test('the public audit stays local and every marketing page has an entry point',
   assert.match(contact,/class="cf-form"/);
   assert.match(contact,/class="contact-address"/);
 });
+
+test('outbound requests always require scoping, drafting and field transfers can still be quoted', async()=>{
+  const {reviewBusiness}=await import('../src/agency/business.mjs');
+  for(const line of ['Email leads automatically','I need an email bot that sends customers a quote automatically.',
+    'Automatically email leads with new quotes','Respond to every inquiry on its own','Auto-reply in our inbox',
+    'Have a bot texting our prospects automatically','An automated email to every new client','Automatically message customers',
+    'Quotes are sent on their own','Publish posts directly','Auto send replies in our inbox',
+    'Automatically emailing all our leads about a sale','Emailing new leads immediately',
+    'An AI agent that sends replies','Have a bot message clients automatically','Whenever someone asks for pricing, send a quote']) {
+    const {job}=reviewBusiness('Mesa Plumbing',line);
+    assert.equal(job.kind,'custom',line);
+    assert.deepEqual(job.options,[],line);
+    assert.match(job.first,/automatic send/i,line);
+  }
+  for(const line of ['Automatically draft replies in my inbox','Draft a reply in Gmail for review','Prepare a draft email in my inbox automatically']) {
+    assert.equal(reviewBusiness('',line).job.kind,'agent',line);
+  }
+  assert.equal(reviewBusiness('', 'Copy booking details from email into a calendar automatically').job.kind,'transfer');
+});

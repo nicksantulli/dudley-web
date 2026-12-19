@@ -197,7 +197,7 @@ export function mountAudit(){
     const view=answers.querySelector('article:not([hidden])')!;
     const parts=['Your first project','Dudley Development'];
     const add=(label:string,body:string|null|undefined)=>{
-      if(body?.trim())parts.push(label+'\\n'+body.trim());
+      if(body?.trim())parts.push(label+'\n'+body.trim());
     };
     for(const [id,title] of [['title','Goal'],['first','First step'],['hold','When to ask a person'],['metric','What to measure']]){
       add(title,view.querySelector('[data-copy="'+id+'"]')?.textContent);
@@ -212,7 +212,7 @@ export function mountAudit(){
       parts.push('Confirm scope and fees before starting. Software, hosting and usage are separate.');
     }
     parts.push('https://dudleyapps.com/contact/');
-    const url=URL.createObjectURL(new Blob([parts.join('\\n\\n')+'\\n'],{type:'text/plain;charset=utf-8'}));
+    const url=URL.createObjectURL(new Blob([parts.join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'}));
     const a=document.createElement('a');
     a.href=url;
     a.download='Dudley-plan.txt';

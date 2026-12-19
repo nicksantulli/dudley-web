@@ -40,6 +40,15 @@ function decision(kind, copy) {
   const [title,first]=base[copy||kind];
   return {kind, title,first,options:[],key:'other'};
 }
+function outboundWithoutReview(text) {
+  const delivery = /\b(?:send(?:s|ing)?|sent|dispatch(?:es|ing)? (?:a |an |the )?(?:emails?|messages?|quotes?)|post(?:s|ing)?|publish(?:es|ing)?|charg\w*|refund\w*|pays?)\b/;
+  const recipient = /\b(?:(?:e ?mail|text|contact|dm)(?:s|ing)?|messag(?:es?|ing))\b (?:to )?(?:(?:my|your|our|all|the|a|an|each|new|every|potential|existing) )*(?:customers?|clients?|prospects?|leads?|buyers?|applicants?|members?|them|contacts?|users?|subscribers?|parents?|patients?|guests?)\b/;
+  const trigger = /\b(?:auto(?:matic(?:ally)?|mate[ds]?|mating)?|immediately|directly|without (?:a )?(?:person|human|review\w*|approval)|on (?:its|their) own|right away|no human|hands free|whenever|every time|upon receipt)\b/;
+  const reply = /\b(?:respond\w*|repl(?:y|ies|ying) to|follow(?:s|ing)? up with)\b/;
+  if (/\b(?:auto ?(?:send\w*|repl\w*|respond\w*)|automatic(?:ally)? (?:repl\w*|responses?)|repl(?:y|ies|ying) automatically)\b/.test(text)) return true;
+  if (/\b(?:agent|ai|bot|assistant|system|software|workflow) (?:that |to |will |can |should )?(?:sends?|texts?|e ?mails?|messages?|responds?|replies|reply)\b/.test(text)) return true;
+  return trigger.test(text) && (delivery.test(text) || recipient.test(text) || reply.test(text));
+}
 export function assess(raw) {
   if(typeof raw!=='string'||raw.length>400) return decision('hold');
   const normalized=raw.normalize('NFKC').replace(/[\p{Cf}]/gu,'').replace(/\s+/g,' ').trim().replace(/\bnon[- ]profits?\b/gi,'nonprofit');
@@ -58,8 +67,8 @@ export function assess(raw) {
   if (/\b(?:no|lack\w*|missing|without|haven t got|do not (?:share|have)|don t (?:share|have)|different)\b.{0,30}\b(?:ids?|identifiers?|unique key|record number|matching key)\b|\b(?:ids?|record numbers?) (?:don t|do not|never) match\b/.test(text))
     return decision('custom','identity');
   if (/\b(?:without (?:any |a )?(?:human |manual |staff |team )?(?:review|approval|oversight)|autonomous\w*|fully automated|unsupervised)\b/.test(text))return decision('custom','sending');
-  if (/\b(?:auto(?:matically)?|immediately|directly|without (?:a )?(?:person|human|review\w*|approval)|on its own)\b.{0,32}\b(?:send\w*|email (?:the |our |my |all )?(?:customers?|clients?|prospects?|leads?|them)|respond\w*|post|publish|reply to|replies to|charg\w*|refund\w*|pays?)\b|\b(?:send|publish|respond|reply|email (?:our |the )?customers|post)\b.{0,35}\b(?:automatically|directly|without review|on its own|right away)\b/.test(text))
-    return decision('custom','sending');
+  // Keep outgoing messages out of the draft-only package regardless of word order.
+  if (outboundWithoutReview(text)) return decision('custom','sending');
   if (/\b(?:on ?site|in person|at (?:our|my) (?:office|location|shop)|come to (?:our|my) (?:site|office))\b/.test(text))return decision('custom','visit');
   const manual=/\b(?:by hand|manually|manual (?:prompt|template|task|draft)|no (?:automation|integrations?|connections?|sync)|copy and paste|paste (?:a|our|in|the|my)|prompt|template|walkthrough|training|train (?:me|our)|coaching|teach|guided|workshop|reusable|on demand)\b/.test(text);
   const automatic=/\b(?:automatically|every time|whenever|on arrival|each new|auto|trigger\w*|monitor\w*)\b/.test(text);
@@ -141,7 +150,7 @@ export function assess(raw) {
     key='systems-integration';
     specific={
     title:'Enter the details once.',
-    first:'Enter the details once. We connect both apps and check for duplicates before the system creates a new record.',
+    first:'Your apps share the details and check for duplicates before creating a record.',
     hold:'If a record has no reliable ID, check the match before writing anything.',
     metric:'Records you still have to enter or correct by hand each week.'
   };
