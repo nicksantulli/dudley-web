@@ -1,0 +1,1 @@
+if(`IntersectionObserver`in window){let e=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(n.target.classList.add(`is-on`),e.unobserve(n.target))},{threshold:.22});document.querySelectorAll(`.demo-picture`).forEach(t=>e.observe(t))}
