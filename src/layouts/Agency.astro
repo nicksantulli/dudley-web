@@ -5,6 +5,7 @@ import '../agency/explore.css';
 import '../agency/showcase.css';
 import '../agency/edition.css';
 import '../agency/controls.css';
+import '../agency/outcomes.css';
 import Mast from '../components/Mast.astro';
 import AgencyFooter from '../components/AgencyFooter.astro';
 import {catalog,industries} from '../agency/solutions';
@@ -107,5 +108,6 @@ const trail = { '@context':'https://schema.org', '@type':'BreadcrumbList',itemLi
   <AgencyFooter/>
   {!home && <template id="audit-template"><Needs/></template>}
   <script>import '../agency/audit-dialog.js';</script>
+  <script>import '../agency/outcomes.js';</script>
 </body>
 </html>

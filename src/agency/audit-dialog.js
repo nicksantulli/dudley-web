@@ -1,3 +1,4 @@
+import {serviceQuestion} from './sales-audit.mjs';
 import {mountAudit} from './plan';
 // One form for this page, shared with the inline audit if it's already here.
 const shell = document.createElement('dialog')
@@ -8,13 +9,6 @@ const body = shell.querySelector('.audit-scroll')
 const exit = shell.querySelector('button')
 const inline = document.querySelector('#needs.checkup')
 let opener, mountedForm, oldIntro
-const prompts={
- 'go-to-market':'Which buyers should we focus on and how can we reach them?',
- 'crm-revenue-operations':'We need to catch deals that stall and assign every lead to the right person.',
- crm:'We want to set up our CRM and keep customer records up to date.',
- hubspot:'We need help with HubSpot setup and ongoing management.',
- 'call-coaching':'We want to score sales calls and coach our reps.'
-}
 const placeholder=document.createElement('div')
 const defaultTask=new WeakMap()
 placeholder.setAttribute('aria-hidden','true')
@@ -51,14 +45,14 @@ function show(link,url) {
   form.toggleAttribute('data-estimate',cost)
   if(!defaultTask.has(task))defaultTask.set(task,task.placeholder)
   const service=location.pathname.match(/^\/services\/([^/]+)\//)?.[1]
-  task.placeholder=prompts[service]||defaultTask.get(task)
+  task.placeholder=serviceQuestion(service)||defaultTask.get(task)
   if(!form.querySelector('.notebook').hidden && form.querySelector('.answers').hidden) {
    if(cost){
     form.querySelector('.find-action').textContent='Find my setup cost'
     title.textContent='What would you like to automate?'
     intro.textContent='Describe the task and the tools you use. We’ll show a setup price if the work fits a listed project.'
    }
-   const prompt=prompts[url.searchParams.get('service')]
+   const prompt=serviceQuestion(url.searchParams.get('service'))
    if(!task.value && !company.value && prompt){
     task.value=prompt
     task.dispatchEvent(new Event('input',{bubbles:true}))

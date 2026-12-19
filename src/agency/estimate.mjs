@@ -74,8 +74,9 @@ export function assess(raw) {
   const automatic=/\b(?:automatically|every time|whenever|on arrival|each new|auto|trigger\w*|monitor\w*)\b/.test(text);
   const tools = new Set(text.match(toolNames)||[]).size;
   const complex=tools>2 || highRisk.test(text) || /\b(?:[6-9]|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|a dozen|\d{2,}) (?:(?:custom|data|different|new|customer|contact|standard) ){0,2}(?:fields|details|columns|attributes|properties|values)\b/.test(text);
-  if (complex) return decision('custom');
   const advisory=salesAdvice(text);
+  // A CRM migration needs its own quote, even when the visitor names just two systems.
+  if (complex && advisory?.kind!=='custom') return decision('custom');
   if (advisory) return advisory;
   if (/\b(?:upkeep|maintenance|managed service\w*|ongoing (?:support|management|care)|support plans?|monthly (?:care|management|support)|monitoring (?:costs?|plans?|pricing|options))\b/.test(text)
       && !/\b(?:down|outage|failed|broken|stuck|problem)\b/.test(text))

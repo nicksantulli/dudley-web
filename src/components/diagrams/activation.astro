@@ -1,6 +1,12 @@
 <div class="sc-caption">Team setup · 12 invitations</div>
-<h2>Six links expired</h2><div class="sc-seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<dl class="sc-ledger"><div><dt>Joined</dt><dd>3 people</dd></div>
-<div><dt>Clicked an expired link</dt><dd>6 people</dd></div>
-<div><dt>No click recorded</dt><dd>3 people</dd></div>
-</dl><div class="sc-foot">Support can send fresh links to the six people who tried to join.</div>
+<h2>Six links expired.</h2>
+<div class="od-mail" aria-hidden="true">
+  {Array.from({length:12}, (_,i) => (
+    <svg class={i<3?'od-joined':i<9?'od-renew':'od-unread'} style={'--item:'+i} viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="2" y="6" width="36" height="24" rx="3"/><path d="M3 8L20 21 37 8"/>
+      {i<9 && <g class="od-stamp"><circle cx="32" cy="25" r="9" stroke="none" fill="currentColor"/><path stroke="var(--ink)" d={i<3?'M28 25l3 3 5-6':'M28 25h8M32 21v8'}/></g>}
+    </svg>
+  ))}
+</div>
+<div class="od-edge"><span>3 joined</span><b>6 expired</b><span>3 unclicked</span></div>
+<div class="sc-foot">Send fresh links to just the six people who clicked an expired invitation.</div>

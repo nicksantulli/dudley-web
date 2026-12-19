@@ -13,7 +13,6 @@ const path = Astro.url.pathname;
         {['Services','Industries','Resources','GTM'].map((name,index)=><button type="button" aria-pressed={String(index===0)} aria-controls={'pane-'+index}>{name}</button>)}
       </div>
       <div class="pocket-links" id="pane-0">
-        <a href={serviceUrl(sales[0].slug)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h12M3 19h6"/></svg>{sales[0].name}</a>
         {offers.map(o=><a href={serviceUrl(o.slug)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={scenes[o.slug].icon}/></svg>{o.label}</a>)}
         <a href="/services/">All services</a>
       </div>
@@ -28,7 +27,6 @@ const path = Astro.url.pathname;
       </div>
       <div class="pocket-links" id="pane-3" hidden>
         {sales.map(s=><a href={serviceUrl(s.slug)}>{s.name}</a>)}
-        <a href="/case-studies/owner-change/">Account handoffs</a>
       </div>
       <div class="pocket-end"><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact Nick</a></div>
     </div>
@@ -45,9 +43,8 @@ const path = Astro.url.pathname;
             </div>
           </div>
           <div class="revenue-nav">
-            <a class="menu-title" href={serviceUrl(sales[0].slug)}>{sales[0].name}</a>
+            <a class="menu-title" href={serviceUrl(sales[0].slug)} aria-label="Go-To-Market consulting">{sales[0].name}<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
             {sales.slice(1).map(s=><a href={serviceUrl(s.slug)}>{s.name}</a>)}
-            <a href="/case-studies/owner-change/">Account handoffs</a>
           </div>
           <div id="by-industry"><a class="menu-title" href="/industries/">By industry</a>
             {industries.map(o=><a href={industryUrl(o.slug)}>{o.name}</a>)}

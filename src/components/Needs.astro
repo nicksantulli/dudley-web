@@ -28,7 +28,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
         <p data-copy="first">{scenes[o.slug].first}</p>
         <p data-copy="hold">{scenes[o.slug].hold}</p>
         <p class="measure" data-copy="metric" hidden>{scenes[o.slug].metric}</p>
-        <a href={serviceUrl(o.slug)} class="example">{scenes[o.slug].link}</a>
+        <a href={serviceUrl(o.slug)} class="example">Explore {o.label}</a>
       </article>)}
       {sales.map(s=><article hidden data-result={s.slug}>
         <h3 data-copy="title"></h3>
@@ -36,7 +36,7 @@ import {support, dollars, terms} from '../agency/prices.mjs';
         <p data-copy="hold"></p>
         <p class="measure" data-copy="metric" hidden></p>
         <p class="scope-note">We’ll agree on the work and quote it separately.</p>
-        <a class="example" href={serviceUrl(s.slug==='crm-revenue-operations'?'crm':s.slug)}>{s.slug==='crm-revenue-operations'?'CRM setup and management':s.name}</a>
+        <a class="example" href={serviceUrl(s.slug)}>{s.name}</a>
       </article>)}
       <article hidden data-result="other">
         <h3 data-copy="title"></h3>

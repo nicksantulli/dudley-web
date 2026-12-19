@@ -1,3 +1,4 @@
+import {serviceQuestion} from './sales-audit.mjs';
 import { reviewBusiness } from '../agency/business.mjs';
 import {scope, valueOfChange} from '../agency/estimate.mjs';
 import {dollars,matches,serviceCost,support} from '../agency/prices.mjs';
@@ -177,18 +178,10 @@ export function mountAudit(){
   get('[data-edit]').addEventListener('click',()=>{reset();input.focus()});
   function clearPrivateInput(){company.value='';input.value='';reset()}
   window.addEventListener('pagehide',clearPrivateInput);
-  // An allowlisted starting question only. No visitor input goes in the URL.
-  const questions=new Map([
-    ['crm','We need help setting up and managing our CRM.'],
-    ['go-to-market','Which customers should we target and how should we reach them?'],
-    ['crm-revenue-operations','How do we fix lead routing and catch deals with no next step?'],
-    ['hubspot','We need help with HubSpot setup and ongoing management.'],
-    ['call-coaching','How can we coach our reps on sales calls?']
-  ]);
   window.addEventListener('pageshow',event=>{
     clearPrivateInput();
     if(event.persisted || location.hash!=='#needs')return;
-    input.value=questions.get(new URLSearchParams(location.search).get('service')??'')??'';
+    input.value=serviceQuestion(new URLSearchParams(location.search).get('service'));
   });
 
   // Export only authored recommendations. Never include names, raw input or costing fields.

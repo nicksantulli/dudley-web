@@ -1,6 +1,14 @@
-<div class="sc-caption">One address change</div>
-<h2>New delivery address</h2><ol class="sc-steps"><li><b>Customer record</b><span>Updated at 9:12 am</span>
-</li><li><b>Warehouse</b><span>Packing slip updated</span>
-</li><li><b>Dispatch</b><span>New stop on the route</span>
-</li></ol>
-<div class="sc-foot">Billing address unchanged</div>
+<div class="sc-caption">Delivery address changed at 9:12 am</div>
+<h2>One edit updates the route.</h2>
+<svg aria-hidden="true" class="od-map" viewBox="0 0 360 155" fill="none" stroke="currentColor" stroke-linecap="round">
+  <g opacity=".19">
+    <path d="M3 33H94Q102 33 110 38L181 87H333M38 6V147M74 6V151M119 60V151M4 63H146M3 90H174M3 116H150M21 136H155M212 0V90L251 144M253 6V90L296 150M288 7V87M314 8V87M182 27H355M175 46H357M180 65H357"/>
+    <path stroke-width="4" d="M118 151C226 136 121 34 212 0M156 146Q195 145 253 111L346 111"/>
+  </g>
+  <path stroke-width="2" stroke-dasharray="5 6" opacity=".65" d="M119 90V63H74V33M69 28l10 10m0-10L69 38"/>
+  <path class="od-draw" pathLength="1" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round" d="M38 116H119V90H175Q181 90 188 87H237Q253 87 253 71V46H314"/>
+  <g fill="var(--accent)" stroke="var(--ink)" stroke-width="2"><circle cx="38" cy="116" r="6"/><circle cx="314" cy="46" r="7" class="od-arrive"/></g>
+  <circle cx="314" cy="46" r="12" stroke="var(--accent)" class="od-arrive"/>
+</svg>
+<div class="od-edge"><span>Warehouse</span><b>New stop</b></div>
+<div class="sc-foot">The packing slip and dispatch route now match. The billing address stays the same.</div>

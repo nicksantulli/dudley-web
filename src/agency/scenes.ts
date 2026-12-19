@@ -1,6 +1,6 @@
 // Fictional conversations. The response, evidence and outcome are one editorial unit.
 export const scenes = {
- 'crm-revenue-operations':{
+ 'go-to-market':{
   title:'Keep a promise when a rep moves.',channel:'Sales',request:'Did the new rep pick up the quote?',
   check:'The buyer asked for a revision yesterday. No one has accepted the handoff yet.',
   thing:'Call by 10 am',fact:'Needs an owner',art:'dispatch'

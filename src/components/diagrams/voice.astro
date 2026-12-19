@@ -1,64 +1,13 @@
+---
+const waveform = [15, 25, 40, 65, 42, 27, 16, 9, 17, 24, 49, 82, 61, 73, 14, 9, 8, 12, 25, 51, 82, 44, 60, 30, 13, 12, 17, 45, 75, 93, 67, 55, 38, 23, 12, 29, 40, 32, 23, 15, 20, 43, 26, 48, 70, 80, 64, 52, 32, 17, 8, 12, 27, 55, 45, 29, 21, 15, 7];
+---
 <div class="sc-caption">Sample call · Closing minute</div>
-<div class="sc-wave" aria-hidden="true"><span style="height:15%;--tick:0"></span>
-<span style="height:25%;--tick:1"></span>
-<span style="height:40%;--tick:2"></span>
-<span style="height:65%;--tick:3"></span>
-<span style="height:42%;--tick:4"></span>
-<span style="height:27%;--tick:5"></span>
-<span style="height:16%;--tick:6"></span>
-<span style="height:9%;--tick:7"></span>
-<span style="height:17%;--tick:8"></span>
-<span style="height:24%;--tick:9"></span>
-<span style="height:49%;--tick:10"></span>
-<span style="height:82%;--tick:11"></span>
-<span style="height:61%;--tick:12"></span>
-<span style="height:73%;--tick:13"></span>
-<span style="height:14%;--tick:14"></span>
-<span style="height:9%;--tick:15"></span>
-<span style="height:8%;--tick:16"></span>
-<span style="height:12%;--tick:17"></span>
-<span style="height:25%;--tick:18"></span>
-<span style="height:51%;--tick:19"></span>
-<span style="height:82%;--tick:20"></span>
-<span style="height:44%;--tick:21"></span>
-<span style="height:60%;--tick:22"></span>
-<span style="height:30%;--tick:23"></span>
-<span style="height:13%;--tick:24"></span>
-<span style="height:12%;--tick:25"></span>
-<span style="height:17%;--tick:26"></span>
-<span style="height:45%;--tick:27"></span>
-<span style="height:75%;--tick:28"></span>
-<span style="height:93%;--tick:29"></span>
-<span style="height:67%;--tick:30"></span>
-<span style="height:55%;--tick:31"></span>
-<span style="height:38%;--tick:32"></span>
-<span style="height:23%;--tick:33"></span>
-<span style="height:12%;--tick:34"></span>
-<span style="height:29%;--tick:35"></span>
-<span style="height:40%;--tick:36"></span>
-<span style="height:32%;--tick:37"></span>
-<span style="height:23%;--tick:38"></span>
-<span style="height:15%;--tick:39"></span>
-<span style="height:20%;--tick:40"></span>
-<span style="height:43%;--tick:41"></span>
-<span style="height:26%;--tick:42"></span>
-<span style="height:48%;--tick:43"></span>
-<span style="height:70%;--tick:44"></span>
-<span style="height:80%;--tick:45"></span>
-<span style="height:64%;--tick:46"></span>
-<span style="height:52%;--tick:47"></span>
-<span style="height:32%;--tick:48"></span>
-<span style="height:17%;--tick:49"></span>
-<span style="height:8%;--tick:50"></span>
-<span style="height:12%;--tick:51"></span>
-<span style="height:27%;--tick:52"></span>
-<span style="height:55%;--tick:53"></span>
-<span style="height:45%;--tick:54"></span>
-<span style="height:29%;--tick:55"></span>
-<span style="height:21%;--tick:56"></span>
-<span style="height:15%;--tick:57"></span>
-<span style="height:7%;--tick:58"></span>
-</div><blockquote>“I’ll get you the quote by three today.”</blockquote>
-<dl class="sc-ledger"><div><dt>Clear deadline</dt><dd>Yes</dd></div>
-<div><dt>Time in CRM</dt><dd>Tomorrow at 9 am</dd></div>
-</dl><div class="sc-foot">Coaching note &nbsp; · &nbsp; Match the reminder to the deadline you gave the buyer.</div>
+<div class="sc-wave" aria-hidden="true">
+  {waveform.map((h,i)=><span style={'height:'+h+'%;--tick:'+i}></span>)}
+</div>
+<blockquote>“I’ll get you the quote by three today.”</blockquote>
+<dl class="sc-ledger">
+  <div><dt>Promised on the call</dt><dd>Today at 3 pm</dd></div>
+  <div><dt>CRM reminder</dt><dd>Tomorrow at 9 am</dd></div>
+</dl>
+<div class="sc-foot">Move the reminder up so your rep has time to send the quote before three.</div>

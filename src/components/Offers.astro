@@ -1,10 +1,23 @@
 ---
-import {demonstrations as offers,serviceUrl} from '../agency/solutions';
-import {scenes} from '../agency/scenes';
+import {demonstrations,serviceUrl} from '../agency/solutions';
+import OutcomeScene from './OutcomeScene.astro';
+import '../agency/handoffs.css';
+
+const offers = [...demonstrations].sort((a,b)=>Number(b.slug==='systems-integration')-Number(a.slug==='systems-integration'));
+const promises = {
+  'systems-integration': ['One change. One trip.', 'Your customer moves the delivery to 18 Pine St. Change the order once and the new address reaches the driver before the van leaves.'],
+  'ai-agents': ['Book it on the first call.', 'Your AI teammate checks the crew’s schedule and finds an opening. You can offer Friday at nine while you still have the customer on the phone.'],
+  'company-knowledge': ['A new hire can take the lead.', 'A return comes in on day 35. Your company’s AI finds the policy, cites the rule and sends the request to the right manager for approval.'],
+  'go-to-market': ['Know who to call next.', 'Property managers booked more jobs. The homeowner jobs earned twice as much per sales hour. See where your reps’ time pays off.'],
+  'custom-software': ['Get the crew building sooner.', 'Your client signs off on the new floor plan in a portal built for your business. The crew sees the approved drawing on site.'],
+  'growth-analysis': ['See which ads earn a sale.', 'Both campaigns cost the same. Connect ad spend to paid orders and you can see which channel brings in more buyers for each dollar.'],
+  'report-reconciliation': ['Close the books with confidence.', 'A return comes in after the sales report runs. Your dashboard traces the difference to a single order so you can explain it in seconds.'],
+  'managed-automation': ['Start the day caught up.', 'Two orders missed the overnight transfer. Your monitor finds the gap, retries just those two and checks that the warehouse received them.']
+} as const;
 ---
 <section class="showroom" id="services" aria-labelledby="what">
   <div class="showroom-top">
-    <h2 id="what">What are you still doing by hand?</h2>
+    <h2 id="what">What changes for your team?</h2>
     <button hidden type="button" class="rotate" aria-label="Pause demonstrations">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 5l11 7-11 7Z"/></svg>
     </button>
@@ -15,19 +28,16 @@ import {scenes} from '../agency/scenes';
   <div class="sr" role="status" aria-atomic="true" data-announcement></div>
   <div class="projections">
     {offers.map(o=>{
-      const s=scenes[o.slug];
+      const [title,body]=promises[o.slug];
       return <article id={'demo-'+o.slug} class="projection">
-        <div class="dialogue">
-          <div class="room"><span aria-hidden="true">#</span> {s.channel}</div>
-          <div class="question"><b>You</b><p>{s.request}</p></div>
-          <div class="agent-reply"><b><img alt="" src="/assets/road/dudley.svg" width="32" height="20"/>AI teammate</b><p>{s.check}</p></div>
+        <div class="impact-copy">
+          <h3>{title}</h3>
+          <p>{body}</p>
+          <a href={serviceUrl(o.slug)}>{o.label}
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
         </div>
-        <a class="consequence" href={serviceUrl(o.slug)}>
-          <img alt="" src={'/assets/road/'+s.art+'.webp'} loading="lazy" width="900" height="610"/>
-          <div><span>{s.fact}</span><strong>{s.thing}</strong>
-            <h3>{s.title} <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></h3>
-          </div>
-        </a>
+        <OutcomeScene slug={o.slug}/>
       </article>
     })}
   </div>

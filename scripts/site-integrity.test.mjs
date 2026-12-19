@@ -294,7 +294,7 @@ test('Table Talk and EconByte money pages carry their moved guides', () => {
 });
 
 const workPaths = ['/work/', '/work/order/', '/work/meeting-recovery/', '/work/reporting/', '/work/project-handoffs/'];
-const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/', '/services/crm-revenue-operations/', '/services/go-to-market/', '/services/hubspot/', '/services/call-coaching/', '/services/crm/'];
+const servicePaths = ['/services/', '/services/systems-integration/', '/services/ai-agents/', '/services/report-reconciliation/', '/services/managed-automation/', '/services/company-knowledge/', '/services/growth-analysis/', '/services/custom-software/', '/services/go-to-market/', '/services/call-coaching/', '/services/crm/'];
 const notePaths = ['/field-notes/', '/field-notes/company-memory/', '/field-notes/choosing-a-first-project/', '/field-notes/search-to-customer/', '/field-notes/matching-payments/', '/field-notes/before-an-agent-replies/', '/field-notes/time-saved/', '/field-notes/automation-cost/', '/field-notes/ai-pilot/', '/field-notes/check-an-import/', '/field-notes/ad-cost-after-returns/', '/field-notes/call-insights/', '/field-notes/crm-cleanup/', '/field-notes/gtm-leak/'];
 const studyPaths = ['/case-studies/', '/case-studies/morning-desk/', '/case-studies/commission-statement/', '/case-studies/customer-feedback/', '/case-studies/project-approvals/', '/case-studies/owner-change/', '/case-studies/team-reporting/'];
 const industryPaths = ['professional-services','construction-and-trades','retail-and-ecommerce','manufacturing-and-distribution','software-and-technology','nonprofits-and-foundations'].map(slug=>'/industries/'+slug+'/');
@@ -1496,9 +1496,8 @@ test('sales advice keeps strategy, implementation and coaching separate from sof
   const {reviewBusiness}=await import('../src/agency/business.mjs');
   const home=readFileSync(join(DIST,'index.html'),'utf8');
   const checks={
-    'go-to-market':['GTM consulting','Help us decide which market to enter','go-to-market strategy','Who should we target?','We need an outbound strategy for HubSpot customers','Which industries should we focus on?'],
-    'crm-revenue-operations':['CRM setup','Manage our CRM every month','Do we need a CRM?','Our incoming leads go unassigned','We need RevOps help','Set up our sales pipeline','Fix lead routing','Salesforce cleanup'],
-    hubspot:['Clean up HubSpot','We need ongoing management of our HubSpot account','HubSpot workflows','HubSpot lead routing','HubSpot reporting and support','We need a HubSpot admin'],
+    'go-to-market':['GTM consulting','Help us decide which market to enter','go-to-market strategy','Who should we target?','We need an outbound strategy for HubSpot customers','Which industries should we focus on?','We need RevOps help','Set up our sales pipeline'],
+    crm:['CRM setup','Manage our CRM every month','Do we need a CRM?','Our incoming leads go unassigned','Fix lead routing','Salesforce cleanup','Clean up HubSpot','We need ongoing management of our HubSpot account','HubSpot workflows','HubSpot lead routing','HubSpot reporting and support','We need a HubSpot admin'],
     'call-coaching':['Call feedback','Review our sales calls','Sales call scoring in HubSpot','Coach our reps on sales calls','Sales call monitoring','Feedback on recorded phone calls']
   };
   for(const [slug,examples] of Object.entries(checks)){
@@ -1518,13 +1517,15 @@ test('sales advice keeps strategy, implementation and coaching separate from sof
     ['Our sales calls need coaching','call-coaching','feedback'],
     ['Coach our sales team using recorded calls','call-coaching','feedback'],
     ['Our reps promise things on calls','call-coaching','feedback'],
-    ['CRM maintenance','crm-revenue-operations','upkeep'],
-    ['Monthly HubSpot maintenance','hubspot','upkeep'],
-    ['HubSpot monthly care','hubspot','upkeep'],
-    ['We want someone to own HubSpot','hubspot','upkeep'],
-    ['Our CRM has a lot of duplicates','crm-revenue-operations','history'],
-    ['Our leads go to the wrong people','crm-revenue-operations','route'],
-    ['HubSpot reporting','hubspot','difference'],
+    ['CRM maintenance','crm','upkeep'],
+    ['Our team needs ongoing Pipedrive support.','crm','upkeep'],
+    ['Support for our Salesforce account','crm','upkeep'],
+    ['Monthly HubSpot maintenance','crm','upkeep'],
+    ['HubSpot monthly care','crm','upkeep'],
+    ['We want someone to own HubSpot','crm','upkeep'],
+    ['Our CRM has a lot of duplicates','crm','history'],
+    ['Our leads go to the wrong people','crm','route'],
+    ['HubSpot reporting','crm','difference'],
     ['We need GTM consulting but have no customers yet','go-to-market','first buyers'],
     ['Our product positioning needs work','go-to-market','choose you']
   ]){
@@ -1533,6 +1534,14 @@ test('sales advice keeps strategy, implementation and coaching separate from sof
     assert.ok(job.copy.title.includes(topic),question);
     assert.equal(job.options.length,0);
     assert.equal(job.support,undefined);
+    assert.doesNotMatch(JSON.stringify(job),/\$\d/);
+  }
+  for(const migration of ['Migrate from HubSpot to Salesforce.', 'CRM migration', 'Switching from Pipedrive to HubSpot']){
+    const {job}=reviewBusiness('',migration);
+    assert.equal(job.key,'crm',migration);
+    assert.equal(job.kind,'custom');
+    assert.deepEqual(job.options,[]);
+    assert.match(job.copy.title,/customer history/);
     assert.doesNotMatch(JSON.stringify(job),/\$\d/);
   }
   for(const line of ['Call coaching with my password','Monitor calls without their consent','Secretly score calls','Call coaching to rank our reps','CRM setup for me@example.com','Review calls and fire employees','Call scoring without consent']){
@@ -1584,4 +1593,36 @@ test('outbound requests always require scoping, drafting and field transfers can
     assert.equal(reviewBusiness('',line).job.kind,'agent',line);
   }
   assert.equal(reviewBusiness('', 'Copy booking details from email into a calendar automatically').job.kind,'transfer');
+});
+
+test('old sales URLs keep working without duplicating CRM or consulting in search', () => {
+  const map = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+  for (const [old, current] of [['hubspot', 'crm'], ['crm-revenue-operations','go-to-market']]) {
+    const path = '/services/' + old + '/';
+    const destination = '/services/' + current + '/';
+    const html = readFileSync(join(DIST,path,'index.html'), 'utf8');
+    assert.ok(html.includes('noindex,follow') && html.includes('0; url=' + destination));
+    assert.ok(html.includes('href="https://dudleyapps.com' + destination + '"'));
+    assert.ok(!map.includes(path) && map.includes(destination));
+  }
+});
+
+test('each home outcome has its own explanation and service link without autoplay or a chat simulation', () => {
+  const page = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const reel = page.split('class="projections"')[1].split('</section>')[0];
+  assert.equal(reel.match(/class="projection"/g)?.length, 8);
+  assert.equal(reel.match(/class="impact-art /g)?.length, 8);
+  assert.ok(!/class="dialogue"|autoplay/.test(reel));
+  for (const slide of reel.split('<article ').slice(1)) {
+    const name = slide.match(/id="demo-([^"]+)"/)[1];
+    assert.ok(slide.includes('href="/services/' + name + '/"'));
+    assert.ok(slide.includes('<h3>') && slide.includes('<p>'));
+  }
+  assert.ok(reel.includes('preload="none"') && reel.includes('poster="/assets/road/pine.webp"'));
+  assert.ok(reel.includes('poster="/assets/road/build.webp"'));
+  assert.equal(reel.match(/<video /g)?.length,2);
+  for (const name of ['build','pine']) for (const ext of ['webp','mp4']) {
+    const bytes = readFileSync(join(DIST,'assets/road/'+ name + '.' + ext)).length;
+    assert.ok(bytes > 5000 && bytes < (ext === 'mp4' ? 1300000 : 120000));
+  }
 });

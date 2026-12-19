@@ -1,5 +1,7 @@
 ---
 import {CONTACT_EMAIL} from '../consts';
+import {sales} from '../agency/services';
+import {serviceUrl} from '../agency/solutions';
 ---
 <footer class="agency-footer">
   <div class="footer-intro">
@@ -7,7 +9,7 @@ import {CONTACT_EMAIL} from '../consts';
     <a href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
   </div>
   <div class="foot-map"><nav aria-label="Services"><a href="/services/">Services</a><a href="/services/ai-agents/">AI teammates</a><a href="/services/company-knowledge/">Company knowledge</a><a href="/services/systems-integration/">Integration</a><a href="/services/custom-software/">Custom software</a></nav>
-    <nav aria-label="Go-To-Market"><a href="/services/crm-revenue-operations/">Go-To-Market</a><a href="/services/crm/">CRM management</a><a href="/services/go-to-market/">GTM consulting</a><a href="/services/call-coaching/">Call Insights</a><a href="/services/hubspot/">HubSpot</a></nav>
+    <nav aria-label="Go-To-Market">{sales.map(service=><a href={serviceUrl(service.slug)}>{service.name}</a>)}</nav>
     <nav aria-label="Resources"><a href="/resources/">Resources</a><a href="/industries/">Industries</a><a href="/case-studies/">Case studies</a><a href="/work/">Agents at work</a><a href="/field-notes/">Field notes</a></nav>
     <nav aria-label="About Dudley"><a href="/about/">About Dudley</a><a href="/approach/">How we work</a><a href="/about/nick-santulli/">Meet Nick</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a></nav>
     </div>

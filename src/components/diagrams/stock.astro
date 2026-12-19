@@ -1,6 +1,11 @@
 <div class="sc-caption">Quote request · 60 brackets</div>
-<h2>50 can ship today</h2><div aria-hidden="true" class="sc-ticks"><i style="--tick:0" class="sc-lit"></i><i style="--tick:1" class="sc-lit"></i><i style="--tick:2" class="sc-lit"></i><i style="--tick:3" class="sc-lit"></i><i style="--tick:4" class="sc-lit"></i><i style="--tick:5" class="sc-lit"></i><i style="--tick:6" class="sc-lit"></i><i style="--tick:7" class="sc-lit"></i><i style="--tick:8" class="sc-lit"></i><i style="--tick:9" class="sc-lit"></i><i style="--tick:10" class="sc-lit"></i><i style="--tick:11" class="sc-lit"></i><i style="--tick:12" class="sc-lit"></i><i style="--tick:13" class="sc-lit"></i><i style="--tick:14" class="sc-lit"></i><i style="--tick:15" class="sc-lit"></i><i style="--tick:16" class="sc-lit"></i><i style="--tick:17" class="sc-lit"></i><i style="--tick:18" class="sc-lit"></i><i style="--tick:19" class="sc-lit"></i><i style="--tick:20" class=""></i><i style="--tick:21" class=""></i><i style="--tick:22" class=""></i><i style="--tick:23" class=""></i></div>
-<dl class="sc-ledger"><div><dt>On the shelf</dt><dd>80</dd></div>
-<div><dt>Reserved</dt><dd>30</dd></div>
-<div><dt>Still needed</dt><dd>10</dd></div>
-</dl><div class="sc-foot">Purchasing needs a supplier date for the remaining 10.</div>
+<h2>50 can ship today.</h2>
+<div class="od-crates" aria-hidden="true">
+  {Array.from({length:6}, (_,i) => (
+    <svg viewBox="0 0 40 103" style={'--item:'+i} fill="currentColor">
+      {Array.from({length:10}, (_,n) => <rect x={n%2?21:1} y={Math.floor(n/2)*21+1} width="17" height="17" rx="2"/>)}
+    </svg>
+  ))}
+</div>
+<div class="od-edge"><b>50 available</b><span>10 pending</span></div>
+<div class="sc-foot">Of 80 on the shelf, 30 are reserved. Confirm a supplier date before promising the last 10.</div>

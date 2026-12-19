@@ -1,3 +1,14 @@
+// Keep existing bookmarked service prompts working without publishing extra offers.
+// Both the inline form and the modal use only these authored questions.
+const questions = new Map([
+  ['go-to-market','Which customers should we target and how should we reach them?'],
+  ['crm','We need help setting up and managing our CRM.'],
+  ['call-coaching','How can we coach our reps on sales calls?'],
+  ['crm-revenue-operations','How can we fix our sales handoffs and catch deals that stall?'],
+  ['hubspot','We need help with HubSpot setup and ongoing management.']
+]);
+export const serviceQuestion = slug => questions.get(slug) ?? '';
+
 // Only explicit business needs select these services. A tool name in a transfer
 // or a company name must never be enough to redirect a scoped workflow.
 const recommendations = {
@@ -7,8 +18,14 @@ const recommendations = {
     hold:'Try one offer with the stronger group for 30 days. Keep the channel steady and check repeat orders before shifting the budget.',
     metric:'Paid jobs per inquiry and earnings after delivery costs per sales hour. Keep open deals separate.'
   },
-  'crm-revenue-operations': {
-    profile:'crm', title:'Find deals with no next step.',
+  crm: {
+    profile:'crm', title:'Give every customer a clear next step.',
+    first:'Follow one customer from the first inquiry to the first order. Which details does the next person need and where does the handoff slow down?',
+    hold:'We can turn that path into CRM stages, owners and reminders. Test one transfer with the usual rep away before you apply it to everyone.',
+    metric:'New inquiries with an owner and a due date out of all new inquiries each week.'
+  },
+  operations: {
+    profile:'revops', title:'Find deals with no next step.',
     first:'Open your active deals. Look for a buyer waiting on a reply, a missing owner or a deadline that passed. Give each one a rep and a backup.',
     hold:'Start with a saved view. If that covers the gaps, you can keep your current tools. Review handoffs weekly before adding automation.',
     metric:'Open deals missing an owner or next step out of all open deals each Friday.'
@@ -59,6 +76,12 @@ const variants = {
     hold:'Check which date and filters each report uses. Agree on the definition with the manager before changing a dashboard.',
     metric:'Deals that still disagree after the review and the dollar value of the remaining gap.'
   },
+  migration: {
+    title:'Keep customer history when you switch CRMs.',
+    first:'Map each customer, open deal and task to its new owner. Compare a small sample in both systems before switching the team over.',
+    hold:'Check contact preferences and permissions first. Keep follow-up emails paused during the move so customers don’t hear from both systems.',
+    metric:'Open deals linked to the right customer, owner and next task out of all open deals at the switch.'
+  },
   management: {
     title:'Make one person responsible for CRM upkeep.',
     first:'Start with a weekly review of unassigned inquiries, stalled deals and failed workflows. Each issue needs an owner and a due date.',
@@ -67,14 +90,15 @@ const variants = {
   }
 };
 
-function recommendation(key,variant) {
-  const {profile,...standard}=recommendations[key];
+function recommendation(topic,variant) {
+  const key=topic==='operations'?'go-to-market':topic==='hubspot'?'crm':topic;
+  const {profile,...standard}=recommendations[topic];
   return {kind:'advice',key,profile,copy:variants[variant]??standard,options:[]};
 }
 
 export function salesAdvice(line) {
   if (!line || /\b(?:don t need|do not need|not looking for|no longer need|don t want|do not want|not interested in)\b/.test(line)) return null;
-  const calls=/\bcalls? (?:(?:need|needs|for) )?(?:coaching|reviews?|feedback|monitoring|scoring|scorecards?|quality|qa)\b/.test(line)
+  const calls=/\bcalls? (?:(?:need|needs|for) )?(?:insights?|coaching|reviews?|feedback|monitoring|scoring|scorecards?|quality|qa)\b/.test(line)
     || /\b(?:coach\w*|review\w*|feedback on|monitor\w*|scor(?:e|ing)|evaluat\w*|quality of) (?:our |my |your |the |on |reps |sales |support |customer |phone |team |recorded )*calls?\b/.test(line)
     || /\b(?:promise\w*|commitments?|follow through|follow up)\b.{0,26}\b(?:on|after|during) (?:a |the |sales )*calls?\b/.test(line);
   const coaching=/\b(?:coach\w*|scor(?:e|ing)|feedback|monitor\w*)\b/.test(line) &&
@@ -94,20 +118,24 @@ export function salesAdvice(line) {
   if (/\b(?:cop(?:y|ying|ied|ies)|sync\w*|integrat\w*|connect\w*|transfer\w*|export\w*|import\w*|rekey\w*|seo|aeo)\b/.test(line)) return null;
   const platform=/\bhub ?spot\b/.test(line);
   const crm=platform||/\b(?:crm|salesforce|pipedrive)\b/.test(line);
+  if (crm && /\b(?:migrat(?:e|ing|ion|ions)|switch(?:ing)? (?:our crm|from|to)|move (?:our crm|from (?:hub ?spot|salesforce|pipedrive)))\b/.test(line))
+    return {...recommendation('crm','migration'),kind:'custom'};
   const routing=/\b(?:lead (?:routing|assignment|distribution|ownership)|(?:route|routing|assign|assigning|unassigned) (?:our |new |inbound |sales )*leads?|leads? .{0,24}(?:wrong (?:rep|person|people|team)|go unassigned|fall through|slip through|get lost))\b/.test(line);
   const operations=/\b(?:rev ?ops|revenue operations|revenue ops|deal pipeline|deals (?:stall\w*|fall through|go quiet|going stale)|sales handoffs?|sales operations|sales ops|lead scoring|deal stages?|sales pipeline|pipeline stages?|stalled deals?|open deals? (?:with no|without))\b/.test(line);
   const upkeep=/\b(?:management|manage|managing|admin\w*|maintain\w*|maintenance|upkeep|monthly care|managed services?|support plans?|monthly support|ongoing support)\b/.test(line)
     || /\b(?:own|run|look after|take over) (?:our |my |the )?(?:hub ?spot|crm|salesforce|pipedrive)\b/.test(line);
+  const crmSupport = /\b(?:(?:hub ?spot|crm|salesforce|pipedrive) (?:support|care)|support for (?:our |my )?(?:hub ?spot|crm|salesforce|pipedrive))\b/.test(line);
   const selection=/^(?:crm|hub ?spot|salesforce|pipedrive)$|\b(?:need|choose|choosing|recommend|help with|looking for) (?:a |an |our |my |new |the )*(?:crm|hub ?spot|salesforce|pipedrive)\b/.test(line);
   const setup=/\b(?:setup|set up|clean ?up|cleaning up|fix|optimi[sz]\w*|implement\w*|organi[sz]\w*|audit|consult\w*|overhaul|onboard\w*|improve|build|configur\w*)\b/.test(line);
   const duplicates=crm && /\b(?:duplicates?|deduplicat\w*|duplicate records?)\b/.test(line);
   const reporting=crm && /\b(?:reports?|reporting|dashboards?)\b/.test(line);
-  if (!routing && !operations && !selection && !duplicates && !reporting && !(crm && (upkeep||setup)) &&
+  if (!routing && !operations && !selection && !duplicates && !reporting && !(crm && (upkeep||setup||crmSupport)) &&
       !(platform && /\b(?:workflows?|pipelines?|support|training)\b/.test(line))) return null;
-  const key=platform?'hubspot':'crm-revenue-operations';
-  if (duplicates) return recommendation(key,'duplicates');
-  if (reporting) return recommendation(key,'reporting');
-  if (upkeep) return recommendation(key,'management');
-  if (routing&&!platform) return recommendation(key,'routing');
-  return recommendation(key);
+  if (operations && !crm && !routing) return recommendation('operations');
+  const topic=platform?'hubspot':'crm';
+  if (duplicates) return recommendation(topic,'duplicates');
+  if (reporting) return recommendation(topic,'reporting');
+  if (upkeep||crmSupport) return recommendation(topic,'management');
+  if (routing&&!platform) return recommendation(topic,'routing');
+  return recommendation(topic);
 }

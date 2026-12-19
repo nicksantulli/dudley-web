@@ -1,5 +1,7 @@
 ---
 import Agency from '../../layouts/Agency.astro';
+import {sales} from '../../agency/services';
+import {serviceUrl} from '../../agency/solutions';
 ---
 <Agency title={"AI, software and go-to-market services | Dudley Development"} description={"Explore AI teammates, company knowledge, custom software, data and integration, CRM management, call coaching and sales strategy."} type="CollectionPage">
 <div id="services" class="sc-atlas"><div><h1>Our services</h1>
@@ -16,18 +18,11 @@ import Agency from '../../layouts/Agency.astro';
 </div></a><a href="/services/managed-automation/"><img src="/assets/road/divide.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Launch and support</h3>
 <p>Keep your systems working as you grow.</p>
 </div></a></div>
-</section><section class="sc-directory"><h2>Go-To-Market</h2>
-<div><a href="/services/crm-revenue-operations/"><img src="/assets/road/pass.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Go-To-Market overview</h3>
-<p>Turn more good conversations into business.</p>
-</div></a><a href="/services/go-to-market/"><img src="/assets/road/pass.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Go-to-market consulting</h3>
-<p>Decide where to spend your next sales hour.</p>
-</div></a><a href="/services/crm/"><img src="/assets/road/studio.webp" loading="lazy" alt="" width="110" height="80"><div><h3>CRM setup and management</h3>
-<p>Give every customer a clear next step.</p>
-</div></a><a href="/services/hubspot/"><img src="/assets/road/archive.webp" loading="lazy" alt="" width="110" height="80"><div><h3>HubSpot services</h3>
-<p>Make HubSpot fit the way you sell.</p>
-</div></a><a href="/services/call-coaching/"><img src="/assets/road/switchboard.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Call Insights</h3>
-<p>Coach the moment that mattered.</p>
-</div></a></div>
+</section><section class="sc-directory"><h2>Sales and revenue</h2>
+<div>{sales.map(service=><a href={serviceUrl(service.slug)}>
+  <img src={'/assets/road/'+service.shot+'.webp'} loading="lazy" alt="" width="110" height="80"/>
+  <div><h3>{service.name}</h3><p>{service.title}</p></div>
+</a>)}</div>
 </section><section class="sc-directory"><h2>Data and growth</h2>
 <div><a href="/services/growth-analysis/"><img src="/assets/road/signal.webp" loading="lazy" alt="" width="110" height="80"><div><h3>Growth analysis</h3>
 <p>See where your next customer comes from.</p>

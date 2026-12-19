@@ -1,5 +1,5 @@
 import {servicePages as catalog} from './catalog';
-export const sales = [catalog['crm-revenue-operations'], catalog.crm, catalog['go-to-market'], catalog['call-coaching'], catalog.hubspot] as const;
+export const sales = [catalog['go-to-market'], catalog.crm, catalog['call-coaching']] as const;
 export const services = [catalog['ai-agents'], catalog['systems-integration'], catalog['report-reconciliation'], catalog['managed-automation'], catalog['company-knowledge'], catalog['growth-analysis'], catalog['custom-software'], ...sales] as const;
 export const notes = [
   {

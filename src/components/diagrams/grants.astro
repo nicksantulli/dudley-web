@@ -1,5 +1,15 @@
 <div class="sc-caption">Award amendment</div>
 <blockquote>“Did both deadlines move?”</blockquote>
-<div class="sc-calendar"><div>Financial report <b>Jun 1</b> Original terms</div>
-<div>Progress report <b>Jul 1</b> New date</div>
-</div><div class="sc-foot">Only the progress report received an extension.</div>
+<div class="sc-calendar">
+  {[
+    ['Financial report','Jun 1','Unchanged'],
+    ['Progress report','Jul 1','Extended']
+  ].map(([report, date, status])=>(
+    <div>
+      <span>{report}</span>
+      <b>{date}</b>
+      <span>{status}</span>
+    </div>
+  ))}
+</div>
+<div class="sc-foot">Keep the financial report on your June calendar. Only the progress report moved to July.</div>

@@ -202,170 +202,102 @@ export const servicePages = {
     "note": "ai-pilot",
     "meta": "Launch, monitoring and ongoing support | Dudley Development"
   },
-  "crm-revenue-operations": {
-    "slug": "crm-revenue-operations",
+  "go-to-market": {
+    "slug": "go-to-market",
     "name": "Go-To-Market",
-    "title": "Turn more good conversations into business.",
-    "description": "Give marketing, sales and customer success a shared plan. We help you decide who to reach, set up your CRM and make each follow-up easier to own.",
+    "title": "Find the right buyers. Keep deals moving.",
+    "description": "We compare who buys, what you earn and how much time it takes to win each sale. You get a plan for reaching the right buyers and a way to see where deals stall.",
     "shot": "pass",
-    "view": "pipeline",
-    "theme": "night",
+    "view": "hours",
+    "theme": "paper",
     "second": "From the first inquiry to renewal.",
     "rows": [
       [
-        "Choose a buyer and an offer.",
-        "Compare wins, losses and the cost of closing a deal. Give your team a practical plan for the next month.",
-        "go-to-market"
+        "Decide who to reach first.",
+        "We compare wins, losses and delivery costs by customer group. If you’re entering a market, we start with what buyers already pay to solve and where they look for help.",
+        "growth-analysis"
       ],
       [
-        "Set up and manage your CRM.",
-        "Connect your pipeline, customer history and follow-ups across platforms. Keep them current as teams change.",
-        "crm"
-      ],
-      [
-        "Make coaching specific.",
-        "Score approved calls against your standards. See the moment a buyer raised an objection or agreed to a next step.",
+        "Give reps a reason to call.",
+        "We turn questions and objections from sales conversations into a clear offer, a short opening message and a way to spot a good fit.",
         "call-coaching"
       ],
       [
-        "See what’s driving revenue.",
-        "Connect the original marketing source to the signed deal, payment and renewal. Check where deals slow down and why.",
-        "report-reconciliation"
+        "Keep deals moving.",
+        "Give every inquiry an owner, a deadline and a backup. When a deal closes, the next team sees what you promised and when the customer expects it.",
+        "crm"
       ],
       [
-        "Get more out of HubSpot.",
-        "Clean up lifecycle stages, repair workflows and give reps a useful starting point each morning.",
-        "hubspot"
+        "See where revenue slips away.",
+        "Trace each source through meetings, proposals, paid work and renewals. We build a 30-day sales plan around the biggest gap and track what changes.",
+        "report-reconciliation"
       ]
     ],
     "note": "gtm-leak",
-    "meta": "Go-To-Market services and revenue operations | Dudley Development"
+    "meta": "Go-To-Market consulting and revenue operations | Dudley Development"
   },
   "crm": {
     "slug": "crm",
-    "name": "CRM setup and management",
+    "name": "CRM",
     "title": "Give every customer a clear next step.",
-    "description": "Set up a new CRM, clean up the one you have or migrate between platforms. We build your pipeline and keep assignments, automations and reporting current.",
+    "description": "We set up and manage your CRM. Whether you’re keeping HubSpot or switching systems, your reps can see who’s waiting and what they promised.",
     "shot": "studio",
     "view": "crm",
     "theme": "paper",
     "second": "Make your CRM useful every day.",
     "rows": [
       [
-        "Start clean or switch systems.",
-        "Map records, activity and ownership before a move. Check totals and preserve contact preferences across HubSpot, Salesforce, Pipedrive or your current CRM.",
+        "Keep the history when you switch.",
+        "We map contacts, companies, deals and notes before moving a record. We check totals, ownership, contact preferences and possible duplicates before the switch.",
         "systems-integration"
       ],
       [
-        "Make follow-up automatic.",
-        "Route leads by territory or availability. When an owner changes, transfer open tasks and check for customers left behind.",
+        "Get inquiries to the right rep.",
+        "Route leads by territory or availability. When a rep moves on, transfer open tasks with the last conversation and original deadline attached.",
         "ai-agents"
       ],
       [
-        "Keep your pipeline honest.",
-        "Review duplicates, failed workflows and aging deals. Update fields and dashboards as your sales process changes.",
+        "See which deals need attention.",
+        "Give reps a daily list of follow-ups and managers a view of stalled deals and slipping close dates. Trace each total back to the deals behind it.",
         "report-reconciliation"
       ],
       [
-        "Get help with HubSpot.",
-        "Get help with HubSpot objects, lifecycle stages, workflows, routing and day-to-day administration.",
-        "hubspot"
-      ]
-    ],
-    "note": "crm-cleanup",
-    "meta": "CRM setup and management | Dudley Development"
-  },
-  "hubspot": {
-    "slug": "hubspot",
-    "name": "HubSpot setup and management",
-    "title": "Make HubSpot fit the way you sell.",
-    "description": "Launch a portal, untangle old workflows or hand off regular maintenance. We connect marketing, sales and service so your team can see what each customer needs.",
-    "shot": "archive",
-    "view": "lifecycle",
-    "theme": "night",
-    "second": "Get more out of your HubSpot plan.",
-    "rows": [
-      [
-        "Organize your data.",
-        "Set up contacts, companies, deals and tickets around your sales process. Check imports, associations and duplicate records.",
-        "crm"
-      ],
-      [
-        "Connect your teams.",
-        "Route inquiries, trigger follow-ups and create a clear handoff when a deal closes. Connect the software that holds the rest of the story.",
-        "systems-integration"
-      ],
-      [
-        "Find the deals that need attention.",
-        "Build views for reps and reports for managers. Trace stalled deals, slipping close dates and revenue back to the records involved.",
-        "report-reconciliation"
-      ],
-      [
-        "Stay current.",
-        "Review enrollment rules and failed workflows as your process evolves. Test changes before they reach an entire pipeline.",
+        "Hand off routine upkeep.",
+        "We check imports, fix failed automations and update dashboards as your process changes. In HubSpot, that includes lifecycle stages, record associations and workflow enrollment rules.",
         "managed-automation"
       ]
     ],
     "note": "crm-cleanup",
-    "meta": "HubSpot services | Dudley Development"
+    "meta": "CRM setup, migration and management | Dudley Development"
   },
   "call-coaching": {
     "slug": "call-coaching",
     "name": "Call Insights",
-    "title": "Coach the moment that mattered.",
-    "description": "Turn approved sales and support calls into coaching your team can use. Score calls against your standards, hear the relevant exchange and spot patterns across conversations.",
+    "title": "Coach the part of the call that matters.",
+    "description": "Hear the moment a buyer raised a concern or a rep made a promise. We turn calls you have permission to review into scorecards, coaching notes and follow-up tasks.",
     "shot": "switchboard",
     "view": "voice",
     "theme": "night",
-    "second": "Get more than a score.",
+    "second": "Put each conversation to work.",
     "rows": [
       [
-        "Coach one skill at a time.",
-        "Choose the behaviors that matter, from asking a good discovery question to agreeing on a deadline. Managers review the evidence and can correct a score.",
+        "Show reps what to try next.",
+        "Score the skills you care about, from asking a good question to agreeing on a deadline. A manager can check the exact exchange, correct the score and suggest one change.",
         "go-to-market"
       ],
       [
         "Keep the promises you make.",
-        "Compare commitments to the next task in your CRM. Flag a missed deadline or a missing owner for review.",
+        "Compare commitments with the next task in your CRM. Flag a missing owner or a deadline that doesn’t match what the customer heard.",
         "crm"
       ],
       [
-        "Listen for the same question twice.",
-        "Group objections, feature requests and confusing terms. Bring recurring themes to the people writing your scripts, product pages and training.",
+        "Find the questions that keep coming up.",
+        "Group objections, feature requests and unclear terms across sales and support calls. Use the patterns to improve training, product pages and answers for customers.",
         "company-knowledge"
       ]
     ],
     "note": "call-insights",
     "meta": "Call Insights, coaching and scoring | Dudley Development"
-  },
-  "go-to-market": {
-    "slug": "go-to-market",
-    "name": "Go-to-market consulting",
-    "title": "Decide where to spend your next sales hour.",
-    "description": "Choose the customers to pursue, the offer to lead with and the channels to use. We compare wins, losses and delivery costs to build a 30-day sales plan.",
-    "shot": "pass",
-    "view": "hours",
-    "theme": "paper",
-    "second": "A sales plan you can put to work.",
-    "rows": [
-      [
-        "Find your best fit.",
-        "Compare who buys, how long it takes and what remains after delivery costs. Factor in the hours your team spends selling.",
-        "growth-analysis"
-      ],
-      [
-        "Give reps a reason to call.",
-        "Use real buyer questions to shape the offer, message and follow-up. Give each rep a clear account list and a way to qualify interest.",
-        "call-coaching"
-      ],
-      [
-        "See what’s working.",
-        "Track first conversations, proposals and paid work in your CRM. Review the month together and choose what to change.",
-        "crm"
-      ]
-    ],
-    "note": "gtm-leak",
-    "meta": "Go-to-market consulting | Dudley Development"
   }
 } as const;
 export const sectorPages = {

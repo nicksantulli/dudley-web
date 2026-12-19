@@ -1,0 +1,45 @@
+---
+import ResultFilm from './ResultFilm.astro';
+import type {demonstrations} from '../agency/solutions';
+interface Props { slug: typeof demonstrations[number]['slug'] }
+const {slug}=Astro.props;
+---
+<div class={'impact-art art-'+slug}>
+  {(slug==='systems-integration'||slug==='custom-software') && <ResultFilm slug={slug}/>}
+  {slug==='ai-agents' && <>
+    <img src="/assets/road/switchboard.webp" alt="" loading="lazy"/>
+    <div class="appointment"><span>Friday</span>
+      <div class="free-time"><span>9:00</span> am</div>
+      <div class="slot-mark"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path pathLength="1" d="M8 16l5 5 11-11"/></svg>Crew available</div>
+    </div>
+  </>}
+  {slug==='company-knowledge' && <>
+    <img src="/assets/road/archive.webp" alt="" loading="lazy"/>
+    <div class="rule"><span>Returns policy</span><strong>After 30 days</strong>
+      <div><span>Ask a manager to approve.</span></div>
+    </div>
+  </>}
+  {slug==='go-to-market' && <div class="bookings">
+    <strong>Paid jobs in 30 days</strong>
+    {['Homeowners','Property managers'].map((name,i)=><div>
+      <span>{name}</span><b>{i?'6 of 20':'4 of 40'}</b>
+      <div class="job-units" aria-hidden="true">{Array.from({length:i?20:40},(_,j)=><i class:list={[{won:j<(i?6:4)}]} style={'--j:'+j}></i>)}</div>
+    </div>)}
+    <small>Each mark is one inquiry</small>
+  </div>}
+  {slug==='growth-analysis' && <div class="yield-chart">
+    <strong>$1,200 per campaign</strong>
+    <div><span>Search</span><b>12 buyers</b><i></i></div>
+    <div><span>Social</span><b>6 buyers</b><i></i></div>
+    <small>Search cost $100 per buyer. Social cost $200.</small>
+  </div>}
+  {slug==='report-reconciliation' && <div class="ledger">
+    <div>Sales<span>$8,400</span></div>
+    <div>Return on order 832 <span>−$300</span></div>
+    <div>Net sales <strong>$8,100</strong></div>
+  </div>}
+  {slug==='managed-automation' && <div class="packages">
+    <div aria-hidden="true">{Array.from({length:100},(_,j)=><i class:list={[{retry:j===35||j===72}]}></i>)}</div>
+    <div>Warehouse received <strong>100 of 100</strong> <span>2 recovered overnight</span></div>
+  </div>}
+</div>

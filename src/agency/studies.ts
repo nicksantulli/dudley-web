@@ -3,8 +3,8 @@ export const studies = [
   {
     slug:'morning-desk', shot:'dispatch', service:'ai-agents',
     title:'Catch a $180 price change',
-    preview:'A supplier raises the price by $3 per bracket. Your rep sees the new total before sending a quote for 60.',
-    intro:'Three bids need an answer this morning. One supplier raised a price, another hasn’t quoted yet and a buyer wants a discount. Start with the first deadline.',
+    preview:'Your team raises the price by $3 per bracket. Your rep sees the new total before sending a quote for 60.',
+    intro:'Three bids need an answer this morning. One price changed, a supplier hasn’t quoted yet and a buyer wants a discount. Start with the first deadline.',
     headline:'This morning’s bids',
     story:'Which bid needs your attention first?',
     detail:'My team and I put a daily sales list in front of reps. They could edit a draft or bring in a colleague for a second opinion right from the list.',

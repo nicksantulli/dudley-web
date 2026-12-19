@@ -1,7 +1,9 @@
 ---
+import ResultFilm from './ResultFilm.astro';
 import Agency from '../layouts/Agency.astro';
 import {servicePages, sectorPages} from '../agency/catalog';
 import {allNotes} from '../agency/editorial';
+import {sales} from '../agency/services';
 interface Props {
   family:'services'|'industries';
   entry:typeof servicePages[keyof typeof servicePages]|typeof sectorPages[keyof typeof sectorPages];
@@ -13,7 +15,7 @@ const note=allNotes.find(n=>n.slug===p.note)!;
 const link=(id:string)=>id==='pricing/#support'
   ? {url:'/pricing/#support',name:'View plans'}
   : {url:'/services/'+id+'/', name:servicePages[id as keyof typeof servicePages].name};
-const advisory=['crm','crm-revenue-operations','go-to-market','call-coaching','hubspot'].includes(p.slug);
+const advisory=sales.some(service=>service.slug===p.slug);
 ---
 <Agency title={p.meta} description={p.description} service={family==='services'?p.name:undefined} photo={p.shot}>
   <section class="sc-stage" id="example" aria-labelledby="benefit">
@@ -30,6 +32,7 @@ const advisory=['crm','crm-revenue-operations','go-to-market','call-coaching','h
   <section class="sc-deeper" aria-labelledby="offers">
     <div>
       <h2 id="offers">{p.second}</h2>
+      {(p.slug==='systems-integration'||p.slug==='custom-software') && <ResultFilm slug={p.slug} standalone/>}
       <a class="sc-action" href="/pricing/">See pricing</a>
       <a class="sc-read" href={'/field-notes/'+note.slug+'/'}><span>Field notes</span>{note.title}</a>
     </div>

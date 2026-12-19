@@ -60,7 +60,23 @@ function run(now) {
   toggle.style.setProperty("--progress", elapsed / interval * 360 + "deg");
   frame = requestAnimationFrame(run);
 }
+// Selecting a tab stops rotation but still plays its one-shot scene.
+const films = [...area.querySelectorAll("video")];
+let playSelection = false;
+function syncFilms() {
+  for (const film of films) {
+    const selected = slides[active].contains(film);
+    if (selected && visible && (enabled || playSelection) && !document.hidden &&
+        !reduced.matches && !document.querySelector("dialog[open]")) {
+      if (film.paused && !film.ended) film.play().catch(() => {});
+    } else {
+      film.pause();
+      if ((!selected || reduced.matches) && film.readyState > 0) film.load();
+    }
+  }
+}
 function play() {
+  syncFilms();
   cancelAnimationFrame(frame);
   const playing = enabled && visible && !document.hidden && !document.querySelector("dialog[open]") && !hover && pointerX === void 0;
   toggle.dataset.live = String(enabled);
@@ -78,11 +94,13 @@ function show(target, manual = false) {
     enabled = false;
     play();
   }
+  playSelection = manual;
   active = (target + slides.length) % slides.length;
   slides.forEach((el, i) => {
     el.hidden = i !== active;
     links[i].setAttribute("aria-current", String(i === active));
   });
+  syncFilms();
   const a = links[active];
   if (manual) {
     const heading = slides[active].querySelector("h3").textContent;
@@ -109,6 +127,7 @@ rail.addEventListener("keydown", stopPan);
 window.addEventListener("blur", leaveRail);
 window.addEventListener("resize", leaveRail);
 toggle.addEventListener("click", () => {
+  playSelection = false;
   enabled = !enabled;
   play();
 });
@@ -160,12 +179,16 @@ reduced.addEventListener("change", () => {
   enabled = !reduced.matches;
   play();
 });
-const fromHash = slides.findIndex((s) => "#" + s.id === location.hash);
+function slideByHash() {
+  const hash = location.hash === "#demo-crm-revenue-operations" ? "#demo-go-to-market" : location.hash;
+  return slides.findIndex(s => "#" + s.id === hash);
+}
+const fromHash = slideByHash();
 toggle.hidden = false;
 show(Math.max(fromHash, 0));
 play();
 window.addEventListener("hashchange", () => {
-  const i = slides.findIndex((slide) => "#" + slide.id === location.hash);
+  const i = slideByHash();
   if (i >= 0) {
     show(i, true);
     area.scrollIntoView({ block: "start" });
