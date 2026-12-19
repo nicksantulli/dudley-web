@@ -429,7 +429,7 @@ test('studio copy makes no absolute or one-person claims', () => {
   const about = readFileSync(resolve('dist/about/index.html'), 'utf8');
   const llms = readFileSync(resolve('dist/llms.txt'), 'utf8');
   assert.doesNotMatch(about, /iPhone apps|App Store/i);
-  assert.match(about, /An answer on the first call\./);
+  assert.match(about, /Give an answer on the first call\./);
   assert.match(about, /href="\/about\/nick-santulli\/"/);
   assert.match(about, /href="\/approach\/"/);
   assert.doesNotMatch(about, /Every Dudley app is free|request non-personalized ads and do not request/);
@@ -558,6 +558,8 @@ test('author page and bylines point at Nick Santulli', () => {
   const author = readFileSync(resolve('dist/about/nick-santulli/index.html'), 'utf8');
   assert.match(author, /<h1>I’m Nick Santulli\.<\/h1>/);
   assert.match(author, /I started Dudley in Colorado Springs/);
+  assert.match(author, /I built a commission tool/);
+  assert.doesNotMatch(author, /I (?:worked on|helped build) a commission/i);
   assert.match(author, /"@type":"Person"/);
   const post = readFileSync(resolve('dist/blog/can-iphone-apps-see-your-contacts/index.html'), 'utf8');
   assert.match(post, /href="\/about\/nick-santulli\/"[^>]*>Nick Santulli<\/a>/);
@@ -1193,7 +1195,12 @@ test('case studies show personal contributions without suggesting customer resul
     assert.equal(article.author.name,'Nick Santulli');
     assert.ok(main.includes(article.headline)&&main.includes(article.description));
     assert.match(main,/Sample (orders|statement)/);
-    assert.match(main,/I (helped launch|worked on) /);
+    if (path.includes('commission-statement')) {
+      assert.match(main, /I built a commission tool/);
+      assert.doesNotMatch(main, /I (?:worked on|helped build) /i);
+    } else {
+      assert.match(main, /My team and I put a daily sales list/);
+    }
     assert.equal((main.match(path.includes('morning-desk')?/data-bid=/g:/class="earned"/g)||[]).length,3);
     assert.doesNotMatch(main,/<form\b/);
   }

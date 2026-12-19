@@ -22,84 +22,84 @@ const profiles = [
   {
     id:'software', words:/\b(?:saas|software|mobile apps?|web apps?|online platform|tech startup)\b/,
     area:'growth-analysis', title:'Find the step where new customers get stuck.',
-    first:'You could see where people stop during setup and which questions they ask next, so you know which step to simplify.',
-    output:'An onboarding report could separate invitations that expired from invitations nobody opened.',
+    first:'Match stalled signups with support questions to find the step that’s losing people.',
+    output:'Separate invitations that expired from invitations nobody opened.',
     metric:'How many new accounts finish setup in the first week.'
   },
   {
     id:'grants', words:/\b(?:non ?profit\w*|foundation\w*|grant\w*|charit\w*|donors?|fundraising)\b/,
     area:'company-knowledge',title:'Know which grant reports are coming due.',
-    first:'An assistant could pull each deadline from the signed agreement and link it to the paragraph that set it.',
+    first:'Build a grant calendar from the signed agreements. Link each deadline to the paragraph that sets it.',
     output:'When a deadline changes, the program lead sees which report moved and which dates still stand.',
     metric:'Time spent checking deadlines and the number of missed reports.'
   },
   {
     id:'property',words:/\b(?:real estate|realtors?|property management|property managers?|apartment\w*|rental properties|manage properties)\b/,
     area:'ai-agents',title:'Get each property inquiry to the right person.',
-    first:'An agent could match a new message to the property and the person responsible for it.',
+    first:'Match each new message to the property and the person responsible for it.',
     output:'Your team gets a draft reply with the property details. If two listings match, the agent asks which one.',
     metric:'How long a new inquiry waits for a useful reply.', package:'agent'
   },
   {
     id:'food',words:/\b(?:cater\w*|restaurants?|coffee shop|cafes?|baker\w*|bistro|food truck|pizzer\w*|bar and grill)\b/,
     area:'ai-agents',title:'Get a complete order in fewer emails.',
-    first:'An AI teammate could turn a large order request into a brief with the date, head count and pickup time.',
+    first:'Give the kitchen a short order summary with the date, head count and pickup time.',
     output:'If pickup time is missing, a draft asks just for that. Your team confirms availability and price.',
     metric:'Messages per confirmed order and time to confirmation.',package:'agent'
   },
   {
     id:'production',words:/\b(?:manufactur\w*|distribut\w*|factory|factories|wholesale\w*|warehous\w*|industrial|fabricat\w*|suppl(?:y|ier|iers|ies)|machine shop\w*)\b/,
     area:'systems-integration',title:'Show sales what’s available to ship.',
-    first:'Your reps could quote from stock that’s still available after existing orders are set aside.',
-    output:'A rep could see 80 on the shelf, 30 promised to another customer and 50 available to sell.',
+    first:'Subtract reservations before your reps quote a delivery date.',
+    output:'With 80 on the shelf and 30 reserved, your rep sees 50 available to sell.',
     metric:'Orders that need a delivery date correction.',package:'connected'
   },
   {
     id:'field',words:/\b(?:roof\w*|hvac|plumb\w*|repair\w*|electri\w*|landscap\w*|lawn care|construct\w*|contractor\w*|cleaning|pest control|garage\w*|carpent\w*|painting|install\w*|(?:custom )?home builders?|build (?:houses|homes)|residential builders?|remodel\w*|mechanic\w*|home services|heating|flooring|renovat\w*)\b/,
     area:'ai-agents',title:'Get the details your crew needs in the first reply.',
-    first:'An agent could read a new service request, check it against your intake checklist and draft a reply.',
-    output:'If a customer included photos but left out the job address, the draft would ask for the address alone. Your dispatcher reviews it before sending.',
+    first:'Have an agent check each service request against your intake checklist and draft a reply.',
+    output:'If the customer sent photos but left out the job address, the draft asks only for the address. Your dispatcher reviews it before sending.',
     metric:'How many calls it takes to get a job ready to schedule.',package:'agent'
   },
   {
     id:'events',words:/\b(?:event\w*|venue\w*|wedding\w*|rentals?|hospitality|hotels?|resorts?|lodging|photograph\w*)\b/,
     area:'ai-agents',title:'Give every booking inquiry a useful first reply.',
-    first:'An assistant could compare an inquiry with your booking checklist and pull out the date, group size and special requests.',
+    first:'Pull the date, group size and special requests from each inquiry. Check them against your booking requirements.',
     output:'Your coordinator gets a reply that asks for the missing details and leaves the date open until someone confirms it.',
     metric:'How long it takes to get a request ready to quote.',package:'agent'
   },
   {
     id:'retail',words:/\b(?:retail\w*|dealerships?|sell (?:used |new )?(?:cars|trucks|boats)|shops?|stores?|shopify|sell\w* .{0,52}online|e ?commerce|boutique\w*|appliances?|clothing|jewel\w*|storefront)\b/,
     area:'ai-agents',title:'Answer return questions while the customer is still there.',
-    first:'An agent could draft a reply with a link to the exact rule in your current return policy.',
+    first:'Give support a draft reply with a link to the exact rule in your current return policy.',
     output:'Staff see what they can offer and which exceptions need a manager. A person approves any refund.',
     metric:'First replies that solve the issue without a second contact.',package:'agent'
   },
   {
     id:'professional',words:/\b(?:consult\w*|advis\w*|law firm\w*|accountan\w*|accounting|bookkeep\w*|agenc\w*|professional services|insurance (?:agenc\w*|brokers?)|commercial insurance|architect\w*|design\w*|engineering|marketing|studios?|creative|cpas?)\b/,
     area:'company-knowledge',title:'See what the contract covers.',
-    first:'An assistant could find the signed scope and show the exact passage that covers the latest request.',
+    first:'Put the latest request beside the section of the signed agreement that covers it.',
     output:'Before agreeing to another revision, the project lead can see how many rounds were included and decide whether to quote more work.',
     metric:'Time spent looking up terms and hours spent on unbilled changes.'
   },
   {
     id:'it',words:/\b(?:it support|it services|tech support|managed it|help desks?|service desks?|it consulting|computer support)\b/,
     area:'ai-agents',title:'Answer routine tickets sooner.',
-    first:'An assistant could sort incoming tickets and draft a reply from your approved support guide.',
+    first:'Sort incoming tickets and draft replies from your approved support guide.',
     output:'A setup question gets the right instructions. Access requests stay with an authorized person.',
     metric:'Time to the first useful answer and how often tickets go to the wrong team.',package:'agent'
   },
   {
     id:'education',words:/\b(?:tutor\w*|educat\w*|schools?|teach\w*|classes|courses?|academy|fitness|gym|yoga|coach\w*)\b/,
     area:'company-knowledge',title:'Help someone enroll on the first call.',
-    first:'An assistant could find the current class schedule and the enrollment rules in your approved materials.',
+    first:'Give staff the current class schedule and enrollment rules in one place.',
     output:'Staff get a reply with the correct registration link. A person checks any exceptions or last-minute changes.',
     metric:'How many questions staff can answer on the first call.'
   },
   {
     id:'transport',words:/\b(?:couriers?|trucking|logistics|freight|shipping|transport\w*|deliver\w*|movers?)\b/,
     area:'systems-integration',title:'Spot late deliveries before the customer calls.',
-    first:'You could see which deliveries are slipping by comparing the time you promised with the latest dispatch update.',
+    first:'Compare the time you promised with the latest dispatch update. Flag deliveries that need a new arrival time.',
     output:'Dispatch sees the original promise, the latest estimate and who needs an update. A dispatcher decides what to tell the customer.',
     metric:'Late shipments where the customer heard from you first.',package:'connected'
   }
@@ -127,15 +127,15 @@ const problems = [
     id:'retention',area:'growth-analysis',
     words:/\b(?:churn|cancellations?|losing customers|cancel(?:ling|ing)? subscriptions?|customer retention|customers? stop (?:buying|renewing))\b/,
     title:'Find the point where customers leave.',
-    first:'You could see which accounts are nearing renewal with unresolved problems or a recent drop in activity.',
-    output:'A team lead could see which accounts stalled during setup and which stopped using the product later. Those groups need different follow-ups.',
+    first:'Flag upcoming renewals with open support issues or a recent drop in activity.',
+    output:'Separate customers who stalled during setup from those who stopped using the product later. Each group needs a different follow-up.',
     metric:'Customers who renew out of those eligible in each group.'
   },
   {
     id:'collections', area:'report-reconciliation',
     words:/\b(?:get(?:ting)? paid|haven t been paid|paid (?:on time|late)|pay(?:ing)? late|late (?:payments?|payers?)|slow (?:to pay|payers?)|(?:overdue|outstanding|unpaid|past due|late) (?:invoices?|bills?|payments?)|(?:invoices?|bills?|payments?) .{0,28}(?:overdue|past due|late|unpaid)|collections?|chasing (?:checks?|payments?)|(?:aren t|not) paying)\b/,
     title:'See which invoices still need a call.',
-    first:'Your team could see payments, credits and open disputes beside each overdue invoice before calling a customer.',
+    first:'Match each overdue invoice to payments, credits and open disputes before calling a customer.',
     output:'A partial payment leaves just the balance to check. A disputed charge goes to the account owner. Your team decides who to contact.',
     metric:'Time spent checking balances and reminders caught before they reach someone who already paid.'
   },
@@ -215,7 +215,7 @@ export function reviewBusiness(identity, description) {
   const {area,title,first,output,metric}=profile;
   return {label,profile:profile.id,inferred:!!guess,job:{
     kind:'advice',key:area,copy:{title,first,hold:output,metric},options:[],
-    first:'We’d confirm which tools you use and who can approve a change before quoting.',
+    first:'We confirm which tools you use and who approves changes before we quote the work.',
     candidate:guess?undefined:profile.package
   }};
 }

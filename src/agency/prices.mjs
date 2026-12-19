@@ -3,12 +3,12 @@ export const prices = {
   draft: {
     name: 'Guided AI setup', fee: 450, time: '1–2 business days',
     story: 'Turn rough notes into a consistent first draft.',
-    scope: 'You get one reusable task in your AI tool. We test it on sample text, walk you through it on a video call and include one revision. You start each run. On-site visits cost extra.'
+    scope: 'We build one reusable task in your AI tool, test it on sample text and walk you through it on a video call. We include one revision. You start each run. On-site visits cost extra.'
   },
   transfer: {
     name: 'Simple connection', fee: 725, time: '2–4 business days',
     story: 'Enter a booking once. See it on the calendar.',
-    scope: 'A single event copies up to five details between two supported apps. You get a test run and a duplicate check. Both apps need the same record ID.'
+    scope: 'We connect two supported apps so one event copies up to five details. We test the transfer and check for duplicates. Both apps need the same record ID.'
   },
   agent: {
     name: 'AI teammate', fee: 1450, time: '3–5 business days',
@@ -18,7 +18,7 @@ export const prices = {
   connected: {
     name: 'Connected workflow', fee: 3450, time: '5–10 business days',
     story: 'Spot a paid invoice before anyone sends a reminder.',
-    scope: 'You see duplicates and mismatches across two supported systems in one workflow. We log reviews, test recovery after interruptions and show you how to fix mismatches.'
+    scope: 'We connect one workflow across two supported systems, flag duplicates and mismatches, and log each review. We test recovery after interruptions and show you how to fix mismatches.'
   }
 };
 // A lower estimate requires a tested match. Never infer that match from the user's text.
@@ -28,7 +28,7 @@ export const matches = {
   connected: {fee:2495, fit:'both apps, the record checks and your approval steps must match a workflow we’ve tested.'}
 };
 export const support = {
-  monitor: {name:'Monitoring', fee:135, scope:'Your chosen contact gets an alert if a business-day check finds a missed or failed run. Includes up to 15 minutes of fixes a month.'},
+  monitor: {name:'Monitoring', fee:135, scope:'We alert your chosen contact when a business-day check finds a missed or failed run. Includes up to 15 minutes of fixes a month.'},
   upkeep: {name:'Upkeep', fee:245, scope:'You get monitoring plus up to 45 minutes a month for fixes, small changes and tests after software updates.'},
   managed: {name:'Managed service', fee:695, scope:'You get monitoring, a monthly review and up to two hours a month for repairs, tests and improvements. You choose what comes first.'}
 };

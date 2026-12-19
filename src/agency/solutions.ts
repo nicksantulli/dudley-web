@@ -77,5 +77,5 @@ export const resources = [
   ['Field notes','/field-notes/','Choose a project and check what it could save you'],
   ['Agents at work','/work/','See which follow-ups you can skip'],
   ['Case studies','/case-studies/','See which calls come first and how to check a payout'],
-  ['How we work','/approach/','See what you’ll get before you commit']
+  ['How we work','/approach/','See your agent work before you switch']
 ] as const;

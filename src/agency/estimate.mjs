@@ -20,7 +20,7 @@ const scopeLabel = {
 const base = {
   hold:['Leave out private details.', 'Use a short description of the job. Skip names, links, account details and sensitive decisions.'],
   clarify:['What takes the most time?', 'A few words about the task will help. For example, "We copy each booking into a calendar" or "Our reports show different totals."'],
-  identity:['Find a reliable match first.', 'To avoid updating the wrong customer, we’d check how both apps identify each record. You’ll get a price once we know we can match them reliably.'],
+  identity:['Find a reliable match first.', 'We check how both apps identify the same customer before connecting them. You’ll get a price once we know we can match them reliably.'],
   sending:['Start with a draft for review.', 'An automatic send goes beyond the listed packages. Have a person check the recipient, permission and latest activity before a message goes out.'],
   limits:['What this audit can verify', 'The guide compares your description with common tasks on this page. It can’t confirm client work, test your tools, verify results or commit to a launch date or price. Keep sensitive material out.'],
   capacity:['Would the time you save also cut costs?', 'Count review time when you compare hours. For a cash return, look for an expense you can drop or enough extra profit to cover the cost.'],
@@ -120,7 +120,7 @@ export function assess(raw) {
   let specific=play ? {title:play.title,first:play.first,hold:play.guard,metric:play.measure} : legacy.copy;
   if(options[0]==='agent' && !play && (!legacy.copy || legacy.copy.title==='Give every request a next step.'))specific={
     title:'Open your inbox to a draft you can use.',
-    first:'An AI teammate could look up the answer in an approved guide and draft a reply beside the original email.',
+    first:'Have an AI teammate check an approved guide and draft a reply beside the original email.',
     hold:'You see what’s missing and decide what to send.',
     metric:'Time per approved draft and how often the reviewer has to correct a fact.'
   };
@@ -137,7 +137,7 @@ export function assess(raw) {
     key='systems-integration';
     specific={
     title:'Enter the details once.',
-    first:'Add the details in one app and they could appear in both. A duplicate check helps keep a repeat update from creating another record.',
+    first:'Enter the details once. We connect both apps and check for duplicates before the system creates a new record.',
     hold:'If a record has no reliable ID, check the match before writing anything.',
     metric:'Records you still have to enter or correct by hand each week.'
   };
@@ -146,7 +146,7 @@ export function assess(raw) {
     key='systems-integration';
     specific={
     title:'Catch conflicting records before they reach a customer.',
-    first:'You could see both records side by side with the differences marked, so you can go straight to the detail that needs a decision.',
+    first:'Put both records side by side and highlight the differences. Your reviewer goes straight to the detail that needs a decision.',
     hold:'When a record is missing or out of date, the person responsible sees what needs checking.',
     metric:'Time to resolve each mismatch and the number that still reach a customer.'
   };

@@ -23,7 +23,7 @@ const {s,next}=Astro.props;
       </section>
     </div>
     <section class="split">
-      <div><h2>{s.story}</h2><a class="link" href={'/services/'+s.service+'/'}>{s.slug==='morning-desk'?'Get help with sales follow-ups':'Explain differences in your reports'}</a></div>
+      <div><h2>{s.story}</h2><a class="link" href={'/services/'+s.service+'/'}>{s.slug==='morning-desk'?'See how an agent handles follow-ups':'Compare two reports'}</a></div>
       <div><p>{s.detail}</p><p>{s.note}</p><p class="credit"><a class="link" href="/about/nick-santulli/">Meet Nick Santulli</a></p></div>
     </section>
     <div class="trail"><a href="/case-studies/">All case studies</a><a href={'/case-studies/'+next.slug+'/'}>{s.next}</a></div>

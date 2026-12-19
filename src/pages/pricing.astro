@@ -20,7 +20,7 @@ const catalog = {
     <a class="estimate" href="/#needs">Find my setup cost</a><a class="care-link" href="#support">Compare monthly care</a></div>
   </section>
   <section class="fees" aria-label="Project pricing">
-    <p>You pay less if we can reuse a setup we’ve already tested. We’ll confirm which price applies before you commit. {terms}</p>
+    <p>When your project matches a setup we’ve tested, you pay the lower price. We confirm the scope and price before you commit. {terms}</p>
     {ranges.map(([id,t])=><article id={id}>
       <div><h2>{t.name}</h2><p>{t.time}</p></div>
       <div class="project"><h3>{t.story}</h3><p>{t.scope}</p>{matchFor(id) && <p class="fit"><b>For the lower price,</b> {matchFor(id).fit}</p>}</div>
@@ -34,8 +34,8 @@ const catalog = {
     </div>
   </section>
   <section class="keep" id="support" aria-labelledby="after">
-    <h2 id="after">Want us to keep an eye on it?</h2>
-    <p>Get an alert if a job fails or an update goes missing. Choose one monthly plan for each workflow or agent you want us to watch.</p>
+    <h2 id="after">Who looks after it once it’s running?</h2>
+    <p>Run it yourself or have us check for missed work each business day. Choose one monthly plan for each workflow or agent you want us to monitor.</p>
     {Object.values(support).map(plan=><div class="plan">
       <h3>{plan.name}</h3><p>{plan.scope}</p><strong>{dollars(plan.fee)}<small>/mo</small></strong>
     </div>)}

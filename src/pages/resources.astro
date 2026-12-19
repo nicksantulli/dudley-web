@@ -11,7 +11,7 @@ const links=[
  ...notes.filter(n=>['time-saved','automation-cost','company-memory'].includes(n.slug)).map(n=>({name:'Field notes',question:n.title,art:n.art,url:'/field-notes/'+n.slug+'/'}))
 ];
 ---
-<Agency type="CollectionPage" title="Business AI tools and guides | Dudley Development" description="Estimate the cost of a new automation, see the orders behind a commission payment or check which bids need attention.">
+<Agency type="CollectionPage" title="Business AI tools and guides | Dudley Development" description="Trace a commission to the sale, spot a quote that needs a new price or calculate when an automation would pay for itself.">
   <Atlas title="What’s worth automating?" id="guides" links={links} other="All field notes" href="/field-notes/"/>
   <div class="trail"><a href="/work/">See agents at work</a><a href="/case-studies/">All case studies</a></div>
 </Agency>

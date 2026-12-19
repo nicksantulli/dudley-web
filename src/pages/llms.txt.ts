@@ -38,7 +38,7 @@ ${industries.map(i=>`- [${i.name}](${abs(industryUrl(i.slug))}): ${decisions[i.s
 
 ## [Case studies](${abs('/case-studies/')})
 
-See which bids need a call or trace a commission to the sale that changed it. The interactive tools use sample records.
+Nick Santulli built a commission tool that lets reps trace a change in pay to a sale. He and his team also introduced a daily sales list. The interactive tools use sample records.
 
 ${studies.map(s=>`- [${s.title}](${abs('/case-studies/'+s.slug+'/')}): ${s.intro}`).join('\n')}
 

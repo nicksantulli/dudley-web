@@ -37,7 +37,7 @@ const contexts = [
 const examples = [
  [/\b(bounc\w*|undeliver\w*|deliverability|junk folder|spam folder)\b/,'managed-automation',{
   title:'Find out why messages bounce.',
-  first:'You could see which addresses need correcting and when delivery failures began to climb for each sending domain.',
+  first:'Group failed deliveries by sending domain. Find when failures began to climb and which addresses need correcting.',
   hold:'Permanent failures stay off the retry list. Your team reviews any changes to sender settings.',
   outcome:'A list of messages that need an address correction, a system fix or no further action.',
   metric:'Failed deliveries per hundred attempts and repeat attempts to invalid addresses.',
@@ -55,7 +55,7 @@ const examples = [
  }],
  [/\b(quotes?|estimating|estimates?|bids?|proposals?)\b/,'ai-agents',{
   title:'Get a quote ready for review.',
-  first:'You could start with a draft that matches the latest request to your price list and shows which quantities or costs still need checking.',
+  first:'Match the request to your price list. Draft the quote and flag quantities or costs your estimator still needs to check.',
   hold:'A price change or missing line stops the draft. Your team approves the total and sends it.',
   outcome:'A quote ready to check, or one clear question for the supplier.',
   metric:'Time to first accurate quote and how often a price has to be corrected.',
@@ -82,7 +82,7 @@ const examples = [
  }],
  [/\b(?:roll(?:ing)? out|rollout|set up|setting up|manage|train\w*|adopt\w*)\b.*\b(?:chatgpt|claude|grok|muse|copilot)\b|\b(?:chatgpt|claude|grok|muse|copilot)\b.*\b(?:rollout|setup|training|adoption)\b/, 'managed-automation',{
   title:'Give the team a safe first use for AI.',
-  first:'Your team could reuse a task in the AI tool you already pay for, with approved examples and access tailored to each role.',
+  first:'Set up one reusable task in the AI tool you already pay for. Give each role the right access and a few approved examples.',
   hold:'You approve the sources. We test that a teammate cannot pull in private notes from another account.',
   outcome:'A working example in the tool your team chose, a short guide and someone responsible for keeping it current.',
   metric:'Correct answers with sources, blocked requests and repeat use after the first week.',
@@ -101,7 +101,7 @@ const examples = [
 ];
 const inbox = {
  title:'Give every request a next step.',
- first:'For a common request, you could open the conversation with the latest record, a draft answer and anything missing already marked.',
+ first:'Put the latest record and a draft answer beside the request. Flag missing details for the person who sends the reply.',
  hold:'Your team approves customer replies. If the record is unclear, the agent explains what to check.',
  outcome:'Each request has an owner, a suggested reply or a reason to wait.',
  metric:'Time to a useful reply, missed requests and drafts that needed corrections.',
