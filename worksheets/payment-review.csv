@@ -1,0 +1,7 @@
+Scenario,Invoice,Payment reference,Event ID,Event,Amount USD,Earlier record,Expected action,Actual action,Confirmed by
+Ambiguous,,P44,E01,New deposit,600,None,Hold both jobs until identified,,
+Exact match,104,P44,E01,New deposit,600,None,Verify buyer before releasing job 104,,
+Repeat,104,P44,E01,Exact replay,600,E01 posted to 104 for 600,Leave balances unchanged,,
+Conflict,105,P44,E01,Changed receipt,600,E01 posted to 104 for 600,Keep both balances and resolve conflict,,
+Partial,105,P45,E02,New deposit,450,None,Send amount to billing for review,,
+Reversed,104,P44,E03,Reversal,600,E01 posted to 104 for 600,Pause dispatch and review original posting,,

@@ -1,0 +1,6 @@
+Pair,Store 12 order,Store 19 order,Shared inbox,Store 12 buyer,Store 19 buyer,Email permission,Expected action,Actual decision,Orders checked,Preferences checked
+A,A12,B19,Yes,V122,V190,Both allow email,Keep both buyers,,,
+B,A12,B19,Yes,V122,V122,Both allow email,Review one possible merge on a copy,,,
+C,A12,B19,Yes,V122,V122,One opted out,Hold merge and suppress email,,,
+D,A12,B19,Yes,V122,,Permission unknown,Confirm identity and hold email,,,
+E,A12,B19,Yes,V122,V122,Permission unknown,Hold merge and email,,,

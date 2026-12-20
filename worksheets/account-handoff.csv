@@ -1,0 +1,7 @@
+Scenario,Friday task,Description,Before,Due,Lee response,Expected owner,Expected action,Actual owner,Actual due,Second pass result
+Accepted,Q17,Open quote,Sam,Noon,Accepted at 10:40,Lee,Keep original deadline and task ID,,,
+Accepted,C09,Completed call at 9,Sam,None,Accepted at 10:40,Sam,Keep call history,,,
+Accepted,Q18,Possible copy of Q17,Sam,Noon,Accepted at 10:40,Sales lead,Review before any call,,,
+Accepted,R05,Renewal,Unassigned,3 pm,Accepted at 10:40,Sales lead,Take ownership now,,,
+Waiting,Q17,Open quote,Sam,Noon,No reply by 11,Sam,Alert the lead while Sam covers,,,
+Unavailable,Q17,Open quote,Sam,Noon,Unavailable,Sales lead,Cancel transfer request and keep noon deadline,,,
