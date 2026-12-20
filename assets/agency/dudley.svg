@@ -1,2 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110" width="180" height="110" fill="#ea411a" role="img" aria-label="Dudley Development"><path d="M2 1Q18 24 52 24H94A42 42 0 0 1 94 108H56V58L69 51V95H94A29 29 0 0 0 94 37H57Q35 37 22 26Q35 45 65 45L52 53Q7 49 2 0ZM121 24H129Q161 24 178 1Q173 49 128 53L125 44Q149 44 158 26Q148 35 132 37Z"/>
-<path d="M75 48 87 42V77H94A11 11 0 0 0 94 55H93V42H94A24 24 0 0 1 94 90H75Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 69" fill="#091321">
+<title>Dudley Development</title>
+<path d="M1 1C9 19 23 20 39 20H60C74 20 84 30 84 43C84 57 74 67 60 67H33V36H44V57H59.5C67 57 73 51 73 43.5S67 30 59.5 30H39C20 30 5 23 1 1Z"/>
+<path d="M77 20C94 20 104 15 111 1C109 17 99 27 86 29Q82 23 77 20Z"/>
+</svg>
