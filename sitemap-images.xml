@@ -2,404 +2,256 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dudleyapps.com/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/share.png</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/econbyte-og.png</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/last-human-og.png</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/packed-yet-icon.svg</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/powell-prowl-icon.png</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/vibe-rater-icon.png</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/pass.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/about/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/about/nick-santulli/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/approach/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/apps/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/share.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/share.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/econbyte-og.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/econbyte-og.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/last-human-og.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/last-human-og.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/packed-yet-icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/packed-yet-icon.svg</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/powell-prowl-icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/powell-prowl-icon.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/vibe-rater-icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/vibe-rater-icon.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/apps/econbyte/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/econbyte-mouth.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/econbyte-mouth.png</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/econbyte-og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/apps/last-human/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/last-human-icon.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/last-human-icon.png</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/last-human-og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/apps/monetary-policy-independence-day/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/powell-prowl-icon.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/powell-prowl-icon.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/apps/packed-yet/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/packed-yet-icon.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/packed-yet-icon.svg</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/apps/table-talk/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/icon.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/icon.png</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mirror.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/moon.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/now.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/round.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/games.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/share.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/apps/vibe-rater/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/vibe-rater-icon.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/vibe-rater-icon.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/archetypes/clean-girl/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/case-studies/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/archetypes/cottagecore/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/case-studies/commission-statement/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/archetypes/cozy-goblin/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/case-studies/customer-feedback/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/archetypes/dark-academia/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/case-studies/morning-desk/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/archetypes/final-boss/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/case-studies/owner-change/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/archetypes/main-character/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/case-studies/project-approvals/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/archetypes/quiet-luxury/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/archetypes/rizz/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/2/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-ai-photo-apps-use-your-photos-to-train-ai/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-ai-photo-apps-use-your-photos-to-train-ai.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-ai-use-your-instagram-photos/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-ai-use-your-instagram-photos.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-apps-see-all-your-photos-iphone/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-apps-see-all-your-photos-iphone.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-apps-see-hidden-photos-iphone/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-apps-see-hidden-photos-iphone.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-iphone-apps-see-your-contacts/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-iphone-apps-see-your-contacts.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-iphone-apps-see-your-screenshots/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-iphone-apps-see-your-screenshots.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-iphone-apps-tell-when-you-screen-record/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-iphone-apps-tell-when-you-screen-record.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-iphone-prove-photo-is-real/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-iphone-prove-photo-is-real.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-people-see-reels-you-liked-on-instagram/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-people-see-reels-you-liked-on-instagram.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-photo-apps-see-your-location/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-photo-apps-see-your-location.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-smart-glasses-record-you/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-smart-glasses-record-you.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/can-you-remove-gemini-ai-watermark/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/can-you-remove-gemini-ai-watermark.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/do-ai-photo-apps-need-ai-act-labels/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/do-ai-photo-apps-need-ai-act-labels.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/do-ai-photo-apps-need-labels-on-tiktok/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/do-ai-photo-apps-need-labels-on-tiktok.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/does-apple-intelligence-label-ai-edited-photos/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/does-apple-intelligence-label-ai-edited-photos.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/does-chatgpt-use-your-photos-to-train-ai/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/does-chatgpt-use-your-photos-to-train-ai.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/does-google-photos-ask-photos-use-your-photos-for-ai-training/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/does-google-photos-ask-photos-use-your-photos-for-ai-training.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/does-instagram-map-show-your-location-from-photos/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/does-instagram-map-show-your-location-from-photos.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/does-iphone-share-photo-metadata/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/does-iphone-share-photo-metadata.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/does-offloading-an-iphone-app-delete-its-data/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/does-offloading-an-iphone-app-delete-its-data.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/does-visual-intelligence-send-photos-to-chatgpt/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/does-visual-intelligence-send-photos-to-chatgpt.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/should-you-give-ai-photo-app-full-photo-access/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/should-you-give-ai-photo-app-full-photo-access.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/topics/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/topics/ai-media/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/topics/dudley-guides/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/topics/iphone-privacy/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-are-content-credentials-ai-photos/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-are-content-credentials-ai-photos.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-are-first-time-downloads-app-store/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-are-first-time-downloads-app-store.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-does-limited-access-mean-photos-iphone/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-does-limited-access-mean-photos-iphone.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-does-no-account-required-mean-iphone-app/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-does-no-account-required-mean-iphone-app.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-does-not-enough-data-mean-app-store-connect/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-does-not-enough-data-mean-app-store-connect.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-does-not-enough-ratings-mean-app-store/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-does-not-enough-ratings-mean-app-store.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-does-offline-first-mean-iphone-app/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-does-offline-first-mean-iphone-app.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-does-ready-for-distribution-mean-app-store-connect/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-does-ready-for-distribution-mean-app-store-connect.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-is-age-assurance-in-apps/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-is-age-assurance-in-apps.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-is-ai-slop/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-is-ai-slop.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-is-captured-by-me-iphone/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-is-captured-by-me-iphone.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/what-is-nano-banana-ai/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/what-is-nano-banana-ai.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/blog/why-did-my-photo-get-made-with-ai-label/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/share/why-did-my-photo-get-made-with-ai-label.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/compare/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/compare/table-talk-vs-get-closer/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/compare/table-talk-vs-gottman-card-decks/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/compare/table-talk-vs-paired/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/compare/table-talk-vs-tabletopics/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/compare/table-talk-vs-were-not-really-strangers/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dudleyapps.com/connectors/catalog-prep/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/case-studies/team-reporting/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/contact/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/pass.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/couples/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/ad-cost-after-returns/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/family-dinner/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/ai-pilot/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/pass.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/first-date/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/automation-cost/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/grandparents/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/before-an-agent-replies/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/holiday-dinner/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/call-insights/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/icebreakers/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/check-an-import/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/kids/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/choosing-a-first-project/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/questions/road-trip/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/field-notes/company-memory/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/field-notes/crm-cleanup/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/field-notes/gtm-leak/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/field-notes/matching-payments/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/field-notes/search-to-customer/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/field-notes/time-saved/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/industries/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/industries/construction-and-trades/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/industries/manufacturing-and-distribution/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/industries/nonprofits-and-foundations/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/industries/professional-services/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/industries/retail-and-ecommerce/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/industries/software-and-technology/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/pricing/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/privacy/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/powell-prowl-icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/vibe-rater-icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk-icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/econbyte-icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/last-human-icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/packed-yet-icon.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/resources/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/same-page/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mirror.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/moon.svg</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/same-invite.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/same-page/game-night/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mirror.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/moon.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/door.svg</image:loc></image:image>
@@ -410,21 +262,93 @@
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/dragon.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/rocket.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/sunset.svg</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/game-night.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/terms/catalog-prep/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/services/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/terms/vibe-rater/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/og-home.png</image:loc></image:image>
+    <loc>https://dudleyapps.com/services/ai-agents/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/call-coaching/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/company-knowledge/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/crm/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/custom-software/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/go-to-market/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/growth-analysis/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/managed-automation/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/report-reconciliation/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/services/systems-integration/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/support/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/vibe-rater-icon.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/econbyte-mouth.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/last-human-icon.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/powell-prowl-icon.png</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/packed-yet-icon.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/work/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/work/meeting-recovery/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/work/order/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/work/project-handoffs/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dudleyapps.com/work/reporting/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dudleyapps.com/would-you-rather/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/dudley-mark-header.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/pizza.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/pancakes.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/paw.svg</image:loc></image:image>
@@ -435,6 +359,5 @@
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/mountain.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/record.svg</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/recipe.svg</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/table-talk/1.2.0/rather-invite.jpg</image:loc></image:image>
   </url>
 </urlset>
