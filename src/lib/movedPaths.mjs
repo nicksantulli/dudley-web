@@ -2,6 +2,7 @@
 // site-integrity tests fail if any redirect stub is missing from this list.
 export const MOVED_PATHS = [
   '/apps/powell-prowl/',
+  '/josies-genes/',
   '/privacy/powell-prowl.html',
   '/tools/whats-my-vibe/',
   '/compare/best-photo-rating-apps/',
