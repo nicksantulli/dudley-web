@@ -1,0 +1,8 @@
+---
+import Scenery from './Scenery.astro';
+const {shot='divide'}=Astro.props;
+---
+<section class={'land '+shot}>
+  <Scenery shot={shot} large/>
+  <div class="frame"><slot/></div>
+</section>

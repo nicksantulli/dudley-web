@@ -1,0 +1,106 @@
+---
+import {offers,serviceUrl} from '../agency/solutions';
+import {sales} from '../agency/services';
+import {scenes} from '../agency/scenes';
+import {support, dollars, terms} from '../agency/prices.mjs';
+---
+<section id="needs" class="checkup" aria-labelledby="need-title">
+  <h2 id="need-title">Tell us about your business.</h2>
+  <p data-intro>Tell us what you want to change. Get a first step and a price if the work fits a listed project. No email required.</p>
+  <noscript><a href="/pricing/">Compare project prices</a></noscript>
+  <div class="lookup" hidden>
+    <div class="notebook">
+      <div class="profile-fields">
+        <label for="company">Company name or website <span>Optional</span></label>
+        <input id="company" type="text" maxlength="254" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="local-note" placeholder="Mesa Heating or mesa.example"/>
+        <label for="business">What would you like to improve?</label>
+        <textarea id="business" rows="3" maxlength="400" aria-describedby="local-note" autocomplete="off" spellcheck="false" placeholder="We install heating systems. We call each customer three times to get the job details."></textarea>
+      </div>
+      <div class="audit-bar">
+        <button class="find-action" type="button">Get my free audit</button>
+      </div>
+    </div>
+    <small id="local-note">Your answers stay in this browser. The audit uses what you type and doesn’t scan your website. Leave out private details.</small>
+    <div class="answers" tabindex="-1" hidden>
+      <p data-assumption hidden>This suggestion comes from your business name. Add a task for a closer fit.</p>
+      {offers.map(o=><article hidden data-result={o.slug}>
+        <h3 data-copy="title">{scenes[o.slug].auditTitle}</h3>
+        <p data-copy="first">{scenes[o.slug].first}</p>
+        <p data-copy="hold">{scenes[o.slug].hold}</p>
+        <p class="measure" data-copy="metric" hidden>{scenes[o.slug].metric}</p>
+        <a href={serviceUrl(o.slug)} class="example">Explore {o.label}</a>
+      </article>)}
+      {sales.map(s=><article hidden data-result={s.slug}>
+        <h3 data-copy="title"></h3>
+        <p data-copy="first"></p>
+        <p data-copy="hold"></p>
+        <p class="measure" data-copy="metric" hidden></p>
+        <p class="scope-note">We’ll agree on the work and quote it separately.</p>
+        <a class="example" href={serviceUrl(s.slug)}>{s.name}</a>
+      </article>)}
+      <article hidden data-result="other">
+        <h3 data-copy="title"></h3>
+        <p data-copy="first"></p>
+
+        <a href="/pricing/" class="example" data-rates>See project pricing</a>
+      </article>
+      <section class="follow" hidden>
+        <h4></h4>
+        <div class="choices">
+          <button data-branch="yes">Yes</button><button data-branch="no">No</button><button data-branch="unknown">Not sure</button>
+        </div>
+        <p aria-live="polite"></p>
+      </section>
+      <button type="button" data-range hidden>See a setup estimate</button>
+      <section class="quote" aria-label="Project estimate">
+        <h4 data-title></h4>
+        <div class="choices" data-options></div>
+        <div aria-live="polite" data-budget hidden>
+          <div class="sum"><strong></strong><span></span></div>
+          <p data-outline></p>
+          <p data-match hidden></p>
+          <small>{terms} We confirm fit and price before you commit.</small>
+        </div>
+        <p data-check></p>
+        <a href="/pricing/" class="example">Compare project prices</a>
+      </section>
+      <div class="weigh" hidden><strong>How you’ll know it’s working</strong><p></p></div>
+      <button class="math-link" aria-expanded="false" aria-controls="worth" hidden>Would it pay for itself?</button>
+      <section id="worth" hidden>
+        <h4>Your first year with Dudley</h4>
+        <div class="monitor">
+          <label>Monthly care
+            <select autocomplete="off" data-support>
+              <option value="self">I’ll manage it · $0</option>
+              {Object.entries(support).map(([id,p])=><option value={id}>{p.name} · {dollars(p.fee)}</option>)}
+            </select>
+          </label>
+          <p data-summary></p>
+          <label class="reuse"><input type="checkbox" autocomplete="off"/>Show the lower price if my setup qualifies</label>
+        </div>
+        <output data-year></output>
+        <h4>Time you could get back</h4>
+        <p>Include the time you’ll spend reviewing or correcting each job.</p>
+        <div class="quantities">
+          <label>Jobs a month<input type="number" data-input="jobs" min="1" max="1000000" step="1" inputmode="numeric" autocomplete="off"/></label>
+          <label>Minutes now<input type="number" data-input="before" min="0" max="1440" step="any" inputmode="decimal" autocomplete="off"/></label>
+          <label>Minutes after<input type="number" data-input="after" min="0" max="1440" step="any" inputmode="decimal" autocomplete="off"/></label>
+        </div>
+        <output data-hours></output>
+        <h4>Monthly expenses</h4>
+        <p>Count actual costs that go away, like overtime or a subscription. Leave regular salaries out. Enter new software and usage costs separately from Dudley care. Use 0 if there’s no change.</p>
+        <div class="quantities">
+          <label>Costs removed ($)<input type="number" data-input="avoided" min="0" max="10000000" inputmode="numeric" autocomplete="off"/></label>
+          <label>Other new fees ($)<input type="number" data-input="fees" min="0" max="10000000" inputmode="numeric" autocomplete="off"/></label>
+        </div>
+        <output data-return></output>
+      </section>
+      <div class="plan-links">
+        <a href="/contact/" class="see-plan">Talk to Nick</a>
+        <button type="button" data-save>Save my plan</button>
+        <button type="button" data-edit>Edit details</button>
+        <button type="button" class="clear-need">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>

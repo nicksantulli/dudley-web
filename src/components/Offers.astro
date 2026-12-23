@@ -1,0 +1,45 @@
+---
+import {demonstrations,serviceUrl} from '../agency/solutions';
+import OutcomeScene from './OutcomeScene.astro';
+import '../agency/handoffs.css';
+
+const offers = [...demonstrations].sort((a,b)=>Number(b.slug==='systems-integration')-Number(a.slug==='systems-integration'));
+const promises = {
+  'systems-integration': ['One call changes the route.', 'Your customer gives you a new address. Save it in the order and the driver gets the right stop before the truck leaves.'],
+  'ai-agents': ['Book the visit on the first call.', 'While you talk, your agent finds a crew nearby with a Friday opening. Pick the time and the confirmation is ready to send.'],
+  'company-knowledge': ['A first day without the guesswork.', 'A shopper wants a late return. Your new hire sees the current policy, the exception and who can approve it.'],
+  'go-to-market': ['Know who to call on Monday.', 'One property manager sends you work at six buildings. Your sales plan identifies similar buyers and gives your reps a place to start.'],
+  'custom-software': ['The crew has the latest plans.', 'Your client approves a drawing in your portal. It replaces the old version on site so the crew builds from the right plans.'],
+  'growth-analysis': ['Which ad brings buyers back?', 'One campaign brings cheap clicks. Another brings repeat orders. See what each earns after returns before you renew either one.'],
+  'report-reconciliation': ['Sales rose. Where did the profit go?', 'Open the freight line in your report. Two rush shipments went out on one order, but you only billed for one.'],
+  'managed-automation': ['Orders ready by opening time.', 'An overnight transfer cuts out. Your system checks what arrived, recovers missing orders and flags any that need you.']
+} as const;
+---
+<section class="showroom" id="services" aria-labelledby="what">
+  <div class="showroom-top">
+    <h2 id="what">What changes for your team?</h2>
+    <button hidden type="button" class="rotate" aria-label="Pause demonstrations">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 5l11 7-11 7Z"/></svg>
+    </button>
+  </div>
+  <div class="scene-tabs" aria-label="Choose a service" role="group">
+    {offers.map((o,i)=><a href={'#demo-'+o.slug} aria-controls={'demo-'+o.slug} aria-current={i===0?'true':undefined}>{o.label}</a>)}
+  </div>
+  <div class="sr" role="status" aria-atomic="true" data-announcement></div>
+  <div class="projections">
+    {offers.map(o=>{
+      const [title,body]=promises[o.slug];
+      return <article id={'demo-'+o.slug} class="projection">
+        <div class="impact-copy">
+          <h3>{title}</h3>
+          <p>{body}</p>
+          <a href={serviceUrl(o.slug)}>{o.label}
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <OutcomeScene slug={o.slug}/>
+      </article>
+    })}
+  </div>
+</section>
+<script>import '../agency/carousel.js';</script>

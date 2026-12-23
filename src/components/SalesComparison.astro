@@ -1,0 +1,55 @@
+---
+const perJob = 400;
+const groups = [
+  {name:'Homeowners', jobs:4, hours:8},
+  {name:'Property managers', jobs:6, hours:24}
+];
+const maxJobs = Math.max(...groups.map(group => group.jobs));
+---
+<section class="compare" aria-labelledby="selling-time">
+  <div>
+    <h2 id="selling-time">Where would you spend your next sales hour?</h2>
+    <p>Each job in this example leaves $400 after delivery costs. The sales team spent eight hours selling to homeowners and 24 selling to property managers.</p>
+    <button hidden type="button" aria-pressed="false" aria-controls="sales-results">Compare per sales hour</button>
+  </div>
+  <div id="sales-results" aria-live="polite" aria-atomic="true">
+    {groups.map(g=><div class="segment" data-amount={g.jobs*perJob} data-hours={g.hours}>
+      <span>{g.name}</span><strong>{'$'+(g.jobs*perJob).toLocaleString('en-US')}</strong>
+      <div class="track" aria-hidden="true"><div style={'width:'+g.jobs/maxJobs*100+'%'}></div></div>
+    </div>)}
+    <p>Property managers brought in $800 more before sales costs. Homeowner jobs returned more per sales hour.</p>
+  </div>
+</section>
+<script>
+  const chart=document.querySelector<HTMLElement>('#sales-results')!;
+  const button=document.querySelector<HTMLButtonElement>('[aria-controls="sales-results"]')!;
+  const rows=Array.from(chart.querySelectorAll<HTMLElement>('[data-amount]'));
+  button.hidden=false;
+  button.onclick=()=>{
+    const hourly=button.getAttribute('aria-pressed')==='false';
+    button.setAttribute('aria-pressed',String(hourly));
+    button.textContent=hourly?'Show totals':'Compare per sales hour';
+    const figures=rows.map(row=>Number(row.dataset.amount)/(hourly?Number(row.dataset.hours):1));
+    rows.forEach((row,i)=>{
+      row.querySelector('strong')!.textContent='$'+figures[i].toLocaleString('en-US')+(hourly?' / hr':'');
+      row.querySelector<HTMLElement>('.track div')!.style.width=figures[i]/Math.max(...figures)*100+'%';
+    });
+    chart.querySelector('p')!.textContent=hourly?
+      'Short on sales time? Homeowner jobs returned twice as much per sales hour in this sample. Check repeat orders before picking a market.':
+      'Property managers brought in $800 more before sales costs. Homeowner jobs returned more per sales hour.';
+  };
+</script>
+<style>
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:var(--gap) var(--in);background:var(--cream);color:var(--night)}
+h2{font-size:clamp(2.1rem,4.2vw,4.7rem);text-wrap:balance;line-height:1}
+p{margin-top:1.15rem;line-height:1.55;color:inherit}
+button{margin-top:1.4rem;padding:.85rem 1.35rem;border-radius:3rem;color:var(--cream);background:var(--night)}
+button[aria-pressed=true]{background:#863a1b}
+.segment{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.55rem}
+.segment+.segment{margin-top:1.5rem}
+strong{color:var(--night);font:400 clamp(1.7rem,2.65vw,3rem)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.track{width:100%;height:.55rem;background:#0d1a2a19;border-radius:1rem}
+.track div{height:100%;background:#994321;border-radius:inherit}
+@media(prefers-reduced-motion:no-preference){.track div{transition:width .42s ease}}
+@media(max-width:760px){.compare{grid-template-columns:1fr;gap:2rem}}
+</style>

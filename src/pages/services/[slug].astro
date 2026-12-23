@@ -1,0 +1,8 @@
+---
+import Offering from '../../components/Offering.astro';
+import {servicePages} from '../../agency/catalog';
+export function getStaticPaths(){
+  return Object.values(servicePages).map(entry=>({params:{slug:entry.slug},props:{entry}}));
+}
+---
+<Offering family="services" entry={Astro.props.entry}/>

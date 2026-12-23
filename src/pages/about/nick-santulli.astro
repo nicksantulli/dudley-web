@@ -1,33 +1,65 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { abs, rel } from '../../consts';
-
-const path = '/about/nick-santulli/';
-// Longer bio goes here when Nick writes it. Do not invent credentials.
-const description = 'Nick Santulli is the founder of Dudley Development.';
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': abs(`${path}#person`),
-  name: 'Nick Santulli',
-  url: abs(path),
-  description,
-  jobTitle: 'Founder of Dudley Development',
-  worksFor: { '@id': abs('/#organization') },
-};
+import Agency from '../../layouts/Agency.astro';
 ---
-<Base title="Nick Santulli" description={description} path={path} schema={schema} breadcrumbLeaf="Nick Santulli">
-  <main class="page">
-    <div class="wrap" style="max-width:760px;">
-      <nav class="crumbs">
-        <a href={rel('/')}>Home</a><span class="sep">/</span>
-        <a href={rel('/about/')}>About</a><span class="sep">/</span>
-        <span>Nick Santulli</span>
-      </nav>
-      <h1>Nick Santulli</h1>
-      <!-- Longer bio goes here when Nick writes it. Do not invent credentials. -->
-      <p class="tldr">{description}</p>
-      <p><a href={rel('/about/')}>About Dudley Development</a></p>
-    </div>
-  </main>
-</Base>
+<Agency title={"Meet Nick Santulli | Dudley Development"} description={"Nick Santulli brings go-to-market strategy and revenue operations to Dudley. Explore his work in sales automation, CRM approvals, commissions and AI evaluation."} type="AboutPage">
+<section class="dd-horizon dd-nick" >
+  <img src="/assets/road/studio.webp" fetchpriority="high" alt="">
+  <div>
+    <h1>I’m Nick Santulli.</h1>
+    <p>I spent years in go-to-market strategy and revenue operations. I’ve put sales plans into practice, moved approvals into the CRM and built tools that let reps check their own pay.</p>
+    <div class="dd-actions"><a class="dd-action hot" href="/contact/">Talk with me</a></div>
+  </div>
+</section>
+<section class="dd-portfolio">
+ <div class="dd-bio">
+   <h2>What I bring to your team</h2>
+   <p>Leading revenue operations taught me to look at the same sale from three seats. A rep needs to know who to call. A manager needs to know who’s waiting. Finance needs to know what actually happened.</p>
+ </div>
+ <article class="dd-chapter">
+   <div>
+    <h3>A morning plan for sales reps</h3>
+    <p>My team and I put a daily sales list in front of reps. From one place, they could edit a draft, see the next step or pull in a colleague for a second opinion.</p>
+    <p>I also tuned a follow-up monitor to tell the difference between “Got it” and an actual answer.</p>
+    <div class="dd-actions"><a class="dd-action " href="/case-studies/morning-desk/#example">See a morning list</a></div>
+   </div>
+   <img class="dd-print" width="1536" height="1024" loading="lazy" src="/assets/road/switchboard.webp" alt="" >
+ </article>
+ <article class="dd-chapter">
+   <div>
+     <h3>A clear owner for every approval</h3>
+     <p>I led the move to project approvals in HubSpot. The team could see which requests still needed a decision and who had the next move. I checked what happened to open work when someone changed roles.</p>
+     <div class="dd-actions"><a class="dd-action " href="/case-studies/project-approvals/">See a scope change</a></div>
+   </div>
+   <div class="dd-path" role="img" aria-label="An approval passes from the requester to the assigned reviewer. Open decisions are checked when ownership changes.">
+    <span>Request logged</span><span>Reviewer assigned</span><span>Decision tracked</span>
+   </div>
+ </article>
+ <article class="dd-chapter">
+   <div>
+    <h3>A commission statement reps could check</h3>
+    <p>I built a commission tool that let reps trace changes in pay to the exact sale, return and calculation. They could bring finance a question about one line instead of asking someone to rebuild the whole month.</p>
+    <div class="dd-actions"><a class="dd-action " href="/case-studies/commission-statement/#example">See the calculation</a></div>
+   </div>
+   <figure class="dd-ledger">
+    <figcaption>Sample commission</figcaption>
+    <dl><div><dt>Original sale</dt><dd>$20,000</dd></div>
+<div><dt>Return</dt><dd>−$6,000</dd></div>
+<div><dt>Net sale</dt><dd>$14,000</dd></div>
+<div><dt>Commission at 5%</dt><dd>$700</dd></div>
+</dl>
+   </figure>
+ </article>
+ <article class="dd-chapter">
+   <div>
+    <h3>A second opinion on AI</h3>
+    <p>I tested an AI assistant against the reports managers used to run their teams. A plausible total could still cover the wrong people. I checked team names, access and the records behind the answer.</p>
+    <div class="dd-actions"><a class="dd-action " href="/case-studies/team-reporting/">See a reporting check</a></div>
+   </div>
+   <img class="dd-print" width="1536" height="1024" loading="lazy" src="/assets/road/plotter.webp" alt="" >
+ </article>
+</section>
+<section class="dd-close"><h2>What would you change?</h2>
+<div><p>Tell me where growth is getting harder or what keeps your team at the office late. I’ll look at the way the work runs today and show you what I’d tackle first.</p>
+<div class="dd-actions"><a class="dd-action hot" href="/contact/">Start a conversation</a></div>
+</div></section>
+</Agency>

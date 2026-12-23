@@ -1,0 +1,54 @@
+---
+import ResultFilm from './ResultFilm.astro';
+import Agency from '../layouts/Agency.astro';
+import {servicePages, sectorPages} from '../agency/catalog';
+import {allNotes} from '../agency/editorial';
+import {sales} from '../agency/services';
+interface Props {
+  family:'services'|'industries';
+  entry:typeof servicePages[keyof typeof servicePages]|typeof sectorPages[keyof typeof sectorPages];
+}
+const {family,entry:p}=Astro.props;
+const note=allNotes.find(n=>n.slug===p.note)!;
+const link=(id:string)=>id==='pricing/#support'
+  ? {url:'/pricing/#support',name:'View plans'}
+  : {url:'/services/'+id+'/', name:servicePages[id as keyof typeof servicePages].name};
+// Use an excerpt when the article cover already opens this page.
+const useExcerpt=p.shot===note.art;
+const advisory=sales.some(service=>service.slug===p.slug);
+const film = p.slug==='systems-integration'||p.slug==='custom-software'?p.slug:null;
+---
+<Agency title={p.meta} description={p.description} service={family==='services'?p.name:undefined} photo={film?(film==='systems-integration'?'pine':'build'):p.shot}>
+  <section class:list={['sc-stage', film?'sc-feature':'frame-'+p.shot]} id="example" aria-labelledby="benefit">
+    {!film && <img class="sc-photo" fetchpriority="high" src={'/assets/road/'+p.shot+'.webp'} alt=""/>}
+    <div class="sc-intro">
+      <a class="sc-index" href={'/'+family+'/'}>All {family}</a>
+      <h1 id="benefit">{p.name.replace('e-commerce','e‑commerce')}</h1>
+      <p>{p.description}</p>
+      <a class="sc-action" href={advisory?'/?service='+p.slug+'#needs':'/#needs'}>Get my free audit</a>
+    </div>
+    {film && <ResultFilm slug={film} standalone/>}
+  </section>
+  <section class="sc-moment" aria-labelledby="offers">
+    <h2 id="offers">{p.second}</h2>
+    <p class="sc-answer">{p.answer}</p>
+  </section>
+  <div class="sc-deeper">
+    <div class="sc-options">
+      {p.rows.map(([headline,body,id])=><a href={link(id).url}>
+        <div><h3>{headline}</h3><p>{body}</p></div>
+        <span>{link(id).name}
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </span>
+      </a>)}
+    </div>
+    <aside>
+      <a class="sc-read" href={'/field-notes/'+note.slug+'/'}>
+        {!useExcerpt && <img src={'/assets/road/'+note.art+'.webp'} alt="" width="760" height="480" loading="lazy"/>}
+        <span>Field notes</span>{note.title}
+        {useExcerpt && <p>{note.intro}</p>}
+      </a>
+      <a class="sc-action" href="/pricing/">See pricing</a>
+    </aside>
+  </div>
+</Agency>

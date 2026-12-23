@@ -1,0 +1,22 @@
+---
+interface Props { slug:'systems-integration'|'custom-software'; standalone?:boolean }
+const {slug,standalone=false}=Astro.props;
+const delivery=slug==='systems-integration';
+const name=delivery?'pine':'build';
+const label=delivery?'A delivery van leaves the depot and arrives at 18 Pine Street.':'A client approves revision three. The drawing becomes the completed storefront.';
+---
+<figure class:list={['outcome-film',{'on-page':standalone}]}>
+  <video playsinline muted preload="none" width="1200" height="720" aria-label={label}
+    poster={'/assets/road/'+name+'.webp'} src={'/assets/road/'+name+'.mp4'}></video>
+  {standalone && <figcaption>{delivery?'You change the delivery address. The driver gets the new stop before the van leaves.':'Your client signs off in the portal. The crew sees the approved drawing on site.'}</figcaption>}
+</figure>
+<script>import '../agency/outcomes.js';</script>
+<style>
+  .outcome-film{margin:0;min-width:0}
+  video{display:block;width:100%;height:auto;aspect-ratio:5/3}
+  figure:not(.on-page),figure:not(.on-page) video{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:58% center}
+  .on-page{margin:0}
+  .on-page video{border-radius:1rem}
+  figcaption{color:#ede5d9;margin-top:.85rem;font-size:clamp(1rem,1.1vw,1.15rem);line-height:1.48}
+
+</style>

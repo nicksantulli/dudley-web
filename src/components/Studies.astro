@@ -1,0 +1,13 @@
+---
+import {studies} from '../agency/studies';
+const {index=false}=Astro.props;
+---
+<section class:list={['reading','studies',{index}]}>
+  <div>
+    {index ? <h1>Case studies</h1> : <h2><a href="/case-studies/">Case studies</a></h2>}
+    <p>Two projects from Nick’s work in revenue operations. We’ve recreated the decisions with sample records so you can see what each person gets.</p>
+  </div>
+  <nav aria-label="Case studies">
+    {studies.map(s=><a class="line" href={'/case-studies/'+s.slug+'/'}><div>{s.title}<p>{s.preview}</p></div></a>)}
+  </nav>
+</section>

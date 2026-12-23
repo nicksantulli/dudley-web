@@ -1,6 +1,8 @@
 // Retired URLs that now render a redirect stub. They stay out of the sitemap;
 // site-integrity tests fail if any redirect stub is missing from this list.
 export const MOVED_PATHS = [
+  '/services/crm-revenue-operations/',
+  '/services/hubspot/',
   '/apps/powell-prowl/',
   '/josies-genes/',
   '/privacy/powell-prowl.html',

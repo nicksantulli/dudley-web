@@ -1,0 +1,158 @@
+---
+import Agency from '../../layouts/Agency.astro';
+import FieldLandscape from '../../components/FieldLandscape.astro';
+import {extraReading} from '../../agency/editorial';
+import {notes,services} from '../../agency/services';
+import {guides,readGuide,widthOf} from '../../agency/guides';
+export function getStaticPaths(){return notes.map(n=>({params:{slug:n.slug},props:{n}}))}
+const {n}=Astro.props as {n:typeof notes[number]};
+const service=services[n.service];
+const [topic,advice,route,label]=extraReading[n.slug];
+const guide=guides[n.slug];
+const initial=readGuide(guide,guide.fields.map(f=>f.start));
+const next=notes.find(item=>item.slug===guide.next)!;
+---
+<Agency title={n.title+' | Dudley Development'} description={n.intro} article>
+  <article class="field-note">
+    <FieldLandscape title={n.title} intro={n.intro} art={n.art}/>
+    <section id="guide" aria-labelledby="try" data-guide={n.slug}>
+      <div class="finding" role="status" aria-live="polite" aria-atomic="true">
+        <h2 data-title>{initial.title}</h2>
+        <p data-detail>{initial.detail}</p>
+        <dl>
+          {initial.rows.map(row=><div class="stat">
+            <dt>{row[0]}</dt><dd>{row[1]}</dd>
+            {row[2]!==undefined&&<div class="comparison-bar" aria-hidden="true"><span style={'width:'+widthOf(row,initial.rows)+'%'}></span></div>}
+          </div>)}
+        </dl>
+      </div>
+      <div class="controls">
+        <div class="actions">
+          <h2 id="try">{guide.label}</h2>
+          <button type="button" hidden data-reset>Reset</button>
+        </div>
+        <fieldset disabled aria-labelledby="try">
+          {guide.fields.map(f=><label>
+            <span>{f.label}</span>
+            {f.choices ?
+              <select>{f.choices.map((text,i)=><option value={i} selected={i===f.start}>{text}</option>)}</select> :
+              <input type="number" autocomplete="off" value={f.start} min="0" max="99999999" step={f.step} required inputmode={f.step===1?'numeric':'decimal'}/>}
+          </label>)}
+        </fieldset>
+        {guide.topic==='Calculators'&& <p class="hint">Use your own numbers to see the result. Your entries stay on this page.</p>}
+        <noscript>Turn on JavaScript to change these values.</noscript>
+      </div>
+    </section>
+    <div class="answers-copy">
+      {n.sections.map(([title,body])=><section><h2>{title}</h2><p>{body}</p></section>)}
+      <section class="worked-note"><h2>{topic}</h2><p>{advice}</p></section>
+      <div class="references">
+        <a href={"/"+route+(route.includes("#")?"":"/")}>{label}</a>
+        <a href={guide.reference[1]}>{guide.reference[0]}<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a class="for-you" href={'/services/'+service.slug+'/'}>{service.name}</a>
+      </div>
+    </div>
+    <nav class="further" aria-label="More field notes">
+      <a href="/field-notes/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12H4m7 7-7-7 7-7"/></svg>All field notes</a>
+      <a href={'/field-notes/'+next.slug+'/'}>{next.title}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7 7 7-7-7-7"/></svg></a>
+    </nav>
+  </article>
+</Agency>
+<script>
+  import {guides,readGuide,widthOf} from '../../agency/guides';
+  const panel=document.querySelector<HTMLElement>('[data-guide]')!;
+  const guide=guides[panel.dataset.guide as keyof typeof guides];
+  const controls=Array.from(panel.querySelectorAll<HTMLInputElement|HTMLSelectElement>('select,input'));
+  const reset=panel.querySelector<HTMLButtonElement>('[data-reset]')!;
+  const output=panel.querySelector('dl')!;
+  const cells=Array.from(output.children) as HTMLElement[];
+  function update(){
+    const values=controls.map(el=>el.value===''?NaN:Number(el.value));
+    const reading=readGuide(guide,values);
+    panel.querySelector('[data-title]')!.textContent=reading.title;
+    panel.querySelector('[data-detail]')!.textContent=reading.detail;
+    output.hidden=!reading.rows.length;
+    cells.forEach((cell,i)=>{
+      const row=reading.rows[i];
+      cell.hidden=!row;
+      if(!row)return;
+      cell.querySelector('dt')!.textContent=row[0];
+      cell.querySelector('dd')!.textContent=row[1];
+      const bar=cell.querySelector('span');
+      if(bar)bar.style.width=widthOf(row,reading.rows)+'%';
+    });
+    reset.disabled=guide.fields.every((field,i)=>field.start===values[i]);
+  }
+  reset.onclick=()=>{
+    controls.forEach((el,i)=>el.value=String(guide.fields[i].start));
+    update();
+    controls[0].focus({preventScroll:true});
+  };
+  panel.addEventListener('input',update);
+  panel.addEventListener('change',update);
+  window.addEventListener('pageshow',update);
+  panel.querySelector('fieldset')!.disabled=false;
+  reset.hidden=false;
+  update();
+</script>
+<style>
+  .field-note{--ink:#142a40;--subtle:#415668;--rule:#172c422e;--warm:#ffefd6;--rust:#914722;color:var(--ink);background:#fff7e8;color-scheme:light}
+  #guide,.answers-copy,.further{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2.6rem,7vw,9rem);padding:clamp(2rem,3.8vw,4.5rem) var(--in)}
+  #guide{background:var(--warm);scroll-margin-top:2rem}
+  .controls,.finding{min-width:0}
+  .actions,.references,.stat,.further{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .actions{margin-bottom:.55rem}
+  .field-note h2{font:400 clamp(1.85rem,2.5vw,3.2rem)/1.08 Newsreader,Georgia,serif;color:var(--ink);letter-spacing:-.035em}
+  .field-note p{max-width:52ch;color:var(--subtle);line-height:1.54;font-size:clamp(1rem,1.12vw,1.22rem);margin:.68rem 0 0}
+  .field-note button,.field-note a{font:500 1rem/1.35 Inter,sans-serif;letter-spacing:-.02em;border-radius:2rem;border:1px solid #142a4055;padding:.66rem 1.1rem;gap:.62rem;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .field-note button:disabled{color:#52616a;cursor:default;border-color:transparent}
+  .field-note a svg{flex:none}
+  .field-note .for-you{color:#fff7e8;background:var(--ink)}
+  .field-note .for-you:hover{color:white;background:var(--rust)}
+  .field-note a:hover,.field-note button:enabled:hover{border-color:var(--rust);color:var(--rust)}
+  .field-note :is(input,select,button,a):focus-visible{outline:3px solid #1c5879;outline-offset:3px}
+  fieldset{padding:0;margin:0;min-width:0;border:0}
+  label{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-top:1px solid var(--rule);padding:.46rem 0;line-height:1.3}
+  select,input{flex:none;color:var(--ink);background:#fffaf1;font:500 1rem/1.25 Inter,sans-serif;letter-spacing:-.025em;border:1px solid #8e948f;border-radius:.85rem;min-height:44px;height:46px;padding:.48rem .62rem;max-width:57%;min-width:0}
+  select{width:56%;cursor:pointer}
+  input{width:8.6rem;text-align:right;font-variant-numeric:tabular-nums}
+  input:invalid{border-color:#ae3615}
+  .field-note .hint{font-size:.84rem;line-height:1.4}
+  .finding{align-self:start;overflow-wrap:anywhere;padding-top:.38rem}
+  .finding h2{font-size:clamp(2.3rem,3.55vw,4.2rem);line-height:1.02;color:#773711}
+  dl{margin:1.5rem 0 0;font-variant-numeric:tabular-nums}
+  .stat{flex-wrap:wrap;gap:.35rem 1rem;padding:.7rem 0;border-top:1px solid var(--rule)}
+  .stat:has(.comparison-bar){border:0;padding:.48rem 0}
+  dd{font-weight:600;margin:0}
+  .comparison-bar{width:100%;height:.46rem;background:#142a4017;border-radius:1rem;overflow:hidden}
+  .comparison-bar span{display:block;height:100%;background:#365977}
+  .stat:nth-child(2) .comparison-bar span{background:#a5572c}
+  .stat:nth-child(3) .comparison-bar span{background:#536935}
+  @media(prefers-reduced-motion:no-preference){.comparison-bar span{transition:width .22s}}
+  .answers-copy{row-gap:1.8rem}
+  .references{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap;gap:.85rem}
+  .further{margin:0 var(--in);padding:1.3rem 0 2.5rem;border-top:1px solid var(--rule)}
+  .further a:last-child{max-width:40ch}.further a:first-child{flex:none}
+  @media(max-width:930px){
+    #guide,.answers-copy{grid-template-columns:minmax(0,1fr);gap:1.6rem;padding-block:1.8rem}
+    .finding{padding-top:0}.controls{padding-top:1.25rem;border-top:1px solid var(--rule)}
+    .finding h2{font-size:2.18rem}
+    .field-note p{max-width:60ch}
+    .actions{margin-bottom:.26rem}
+    .stat,.stat:has(.comparison-bar){padding:.45rem 0}
+    dl{margin-top:1rem}
+  }
+  @media(max-width:540px){
+    #guide{gap:1rem;padding-top:1.15rem}
+    #guide label{font-size:.94rem;padding:.3rem 0}
+    .finding h2{font-size:2rem} .actions h2{font-size:1.6rem}
+    select{max-width:62%;width:62%;padding-inline:.32rem}
+    input{width:7rem}
+    .further{align-items:start;flex-direction:column;gap:.8rem}
+    .further a:last-child{text-align:left}
+  }
+  @media(max-width:480px){
+    label:has(select){display:block}
+    select{margin-top:.34rem;width:100%;max-width:100%}
+  }
+</style>

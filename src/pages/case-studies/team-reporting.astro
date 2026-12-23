@@ -1,0 +1,29 @@
+---
+import Agency from '../../layouts/Agency.astro';
+---
+<Agency title={"Which team is behind that number? | Dudley Development"} description={"A manager asks AI for this week’s bookings. The total includes another branch. Here’s how to spot the mistake."} article photo="plotter">
+<article class="story-reader">
+<header class="story-lead"><img src="/assets/road/plotter.webp" fetchpriority="high" alt=""><div>
+<a class="back-story" href="/case-studies/">Case studies</a>
+<h1>Which team is behind that number?</h1>
+<p>A manager asks AI for this week’s bookings. The total includes another branch. Here’s how to spot the mistake.</p>
+</div>
+<figure class="record totals"><figcaption>Sample weekly bookings</figcaption><dl><div><dt>North branch</dt><dd>8 bookings<div aria-hidden="true" class="inkbar"><span style="width:66.667%"></span></div>
+</dd></div>
+<div><dt>South branch</dt><dd>4 bookings<div aria-hidden="true" class="inkbar"><span style="width:33.333%"></span></div>
+</dd></div>
+<div><dt>Regional report</dt><dd>12 bookings<div aria-hidden="true" class="inkbar"><span style="width:100%"></span></div>
+</dd></div>
+</dl><div class="story-result"><h2>The North manager should see 8.</h2>
+<p>The regional lead sees all 12. The North manager only sees the 8 bookings they can open.</p>
+</div></figure>
+</header>
+<section class="impact"><h2>Check the answer from both seats.</h2>
+<div><p>I tailored leadership reports to each manager’s team and checked an AI assistant’s answers against the reports, including after teams changed names.</p>
+<p>An assistant can give a correct total for the wrong audience. A manager asking about “my team” needs the current roster, the reporting period and the original records behind the answer.</p>
+<p>We’d compare each view with the matching report for the same week. After a team rename or transfer, we’d repeat the check with both roles and confirm that the old label can’t pull in another branch.</p>
+<a class="story-by" href="/about/nick-santulli/">Meet Nick Santulli</a></div>
+</section>
+<nav class="story-end" aria-label="Related reading"><a href="/services/report-reconciliation/">Data and reporting</a><a href="/case-studies/commission-statement/">Commission statements</a></nav>
+</article>
+</Agency>

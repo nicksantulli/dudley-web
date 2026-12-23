@@ -1,0 +1,8 @@
+---
+import {services} from '../agency/services';
+const {expanded=false}=Astro.props;
+---
+<nav class="directory" aria-label="Explore services">
+  {services.map(s=><a class="line" href={'/services/'+s.slug+'/'}><div>{s.name}
+    {expanded && <p>{s.description}</p>}</div></a>)}
+</nav>
