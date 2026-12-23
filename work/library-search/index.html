@@ -163,8 +163,10 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
+.demo-skip{position:fixed;z-index:99;top:12px;left:12px;padding:10px 16px;background:white;color:#0b2236;outline:3px solid #ffba76}
+.demo-skip:not(:focus){clip-path:inset(50%)}
 </style></head>
-<body>
+<body><a class="demo-skip" tabindex="0" href="#main">Skip to search results</a>
 <header><div class="wrap">
 <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -180 10212 2420" width="184" height="44" fill="#fff3dc" role="img" aria-label="Dudley Development">
 <title>Dudley Development</title>
@@ -213,7 +215,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </svg></div>
 <form role="search" id="search" hidden><label for="q">Search the library</label><div class="search"><input id="q" type="search" maxlength="70" autocomplete="off" spellcheck="false" value="knitting" placeholder="Try gardening"><button>Search</button></div></form>
 </div></header>
-<main class="wrap">
+<main id="main" tabindex="-1" class="wrap">
 <noscript><h2>Knitting at the library</h2><p>Find <em>Cast On, Start Small</em> at the River branch, or join the Tuesday knitting circle at 5 pm. Sample books, events and services are fictional. Enable JavaScript to try a different search.</p></noscript>
 <nav aria-label="Search in" hidden><button aria-pressed="true">Books <span></span></button><button aria-pressed="false">Events <span></span></button><button aria-pressed="false">Services <span></span></button></nav>
 <section aria-live="polite" aria-atomic="true" id="results"></section>
