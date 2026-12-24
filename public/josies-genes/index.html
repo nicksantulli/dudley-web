@@ -2,12 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f0e2">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-<meta http-equiv="refresh" content="0;url=https://family-production-7b28f5dd.up.railway.app/josies-genes/">
-<title>Private sign-in</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://family-production-7b28f5dd.up.railway.app; script-src 'sha256-Ywr+8qQhjQ2/DNKute+VoKWPqgtWzMBUiWnw2RLkdDk='; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>Josie’s Genes</title>
+<style>html,body,main,iframe{width:100%;height:100%;margin:0;border:0;display:block;background:#f6f0e2}body{overflow:hidden}noscript{position:absolute;inset:12% 8%;text-align:center;font:20px Georgia,serif}h1,a{position:absolute;left:-10000px}a:focus{left:8px;top:8px;background:#fcf9f1;color:#20382e;padding:10px;z-index:1}</style>
 </head>
-<body><a href="#main">Skip to sign-in</a><main id="main"><h1>Private sign-in</h1><a href="https://family-production-7b28f5dd.up.railway.app/josies-genes/" rel="noreferrer nofollow">Continue to sign in</a></main></body>
+<body>
+<a href="#main">Skip to sign-in</a>
+<h1>Josie’s Genes</h1>
+<main id="main">
+<iframe title="Josie’s Genes" referrerpolicy="no-referrer"></iframe>
+<noscript>Please turn on JavaScript to open your family tree.</noscript>
+</main>
+<script>(()=>{
+  const frame=document.querySelector('iframe');
+  function openCard(){
+    const fragment=location.hash.slice(1);
+    if(fragment==='main'&&frame.hasAttribute('src')){frame.focus();return}
+    const signup=new URLSearchParams(location.search).get('signup')==='1';
+    history.replaceState(null,'',location.pathname);
+    const route=/^[a-zA-Z0-9_-]{43}$/.test(fragment)?'join#'+fragment:signup||fragment?'signup':'';
+    frame.src='https://family-production-7b28f5dd.up.railway.app/josies-genes/inside/'+route;
+  }
+  if(window.top===self){
+    document.querySelector('a').onclick=e=>{e.preventDefault();frame.focus()};
+    addEventListener('hashchange',openCard);
+    openCard();
+  }
+})();</script>
+</body>
 </html>

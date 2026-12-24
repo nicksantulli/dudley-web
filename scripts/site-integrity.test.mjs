@@ -1049,6 +1049,13 @@ test('every built page carries exactly one smart app banner', () => {
     if (!/<head[\s>]/i.test(html)) continue;
     // "Moved" stubs forward at once, so a banner there would never be seen.
     if (/http-equiv="refresh"/i.test(html)) continue;
+    // The private sign-in has no app promotion or public navigation.
+    if (file === resolve('dist/josies-genes/index.html')) {
+      assert.doesNotMatch(html, /apple-itunes-app|http-equiv="refresh"/i);
+      assert.match(html, /name="robots" content="noindex,nofollow/);
+      assert.match(html, /<iframe title=/);
+      continue;
+    }
     // The EconByte checkout game is a standalone page with its own store button.
     if (file.endsWith(join("play", "econbyte-checkout", "index.html"))) continue;
     const tags = html.match(/<meta name="apple-itunes-app" content="app-id=\d+[^"]*"/g) ?? [];
@@ -1063,4 +1070,13 @@ test('labels inside dark buttons and posters inherit their colour', () => {
   const css = readFileSync(new URL('../public/assets/style.css', import.meta.url), 'utf8');
   assert.ok(css.includes('.page .store-action strong{color:inherit}'), 'App Store button label must inherit the button colour inside .page');
   assert.ok(css.includes('.app-detail-hero .crumbs .sep{color:inherit}'), 'breadcrumb slash must inherit the poster colour');
+});
+
+test('private sign-in stays out of public pages and discovery feeds', () => {
+  for (const page of htmlPages()) {
+    if (page.rel !== '/josies-genes/index.html') assert.doesNotMatch(page.html, /josies-genes/i, page.rel);
+  }
+  for (const file of ['llms.txt','sitemap-0.xml','blog/rss.xml']) {
+    assert.doesNotMatch(readFileSync(resolve('dist', file), 'utf8'), /josies-genes/i, file);
+  }
 });
