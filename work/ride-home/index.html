@@ -129,7 +129,7 @@ footer .frame{flex-wrap:wrap;gap:.3rem}
 .printOnly{display:none}@media print{.printOnly{display:block}body{font-size:11pt}header,button,#noteIntro,#next p:last-child,footer,#controls,.buttons,.screenreader,.receipt{display:none!important}.frame{width:100%}.copy{padding:0}.board{display:block}.times li::before,.times li::after{display:none}#note{border:1px solid var(--ink)}h2{font-size:23pt!important}p,section,table{break-inside:avoid}}
 .demo-skip{position:fixed;z-index:99;top:12px;left:12px;padding:10px 16px;background:white;color:#0b2236;outline:3px solid #ffba76}
 .demo-skip:not(:focus){clip-path:inset(50%)}
-</style>
+#proof{border-top:1px solid var(--line)}#proof h3,#proof p,#proof details{margin-top:1rem}#proof summary{cursor:pointer;padding:.8rem 0;text-decoration:underline}#desk p{white-space:pre-line;margin:1rem 0}button{min-height:44px}#proof button:focus-visible,#proof summary:focus-visible{outline:3px solid #8c3811;outline-offset:3px}</style>
 <!--Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) Newsreader-Italic[opsz,wght].ttf: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -293,12 +293,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="evidence"></div>
 <div class="buttons">
 <button class="primary" id="prepare">Prepare my next step</button>
-<button class="alt" id="sources">Check the times</button>
+<button class="alt" id="saved" hidden>View saved note</button><button class="alt" id="sources">Check the times</button>
 </div>
 </div>
 </div>
 </section>
 <section id="path" class="interlude" hidden></section>
+<section id="proof" class="copy" hidden>
+<h2>What would make this work?</h2><p id="proposal"></p>
+<div class="buttons"><button class="primary" id="alternate">Compare an earlier shift</button><button class="alt" id="eligible">Am I eligible?</button></div>
+<p role="status" id="admit"></p>
+<h3>Where the answer came from</h3><p id="stamp"></p><p id="wages"></p><p>This exercise uses invented records and travel rules. Roles are simulated in one browser. No live route, employer, benefits decision or AI response.</p>
+<details><summary>Employer planning example</summary><p id="hiring"></p><p>The employer view would show only the position and skills. It would hide small groups and individual travel plans.</p></details>
+</section>
+<section id="desk" class="copy" hidden><button class="alt" data-back>Back to my plan</button><h2 tabindex="-1">Private handoff preview</h2><p id="deskState"></p><p id="deskText"></p><button class="primary" id="remove">Erase note</button></section>
 <section id="detail" class="copy" hidden>
 <button class="alt" data-back>Back to my plan</button>
 <h2 tabindex="-1">Where the times come from</h2>
@@ -312,16 +320,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p id="noteIntro"></p>
 <div id="note"></div>
 <div class="buttons">
-<button class="primary" id="transfer">Add to demo desk</button>
+<button class="primary" id="transfer">Save private note</button>
 <button class="alt" id="print">Print this note</button>
 </div>
-<p>The partner desk is a simulation. Nobody gets a message.</p>
+<p>This demo sends nothing. Anyone using this tab can reopen the saved note until you erase it, reset or reload.</p>
 </section>
 <section id="partner" class="copy" hidden>
 <button class="alt" data-back>Back to my plan</button>
 <h2 tabindex="-1">Partner desk</h2>
 <p>Act as the transportation coordinator. Changing the return schedule updates both training paths in this demo.</p>
-<div id="partnerBoard"></div>
+<p>Only schedule information appears here. A missing or expired time blocks the return trip.</p>
 <h3>Last bus to the home stop</h3>
 <p id="status"></p>
 <fieldset>
@@ -329,7 +337,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="choices">
 <label class="option"><input type="radio" name="last" value="1200" checked><span>8 pm</span></label>
 <label class="option"><input type="radio" name="last" value="1140"><span>7 pm</span></label>
-<label class="option"><input type="radio" name="last" value="0"><span>Unconfirmed</span></label>
+<label class="option"><input type="radio" name="last" value="0"><span>Expired or unconfirmed</span></label>
 </div>
 </fieldset>
 <div class="buttons"><button class="primary" id="save">Update my plan</button></div>
@@ -412,6 +420,14 @@ function paint(){
  $('evidence').innerHTML=schedule(p)+'<p><strong>'+p.path.lesson+'</strong> runs from '+time(c.start)+' to '+time(c.end)+' at the training center. '+referral(p)+'</p>';
  $('prepare').textContent=c.issue?'Prepare a counselor note':'Prepare my class request';
  $('path').innerHTML='<div><h3>What you’d practice</h3><p>'+p.path.task+'</p></div><div><h3>Sample opening for an '+(p.goal==='stock'?'inventory assistant':'entry-level dispatcher')+'</h3><p>'+p.path.sample+'</p></div>';
+ const earlier=plan(p.goal,960,p.care,last),alt=earlier.chosen;
+ $('proposal').textContent=last===0?'The return time has expired. Ask the coordinator to verify it before choosing a class.':c.issue&&!alt.issue?'If your supervisor can release you at 4 pm, you can check in for the '+time(alt.start)+' class, leave by '+time(alt.end)+' and ride home at '+time(alt.depart)+'. Confirm the shift change first.':c.issue?'Ask the provider for another day or an alternative ride. No verified round trip fits.':'The timetable works. Ask the training center to confirm a seat and the prerequisites before traveling.';
+ $('alternate').hidden=p.shift===960||!!alt.issue||!c.issue;
+ $('admit').textContent='';
+ $('stamp').textContent='Sample Tuesday, June 8, 2027. Local time. Training center class file checked June 7 at 3 pm. Transit file '+(last?'checked June 8 at '+(revision===1?'9 am':'10 am')+', final ride '+time(last):'expired June 7, return withheld')+'. Revision '+revision+'.';
+ const d=p.goal==='dispatch';
+ $('wages').textContent='Fictional June 2027 job file. '+(d?'Dispatch assistant, $21 per hour. You bring clear phone updates and order tracking. Practice rerouting a driver.':'Inventory assistant, $18 per hour. You bring barcode scanning and counting. Practice reconciling a receiving error.')+' The example budget target is $20 per hour. '+(d?'That is $1 above the target.':'That is $2 below the target.');
+ $('hiring').textContent=d?'A dispatcher opening needs route changes, tracking and phone updates. Ask the training center about a short routing lab before requiring another credential.':'An inventory role needs reconciliation, scanning and counts. Ask a workforce partner about a practice assessment and compare starting pay with the local target.';
  $('outcome').classList.remove('flash');
  void $('outcome').offsetWidth;
  $('outcome').classList.add('flash');
@@ -426,8 +442,8 @@ function detail(){
 }
 function openScreen(screen,focusFrom){
  if(focusFrom)returnFocus=focusFrom;
- for(const id of ['trip','path','hero','next','partner','detail'])$(id).hidden=screen==='trip'?!['trip','path','hero'].includes(id):id!==screen;
- $('partnerLink').hidden=screen==='partner';
+ for(const id of ['trip','path','hero','next','partner','detail','proof','desk'])$(id).hidden=screen==='trip'?!['trip','path','hero','proof'].includes(id):id!==screen;
+ $('partnerLink').hidden=screen==='partner';if(screen!=='desk')$('deskText').textContent='';if(screen!=='next')$('note').textContent='';
  if(screen!=='trip')$(screen).querySelector('h2').focus({preventScroll:true});
  window.scrollTo(0,0);
  if(screen==='trip'){
@@ -439,21 +455,18 @@ function openScreen(screen,focusFrom){
 function partner(){
  document.querySelector('input[name="last"][value="'+last+'"]').checked=true;
  $('status').textContent=(last?'Last confirmed departure at '+time(last)+'.':'Awaiting schedule confirmation.')+' Return schedule version '+revision+'.';
- $('partnerBoard').innerHTML=handoff?'<h3>'+handoff.owner+'</h3><p>One sample request. '+(handoff.version!==revision?'The schedule has changed since this request. Check the plan again.':handoff.text!==makeNote(current)?'The traveler’s plan has changed. Prepare a new note before using this request.':'')+'</p><div id="noteDesk" style="white-space:pre-line"></div><button class="alt" id="clear">Remove from this demo</button>':'<h3>No requests yet</h3><p>You can prepare a note from the traveler’s plan and add it here for review.</p>';
- if(handoff){$('noteDesk').textContent=handoff.text;$('clear').onclick=()=>{handoff=null;partner();$('partner').querySelector('h2').focus()}}
- $('history').textContent=revision>1?'The schedule has changed '+(revision-1)+' time'+(revision===2?'':'s')+'. Reset the demo to restore the original schedule.':'';
  openScreen('partner','partnerLink');
 }
 $('controls').addEventListener('change',paint);
 $('partnerLink').onclick=partner;
 $('prepare').onclick=()=>{
  $('who').textContent=current.chosen.issue?'Note for a counselor':'Request for the training center';
- $('noteIntro').textContent='Review the note before adding it to the demo desk.'+(handoff?' This replaces the earlier note.':'');
+ $('noteIntro').textContent='Review this fictional note before saving or printing.'+(handoff?' This replaces the earlier note.':'');
  $('note').textContent=makeNote(current);
  openScreen('next','prepare');
 };
 $('print').onclick=()=>window.print();
-$('transfer').onclick=()=>{handoff={owner:$('who').textContent,text:$('note').textContent,version:revision};partner()};
+$('transfer').onclick=()=>{handoff={owner:$('who').textContent,text:$('note').textContent,version:revision};$('saved').hidden=false;desk()};
 $('sources').onclick=()=>{detail();openScreen('detail','sources')};
 document.querySelectorAll('[data-back]').forEach(btn=>btn.onclick=()=>openScreen('trip'));
 $('save').onclick=()=>{
@@ -463,11 +476,20 @@ $('save').onclick=()=>{
 };
 $('reset').onclick=()=>{
  document.querySelectorAll('input').forEach(e=>e.checked=e.defaultChecked);
- handoff=null;last=1200;revision=1;paint();openScreen('trip','result');
+ handoff=null;$('saved').hidden=true;$('deskText').textContent=$('note').textContent='';last=1200;revision=1;paint();openScreen('trip','result');
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('trip').hidden)openScreen('trip')});
+function desk(){
+ const changed=handoff.version!==revision||handoff.text!==makeNote(current);
+ $('deskState').textContent=changed?'Outdated. The schedule or plan changed. Prepare a new note.':'Your draft is ready to review. Nothing has been sent.';
+ $('deskText').textContent=changed?'':handoff.text;openScreen('desk','saved');
+}
+$('saved').onclick=desk;
+$('remove').onclick=()=>{handoff=null;$('deskText').textContent=$('note').textContent='';$('saved').hidden=true;openScreen('trip','prepare')};
+$('eligible').onclick=()=>{$('admit').textContent='Only the training center can confirm eligibility, cost and a seat. Ask a counselor to check the current requirements.'};
+$('alternate').onclick=()=>{document.querySelector('[name=shift][value="960"]').checked=true;paint();openScreen('trip','result')};
+document.addEventListener('keydown' ,e=>{if(e.key==='Escape'&&$('trip').hidden)openScreen('trip')});
 paint();
-for (const id of ['trip','path','partnerLink','reset']) $(id).hidden=false;
+for (const id of ['trip','path','partnerLink','reset','proof']) $(id).hidden=false;
 </script>
 </body>
 </html>
