@@ -7,7 +7,7 @@
   let fallback;
   if (!key || location.origin !== 'https://dudleyapps.com' ||
       navigator.globalPrivacyControl || navigator.doNotTrack==='1' || !window.crypto?.randomUUID) return;
-  const names = new Set(['overview','quote','dispatch','duplicate','knowledge','analysis','handoff','field','build','pine']);
+  const names = new Set(['overview','quote','dispatch','duplicate','knowledge','analysis','handoff','field','build','pine','recovery','rebook','margin','method','studio']);
   const age = 30*60*1000, storage = 'dudley.films.v1';
   const uuid = () => crypto.randomUUID();
   const valid = id => typeof id==='string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id);
@@ -44,19 +44,29 @@
   function bind(film) {
     if(films.has(film)) return;
     const card=film.closest('[data-scene]');
-    const name=card?.dataset.scene || {'/assets/road/pine.mp4':'pine','/assets/road/build.mp4':'build'}[film.getAttribute('src')];
+    const art=film.closest('.outcome-film.on-page');
+    const name=card?.dataset.scene || {
+      '/assets/road/pine.mp4':'pine','/assets/road/build.mp4':'build',
+      '/assets/road/trail-reroute.mp4':'pine','/assets/road/trail-blueprint.mp4':'build',
+      '/assets/road/trail-recovery.mp4':'recovery','/assets/road/trail-rebook.mp4':'rebook',
+      '/assets/road/trail-margin.mp4':'margin','/assets/road/trail-method.mp4':'method',
+      '/assets/road/trail-studio.mp4':'studio'
+    }[film.getAttribute('src')];
+    const hero=name==='overview'?film.closest('.horizon'):null;
     if(!names.has(name)) return;
     films.add(film);
     const clip=uuid();
     let inView=false, intent=false, started=false, exposed=false, ended=false, current=null, lastAt, lastTime;
     let ranges=[], watched=0, checkpoint=0, lastSnapshot=0, active=false;
     const details=()=>({play_id:clip, initiation:intent?'requested':'auto', sound:!film.muted&&film.volume>0,
-      placement:name==='field'?'during_audit':name==='overview'?'homepage':'service',
+      placement:name==='field'?'during_audit':name==='overview'?'homepage':
+        ['margin','rebook'].includes(name)?'resource':name==='method'?'approach':name==='studio'?'about':'service',
       format:card?.classList.contains('portrait')?'portrait':'landscape',
       watched_seconds:Math.floor(watched*10)/10, progress:Math.min(100,Math.floor(100*watched/film.duration)||0),
       ...(name==='field'&&current?{audit_id:current.id}:{})});
     const post=(type,extra={})=>emit(visit(),type,name,{...details(),...extra});
     function visible() {
+      if(hero && (!hero.dataset.travel || hero.dataset.travel==='road'))return false;
       return film.isConnected && !document.hidden && (inView||film.webkitDisplayingFullscreen) &&
         (film.closest('dialog')||undefined)===[...document.querySelectorAll('dialog[open]')].at(-1);
     }
@@ -110,10 +120,10 @@
       if(started && !intent) post('film_engaged');
       intent=true;
     }
-    card?.addEventListener('click',e=>{
+    (card||art)?.addEventListener('click',e=>{
       if(e.target.closest('video,button,input'))deliberate();
     },true);
-    if(name==='overview')document.querySelector('.watch-intro')?.addEventListener('click',deliberate,true);
+    if(hero)new MutationObserver(sync).observe(hero,{attributes:true,attributeFilter:['data-travel']});
     film.addEventListener('timeupdate',()=>{if(!visible())off();else if(active)sample();else resume()});
     film.addEventListener('seeking',()=>{active=false});
     for(const event of ['playing','seeked'])film.addEventListener(event,resume);
