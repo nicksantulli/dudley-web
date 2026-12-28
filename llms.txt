@@ -122,8 +122,6 @@ Nick Santulli built a commission tool that lets reps trace a change in pay to a 
 
 [Approach and access](https://dudleyapps.com/approach/)
 
-[Agents at work](https://dudleyapps.com/work/)
-
 [Sales agent](https://dudleyapps.com/work/meeting-recovery/): Spend your time on customers who still need a call. A calendar check catches new bookings before you email someone twice.
 
 [Operations agent](https://dudleyapps.com/work/project-handoffs/): Keep a rush order on track when your coordinator is out. The person covering the shift gets the pickup deadline and packing time together.

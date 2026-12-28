@@ -324,12 +324,6 @@
     <image:image><image:loc>https://dudleyapps.com/assets/packed-yet-icon.svg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://dudleyapps.com/work/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://dudleyapps.com/work/meeting-recovery/</loc>
     <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
   </url>
