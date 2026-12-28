@@ -349,4 +349,13 @@
 <url>
     <loc>https://dudleyapps.com/services/go-to-market/renewals/</loc>
     <image:image><image:loc>https://dudleyapps.com/assets/road/pass.webp</image:loc></image:image>
-  </url></urlset>
+  </url>  <url>
+    <loc>https://dudleyapps.com/services/websites-and-branding/</loc>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/river.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/crumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/form.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/field-kit.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/crumb-kit.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/form-kit.webp</image:loc></image:image>
+  </url>
+</urlset>

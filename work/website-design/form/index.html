@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Explore three fictional homes and prepare a private project brief with Form & Firth, an architecture website concept by Dudley.">
+<title>Form &amp; Firth | Residential architecture</title>
+<link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hanken.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:News;src:url(newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#fff;--ink:#141a18;--slate:#46514d;--night:#101613;--mist:#e8ecea;--g:clamp(20px,5vw,110px);--space:clamp(64px,8.5vw,168px);--display:News,Georgia,serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,fieldset,legend{margin:0;padding:0}
+body{font:450 clamp(16px,1.3vw,22px)/1.45 Hanken,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:410;line-height:1;letter-spacing:-.037em;text-wrap:balance}
+h2{font-size:clamp(3.3rem,6.8vw,10rem)}
+h3{font-size:clamp(2.5rem,4vw,6rem)}
+a,button{display:inline-flex;min-height:44px;align-items:center;color:inherit;font:inherit;cursor:pointer;text-decoration:none;background:transparent;border:0;padding:0}
+a:hover,button:hover,.line{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.line:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+[tabindex="-1"]:focus{outline:none}
+img,svg{display:block;max-width:100%}
+img{object-fit:cover;width:100%;height:100%}
+.mark{width:54px;height:42px;fill:currentColor}
+.skip{position:absolute;z-index:1;top:-90px;background:var(--paper);color:var(--ink);padding:8px}
+.skip:focus{top:1rem;left:1rem}
+.cover{background:var(--night);color:#fff;position:relative;isolation:isolate;min-height:max(660px,100svh);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3.2vh,50px) var(--g) clamp(20px,4vh,60px)}
+.cover>img,.cover::after{position:absolute;inset:0;z-index:-2;object-position:48% 69%;filter:saturate(.67)}
+.cover::after{content:"";z-index:-1;background:linear-gradient(180deg,#08100ec9,transparent 24%,transparent 70%,#08100ef5),linear-gradient(90deg,#08100e62,transparent 62%)}
+.top,.foot,.brand,nav,.actions,.meta,.views,.summary header{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2.7vw,60px)}
+.brand{gap:clamp(18px,2vw,44px)}
+.brand .line{font-size:max(.78em,14px);text-underline-offset:4px}
+nav{font-size:clamp(16px,1.4vw,22px)}
+.title{margin:clamp(66px,8svh,160px) 0 auto}
+h1{font-size:min(12vw,20.8svh);line-height:.795;letter-spacing:-.043em;font-weight:445;margin-left:-.04em}
+h1 span{display:block}
+.title p{margin-top:clamp(12px,1vw,24px);letter-spacing:-.02em;font-size:clamp(18px,1.7vw,30px)}
+.foot{margin-top:50px;align-items:end}
+.foot>a{font:410 clamp(30px,2.7vw,52px)/1 var(--display);letter-spacing:-.035em}
+.index{display:flex;align-items:center;gap:clamp(16px,2.2vw,42px)}
+.index a{display:flex;gap:12px;line-height:1.2}
+.index img{width:clamp(64px,7vw,130px);height:auto;aspect-ratio:1.6;filter:saturate(.65)}
+.index a:hover img{filter:none}
+.section{padding:var(--space) var(--g)}
+.intro{display:flex;align-items:start;justify-content:space-between;gap:24px;margin-bottom:clamp(30px,4vw,88px)}
+.intro p{max-width:31em;text-wrap:pretty}
+.house{display:grid;grid-template-columns:1.83fr 1fr;align-items:center;gap:var(--g);margin-bottom:var(--space);scroll-margin-top:4vh}
+.house.flip{grid-template-columns:1fr 1.83fr}
+.flip figure{order:2}
+.house:last-child{margin-bottom:0}
+.house .frame{height:clamp(400px,42vw,820px);background:var(--slate);overflow:hidden}
+.house .frame img{filter:saturate(.55)}
+.house .frame .lodge{object-position:50% 80%}
+.house .frame .ridgeClose{object-position:77% 75%;transform:scale(1.63);transform-origin:80% 65%}
+.house .frame .ridgeWide{object-fit:contain;object-position:center;background:var(--night)}
+.meta{min-height:60px;font-size:clamp(14px,1.05vw,18px);line-height:1.25;gap:12px}
+.views{gap:18px;flex:none}
+.views button{font-weight:600;min-width:44px;justify-content:center;text-decoration:underline;text-underline-offset:4px}
+.views button:hover{text-decoration-thickness:2px}
+.story p{margin-top:16px;color:var(--slate);max-width:33em;text-wrap:pretty}
+.story a{margin-top:14px}
+.drawing{width:100%;max-width:450px;height:auto;color:currentColor;margin:0 auto clamp(22px,3vw,60px);stroke:currentColor;stroke-width:1.15;fill:none;stroke-linejoin:miter}
+.studio{background:var(--night);color:white;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:start}
+.studio h2{max-width:9em}
+.studio p{max-width:30em;text-wrap:pretty}
+.studio div>p{margin-top:1.25em}
+.studio .line{margin-top:26px}
+ol{list-style:decimal-leading-zero;margin:0;padding:0 0 0 2.5em}
+li{padding-left:1em}
+li+li{margin-top:2.2em}
+li h3{font-size:clamp(29px,2.8vw,52px);letter-spacing:-.035em;margin-bottom:.4em}
+li p{color:#d8dfdb}
+.brief{background:var(--mist)}
+.composer{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:start}
+fieldset{border:none;min-width:0}
+fieldset+fieldset{margin-top:1.4em}
+legend{margin-bottom:.42em;font-size:1.23em;font-weight:600;letter-spacing:-.025em}
+.options{display:flex;flex-wrap:wrap;gap:0 1.4em}
+label{display:flex;gap:.52em;align-items:center;min-height:44px;cursor:pointer}
+input{margin:0;width:18px;height:18px;accent-color:var(--ink)}
+.summary{background:var(--paper);padding:clamp(22px,3.4vw,70px);box-shadow:0 18px 44px #1016130a}
+.summary header{gap:16px;justify-content:start;margin-bottom:1.6em}
+.summary .mark{width:43px}
+.summary h3{font-size:clamp(30px,3vw,56px)}
+.summary p{max-width:32em;text-wrap:pretty}
+.printDrawing{display:none}
+.summary h4{font-size:1em;margin:1.4em 0 .3em;font-weight:650}
+.actions{margin-top:2em;gap:20px;flex-wrap:wrap;justify-content:start}
+.solid{background:var(--ink);color:#fff;padding:12px 24px;border-radius:4px}
+.solid:focus-visible{outline-color:var(--ink)}
+.solid:hover{text-decoration:none;background:var(--slate)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:34px var(--g);background:var(--night);color:white;font-size:clamp(14px,1.05vw,18px)}
+footer p{max-width:47em}
+@media(min-aspect-ratio:19/10){.cover>img{object-position:center 70%}}
+@media(max-width:1000px){
+ .house{grid-template-columns:1.45fr 1fr}
+ .house.flip{grid-template-columns:1fr 1.45fr}
+ .intro p{max-width:26em}
+ .index a{flex-direction:column;align-items:start;font-size:15px}
+ .index img{width:90px}
+ .actions{gap:14px}
+ .title{margin-top:13vh}
+ h1{font-size:min(13vw,20svh)}
+}
+@media(max-width:800px){
+ .house,.house.flip,.studio,.composer{display:flex;flex-direction:column;gap:28px;align-items:stretch;direction:ltr}
+ .flip figure{order:0}
+ .intro{flex-direction:column;gap:16px}
+ .house .frame{height:auto;aspect-ratio:1.3}
+ .story{display:grid;grid-template-columns:1fr 2fr;column-gap:26px;align-items:center}
+ .drawing{margin:0;grid-row:1/4}
+ .story a{justify-self:start}
+ .intro p,.studio p,.summary p{max-width:36em}
+ .studio h2{max-width:100%}
+ .summary header{margin-bottom:18px}
+ .studio{gap:44px}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:650px){
+ .top{align-items:flex-start;gap:10px;position:relative}
+ .brand{display:block}
+ .brand .line{font-size:13px}
+ .brand .line{position:absolute;top:46px;left:0;min-height:44px}
+ .mark{width:43px}
+ nav{gap:clamp(14px,5vw,28px);font-size:16px}
+ .cover{min-height:max(680px,100svh);padding-top:17px;padding-bottom:20px}
+ .title{margin-top:clamp(80px,11svh,140px)}
+ h1{font-size:min(23vw,14svh)}
+ .cover>img{object-position:64% 68%}
+ .cover::after{background:linear-gradient(180deg,#09110d85,#09110d27 35%,transparent 56%,transparent 66%,#09110df7)}
+ .foot{align-items:start;gap:12px;flex-direction:column}
+ .index{width:100%;justify-content:space-between;gap:18px}
+ .index a{flex-direction:row;gap:10px;align-items:center}
+ .index img{width:clamp(52px,15vw,84px);height:44px;object-fit:cover}
+ .story{display:flex;flex-direction:column;align-items:start}
+ .story h3{order:-1}
+ .story p{order:-1}
+ .drawing{width:85%;max-width:350px;margin:26px auto 0}
+ .house,.house.flip{gap:16px}
+ .house .frame{aspect-ratio:1.1;margin:0 calc(-1 * var(--g))}
+ .meta{min-height:64px}
+ .intro{gap:10px}
+ .views{gap:12px}
+ .section{padding-top:56px;padding-bottom:56px}
+ .studio h2,h2{font-size:clamp(44px,12vw,68px)}
+ ol{padding-left:26px}
+ li+li{margin-top:26px}
+ .summary{margin-inline:calc(-1 * var(--g));padding:32px var(--g)}
+ .brief{padding-bottom:0}
+ footer{gap:10px}
+}
+@media(max-width:370px){
+ .index img{width:48px}
+ nav{font-size:15px;gap:14px}
+ .foot>a{font-size:27px}
+ .views{gap:6px}
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#19211e;--mist:#0b110e;--ink:#fff;--slate:#c4cecb;color-scheme:dark}
+ .solid{color:var(--night)}
+ .solid:hover{background:#d5dcd9}
+}
+@media(prefers-reduced-motion:no-preference){.index img{transition:filter .25s}.fresh{animation:appear .32s ease-out}@keyframes appear{from{opacity:.67}to{opacity:1}}}
+@media print{
+ :root{--paper:white;--ink:black;color-scheme:light}
+ .cover,.skip,footer,main>*:not(.brief),.brief>.intro,.composer>form,.actions{display:none!important}
+ body{font-size:13pt}
+ .composer{display:block}
+ .brief,.summary{margin:0;padding:0;background:white;box-shadow:none}
+ .printDrawing{display:block;margin:2.5em 0;break-inside:avoid;text-align:center}
+ .printDrawing .drawing{margin:0 auto 10px;width:270pt}
+ .printDrawing figcaption{font-size:11pt}
+ .summary::after{content:"Form & Firth is a fictional architecture practice by Dudley. This private brief has not been sent.";display:block;margin-top:3em;font-size:11pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#houses">Skip to houses</a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="ff" viewBox="0 0 56 45"><path d="M0 1h55v11h-1c-1-6-4-9-10-9H10v17h10c5 0 6-3 7-6h1v15h-1c-1-4-2-7-7-7H10v15c0 4 2 5 6 5v1H0v-1c2 0 3-1 3-5V7C3 4 2 2 0 2Z"/><path d="M26 7h21v2H36v15h9c5 0 6-2 7-6h1v15h-1c-1-4-2-7-7-7h-9v11c0 4 2 5 6 5v1H26v-1c2 0 3-1 3-5V13c0-3-1-4-3-5Z"/></symbol>
+<g id="tree"><path d="M0 0v-86M0-89l-9 23 6-2-10 24 8-4-11 25 10-4-10 17 16-6 16 6-10-17 10 4-11-25 8 4-10-24 6 2z" stroke-width=".8"/></g>
+<g id="person"><circle cx="0" cy="-27" r="2.1"/><path d="M-2 0l2-14 3 14M0-14v-10m-4 11 3-10h2l3 10"/></g>
+</defs></svg>
+<header class="cover" id="home">
+<img src="ridge-m.jpg" srcset="ridge-s.jpg 1000w, ridge-m.jpg 1560w, ridge.jpg 2300w" sizes="100vw" alt="A timber lodge below a steep stand of fir trees" fetchpriority="high">
+<div class="top">
+ <div class="brand"><svg class="mark" aria-hidden="true"><use href="#ff"/></svg><a class="line" href="/services/websites-and-branding/#form">Dudley design concept</a></div>
+ <nav aria-label="Main"><a href="#houses">Houses</a><a href="#studio">Studio</a><a class="line" href="#brief">Project brief</a></nav>
+</div>
+<div class="title"><h1>Form &amp; <span>Firth</span></h1><p>Residential architecture</p></div>
+<div class="foot">
+<a class="line" href="#ridge">Explore Ridge Lodge</a>
+<div class="index"><a href="#cove"><img src="cove.jpg" alt="">Cove Cabin</a><a href="#court"><img src="court.jpg" alt="">Garden Court</a></div>
+</div>
+</header>
+<main>
+<section class="section" id="houses" tabindex="-1">
+<div class="intro"><h2>Three houses</h2><p>A steep slope, a narrow clearing and a private garden. Each of these fictional homes starts with a question about the land.</p></div>
+<article class="house" id="ridge" tabindex="-1">
+<figure>
+<div class="frame"><img class="lodge" src="ridge-m.jpg" loading="lazy" alt="A broad roof shelters the glass front of a mountain lodge"></div>
+<figcaption class="meta"><span aria-live="polite">The meadow</span><div class="views" aria-label="Ridge Lodge views"></div></figcaption>
+</figure>
+<div class="story">
+<svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Section showing a low canopy projecting over a terrace where the hill meets the meadow">
+<path d="M4 135H219l34-16 17-4 42-27 33-24" stroke-width="1.9"/>
+<use href="#tree" transform="translate(312 88) scale(.85)"/><use href="#tree" transform="translate(282 107) scale(1.1)"/>
+<path d="M68 135V94h150v41M27 94l17-7h193v7H27zm99-7V23l45 11v53m7 0V29l39 11v47M126 58h45m7 0h39m-91 20h45m7 0h39" stroke-width="2"/>
+<path d="M84 94v41m38-41v41m39-41v41m39-41v41M139 27v60m17-56v54m35-52v54m13-50v50M77 132h144M61 135h-30"/>
+<path d="M26 96v50m42-8v8m-48-4h55m-52 3 6-6m36 6 6-6" stroke-width=".8"/>
+<use href="#person" transform="translate(49 135)"/>
+</svg>
+<h3>Ridge Lodge</h3>
+<p>Where can a family sit outside when rain comes over the ridge? The upper rooms follow the slope. Below them, a single roof reaches out past the glass, far enough to cover a long table.</p>
+<a href="#brief" class="line" data-idea="roof">Plan a sheltered terrace</a>
+</div>
+</article>
+<article class="house flip" id="cove" tabindex="-1">
+<figure>
+<div class="frame"><img src="cove.jpg" loading="lazy" alt="A steep metal roof frames the glass end of a timber cabin"></div>
+<figcaption class="meta"><span aria-live="polite">The gable</span><div class="views" aria-label="Cove Cabin views"></div></figcaption>
+</figure>
+<div class="story">
+<svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Cabin section with tall glazing in the gable and a bench under the low eaves">
+<use href="#tree" transform="translate(37 138) scale(1.45)"/><use href="#tree" transform="translate(72 138) scale(1.05)"/>
+<use href="#tree" transform="translate(297 138) scale(1.28)"/>
+<path d="M5 138h338M93 138 175 12l82 126h-8L175 24l-74 114ZM120 138V109m110 29V109M101 134h148" stroke-width="2"/>
+<path d="M117 109h116M139 80h72M156 53h38M143 75v59m21-92v92m22-92v92m21-59v59m-85-10h20v10m-20-16h20v6m5-61h56"/>
+<use href="#person" transform="translate(192 134)"/>
+<path d="M93 145h164m-164-4v8m164-8v8m-166 0 5-8m159 8 5-8" stroke-width=".8"/>
+</svg>
+<h3>Cove Cabin</h3>
+<p>How do you keep the pines and still seat eight for dinner? A steep roof makes room for a tall window at the end of a narrow plan. Bench seats tuck under the eaves, leaving the middle free for the table.</p>
+<a href="#brief" class="line" data-idea="light">Bring light into a narrow room</a>
+</div>
+</article>
+<article class="house" id="court" tabindex="-1">
+<figure>
+<div class="frame"><img src="court.jpg" loading="lazy" alt="Slender roof beams cast shadows across a timber dining deck"></div>
+<figcaption class="meta"><span aria-live="polite">The dining deck</span><div class="views" aria-label="Garden Court views"></div></figcaption>
+</figure>
+<div class="story">
+<svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Section through a single level room opening onto a deck with beams overhead">
+<use href="#tree" transform="translate(318 134) scale(1.35)"/>
+<path d="M6 135h338M36 132V61h120v71M36 68h120M30 132h246M267 68v64M156 68h120v-4H156" stroke-width="2.1"/>
+<path d="M60 69v63m45-63v63m-29-63v63m55-63v63M42 74h85m42-11v-5h5v5m17 0v-5h5v5m17 0v-5h5v5m17 0v-5h5v5m17 0v-5h5v5M201 132v-13h40v13m-48-19v11h6m-6 0v8m56-19v11h-6m6 0v8M44 127h75"/>
+<path stroke-dasharray="4 3" stroke-width=".75" d="M198 31l-49 98m72-98-49 98m72-98-49 98m72-98-49 98m72-98-49 98"/>
+<use href="#person" transform="translate(97 132)"/>
+</svg>
+<h3>Garden Court</h3>
+<p>Can the kitchen borrow a little space from the garden? The floor carries on outside at the same height. Open beams mark the edge of the dining area and cast moving bands of shade across the deck.</p>
+<a href="#brief" class="line" data-idea="level">Connect a room to the garden</a>
+</div>
+</article>
+</section>
+<section class="section studio" id="studio" tabindex="-1">
+<div><h2>Our studio</h2><p>Form &amp; Firth designs houses, additions and renovations. We start by walking the site with you. Show us the view you want at breakfast and where the boots pile up after a wet walk.</p><a class="line" href="#brief">Prepare a project brief</a></div>
+<ol>
+<li><h3>Read the site</h3><p>We mark trees, slopes, neighboring windows and the path of the sun on a site plan. Together we choose what to protect and where to build.</p></li>
+<li><h3>Compare two plans</h3><p>Walk through each plan from the front door. We draw a section through the room you care about most, then ask a builder to check costs before you choose.</p></li>
+<li><h3>Draw and build</h3><p>We prepare the drawings for permits and pricing, compare bids with you and visit during construction. At handover we walk the house together and record any work left to finish.</p></li>
+</ol>
+</section>
+<section class="section brief" id="brief" tabindex="-1">
+<div class="intro"><h2>Project brief</h2><p>Choose a starting point for a first meeting with an architect. You can save or print the brief. Nothing is sent to the studio.</p></div>
+<div class="composer">
+<form autocomplete="off">
+<fieldset><legend>What are you planning?</legend><div class="options">
+<label><input type="radio" name="scope" value="new" checked>A new house</label>
+<label><input type="radio" name="scope" value="add">An addition</label>
+<label><input type="radio" name="scope" value="reuse">A renovation</label>
+</div></fieldset>
+<fieldset><legend>Where are you in the process?</legend><div class="options">
+<label><input type="radio" name="stage" value="look" checked>Exploring a property</label>
+<label><input type="radio" name="stage" value="own">Already own it</label>
+</div></fieldset>
+<fieldset><legend>What matters most?</legend><div class="options">
+<label><input type="radio" name="idea" value="roof" checked>A sheltered terrace</label>
+<label><input type="radio" name="idea" value="light">More daylight</label>
+<label><input type="radio" name="idea" value="level">A level garden entrance</label>
+</div></fieldset>
+</form>
+<div class="summary">
+<header><svg class="mark" aria-hidden="true"><use href="#ff"/></svg><h3>Your brief</h3></header>
+<div aria-live="polite" aria-atomic="true" id="draft">
+<p id="wish"></p><h4>First question</h4><p id="ask"></p><h4>What to bring</h4><p id="bring"></p>
+</div>
+<figure class="printDrawing"><figcaption id="sectionName"></figcaption></figure>
+<div class="actions"><button class="solid" id="save" type="button">Save as text</button><button class="line" id="print" type="button">Print brief</button></div>
+<noscript>Enable JavaScript to prepare and save the brief.</noscript>
+</div>
+</div>
+</section>
+</main>
+<footer><a class="line" href="#home">Back to top</a><p>Form &amp; Firth is a fictional practice. The photos by Matteo Milan, Andrea Davis and Max Vakhtbovych illustrate design ideas.</p><a class="line" href="/services/websites-and-branding/#form">Back to Dudley</a></footer>
+<script>
+const get=id=>document.getElementById(id);
+const galleries={
+ ridge:[
+  ['ridge-m','The meadow','A broad roof shelters the glass front of a mountain lodge','lodge'],
+  ['ridge','The overhang','Timber screens rise above the deep eave and glazed dining room','ridgeClose'],
+  ['ridge-m','The hillside','The full height of the forest behind the lodge','ridgeWide']
+ ],
+ cove:[
+  ['cove','The gable','A steep metal roof frames the glass end of a timber cabin'],
+  ['entry','The entrance','A sheltered front door cuts into the metal roof'],
+  ['pine','The kitchen','Natural light reaches a timber ceiling and kitchen island']
+ ],
+ court:[
+  ['court','The dining deck','Slender roof beams cast shadows across a timber dining deck'],
+  ['garden','The garden','A low charcoal house and deck face the lawn']
+ ]
+};
+for(const [id,frames] of Object.entries(galleries)){
+ const figure=get(id).querySelector('figure');
+ const caption=figure.querySelector('figcaption span');
+ const image=figure.querySelector('img');
+ const title=get(id).querySelector('h3').textContent;
+ let at=0;
+ function show(delta){
+  at=(at+delta+frames.length)%frames.length;
+  const [file,label,alt,style='']=frames[at];
+  image.src=file+'.jpg';
+  image.alt=alt;
+  image.className=style;
+  image.getBoundingClientRect();
+  if(delta) image.classList.add('fresh');
+  caption.textContent=label+' ('+(at+1)+' of '+frames.length+')';
+ }
+ for(const [delta,verb] of [[-1,'Previous'],[1,'Next']]){
+  const b=document.createElement('button');
+  b.type='button';b.textContent=verb;b.setAttribute('aria-label',verb+' view of '+title);
+  b.addEventListener('click',()=>show(delta));
+  figure.querySelector('.views').append(b);
+ }
+ let touch;
+ image.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+ image.addEventListener('touchend',e=>{
+  if(!touch)return;
+  const x=e.changedTouches[0].clientX-touch.clientX;
+  const y=e.changedTouches[0].clientY-touch.clientY;
+  if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)show(x<0?1:-1);
+  touch=null;
+ },{passive:true});
+ show(0);
+}
+const form=document.querySelector('form');
+const wishes={
+ roof:['a covered dining terrace like the one at Ridge Lodge','How deep can the roof go before the dining room loses the afternoon light?','Measure the table with the chairs pulled out.'],
+ light:['daylight at the far end of a room, as in Cove Cabin','Where could a high window bring in light without looking into a neighbor’s home?','Take photos from the darkest corner in the morning and afternoon.'],
+ level:['a level route from the kitchen to the garden, as in Garden Court','How would the threshold meet the deck and keep rainwater outside?','Photograph the slope from inside and outside.']
+};
+const scopes={
+ new:['a new home','A sketch of where the house might sit will help.'],
+ add:['an addition','Mark where the new room should join the house on a floor plan.'],
+ reuse:['a renovation','Mark the walls and fittings you hope to keep on a floor plan.']
+};
+function update(){
+ const {scope,stage,idea}=Object.fromEntries(new FormData(form));
+ const looking=stage==='look';
+ const [goal,question,prepare]=wishes[idea];
+ const source=document.querySelector('[data-idea="'+idea+'"]').closest('article');
+ const drawing=document.querySelector('.printDrawing');
+ drawing.querySelector('svg')?.remove();
+ drawing.prepend(source.querySelector('svg').cloneNode(true));
+ get('sectionName').textContent=source.querySelector('h3').textContent+', concept section. Not to scale.';
+ get('wish').textContent='I’m planning '+scopes[scope][0]+' on a property I '+(looking?'am considering':'already own')+'. I’d like '+goal+'.';
+ get('ask').textContent=question;
+ get('bring').textContent=(looking?'Bring the listing and any available site plan. ':'Bring a site survey if you have one. ')+scopes[scope][1]+' '+(looking?'On a visit, check '+({roof:'how much space the trees leave for a terrace.',light:'which side gets direct sun.',level:'where the ground falls away.'})[idea]:prepare);
+}
+form.addEventListener('change',update);
+form.addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('[data-idea]').forEach(link=>link.addEventListener('click',()=>{
+ form.elements.idea.value=link.dataset.idea;
+ update();
+}));
+window.addEventListener('pageshow',update);
+get('save').addEventListener('click',()=>{
+ const text=['Form & Firth','Project brief',...Array.from(get('draft').children,el=>el.textContent),'Private brief prepared with a fictional practice by Dudley. Nothing was sent.'].join('\n\n');
+ const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='Form-and-Firth-brief.txt';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+});
+get('print').addEventListener('click',()=>window.print());
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#092e2c">
+<meta name="description" content="Plan a Saturday cleanup at Otter Bend with Alder Reach River Trust. A fictional nonprofit design concept by Dudley.">
+<title>Alder Reach River Trust | Saturday cleanups</title>
+<style>
+@font-face{font-family:Reach;font-style:normal;font-weight:100 900;src:url(fraunces.ttf) format("truetype");font-display:swap}
+:root{--pine:#092e2c;--ink:#0c3835;--sun:#f4bf55;--paper:#fff0d1;--line:#97a997;--text:Arial,"Helvetica Neue",sans-serif;--serif:Reach,Georgia,serif;--bar:84px}
+#plan,#field,#impact,main button,main input,main a{scroll-margin-top:var(--bar)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dd,dl,fieldset,legend{margin:0;padding:0;border:none}
+body{overflow-anchor:none;color:var(--ink);background:#fbfffa;font:400 18px/1.5 var(--text);letter-spacing:-.015em}
+.wrap{width:min(87.5%,1450px);margin-inline:auto}
+img{display:block;width:100%;height:auto}
+a,button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
+button{background:none;border:0;padding:0;cursor:pointer}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #ce471b;outline-offset:4px}
+header :focus-visible,footer :focus-visible{outline-color:var(--sun)}
+[hidden],.printonly{display:none!important}
+h1,h2,.brand,.signature,dd{font-family:var(--serif);font-weight:540;line-height:1;letter-spacing:-.037em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,4.1vw,4.1rem)}
+h3,legend{font-size:1.1em;font-weight:700;letter-spacing:-.03em;line-height:1.25}
+.skip{position:absolute;left:1em;top:-90px;padding:.6em;background:white;z-index:9}
+.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:5;background:var(--pine);color:var(--paper)}
+.mast,.mast nav,.mast a,.mast button{display:flex;align-items:center}
+.mast a,.mast button{min-height:44px}
+.mast{min-height:var(--bar);gap:3vw;font-weight:600}
+.mast nav{gap:3vw;margin-left:auto}
+.brand{gap:5px;font-size:31px;line-height:.78;font-variation-settings:'SOFT' 16,'opsz' 85}
+.brand:hover{text-decoration:none;color:var(--sun)}
+.brand svg{width:46px}
+.concept{font-weight:400;font-size:.86em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#lang{color:var(--sun);font-weight:bold;font-size:.97em}
+.poster{height:clamp(39vw,calc(100svh - 212px),50vw);position:relative;color:var(--paper);background:var(--pine)}
+.poster img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 20%}
+.headline{position:relative;height:100%;display:flex;align-items:center;padding-top:clamp(3.5vw,calc(46vw - 100svh + 245px),10.7vw)}
+h1{font-size:8.8vw;line-height:.86;letter-spacing:-.04em;word-spacing:.035em;font-weight:500;font-variation-settings:'opsz' 80,'SOFT' 24,'WONK' 1;max-width:64vw;text-shadow:0 2px 9px #0a2827}
+h1 span{display:block}
+:lang(es) h1{font-size:7vw}
+.ribbon{background:var(--sun)}
+.next{padding-block:27px;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:128px}
+.next h2{font-size:clamp(1.8rem,3.05vw,3.3rem)}
+.next p{font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.42}
+.next p span{display:block}
+.action{display:inline-flex;min-height:54px;align-items:center;justify-content:center;text-align:center;padding:14px 26px;line-height:1.22;border-radius:6px;background:var(--pine);color:white;font-weight:600}
+.action:hover{background:#125248;text-decoration:none}
+.planning{background:#edf5ed}
+.columns,.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:min(9%,120px);padding-block:clamp(56px,7vw,116px);align-items:start}
+.columns{grid-template-columns:1fr 1.05fr}
+.controls{padding-block:12px;min-width:0}
+.controls>p:first-of-type,.impact-grid p{margin-top:20px;text-wrap:pretty;max-width:48ch}
+fieldset{margin-top:34px;min-width:0}
+legend{margin-bottom:12px}
+#party{display:grid;grid-template-columns:repeat(6,1fr)}
+label{cursor:pointer;position:relative}
+label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#party label{border:1px solid #718f80;margin-left:-1px;display:grid;place-items:center;min-height:52px;font-weight:600}
+#party label:first-of-type{border-radius:5px 0 0 5px}
+#party label:last-of-type{border-radius:0 5px 5px 0}
+#party label:has(:checked){color:white;background:var(--ink)}
+#party label:hover:not(:has(:checked)),#dates label:hover{background:#dceadb}
+label:has(:focus-visible){outline:3px solid #b74619;outline-offset:3px;z-index:1}
+#dates label{display:flex;gap:12px;min-height:64px;align-items:center;border-top:1px solid var(--line);line-height:1.2;padding:10px 5px}
+#dates label:last-child{border-bottom:1px solid var(--line)}
+#dates label:before{content:"";width:22px;height:22px;box-sizing:border-box;flex:none;border:2px solid #587962;border-radius:50%}
+#dates label:has(:checked):before{box-shadow:inset 0 0 0 4px #edf5ed;background:var(--ink);border-color:var(--ink)}
+#dates label:has(:checked){font-weight:bold}
+#dates small{margin-left:auto;font-size:.9em;text-align:right;font-weight:400}
+#feedback{margin:18px 0 23px;font-size:.96em}
+.note{font-size:.87em;margin-top:14px;color:#456455}
+#field{background:var(--paper);color:var(--pine)}
+.details{padding:clamp(22px,2.7vw,46px)}
+.details h2{font-size:clamp(2rem,3vw,3rem)}
+#summary{margin-top:8px;line-height:1.4}
+#summary span{display:block}
+.print{aspect-ratio:2.85;object-fit:cover;object-position:50% 7%;height:auto}
+#guide h3:not(:first-child){margin-top:20px}
+#guide p{font-size:.95em;margin-top:6px;line-height:1.45}
+#print{margin-top:25px}
+#impact{background:#113f3d;color:var(--paper)}
+.impact-grid{align-items:center}
+.impact-grid p{color:#f7f6e6}
+dl>div{display:flex;flex-direction:row-reverse;align-items:center;padding:18px 0;gap:24px;justify-content:flex-end}
+dl>div+div{border-top:1px solid #779287}
+dd{font-size:clamp(2.8rem,4.2vw,4.5rem);min-width:1.9em;color:var(--sun);font-variant-numeric:lining-nums}
+dt{line-height:1.25}
+footer{background:var(--pine);color:var(--paper)}
+footer>div{display:flex;align-items:center;justify-content:space-between;padding-block:20px;gap:15px;font-size:.9em}
+.signature{display:flex;align-items:center;min-height:44px;font-size:1.5em;letter-spacing:-.04em}
+@media(min-width:1660px){.headline{width:87.5%}}
+@media(max-width:1020px){
+  body{font-size:17px}
+  .wrap{width:90%}
+  .columns,.impact-grid{gap:5%}
+  .next h2{max-width:10em}
+  .next{min-height:112px}
+  .next .action{padding:13px 18px}
+}
+@media(max-width:820px){
+  .columns,.impact-grid{grid-template-columns:100%;gap:40px}
+  .columns{width:min(90%,590px)}
+  .mast{font-size:.95em}
+  .next{display:grid;grid-template-columns:1fr auto;gap:5px 18px}
+  .next h2{max-width:none}
+  .next p{font-size:16px}
+  .next p span{display:inline;margin-left:12px}
+  .next .action{grid-column:2;grid-row:1/3}
+  .controls{padding:0}
+  .controls>p:first-of-type{max-width:none}
+  .impact-grid{gap:15px}
+  .impact-grid h2{max-width:15em}
+  .impact-grid p{max-width:59ch}
+  .details{padding:28px}
+  .print{aspect-ratio:2.5}
+}
+@media(max-width:680px){
+  :root{--bar:104px}
+  .mast{display:grid;grid-template-columns:1fr auto;grid-template-rows:56px auto;gap:0 10px;padding-top:4px}
+  .mast nav{margin:0;gap:20px;grid-column:1;grid-row:2;font-size:15px}
+  .brand{font-size:25px;width:max-content}
+  .brand svg{width:37px}
+  #lang{grid-column:2;grid-row:1;justify-self:end}
+  .concept{grid-column:2;grid-row:2;justify-self:end;font-size:13px}
+  .poster{height:71vw}
+  .poster img{object-position:90% 50%}
+  h1{font-size:10.1vw;line-height:.93;max-width:61vw;text-wrap:initial}
+  .headline{padding-top:3.5vw}
+  h1 span{display:block}
+  :lang(es) h1{font-size:9.1vw;max-width:52vw}
+  :lang(es) h1 span:last-child{text-wrap:balance}
+  .next{display:block;padding-block:24px}
+  .next h2{font-size:clamp(1.68rem,7.2vw,2.3rem)}
+  .next p{margin:8px 0 16px}
+  .next .action,.controls .action,#print{width:100%;min-height:49px}
+  .columns{padding-block:44px}
+  .controls h2,.impact-grid h2{font-size:clamp(2rem,8.6vw,2.6rem)}
+  .details{padding:23px}
+  #dates label{gap:8px;font-size:16px}
+  #dates small{font-size:14px}
+  .print{aspect-ratio:2.1}
+  footer>div{display:block}
+  .impact-grid{padding-block:48px}
+}
+@media(max-width:365px){
+  .mast nav{gap:12px;font-size:14px}
+  .mast{column-gap:6px}
+  .concept{font-size:12px}
+  .next p span{display:block;margin-left:0}
+  .details{padding:18px}
+}
+@media(prefers-color-scheme:dark){
+  .planning{background:#082624;color:#f6f8ea}
+  #dates label:before{border-color:#a5c5bc}
+  #party label:has(:checked){background:var(--sun);color:var(--pine)}
+  #party label:hover:not(:has(:checked)),#dates label:hover{background:#224843}
+  #dates label:has(:checked):before{box-shadow:inset 0 0 0 4px var(--pine);background:var(--sun);border-color:var(--sun)}
+  .controls .action{background:var(--sun);color:var(--pine)}
+  .note{color:#dce6d3}
+}
+@media print{
+  header,.opening,.controls,#impact,footer,#print,.skip{display:none!important}
+  .columns{display:block;width:100%;padding:0}
+  .planning,#field{background:white;color:black}
+  body{font-size:13pt;line-height:1.3;background:white}
+  .details{padding:18px 0}
+  .print{height:3.6cm;object-position:50% 10%}
+  .printonly{display:flex!important;justify-content:space-between;font-size:10pt;border-top:1px solid black;padding-top:12px}
+  #field{outline:none}
+}
+@media screen and (min-width:821px){
+  .planning{background:linear-gradient(to right,#edf5ed 50%,white 50%)}
+  .columns{padding-block:clamp(54px,5.5vw,94px);grid-template-columns:1fr 1fr;gap:min(12%,170px)}
+  .controls{padding:0}
+  #field{background:white}
+  .details{padding:0}
+  #field .print{margin-block:26px}
+  .details h2{font-size:clamp(2.4rem,4.1vw,4.1rem)}
+  #summary{margin-top:19px}
+  .controls>p:first-of-type{margin-bottom:40px}
+  .controls fieldset{margin-top:44px}
+  #dates label{min-height:70px}
+}
+@media screen and (min-width:821px) and (prefers-color-scheme:dark){
+  .planning{background:linear-gradient(to right,#082624 50%,#f8f1dc 50%)}
+  #field{background:#f8f1dc}
+}
+@media screen and (max-width:820px){
+  .planning{overflow:hidden}
+  .columns{padding-bottom:0}
+  #field{background:white;box-shadow:0 0 0 100vw white;clip-path:inset(0 -100vw)}
+  .details{padding:28px 0}
+  .print{aspect-ratio:2.35}
+}
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#plan" data-es="Ir al plan de voluntariado">Skip to volunteer planning</a>
+<header>
+  <div class="wrap mast">
+    <a href="#top" class="brand" aria-label="Alder Reach River Trust">
+      <span>Alder<br>Reach</span>
+      <svg viewBox="0 0 64 86" aria-hidden="true">
+        <path fill="#e7af47" d="M29 61L28 82H25L26 61M37 62L38 83H35L34 62M0 15L20 8L25 13Z"/>
+        <path fill="currentColor" d="M17 10C19 4 26 3 31 4C48 8 41 23 31 29Q23 34 26 41C37 27 55 43 62 73L49 66C27 70 12 52 16 37C19 26 33 24 32 18Q32 14 17 14L22 11Z"/>
+        <path fill="#092e2c" d="M21 10Q30 3 40 12L47 14L35 12Q29 9 21 10M28 44Q25 56 44 62Q32 55 28 44M34 43Q42 58 55 65Q44 55 34 43M40 42Q48 47 55 60ZM18 41Q21 55 29 59Q19 56 18 41"/>
+        <circle cx="24" cy="10" r="2.9" fill="#efbd55"/><circle cx="24" cy="10" r="1.55" fill="#092e2c"/>
+      </svg>
+    </a>
+    <nav aria-label="Main" data-aria="Navegación principal">
+      <a href="#plan" data-es="Voluntariado">Volunteer</a>
+      <a href="#impact" data-es="Nuestra labor">Our work</a>
+    </nav>
+    <a class="concept" href="/services/websites-and-branding/#river" data-es="Diseño de Dudley">Dudley design concept</a>
+    <button type="button" id="lang" lang="es">Español</button>
+  </div>
+</header>
+<main>
+  <section class="opening">
+    <div class="poster">
+      <img src="bend.webp" width="1774" height="887" alt="" fetchpriority="high">
+      <div class="wrap headline">
+        <h1><span data-es="Regálale">Give the river</span> <span data-es="una mañana al río.">a morning.</span></h1>
+      </div>
+    </div>
+    <div class="ribbon">
+      <div class="wrap next">
+        <h2 data-es="Limpieza en Otter Bend">Otter Bend cleanup</h2>
+        <p><strong id="when">Saturday</strong><span data-es="De 9 a 11 de la mañana">9 to 11 am</span></p>
+        <a class="action" href="#plan" data-es="Planear mi visita">Plan my visit</a>
+      </div>
+    </div>
+  </section>
+  <section id="plan" class="planning">
+    <div class="wrap columns">
+      <div class="controls">
+        <h2 data-es="Elige un sábado.">Pick a Saturday.</h2>
+        <p data-es="Retiramos sedales y basura de la orilla antes de que el río los arrastre. Si es tu primera vez, te acompañamos.">Help us clear fishing line and litter from the bank before the river carries it downstream. First time? We’ll pair you with a regular.</p>
+        <fieldset class="sizes">
+          <legend data-es="¿Cuántas personas vienen?">How many are coming?</legend>
+          <div id="party"></div>
+        </fieldset>
+        <fieldset>
+          <legend data-es="Fechas de limpieza">Cleanup dates</legend>
+          <div id="dates"></div>
+        </fieldset>
+        <p id="feedback" role="status"></p>
+        <a href="#field" class="action" id="show" data-es="Ver mi plan">View my field plan</a>
+        <button type="button" class="action" id="alternate" hidden></button>
+        <p class="note" data-es="Ejemplo ficticio. No se reservan plazas.">Fictional event. This planner does not reserve spots.</p>
+      </div>
+      <article id="field" tabindex="-1" aria-labelledby="fieldtitle">
+        <div class="details">
+          <h2 id="fieldtitle" data-es="Plan de la visita">Your field plan</h2>
+          <p id="summary"></p>
+        </div>
+        <img class="print" src="shallows.svg" alt="" width="1110" height="728">
+        <div class="details">
+          <div id="guide">
+            <h3 data-es="A las 8:45 en el puente">8:45 am at the footbridge</h3>
+            <p data-es="Desde el estacionamiento norte de Otter Bend, sigue el sendero pavimentado hasta la mesa amarilla antes del puente. Puedes trabajar en la mesa sin subir escalones.">From the north lot at Otter Bend, take the paved path to the yellow table just before the bridge. A seated sorting station is available here with step-free access.</p>
+            <h3 data-es="Equipo para el grupo">Gear for your group</h3>
+            <p id="gear"></p>
+            <h3 data-es="En caso de lluvia">If it rains</h3>
+            <p data-es="Si llovizna, seguimos adelante. Si hay tormenta o crece el río, se cancela la jornada. Consulta el aviso de la entrada norte antes de bajar al río.">We work in light rain. We cancel for high water or thunderstorms. Check the notice at the north gate before heading down to the river.</p>
+            <button type="button" class="action" id="print" data-es="Imprimir mi plan">Print my plan</button>
+          </div>
+          <p id="conflict" hidden></p>
+        </div>
+        <div class="printonly">Alder Reach River Trust <span data-es="Evento ficticio. Diseño de Dudley.">Fictional event. Dudley design concept.</span></div>
+      </article>
+    </div>
+  </section>
+  <section id="impact">
+    <div class="wrap impact-grid">
+      <div>
+        <h2 data-es="Una orilla más segura para las garzas.">Safer shallows for herons.</h2>
+        <p data-es="Los sedales enredados en las raíces pueden atrapar a las garzas que pescan aquí. En 2026, los equipos de Alder Reach volvieron a las mismas dos millas de orilla después de cada crecida.">Fishing line snags on exposed roots and can trap the legs of wading birds. In 2026, Alder Reach crews returned to the same two miles of bank after each surge of high water.</p>
+      </div>
+      <dl>
+        <div><dt data-es="jornadas de limpieza en 2026">cleanup mornings in 2026</dt><dd>24</dd></div>
+        <div><dt data-es="libras de basura retiradas en Otter Bend">pounds of litter removed at Otter Bend</dt><dd>860</dd></div>
+        <div><dt data-es="yardas de sedal recuperadas">yards of fishing line collected</dt><dd>410</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="signature" href="#top">Alder Reach River Trust</a>
+    <span data-es="Organización, fechas y resultados ficticios.">Fictional nonprofit, events and results.</span>
+  </div>
+</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let spanish=false, size=1, slot=0;
+const tr=(en,es)=>spanish?es:en;
+const today=new Date();
+const saturdays=[2,6,4].map((spots,i)=>{
+  const day=new Date(today.getFullYear(),today.getMonth(),today.getDate(),12);
+  day.setDate(day.getDate()+7-(day.getDay()+1)%7+14*i);
+  return {day,spots};
+});
+const date=(i,year=false)=>{
+  const formatted=saturdays[i].day.toLocaleDateString(tr('en-US','es-US'),{
+    weekday:'long',day:'numeric',month:'long',year:year?'numeric':undefined
+  });
+  return formatted[0].toUpperCase()+formatted.slice(1);
+};
+const strings=[...document.querySelectorAll('[data-es]')].map(node=>[node,node.textContent]);
+function choice(group,value,init,update){
+  const label=document.createElement('label'),input=document.createElement('input');
+  input.type='radio';
+  input.name=group;
+  input.value=String(value);
+  input.checked=init;
+  input.addEventListener('change',()=>{update(value);refresh()});
+  label.append(input);
+  $(group).append(label);
+  return label;
+}
+for(let i=1;i<=6;i++)choice('party',i,i===1,n=>size=n).append(String(i));
+const rows=saturdays.map((s,i)=>{
+  const row=choice('dates',i,i===0,n=>slot=n);
+  const day=document.createElement('span'),left=document.createElement('small');
+  row.append(day,left);
+  return {day,left,radio:row.firstChild};
+});
+function refresh(){
+  $('when').textContent=date(0);
+  rows.forEach(({day,left},i)=>{
+    day.textContent=date(i);
+    const spaces=saturdays[i].spots;
+    left.textContent=tr(spaces+' spots',spaces+' plazas');
+  });
+  const open=saturdays[slot].spots;
+  const fits=open>=size;
+  const backup=saturdays.findIndex(d=>d.spots>=size);
+  const people=size===1?tr('1 person','1 persona'):tr(size+' people',size+' personas');
+  const problem=tr('Your group needs '+size+' spots. Only '+open+' are open.','Tu grupo necesita '+size+' plazas. Solo quedan '+open+' plazas.');
+  $('feedback').textContent=fits?tr(date(slot)+' has space for '+people+'.','Hay espacio para '+people+' el '+date(slot).toLowerCase()+'.'):problem;
+  $('show').hidden=!fits;
+  $('alternate').hidden=fits;
+  $('alternate').textContent=tr('Switch to '+date(backup),'Cambiar al '+date(backup).toLowerCase());
+  $('guide').hidden=!fits;
+  $('conflict').hidden=fits;
+  $('conflict').textContent=problem+tr(' Choose '+date(backup)+' to stay together.',' Elige el '+date(backup).toLowerCase()+' para ir en grupo.');
+  const info=document.createElement('span');
+  info.textContent=tr('Otter Bend, 9 to 11 am, ','Otter Bend, de 9 a 11 a. m., ')+people;
+  $('summary').replaceChildren(date(slot,true),info);
+  $('gear').textContent=tr((size===1?'Bring a water bottle.':'Pack '+size+' water bottles for the group.')+' Wear closed shoes and bring a rain layer. We supply gloves, grabbers and bags.',(size===1?'Trae una botella de agua.':'El grupo necesita '+size+' botellas de agua en total.')+' Cada persona debe llevar calzado cerrado e impermeable. Tenemos guantes, pinzas y bolsas.');
+}
+$('alternate').addEventListener('click',()=>{
+  slot=saturdays.findIndex(d=>d.spots>=size);
+  rows[slot].radio.checked=true;
+  refresh();
+  $('show').focus();
+});
+$('print').addEventListener('click',()=>window.print());
+$('lang').addEventListener('click',()=>{
+  const anchors=[...document.querySelectorAll('.poster,.ribbon,.controls,fieldset,#feedback,#field,#guide h3,#impact,footer')];
+  const atTop=window.scrollY<2;
+  const before=document.querySelector('header').getBoundingClientRect().bottom-3;
+  const anchor=anchors.find(node=>node.getClientRects().length&&node.getBoundingClientRect().top>=before)||anchors.at(-1);
+  const y=anchor.getBoundingClientRect().top;
+  spanish=!spanish;
+  document.documentElement.lang=tr('en','es');
+  document.title='Alder Reach River Trust | '+tr('Saturday cleanups','Limpiezas de los sábados');
+  $('lang').lang=tr('es','en');
+  $('lang').textContent=tr('Español','English');
+  for(const [node,en] of strings)node.textContent=tr(en,node.dataset.es);
+  const nav=document.querySelector('nav');
+  nav.setAttribute('aria-label',tr('Main',nav.dataset.aria));
+  refresh();
+  if(!atTop)window.scrollBy(0,anchor.getBoundingClientRect().top-y);
+});
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#ffc2c9">
+<title>Crumb Bakery | Portland pickup | Fictional bakery</title>
+<link rel="icon" href="baker.svg" type="image/svg+xml">
+<link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:DM;src:url(sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(serif.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--blue:#093ca7;--night:#062669;--blush:#ffc2c9;--light:#ffedf0;--gutter:clamp(1rem,5vw,6.5rem);--nav:76px;scroll-padding-top:var(--nav)}
+[hidden]{display:none!important}
+body{margin:0;background:white;color:var(--blue);font:500 1.0625rem/1.4 DM,sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px}
+a{text-underline-offset:4px;display:inline-flex;align-items:center}
+button{padding:.55rem 1.25rem;border:none;background:var(--blue);border-radius:9px;color:white;font-weight:650}
+button:disabled{cursor:default;opacity:.6}
+button:not(:disabled):hover{background:var(--night);color:white}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button:focus-visible{outline-color:var(--night);box-shadow:0 0 0 4px white}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1,h2,h3,legend,.display{font:600 clamp(2rem,3.65vw,4rem)/1.04 Fraunces,Georgia,serif;letter-spacing:-.029em;font-variation-settings:"SOFT" 65,"opsz" 62}
+img{display:block;width:100%;height:auto}
+.skip{position:absolute;top:-20rem;left:2rem;background:white;padding:0 1rem;z-index:5}
+.skip:focus{top:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.strip,nav,.feature,.controls,.step,.menuhead,.row,.line,.store{display:flex;align-items:center}
+.strip,nav,.feature,.menuhead,.store{padding-inline:var(--gutter)}
+.strip,.feature,.store{color:white;background:var(--blue)}
+.strip{font-size:.875rem;justify-content:space-between}
+nav{height:var(--nav);position:sticky;top:0;background:var(--blush);z-index:3;gap:clamp(1.25rem,3vw,3rem);font-weight:650;border-bottom:1px solid var(--blue)}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.home img{width:77px;transition:transform .3s}
+.home:hover img{transform:rotate(-8deg)}
+.pickup{margin-left:auto;font-size:1rem;font-weight:550}
+.phone-pickup{display:none}
+.bag{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;white-space:nowrap}
+.bag svg{width:1.3rem}
+.hero{position:relative;isolation:isolate;background:var(--blush);display:flex;align-items:center;min-height:clamp(410px,38vw,825px)}
+.hero .photo{position:absolute;inset:0 0 0 auto;width:100%;height:100%;object-position:left center;object-fit:cover;z-index:-1}
+.signature{width:44%;text-align:center;padding:2.5vw 0 3.8vw}
+h1 img{width:80%;margin:auto}
+.signature p{font-size:clamp(1.5rem,2.5vw,3rem);margin:1.2vw .75rem .75rem;line-height:1.15;text-wrap:balance}
+.signature address{font-style:normal;font-size:clamp(.94rem,1.27vw,1.4rem)}
+.feature{gap:2.5vw;padding-block:clamp(1.5rem,2.5vw,3rem)}
+.feature h2{font-size:clamp(2.25rem,3.3vw,4rem);color:var(--blush)}
+.feature p{margin-top:.4rem;font-size:clamp(1rem,1.25vw,1.4rem)}
+.feature .price{margin-left:auto;font-size:clamp(1.4rem,2vw,2rem);font-weight:550}
+.feature button,.store button{background:var(--blush);color:var(--blue)}
+.feature button:hover,.store button:hover{background:white;color:var(--night)}
+.feature .step{border-color:var(--blush)}
+.feature .step button{background:transparent;color:white}
+.feature .step button:hover{background:white;color:var(--blue)}
+.controls{justify-content:flex-end}
+.controls>button,.step{min-width:9rem;min-height:48px}
+.step{justify-content:space-between;gap:5px;border:1.5px solid var(--blue);border-radius:9px;font-weight:650}
+.step button{font-size:1.4rem;font-weight:500;line-height:1;padding:0;min-width:44px;background:transparent;color:inherit;border-radius:7px}
+.menuhead{justify-content:space-between;gap:1rem;padding-block:clamp(2rem,4vw,5rem) 1.8rem}
+
+.menu{padding-inline:var(--gutter);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.2vw,3rem)}
+.product{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.product img{aspect-ratio:1.18;object-fit:cover;border-radius:12px}
+.product h3{font-size:clamp(1.5rem,2.04vw,2.5rem);margin-top:.5rem}
+.product p{color:var(--night);margin-bottom:.65rem}
+.row{justify-content:space-between;gap:.4rem;margin-top:auto;font-weight:650;font-size:1.125rem}
+.row button{font-size:1rem}
+.row .step button{font-size:1.4rem}
+.sold{font-weight:600;min-height:48px;display:flex;align-items:center;color:var(--night)}
+.note{margin:2rem var(--gutter) 4rem;color:var(--night);font-size:.96rem}
+.store{gap:5vw;justify-content:center;padding-block:4rem;background:var(--blush);color:var(--blue)}
+.store img{width:clamp(100px,14vw,250px)}
+.store h2{margin:0 0 1rem}
+.store p+p{margin:.4rem 0 1.3rem}
+.store button{color:white;background:var(--blue)}
+.checkout,.ticket{margin:0 auto;width:min(94%,64rem);padding:2.5rem 1rem 5rem}
+.checkout h1,.ticket h1{margin:.5rem 0 1.5rem}
+.checkout h1:focus,.ticket h1:focus{outline:none}
+.secondary{background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:4px;padding-inline:.5rem}
+.layout{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6%}
+.line{padding:1rem 0;border-bottom:1px solid #b0bfdc;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.line img{width:4rem;height:4rem;object-fit:cover;border-radius:8px}
+.line strong{flex:1;min-width:7rem}
+.line .step{min-width:7.5rem}
+.line .subtotal{min-width:4.25rem;text-align:right}
+.total{font-size:1.375rem;font-weight:650;border:0}
+fieldset{padding:0;border:none;min-width:0}
+legend{padding:0;font-size:1.8rem}
+.options{display:flex;gap:.5rem;margin:1rem 0 1.7rem;flex-wrap:wrap}
+.options label{cursor:pointer;position:relative;flex:auto;display:grid}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.options span{display:grid;place-items:center;text-align:center;min-height:44px;border:1px solid var(--blue);padding:.7rem .5rem;border-radius:8px}
+.options input:checked+span{background:var(--blue);color:white}
+.options input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.options label:hover input:not(:checked)+span{background:var(--light)}
+#preview{width:100%;margin-top:1.4rem}
+#empty p,.ticket p,.checkout p{margin-bottom:.75rem}
+.ticket{max-width:35rem;text-align:center}
+.ticket img{width:8rem;margin:auto}
+.ticket .line{text-align:left}
+.ticket .total{margin-bottom:1rem}
+@media(min-width:761px) and (max-width:1070px){
+.menu{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
+.row{gap:1rem}
+}
+@media(max-width:920px){
+.pickup{font-size:.9rem}
+nav{gap:1.2rem}
+.layout{grid-template-columns:1fr;gap:2rem}
+.checkout{max-width:36rem}
+}
+@media(max-width:760px){
+:root{--nav:66px}
+body{font-size:1rem}
+nav{gap:4.5vw}
+nav .pickup{display:none}
+.phone-pickup{display:block;margin-top:.45rem;font-weight:700}
+.home img{width:59px}
+.bag{margin-left:auto;padding:.55rem .9rem;gap:.4rem}
+.hero{display:block;min-height:0}
+.hero .photo{width:100%;aspect-ratio:2.1;height:auto;position:static;object-position:center 57%}
+.signature{width:100%;padding:1.2rem 0 1.5rem}
+h1 img{width:min(72%,340px)}
+.signature p{margin:1rem .5rem .4rem}
+.feature{display:grid;grid-template-columns:1fr auto;gap:1rem .4rem}
+.feature div:first-child{grid-column:1/-1}
+.feature .price{margin-left:0}
+.feature h2{font-size:2rem}
+.menuhead{display:block}
+
+.menu{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.35rem}
+.product h3{font-size:clamp(1.3rem,5.8vw,1.7rem)}
+.product p{font-size:.95rem;margin-bottom:.25rem}
+.row{display:block;font-size:1rem}
+.row .controls,.sold{margin-top:.55rem}
+.row .controls>*{width:100%;min-width:auto}
+.sold{justify-content:center;border-top:1px solid currentColor}
+.note{margin:1.8rem var(--gutter) 2.2rem}
+.store{flex-direction:column;text-align:center;padding-block:2.5rem}
+.checkout,.ticket{padding:1.2rem .5rem 3rem}
+#dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#dates span{padding:.55rem .3rem;line-height:1.32;text-wrap:balance}
+.line img{width:3.25rem;height:3.25rem}
+.line{gap:.6rem}
+#items .line strong{flex-basis:calc(100% - 4rem)}
+#receipt .line strong{flex-basis:100%}
+#cart .line{padding:.75rem 0}
+#cart h1{margin-bottom:1rem}
+#cart .layout{gap:.9rem}
+#cart #preview{margin-top:.5rem}
+#cart .options{margin:.7rem 0 1.2rem}
+#ticket h1{margin-bottom:1rem}
+}
+@media(max-width:370px){.signature p{font-size:6.45vw}.strip{font-size:.79rem}.bag{padding-inline:.65rem}.home img{width:48px}nav{gap:3vw}.options{font-size:.9rem}}
+@media(forced-colors:active){.options input:checked+span{border:3px solid Highlight}.options input:focus-visible+span{outline-color:Highlight}}
+@media(prefers-reduced-motion:reduce){*,*:hover{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#counter">Skip to the menu</a>
+<div class="strip"><span>Fictional bakery</span><a href="/services/websites-and-branding/#crumb">Dudley design concepts</a></div>
+<nav aria-label="Bakery">
+<a href="#top" class="home" aria-label="Crumb home"><img src="baker.svg" width="129" height="101" alt=""></a>
+<a href="#counter">Menu</a><a href="#visit">Visit</a>
+<span class="pickup"></span>
+<button class="bag" type="button" data-bag><svg aria-hidden="true" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8H21L23 24H1Z M7 11V7A5 5 0 0 1 17 7V11"/></svg><span id="bagText">Bag (0)</span></button>
+</nav>
+<main>
+<div id="shop">
+<section class="hero" aria-label="Crumb Bakery">
+<div class="signature">
+<h1><img src="crumb.svg" alt="Crumb" width="603" height="300"></h1>
+<p class="display">French bakery in Portland, OR</p>
+<address>14 Sift Lane<br>Wednesday to Sunday, 8 am to 2 pm</address><span class="phone-pickup pickup"></span>
+</div>
+<picture><source media="(max-width:760px)" srcset="croissants.webp"><img class="photo" src="counter.webp" alt="Golden butter croissants" width="1942" height="809" fetchpriority="high"></picture>
+</section>
+<noscript><p>Turn on JavaScript to see the pickup menu and try a sample order.</p></noscript>
+<section id="counter" aria-label="Pickup menu" tabindex="-1">
+<div class="feature">
+<div><h2>Butter croissant</h2><p>We fold in cultured butter by hand and let the dough rest overnight.</p></div>
+<span class="price">$4.50</span><div class="controls" data-control="0"></div>
+</div>
+<h2 class="menuhead">More from the oven</h2>
+<div class="menu"></div>
+<p class="note">Up to 12 of each item per order. We use wheat, milk, eggs, soy and nuts in the same kitchen.</p>
+</section>
+<section class="store" id="visit" tabindex="-1">
+<img src="baker.svg" alt="" width="129" height="101">
+<div><h2>At the bakery</h2>
+<p>14 Sift Lane, Portland, Oregon<br>Wednesday to Sunday, 8 am to 2 pm</p>
+<p>Order at least a day ahead. Pick up at the side window facing the park.</p>
+<button type="button" data-bag>Review your bag</button></div>
+</section>
+</div>
+<section id="cart" class="checkout" hidden>
+<button class="secondary" data-back>Back to menu</button>
+<h1 tabindex="-1">Your bag</h1>
+<div id="empty"><p>Your bag is empty. Pick something from the morning bake.</p><button data-menu>See the menu</button></div>
+<div id="filled" class="layout">
+<div><div id="items"></div><p>14 Sift Lane, Portland, Oregon<br>Side window facing the park</p></div>
+<div><p id="notice" role="alert" hidden>That day has passed. Please check your new pickup day.</p><fieldset><legend>Pickup day</legend><div class="options" id="dates"></div></fieldset>
+<fieldset><legend>Portland time</legend><div class="options" id="times"></div></fieldset>
+<p>This is a fictional bakery. No order or payment will be sent.</p>
+<button id="preview">Preview pickup ticket</button></div>
+</div>
+</section>
+<section id="ticket" class="ticket" hidden>
+<img src="baker.svg" alt="" width="129" height="101">
+<h1 tabindex="-1">Pickup preview</h1>
+<p>This is a sample ticket. Nothing was ordered or charged.</p>
+<p><strong id="when"></strong><br>14 Sift Lane, Portland, Oregon<br>Side window facing the park</p>
+<div id="receipt"></div>
+<button data-bag>Edit bag</button> <button class="secondary" id="reset">Start over</button>
+</section>
+</main>
+<div role="status" class="sr" id="announce"></div>
+<script>
+'use strict';
+const products = [
+  ['Butter croissant',450,'croissants'],
+  ['Almond croissant',575,'almond','Twice baked with almond cream and toasted almonds.'],
+  ['Chocolate roll',525,'chocolate','Dark chocolate wrapped in croissant dough with pearl sugar.'],
+  ['Country loaf',900,'loaf','A slow rise, a dark crust and a soft center. One whole loaf.'],
+  ['Cocoa cookie',350,'cookie','Cocoa dough, bittersweet chocolate and sea salt.',true]
+];
+const $ = selector => document.querySelector(selector);
+const quantities = products.map(()=>0);
+const money = cents => '$'+(cents/100).toFixed(2);
+const count = () => quantities.reduce((a,b)=>a+b,0);
+const cost = () => quantities.reduce((a,b,i)=>a + b*products[i][1],0);
+const times = ['8 am','9 am','10 am','11 am'];
+const selected = {day:'',hour:times[0]};
+let dates=[],lastFocus=null,priorY=0;
+function availableDays(){
+  const parts=new Intl.DateTimeFormat('en-US',{year:'numeric',month:'numeric',day:'numeric',timeZone:'America/Los_Angeles'}).formatToParts(new Date());
+  const fields=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+  const cursor=new Date(Date.UTC(+fields.year,+fields.month-1,+fields.day));
+  const choices=[];
+  while(choices.length<3){
+    cursor.setUTCDate(cursor.getUTCDate()+1);
+    if(![1,2].includes(cursor.getUTCDay())) choices.push(cursor.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}));
+  }
+  return choices;
+}
+function options(group, choices) {
+  return choices.map(choice=>'<label><input type="radio" name="'+group+'" value="'+choice+'"'+(selected[group]===choice?' checked':'')+'><span>'+choice+'</span></label>').join('');
+}
+function updatePickup(){
+  const label=count()?'Your pickup ':'Next pickup ';
+  document.querySelectorAll('.pickup').forEach(el=>el.textContent=label+(count()?selected.day:dates[0])+' at '+(count()?selected.hour:times[0]));
+}
+function loadDates(reset=false){
+  const fresh=availableDays();
+  if(!reset && dates[0]===fresh[0]) return false;
+  dates=fresh;
+  const expired=!reset && selected.day && !dates.includes(selected.day);
+  if(reset || !dates.includes(selected.day)) selected.day=dates[0];
+  if(reset) selected.hour=times[0];
+  updatePickup();
+  $('#dates').innerHTML=options('day',dates);
+  $('#times').innerHTML=options('hour',times);
+  return expired;
+}
+function step(i){
+  const name=products[i][0], qty=quantities[i];
+  if(!qty) return '<button data-plus="'+i+'" aria-label="Add '+name+' to bag">Add to bag</button>';
+  return '<div class="step" role="group" aria-label="'+name+' quantity"><button data-minus="'+i+'" aria-label="Remove one '+name+'">−</button><span>'+qty+'</span><button data-plus="'+i+'" aria-label="Add one '+name+'"'+(qty===12?' disabled':'')+'>+</button></div>';
+}
+function lines(edit){
+  return products.map(([name,price,img],i)=>{
+    if(!quantities[i]) return '';
+    return '<div class="line">'+(edit?'<img src="'+img+'.webp" alt="">':'')+'<strong>'+name+'</strong>'+(edit?step(i):'<span>'+quantities[i]+' at '+money(price)+'</span>')+'<span class="subtotal">'+money(price*quantities[i])+'</span></div>';
+  }).join('')+'<div class="line total"><span>Total</span><span>'+money(cost())+'</span></div>';
+}
+function redraw(){
+  updatePickup();
+  $('#bagText').textContent='Bag ('+count()+')';
+  document.querySelectorAll('[data-control]').forEach(el=>el.innerHTML=step(+el.dataset.control));
+  $('#empty').hidden=!!count();
+  $('#filled').hidden=!count();
+  $('#items').innerHTML=lines(true);
+}
+// History holds this tab's screen, quantities and pickup choice only. A
+// same-document Back changes the screen, never undoes an edit to the bag.
+let view='shop';
+history.scrollRestoration='manual';
+function remember(){
+  history.replaceState({crumb:view, previous:history.state?.previous,
+    quantities, selected, priorY, y:window.scrollY},'');
+}
+function show(id,restore=null){
+  if(!restore && id!==view){
+    remember();
+    history.pushState({previous:view},'');
+  }
+  view=id;
+  if(id==='ticket'){
+    $('#when').textContent=selected.day+' at '+selected.hour+' Pacific time';
+    $('#receipt').innerHTML=lines(false);
+  }
+  ['shop','cart','ticket'].forEach(s=>$('#'+s).hidden = id!==s);
+  if(id!=='shop'){
+    window.scrollTo(0,0);
+    $('#'+id+' h1').focus({preventScroll:true});
+  }
+  if(restore){
+    window.scrollTo(0,restore.y||0);
+    if(id==='shop' && lastFocus?.isConnected) lastFocus.focus({preventScroll:true});
+  }
+  remember();
+}
+function restoreScreen(state){
+  const expired=loadDates();
+  $('#notice').hidden=!expired;
+  const id=state?.crumb||'shop';
+  show(id==='ticket' && (expired||!count())?'cart':id,state||{});
+}
+function toMenu(){
+  show('shop');
+  $('#counter').scrollIntoView();
+  $('#counter').focus({preventScroll:true});
+}
+function bag(){
+  if(view==='ticket' && history.state?.previous==='cart'){
+    history.back();
+    return;
+  }
+  if(!$('#shop').hidden){
+    lastFocus=document.activeElement;
+    priorY=window.scrollY;
+  }
+  $('#notice').hidden=!loadDates();
+  show('cart');
+}
+function adjust(btn){
+  const i=Number(btn.dataset.plus??btn.dataset.minus);
+  const change=btn.hasAttribute('data-plus')?1:-1;
+  const context=$('#cart').hidden?$('#shop'):$('#cart');
+  if(!count())loadDates(true);
+  quantities[i]=Math.max(0,Math.min(12,quantities[i]+change));
+  redraw();
+  remember();
+  const keep=context.querySelector('[data-'+(change>0?'plus':'minus')+'="'+i+'"]:enabled')
+             ||context.querySelector('[data-plus="'+i+'"]:enabled')
+             ||context.querySelector('[data-minus="'+i+'"]')
+             ||context.querySelector('[data-minus]')
+             ||$('#empty button');
+  keep.focus({preventScroll:true});
+  $('#announce').textContent=products[i][0]+', '+quantities[i]+' in bag. '+(quantities[i]===12?'Limit of 12 per item. ':'')+'Total '+money(cost());
+}
+$('.menu').innerHTML=products.slice(1).map(([name,price,img,description,out],n)=>
+  '<article class="product"><img width="810" height="720" src="'+img+'.webp" alt=""><h3>'+name+'</h3><p>'+description+'</p><div class="row"><span>'+money(price)+'</span>'+(out?'<span class="sold">Sold out</span>':'<div class="controls" data-control="'+(n+1)+'"></div>')+'</div></article>'
+).join('');
+const saved=history.state;
+if(saved?.crumb){
+  quantities.splice(0,quantities.length,...saved.quantities);
+  Object.assign(selected,saved.selected);
+  priorY=saved.priorY;
+}
+restoreScreen(saved);
+redraw();
+window.addEventListener('popstate',e=>restoreScreen(e.state));
+document.addEventListener('change',e=>{
+  if(e.target.matches('.options input')){
+    selected[e.target.name]=e.target.value;
+    updatePickup();
+    remember();
+  }
+});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,a');
+  if(!el)return;
+  if(el.matches('a[href^="#"]')){
+    e.preventDefault();
+    const target=$(el.getAttribute('href'));
+    show('shop');
+    if(target===document.body){window.scrollTo(0,0);$('.home').focus({preventScroll:true})}
+    else{target.scrollIntoView();target.focus({preventScroll:true})}
+  }
+  if(el.matches('[data-plus],[data-minus]'))adjust(el);
+  if(el.matches('[data-bag]'))bag();
+  if(el.matches('[data-back]')){
+    if(history.state?.previous==='shop'){
+      history.back();
+      return;
+    }
+    show('shop');
+    window.scrollTo(0,priorY);
+    if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+  }
+  if(el.matches('[data-menu]'))toMenu();
+  if(el.id==='preview' && count()){
+    if(loadDates()){
+      $('#dates input:checked').focus();
+      $('#notice').hidden=false;
+      remember();
+      return;
+    }
+    $('#notice').hidden=true;
+    show('ticket');
+  }
+  if(el.id==='reset'){
+    quantities.fill(0);loadDates(true);redraw();toMenu();
+  }
+});
+</script>
+</body>
+</html>
