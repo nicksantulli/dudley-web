@@ -32,39 +32,39 @@ One-time estimates in USD. Software, hosting and usage cost extra. Timing starts
 
 ## [Services](https://dudleyapps.com/services/)
 
-[AI teammates](https://dudleyapps.com/services/ai-agents/): Your AI agent reads requests, checks records and drafts replies in the tools you already use. You decide what it can handle on its own.
+[AI teammates](https://dudleyapps.com/services/ai-agents/): Give your team a head start on every request. An AI agent can check availability, prepare a quote and draft a reply for approval in the tools you use today.
 
-[Systems integration](https://dudleyapps.com/services/systems-integration/): Update a record once. We connect your CRM, finance tools, spreadsheets and older systems so the change reaches everyone who needs it.
+[Systems integration](https://dudleyapps.com/services/systems-integration/): Correct an address once. We keep your CRM, spreadsheets and dispatch software in sync so the driver gets the right stop.
 
-[Data and reporting](https://dudleyapps.com/services/report-reconciliation/): Bring sales, operations and finance into one view. Get dashboards, forecasts and alerts that explain what changed, down to the records behind each number.
+[Data and reporting](https://dudleyapps.com/services/report-reconciliation/): When sales and finance disagree, find the orders behind the gap. Trace each total to the original invoice, payment or return.
 
-[Launch and support](https://dudleyapps.com/services/managed-automation/): We launch and maintain your agents, software and connections. Pick the coverage you need, from business-day checks to ongoing improvements as your tools and team change.
+[Launch and support](https://dudleyapps.com/services/managed-automation/): Catch missed jobs before a customer calls. We check that the work arrived, flag what failed and keep your automations running as your tools change.
 
-[Company knowledge](https://dudleyapps.com/services/company-knowledge/): Give your team one place to ask about policies, projects and past decisions. Each answer links to the source and respects the reader’s access.
+[Company knowledge](https://dudleyapps.com/services/company-knowledge/): Get the right answer while the customer is still on the line. Your team sees the policy, the exception and the source, with existing file permissions intact.
 
-[Growth analysis](https://dudleyapps.com/services/growth-analysis/): Trace ad spend, search traffic and referrals through to paying customers. We show you where buyers drop off, what they were looking for and where to invest next.
+[Growth analysis](https://dudleyapps.com/services/growth-analysis/): See which campaigns bring back paying customers and which ones lose money after returns. Put your next dollar where it earns more.
 
-[Custom software](https://dudleyapps.com/services/custom-software/): If you can picture a better way to work, we can build it with you. Bring us your idea for a customer portal, an internal tool or an entirely new product. We’ll handle design, development and upkeep.
+[Custom software](https://dudleyapps.com/services/custom-software/): Give customers a place to approve changes and check orders. Your team sees the latest decision without digging through email.
 
-[Go-To-Market](https://dudleyapps.com/services/go-to-market/): Find the customers worth pursuing and give your team a plan to win them. We build the sales process, tools and reports to take you from first contact to renewal.
+[Go-To-Market](https://dudleyapps.com/services/go-to-market/): Give reps a clear order of calls, a reason to reach out and a way to see which conversations turn into paid work.
 
-[CRM](https://dudleyapps.com/services/crm/): We set up and manage your CRM so every rep can see who’s waiting, what they promised and when to follow up. Keep HubSpot, switch platforms or start fresh.
+[CRM](https://dudleyapps.com/services/crm/): See who’s waiting and what your rep promised. We can clean up HubSpot, move your records or set up your first CRM.
 
-[Call Insights](https://dudleyapps.com/services/call-coaching/): Coach reps without listening to hours of calls. We turn approved recordings into scorecards, follow-ups and links to the moments worth hearing.
+[Call Insights](https://dudleyapps.com/services/call-coaching/): Find the moment a buyer hesitated or a rep made a promise. We turn approved recordings into follow-ups and coaching notes linked to the call.
 
 ## [Industries](https://dudleyapps.com/industries/)
 
-[Professional services](https://dudleyapps.com/industries/professional-services/): Give your team the full picture before a client call. Bring proposals, time entries, project changes and invoices together so extra work gets priced before it starts.
+[Professional services](https://dudleyapps.com/industries/professional-services/): Bill for work outside the original scope. Your project lead sees what the client bought, what changed and what needs a new quote.
 
-[Construction and trades](https://dudleyapps.com/industries/construction-and-trades/): Give the crew the latest plans and the office a live view of the job. Your estimates, change orders and schedules stay together.
+[Construction and trades](https://dudleyapps.com/industries/construction-and-trades/): Keep the crew from making a second trip. Send approved changes to the people packing the truck, with the right drawing and parts list.
 
-[Retail and e-commerce](https://dudleyapps.com/industries/retail-and-ecommerce/): Bring store, warehouse and carrier updates together. Your support team can explain a delay, check a return or find the right replacement while the shopper is still there.
+[Retail and e-commerce](https://dudleyapps.com/industries/retail-and-ecommerce/): Give shoppers a straight answer about their order. Your team can see what the store, warehouse and carrier each confirmed.
 
-[Manufacturing and distribution](https://dudleyapps.com/industries/manufacturing-and-distribution/): Quote a ship date you can keep. Connect orders, available stock and supplier updates so sales and the warehouse work from the same numbers.
+[Manufacturing and distribution](https://dudleyapps.com/industries/manufacturing-and-distribution/): Quote a ship date you can keep. Sales sees which parts are on the shelf, which are spoken for and when more will arrive.
 
-[Software and technology](https://dudleyapps.com/industries/software-and-technology/): Connect product usage, support and billing. See where an account stalled, give the right person a way to help and carry that context into renewal.
+[Software and technology](https://dudleyapps.com/industries/software-and-technology/): Catch stalled accounts while there’s time to help. See where customers stopped, what support heard and when they decide whether to renew.
 
-[Nonprofits and foundations](https://dudleyapps.com/industries/nonprofits-and-foundations/): Keep grant terms, partner requests and deadlines together. Staff can check the source for each commitment while sensitive files stay with the right people.
+[Nonprofits and foundations](https://dudleyapps.com/industries/nonprofits-and-foundations/): Keep a grant amendment from turning into a missed deadline. Program and finance teams see which obligations changed and which still stand.
 
 ## [Resources](https://dudleyapps.com/resources/)
 

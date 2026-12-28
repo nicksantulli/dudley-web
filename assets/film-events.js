@@ -7,7 +7,7 @@
   let fallback;
   if (!key || location.origin !== 'https://dudleyapps.com' ||
       navigator.globalPrivacyControl || navigator.doNotTrack==='1' || !window.crypto?.randomUUID) return;
-  const names = new Set(['overview','quote','dispatch','duplicate','knowledge','analysis','handoff','field','build','pine','recovery','rebook','margin','method','studio']);
+  const names = new Set(['overview','quote','dispatch','duplicate','knowledge','analysis','handoff','field','build','pine','recovery','rebook','margin','method','studio','targeting','outreach','pipeline','forecasting','commissions','renewals','calls','market']);
   const age = 30*60*1000, storage = 'dudley.films.v1';
   const uuid = () => crypto.randomUUID();
   const valid = id => typeof id==='string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id);
@@ -50,7 +50,16 @@
       '/assets/road/trail-reroute.mp4':'pine','/assets/road/trail-blueprint.mp4':'build',
       '/assets/road/trail-recovery.mp4':'recovery','/assets/road/trail-rebook.mp4':'rebook',
       '/assets/road/trail-margin.mp4':'margin','/assets/road/trail-method.mp4':'method',
-      '/assets/road/trail-studio.mp4':'studio'
+      '/assets/road/trail-studio.mp4':'studio',
+      '/assets/road/ridge-targeting.mp4':'targeting',
+      '/assets/road/ridge-outreach.mp4':'outreach',
+      '/assets/road/ridge-pipeline.mp4':'pipeline',
+      '/assets/road/ridge-forecasting.mp4':'forecasting',
+      '/assets/road/ridge-commissions.mp4':'commissions',
+      '/assets/road/ridge-renewals.mp4':'renewals',
+      '/assets/road/ridge-calls.mp4':'calls',
+      '/assets/road/ridge-market.mp4':'market',
+      '/assets/road/ridge-method.mp4':'method'
     }[film.getAttribute('src')];
     const hero=name==='overview'?film.closest('.horizon'):null;
     if(!names.has(name)) return;
@@ -59,7 +68,7 @@
     let inView=false, intent=false, started=false, exposed=false, ended=false, current=null, lastAt, lastTime;
     let ranges=[], watched=0, checkpoint=0, lastSnapshot=0, active=false;
     const details=()=>({play_id:clip, initiation:intent?'requested':'auto', sound:!film.muted&&film.volume>0,
-      placement:name==='field'?'during_audit':name==='overview'?'homepage':
+      placement:name==='field'?'during_audit':name==='overview'?(hero?'homepage':'about'):
         ['margin','rebook'].includes(name)?'resource':name==='method'?'approach':name==='studio'?'about':'service',
       format:card?.classList.contains('portrait')?'portrait':'landscape',
       watched_seconds:Math.floor(watched*10)/10, progress:Math.min(100,Math.floor(100*watched/film.duration)||0),

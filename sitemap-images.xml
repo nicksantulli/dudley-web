@@ -225,14 +225,7 @@
   </url>
 <url>
     <loc>https://dudleyapps.com/resources/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/studio.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/plotter.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/road/dispatch.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/divide.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
   </url>
 <url>
     <loc>https://dudleyapps.com/same-page/</loc>
@@ -263,10 +256,6 @@
     <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
   </url>
 <url>
-    <loc>https://dudleyapps.com/services/call-coaching/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/switchboard.webp</image:loc></image:image>
-  </url>
-<url>
     <loc>https://dudleyapps.com/services/company-knowledge/</loc>
     <image:image><image:loc>https://dudleyapps.com/assets/road/archive.webp</image:loc></image:image>
   </url>
@@ -281,7 +270,6 @@
   </url>
 <url>
     <loc>https://dudleyapps.com/services/go-to-market/</loc>
-    <image:image><image:loc>https://dudleyapps.com/assets/road/basin.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/road/signal.webp</image:loc></image:image>
   </url>
 <url>
