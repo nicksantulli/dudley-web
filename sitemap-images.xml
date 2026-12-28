@@ -350,9 +350,13 @@
   </url>  <url>
     <loc>https://dudleyapps.com/services/websites-and-branding/</loc>
     <image:image><image:loc>https://dudleyapps.com/assets/portfolio/form-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/form-detail.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/portfolio/crumb-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/crumb-detail.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/portfolio/river-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/river-detail.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/portfolio/raster-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://dudleyapps.com/assets/portfolio/raster-detail.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/portfolio/crumb-kit.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/portfolio/form-kit.webp</image:loc></image:image>
     <image:image><image:loc>https://dudleyapps.com/assets/portfolio/field-kit.webp</image:loc></image:image>

@@ -24,7 +24,7 @@ svg,img{display:block}
 svg{fill:none;stroke:currentColor}
 img{width:100%;height:100%;object-fit:cover}
 h1,h2,.name{font-family:var(--type);font-weight:380;line-height:.99;letter-spacing:-.048em}
-h2{font-size:clamp(3.7rem,6vw,11rem);margin-left:-.025em}
+h2{font-size:clamp(3.7rem,6vw,11rem);margin-left:-.035em;letter-spacing:-.054em;font-weight:350}
 p{text-wrap:pretty}
 .skip{position:absolute;top:0;left:4vw;z-index:5;background:var(--paper);padding:8px 18px;transform:translateY(-130%)}
 .skip:focus{transform:translateY(0)}
@@ -47,11 +47,13 @@ h1 i{font-size:.85em;font-style:normal;letter-spacing:-.08em}
 .foot>a svg{width:.6em;height:.6em;margin-top:-.16em;stroke-width:1.4}
 .views img{width:clamp(64px,6.2vw,136px);height:auto;aspect-ratio:1.5;filter:saturate(.68)}
 .views a{gap:1em}
-.spread{padding:var(--air) var(--g);display:grid;grid-template-columns:repeat(12,1fr);column-gap:2.1vw;align-items:center}
+.spread{padding:var(--air) var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2.1vw;align-items:center}
 .text p,.studio p{font-size:clamp(18px,1.46vw,34px);line-height:1.46;max-width:29em;margin-top:1.05em;letter-spacing:-.009em}
 .drawing{width:100%;height:auto;max-width:30vw;stroke-width:1;stroke-linejoin:miter}
-.text .drawing{margin-top:clamp(30px,4vw,80px);width:86%}
-#ridge .text{grid-column:2/6}
+.text .drawing{margin-top:clamp(24px,3vw,75px)}
+.drawing{color:#32483e}
+#court .drawing,.section-copy{color:#deeadf}
+#ridge .text{grid-column:1/6;padding-left:3.4vw}
 #ridge figure{grid-column:7/-1}
 .photo{display:block;position:relative;overflow:hidden;background:#35423c;width:100%;cursor:zoom-in}
 .photo:focus-visible{outline:2px solid white;outline-offset:-8px;box-shadow:0 0 0 2px var(--ink)}
@@ -61,16 +63,17 @@ h1 i{font-size:.85em;font-style:normal;letter-spacing:-.08em}
 .photo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 145px 114px at 100% 100%,#07120ea6,transparent);z-index:0}
 .photo .symbol{z-index:1}
 #ridge .photo{aspect-ratio:5/6}
-#ridge img{object-position:50% 80%}
+#ridge img{width:210%;left:-78%;object-position:50% 75%}
 figcaption{margin-top:.75em;font-size:clamp(14px,1.06vw,22px);line-height:1.4}
-#cove>.photo{aspect-ratio:2.08;max-height:94svh}
-#cove>.photo img{object-position:55% 57%}
+#cove>.photo{width:min(100%,132svh);margin-inline:auto;aspect-ratio:1800/1198}
+#cove>.photo img{object-position:50% 0;height:100%;top:0}
 #cove .spread{padding-block:calc(var(--air)*.74)}
 #cove .text{grid-column:2/7}
 #cove .drawing{grid-column:8/12}
-.twin{display:grid;grid-template-columns:35fr 58fr;gap:6vw;align-items:start;margin:0 var(--g) var(--air)}
-.twin figure:first-child{margin-top:6vw}
-.twin figure:first-child .photo{aspect-ratio:1}
+.twin{display:grid;grid-template-columns:32fr 60fr;gap:6vw;align-items:start;margin:0 var(--g) var(--air)}
+.twin figure:first-child{margin-top:0}
+.twin figure:first-child .photo{aspect-ratio:.78}
+.twin figure:last-child{margin-top:8vw}
 .twin figure:last-child .photo{aspect-ratio:1.46}
 .twin img{object-position:50% 62%}
 #court{background:var(--dark);color:var(--paper);padding-bottom:var(--g)}
@@ -84,11 +87,13 @@ figcaption{margin-top:.75em;font-size:clamp(14px,1.06vw,22px);line-height:1.4}
 #court .garden .photo{aspect-ratio:2.14}
 #court .garden img{object-position:42% 51%;filter:saturate(.55)}
 .studio{align-items:start}
-.studio h2{grid-column:2/6}
+.studio .studio-cut{grid-column:1/7;padding-left:3.4vw}
+.studio-cut .drawing{margin-top:2.3vw;width:90%}
+.studio .question{font:355 clamp(31px,3.15vw,66px)/1.04 var(--type);letter-spacing:-.028em;max-width:14em;text-wrap:balance}
 .studio>div{grid-column:7/-1}
 .studio p{margin:0;max-width:26em}
 .studio p+p{margin-top:1em}
-.studio button{margin-top:1.6em;gap:.85em;padding:11px 20px;background:var(--ink);color:var(--paper);border-radius:3px}
+.studio button{margin-top:1.1em;gap:.74em;font-weight:620;color:#395845}
 .studio button:focus-visible{outline-color:var(--ink)}
 footer{padding:var(--g);background:#e2e6df;color:#19221c}
 footer .name{font-size:15.6vw;text-align:center;padding:.15em 0 .18em;line-height:1;letter-spacing:-.058em;white-space:nowrap}
@@ -114,12 +119,20 @@ html:has(dialog[open]){overflow:hidden}
 .thumbs [aria-current] img{opacity:1}
 .controls>button{min-width:44px}
 .controls>button:last-child .symbol{transform:rotate(180deg)}
+.section-copy{display:none}
+@media(max-width:760px) and (max-aspect-ratio:7/11) and (min-height:625px){
+ .wide .plate{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.2svh}
+ .wide .plate img{position:static;object-fit:contain;width:100%;height:auto;aspect-ratio:1.5;min-height:0}
+ .wide .section-copy{display:block;flex-shrink:0;margin:0;width:min(70vw,320px);max-width:none;max-height:17svh}
+ .wide .plate-info{width:100%;padding-inline:20px;margin:0;flex:none}
+ .wide .plate-info p:first-child{font:370 clamp(23px,6.5vw,32px)/1.1 var(--type);letter-spacing:-.025em}
+}
 @media(hover:hover){
  a:hover,.top button:hover,.controls>button:hover,.bar button:hover{color:#d9dfcc}
  .credit a:hover{color:#566445}
  .views a:hover img,.thumbs button:hover img{filter:none;opacity:1}
  .photo:hover .symbol{scale:1.14}
- .studio button:hover{background:#354937}
+ .studio button:hover{color:#0a1609}
 }
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
@@ -130,7 +143,8 @@ html:has(dialog[open]){overflow:hidden}
  @keyframes develop{from{opacity:.46}to{opacity:1}}
 }
 @media(max-width:1080px){
- #ridge .text,#cove .text,.studio h2{grid-column:1/6}
+ #ridge .text,#cove .text,.studio .studio-cut{grid-column:1/6}
+ #ridge .text,.studio .studio-cut{padding:0}
  #court .text{max-width:none}
  #cove .drawing{grid-column:8/13;max-width:none}
  h2{font-size:5.95vw}
@@ -148,23 +162,25 @@ html:has(dialog[open]){overflow:hidden}
  .views img{width:clamp(52px,14vw,84px);height:44px}
  .spread{display:flex;flex-direction:column;align-items:stretch;gap:32px}
  h2{font-size:clamp(48px,12.8vw,72px)}
- .drawing,.text .drawing{max-width:335px;width:86%;margin:30px auto 0}
+ .drawing,.text .drawing{max-width:410px;width:100%;margin:22px auto 0}
  .text p,.studio p{margin-top:12px;font-size:clamp(17px,4.65vw,21px)}
  #ridge .photo{aspect-ratio:1.02}
- #cove>.photo{aspect-ratio:1.06}
- #cove>.photo img{object-position:62% 55%}
- #cove .drawing{max-width:324px;margin-top:0}
+ #cove>.photo{aspect-ratio:1.06;width:100%}
+ #cove>.photo img{object-position:93% 0;height:100%;top:0}
+ #cove .drawing{max-width:410px;margin-top:0}
  .twin{display:flex;flex-direction:column;gap:38px}
  .twin figure:first-child{width:84%;margin:0}
  .twin figure:first-child .photo{aspect-ratio:1.1}
- .twin figure:last-child{align-self:end;width:93%}
+ .twin figure:last-child{align-self:end;width:95%;margin-top:0}
  .twin figure:last-child .photo{aspect-ratio:1.14}
  #court .spread .photo{aspect-ratio:1.15}
  #court .garden .photo{aspect-ratio:1.33}
  #court .garden{margin:0}
  #court .garden figcaption{margin-inline:var(--g)}
  #court{padding-bottom:36px}
- .studio{gap:0}
+ .studio{gap:14px}
+ .studio-cut .drawing{margin:15px auto 6px;width:100%}
+ .studio .question{font-size:clamp(25px,6.7vw,30px);max-width:none}
  .studio p+p{margin-top:14px}
  footer{padding-block:42px 17px}
  .credit{display:grid;grid-template-columns:auto auto;row-gap:14px}
@@ -208,6 +224,7 @@ html:has(dialog[open]){overflow:hidden}
  :root{--paper:#202924;--ink:#f6f7f2;--dark:#0f1613}
  #court{color:var(--ink)}
  footer{background:#121b16;color:var(--ink)}
+ .studio button,.drawing{color:#dfebdf}
  .studio button:hover{color:white}
  .credit a:hover{color:#d9dfcc}
 }
@@ -216,7 +233,30 @@ html:has(dialog[open]){overflow:hidden}
 <body>
 <a class="skip" href="#houses">Skip to houses</a>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-<g id="tree"><path d="M0 0v-86M0-89l-9 23 6-2-10 24 8-4-11 25 10-4-10 17 16-6 16 6-10-17 10 4-11-25 8 4-10-24 6 2z" stroke-width=".8"/></g>
+<pattern id="cut" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V3" stroke-width=".9"/></pattern>
+<g id="bough" stroke-width=".63" stroke-linecap="round">
+ <path d="M0 0Q6 7 16 9M1 3L13 10M4 4l7 7M8 6l7 5M2 2l5 7M.5 3L4 8M7 5l6 1M8 7l9 1M1 1l8 3M4 2l3 4M10 7l4 5"/>
+</g>
+<g id="tree">
+ <path d="M-.9 0 0-89 .9 0" stroke-width=".65" fill="currentColor"/>
+ <g id="branches">
+ <use href="#bough" transform="translate(0 -87) scale(.23 .63)"/>
+ <use href="#bough" transform="translate(0 -83) scale(.32 .79)"/>
+ <use href="#bough" transform="translate(0 -78) scale(.45 .95)"/>
+ <use href="#bough" transform="translate(0 -74) scale(.48 .8)"/>
+ <use href="#bough" transform="translate(0 -70) scale(.7 1.06)"/>
+ <use href="#bough" transform="translate(0 -65) scale(.64 .85)"/>
+ <use href="#bough" transform="translate(0 -60) scale(.75 1.12)"/>
+ <use href="#bough" transform="translate(0 -54) scale(.81 1.06)"/>
+ <use href="#bough" transform="translate(0 -49) scale(.67 .85)"/>
+ <use href="#bough" transform="translate(0 -45) scale(.86 .99)"/>
+ <use href="#bough" transform="translate(0 -40) scale(1.05 1.1)"/>
+ <use href="#bough" transform="translate(0 -34) scale(.9 1.1)"/>
+ <use href="#bough" transform="translate(0 -29) scale(1.1 1.05)"/>
+ <use href="#bough" transform="translate(0 -23) scale(.78 1.04)"/>
+ </g>
+ <use href="#branches" transform="translate(0 -1.5) scale(-.94 .95)"/>
+</g>
 <g id="person"><circle cx="0" cy="-27" r="2.1"/><path d="M-2 0l2-14 3 14M0-14v-10m-4 11 3-10h2l3 10"/></g>
 
 <symbol id="prev" viewBox="0 0 20 20"><path d="M13 2 5 10l8 8"/></symbol>
@@ -244,8 +284,11 @@ html:has(dialog[open]){overflow:hidden}
 <main id="houses" tabindex="-1">
 <article id="ridge" class="spread" tabindex="-1">
  <div class="text"><h2>Ridge Lodge</h2>
- <p>Rain comes over the ridge with little warning. The roof reaches well past the glass so the table can stay outside all summer.</p>
+ <p>When rain sweeps over the ridge, you can stay out on the terrace. The roof projects well past the glass, leaving room for a row of chairs under cover.</p>
  <svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Section showing a low canopy projecting over a terrace where the hill meets the meadow">
+<path d="M6 135H219l34-16 17-4 42-27 33-24v10l-30 20-42 28-18 4-34 16H82v-6Z" stroke="none" fill="url(#cut)"/>
+<path d="M27 94l17-7h193v7zm99-7V23l45 11v53M178 87V29l39 11v47" stroke="none" fill="currentColor" opacity=".12"/>
+<path d="M25 60l-10 21m17-21L22 81m18-21L30 81m18-21L38 81m18-21L46 81m18-21L54 81m18-21L62 81m18-21L70 81" stroke-width=".55" stroke-dasharray="7 2"/>
 <path d="M4 135H219l34-16 17-4 42-27 33-24" stroke-width="1.9"/>
 <use href="#tree" transform="translate(312 88) scale(.85)"/><use href="#tree" transform="translate(282 107) scale(1.1)"/>
 <path d="M68 135V94h150v41M27 94l17-7h193v7H27zm99-7V23l45 11v53m7 0V29l39 11v47M126 58h45m7 0h39m-91 20h45m7 0h39" stroke-width="2"/>
@@ -254,16 +297,19 @@ html:has(dialog[open]){overflow:hidden}
 <use href="#person" transform="translate(49 135)"/>
 </svg>
  </div>
- <figure><button type="button" class="photo" data-house="Ridge Lodge" data-title="The terrace" data-by="Matteo Milan" aria-label="Enlarge Ridge Lodge, The terrace" aria-haspopup="dialog" disabled><img src="ridge-m.jpg" srcset="ridge-s.jpg 1000w, ridge-m.jpg 1560w, ridge.jpg 2300w" sizes="(max-width:760px) 100vw, 48vw" alt="A long copper-colored eave stretches across the glass front of a lodge below a forest." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The terrace, seen from the meadow</figcaption></figure>
+ <figure><button type="button" class="photo" data-house="Ridge Lodge" data-title="The terrace" data-by="Matteo Milan" aria-label="Enlarge Ridge Lodge, The terrace" aria-haspopup="dialog" disabled><img src="ridge-m.jpg" srcset="ridge-s.jpg 1000w, ridge-m.jpg 1560w, ridge.jpg 2300w" sizes="(max-width:760px) 190vw, 100vw" alt="A long copper-colored eave stretches across the glass front of a lodge below a forest." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>Timber screens above the copper canopy</figcaption></figure>
 </article>
 <article id="cove" tabindex="-1">
  <button type="button" class="photo" data-house="Cove Cabin" data-title="The gable" data-by="Andrea Davis" aria-label="Enlarge Cove Cabin, The gable" aria-haspopup="dialog" disabled><img src="cove.jpg" alt="A steep metal roof folds around the glazed end of a cabin in the pines." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button>
  <div class="spread">
  <div class="text"><h2>Cove Cabin</h2>
- <p>The clearing between the pines is barely wider than the cabin. A window fills the tall end of the room, bringing daylight all the way back to the kitchen.</p></div>
+ <p>The cabin fits between two stands of pine. Where the ceiling comes down almost to the floor, a bench tucks under the eaves.</p></div>
  <svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Cabin section with tall glazing in the gable and a bench under the low eaves">
 <use href="#tree" transform="translate(37 138) scale(1.45)"/><use href="#tree" transform="translate(72 138) scale(1.05)"/>
 <use href="#tree" transform="translate(297 138) scale(1.28)"/>
+<path d="M12 138h326v7H267v-6H85v6H12z" stroke="none" fill="url(#cut)"/>
+<path d="M93 138 175 12l82 126h-8L175 24l-74 114Z" stroke="none" fill="currentColor" opacity=".65"/>
+<path d="M120 109h110l16 24H104z" stroke="none" fill="currentColor" opacity=".11"/>
 <path d="M5 138h338M93 138 175 12l82 126h-8L175 24l-74 114ZM120 138V109m110 29V109M101 134h148" stroke-width="2"/>
 <path d="M117 109h116M139 80h72M156 53h38M143 75v59m21-92v92m22-92v92m21-59v59m-85-10h20v10m-20-16h20v6m5-61h56"/>
 <use href="#person" transform="translate(192 134)"/>
@@ -272,15 +318,18 @@ html:has(dialog[open]){overflow:hidden}
  </div>
  <div class="twin">
  <figure><button type="button" class="photo" data-house="Cove Cabin" data-title="The entrance" data-by="Andrea Davis" aria-label="Enlarge Cove Cabin, The entrance" aria-haspopup="dialog" disabled><img src="entry.jpg" alt="A timber-lined recess shelters the door on the low side of the roof." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The front door sits a step back from the rain.</figcaption></figure>
- <figure><button type="button" class="photo" data-house="Cove Cabin" data-title="The kitchen" data-by="Andrea Davis" aria-label="Enlarge Cove Cabin, The kitchen" aria-haspopup="dialog" disabled><img src="pine.jpg" alt="Tall windows light a kitchen under a sloping wood ceiling." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>A row of windows follows the pitch of the roof.</figcaption></figure>
+ <figure><button type="button" class="photo" data-house="Cove Cabin" data-title="The kitchen" data-by="Andrea Davis" aria-label="Enlarge Cove Cabin, The kitchen" aria-haspopup="dialog" disabled><img src="pine.jpg" alt="Tall windows light a kitchen under a sloping wood ceiling." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>High windows bring light to the back of the kitchen.</figcaption></figure>
  </div>
 </article>
 <article id="court" tabindex="-1">
  <div class="spread">
  <div class="text"><h2>Garden Court</h2>
- <p>Two short wings shelter the table from the wind. The beams between them mark the edge of the dining room without closing off the sky.</p>
+ <p>The table sits between two wings, out of the wind. Over lunch, the shadows of the beams travel across the deck.</p>
  <svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Section through a single level room opening onto a deck with beams overhead">
 <use href="#tree" transform="translate(318 134) scale(1.35)"/>
+<path d="M11 135h329v7H11z" stroke="none" fill="url(#cut)"/>
+<path d="M36 62h120v70H36z" stroke="none" fill="currentColor" opacity=".13"/>
+<circle cx="283" cy="22" r="8.5" stroke-width=".8"/>
 <path d="M6 135h338M36 132V61h120v71M36 68h120M30 132h246M267 68v64M156 68h120v-4H156" stroke-width="2.1"/>
 <path d="M60 69v63m45-63v63m-29-63v63m55-63v63M42 74h85m42-11v-5h5v5m17 0v-5h5v5m17 0v-5h5v5m17 0v-5h5v5m17 0v-5h5v5M201 132v-13h40v13m-48-19v11h6m-6 0v8m56-19v11h-6m6 0v8M44 127h75"/>
 <path stroke-dasharray="4 3" stroke-width=".75" d="M198 31l-49 98m72-98-49 98m72-98-49 98m72-98-49 98m72-98-49 98"/>
@@ -289,12 +338,28 @@ html:has(dialog[open]){overflow:hidden}
  </div>
  <figure><button type="button" class="photo" data-house="Garden Court" data-title="The dining deck" data-by="Max Vakhtbovych" aria-label="Enlarge Garden Court, The dining deck" aria-haspopup="dialog" disabled><img src="court.jpg" alt="A table and chairs sit under a row of open beams between two charcoal walls." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The dining deck</figcaption></figure>
  </div>
- <figure class="garden"><button type="button" class="photo" data-house="Garden Court" data-title="The lawn" data-by="Max Vakhtbovych" aria-label="Enlarge Garden Court, The lawn" aria-haspopup="dialog" disabled><img src="garden.jpg" alt="The dining deck opens onto a lawn between a long hedge and a single-story house." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The long side of the house faces the garden.</figcaption></figure>
+ <figure class="garden"><button type="button" class="photo" data-house="Garden Court" data-title="The lawn" data-by="Max Vakhtbovych" aria-label="Enlarge Garden Court, The lawn" aria-haspopup="dialog" disabled><img src="garden.jpg" alt="The dining deck opens onto a lawn between a long hedge and a single-story house." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The garden seen from the far end of the lawn</figcaption></figure>
 </article>
 <section id="studio" class="spread studio" tabindex="-1">
- <h2>The studio</h2>
- <div><p>Form &amp; Firth designs houses, additions and renovations. On our first walk through a site, we look for the places where you already like to sit.</p>
- <p>Then we draw a cut through the house from that spot. A line on the page shows where the roof meets the trees and how much sky you’ll see from your chair.</p>
+ <div class="studio-cut">
+  <h2>The studio</h2>
+  <svg viewBox="0 0 345 144" class="drawing" role="img" aria-label="A seated person looks under the eaves. The dashed line traces the view from their chair past the end of the roof to the sky.">
+  <use href="#tree" transform="translate(303 112) scale(1.12)"/>
+  <use href="#tree" transform="translate(270 121) scale(.84)"/>
+  <path d="M6 126h175l33 3 26-3 60-13 41-15" stroke-width="1.5"/>
+  <path d="M6 127h175l33 3 26-3 60-13 41-15v7l-41 14-60 13-26 3-33-3H6z" stroke="none" fill="url(#cut)"/>
+  <path d="M7 42h199v6H7m5 0v77m4-77v77m122-77v77m3-77v77m-125-5h162" stroke-width="1.6"/>
+  <path d="M7 42h199v6H7z" fill="url(#cut)"/>
+  <path d="M72 126l7-19h19l8 19m-38-40 8 20h26m-28-10h22" stroke-width="1.7"/>
+  <path d="M80 82l5 20h19l7 22h6M100 104l7 21h6M80 84l8 11h13M78 83l5 18" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="81" cy="75" r="4.2" fill="currentColor"/>
+  <path d="M87 75l246-55M87 75h155" stroke-dasharray="4 3" stroke-width=".82"/>
+  <path d="M88 75l118-26v26z" stroke="none" fill="currentColor" opacity=".08"/>
+  </svg>
+ </div>
+ <div><p class="question">Where do you like to sit?</p>
+ <p>On our first visit, we’ll start there. We draw the house in section, a cut through the walls and roof. From the height of your chair, we can see how much sky a deeper roof would take away.</p>
+ <p>Form &amp; Firth designs new houses, additions and renovations.</p>
  <button type="button" hidden class="show" aria-haspopup="dialog"><svg class="symbol" aria-hidden="true"><use href="#grid"/></svg>View all photographs</button></div>
 </section>
 </main>
@@ -332,9 +397,20 @@ function show(n){
  const source=button.querySelector('img');
  const {house,title,by}=button.dataset;
  const picture=source.cloneNode();
+ picture.style.removeProperty("transform");
  picture.loading='eager';
  picture.sizes='100vw';
- plate.replaceChildren(picture);
+plate.querySelector('img')?.remove();
+ plate.querySelector('.section-copy')?.remove();
+ plate.prepend(picture);
+ if(active>0){
+  const drawing=button.closest('article').querySelector('.drawing').cloneNode(true);
+  drawing.setAttribute('aria-hidden','true');
+  drawing.classList.add('section-copy');
+  plate.append(drawing);
+ }
+ modal.classList.toggle('wide',active>0);
+ positionLegend();
  select('#caption').textContent=house+', '+title[0].toLowerCase()+title.slice(1);
  select('#credit').textContent='Photograph by '+by;
  select('#count').textContent=(active+1)+' of '+photos.length;
@@ -343,6 +419,14 @@ function show(n){
   else thumb.removeAttribute('aria-current');
  });
 }
+const narrow=matchMedia('(max-width:760px) and (max-aspect-ratio:7/11) and (min-height:625px)');
+function positionLegend(){
+ const legend=select('.plate-info');
+ if(active>0&&narrow.matches){
+  if(!plate.contains(legend))plate.querySelector('.section-copy').before(legend);
+ }else if(plate.contains(legend))select('.controls').before(legend);
+}
+narrow.addEventListener('change',()=>{if(modal.open)positionLegend()});
 function openPlate(i,target){
  opener=target;
  show(i);
@@ -356,6 +440,7 @@ if(typeof modal.showModal==='function'){
   thumb.type='button';
   thumb.setAttribute('aria-label',button.dataset.house+', '+button.dataset.title);
   const small=button.querySelector('img').cloneNode();
+  small.style.removeProperty('transform');
   small.sizes='70px';
   small.alt='';
   thumb.append(small);
@@ -403,7 +488,7 @@ function paint(){
  bounds.forEach((r,i)=>{
   if(r.top>h+20||r.bottom< -20)return;
   const progress=Math.min(1,Math.max(-1,(h-2*r.top-r.height)/(h+r.height)));
-  const delta=i===0?Math.max(0,-r.top*.29):progress*r.height*.08;
+  const delta=i===0?Math.max(0,-r.top*.29):progress*r.height*(i===2 ? 0 : .08);
   planes[i].style.transform='translate3d(0,'+delta.toFixed(2)+'px,0)';
  });
 }

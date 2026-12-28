@@ -10,13 +10,13 @@
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--heat:#ff5827;--metal:#deddda;font:400 16px/1.4 Inter,Helvetica,sans-serif;background:#17191a;color:#f8f8f6;letter-spacing:-.024em}
-body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 31% 12%,#444749,#232526 53%,#131516);padding:0 max(5vw,calc((100vw - 1420px)/2)) 2em}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 31% 12%,#444749,#232526 53%,#131516);padding:0 max(5vw,calc((100vw - max(790px,min(1320px,131svh)))/2)) 2em}
 a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 button{letter-spacing:inherit;border:0;background:none;padding:0;touch-action:manipulation}
 :focus-visible{outline:3px solid #93dcff;outline-offset:4px}
 [hidden]{display:none!important}
 header,.identity,nav,.left,.right,.tools,.under,.label,.monitor,.readout,.strip{display:flex;align-items:center;justify-content:space-between}
-header{height:clamp(76px,12svh,120px);gap:10px}
+header{height:clamp(70px,10svh,104px);gap:10px}
 .identity{font-size:clamp(29px,3.1vw,55px);letter-spacing:-.079em;line-height:1;font-weight:630}
 .identity svg{height:.85em;width:auto;margin-right:.2em}
 nav{gap:clamp(16px,2vw,32px)}
@@ -24,13 +24,13 @@ nav a,nav button{font-size:clamp(.94rem,1.18vw,1.1rem);font-weight:510;display:g
 nav button{background:white;padding:0 1.2em;border-radius:6px;color:#141515}
 nav a:hover,.tools button:hover{color:#ff9365}
 nav button:hover{background:#ffd7c7}
-main{margin:clamp(1.2rem,6svh,6rem) auto 0;width:min(100%,1360px,161svh);min-width:min(100%,830px);container-type:inline-size}
+main{margin:clamp(.6rem,1.9svh,1.75rem) auto 0;width:min(100%,1320px,131svh);min-width:min(100%,790px);container-type:inline-size}
 .console{display:grid;grid-template-columns:67fr 33fr;position:relative;gap:2.6%;padding:2%;color:#141619;border-radius:3.6cqw;isolation:isolate;box-shadow:inset 1px 2px 1px #fff,inset -2px -1px 2px #515459,0 .4cqw .08cqw #aaa9a6,0 .7cqw .11cqw #787878,0 .95cqw .12cqw #131517,0 1.05cqw .09cqw #444445,0 1.7cqw 1.5cqw #0008,0 3.5cqw 5cqw #0007}
 .console:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,#fcfaf8 0%,#d7d8d8 17%,#eeefef 32%,#c2c4c6 80%,#a9abab);border:1px solid #f8fafb;border-radius:inherit}
 .console:after{content:'';position:absolute;inset:0;z-index:-1;background:url(grain.svg);opacity:.23;mix-blend-mode:multiply;border-radius:inherit}
-.screen{padding:1.22cqw;border-radius:2.35cqw;background:linear-gradient(145deg,#161719,#32363a 72%,#141617);box-shadow:inset 0 .14cqw .3cqw #000,0 .15cqw .2cqw white;position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.screen{gap:1.15cqw;padding:1.22cqw;border-radius:2.35cqw;background:linear-gradient(145deg,#161719,#32363a 72%,#141617);box-shadow:inset 0 .14cqw .3cqw #000,0 .15cqw .2cqw white;position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .image{position:relative;overflow:hidden;border-radius:1.21cqw;background:#0c0e10}
-#exhibit{display:block;width:100%;aspect-ratio:1.5;object-fit:contain}
+#exhibit{display:block;width:100%;height:40.9cqw;object-fit:contain}
 #original{position:absolute;top:12px;left:12px;padding:.3em .65em;background:#111;color:white;font:13px monospace}
 .panel{padding:.72cqw 1.35cqw .8cqw 0;display:grid;align-content:space-between;min-width:0}
 .label{font-size:1.15cqw;line-height:1;letter-spacing:-.035em;font-weight:530;align-items:baseline}
@@ -51,63 +51,94 @@ main{margin:clamp(1.2rem,6svh,6rem) auto 0;width:min(100%,1360px,161svh);min-wid
 .trim{display:grid;grid-template-columns:1fr 2.7fr 1fr;align-items:center;justify-items:center;width:100%;margin:.35cqw 0}
 .trim button{font-size:clamp(24px,2.6cqw,36px);width:100%;min-height:48px;font-weight:420}
 .trim button:hover{color:#aa3000}
-.turner{position:relative;width:100%;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;background:repeating-conic-gradient(from -.45deg,#4d4f51 0deg .9deg,transparent 1deg 10deg) 50%/100% 100%;rotate:-135deg}
+.turner{position:relative;width:100%;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;background:repeating-conic-gradient(from -.45deg,#4d4f51 0deg .9deg,transparent 1deg 10deg) 50%/100% 100%;rotate:-135deg;user-select:none;-webkit-user-select:none}
 .turner:after{content:'';position:absolute;inset:0;background:conic-gradient(transparent 0deg 271deg,#c7c9ca 272deg 358deg);border-radius:50%;mask-image:radial-gradient(transparent 61%,black 62%);z-index:-1}
 .turner input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .dial{border-radius:50%;position:absolute;inset:6%;rotate:135deg;background:repeating-conic-gradient(#333 0deg 1deg,#aaa 1.2deg 2deg,#666 2.1deg 3deg);box-shadow:0 .64cqw .6cqw #0008,0 .9cqw 1.8cqw #0005,0 0 0 .22cqw #272a2d}
 .dial:before{content:'';position:absolute;inset:1.5%;border-radius:inherit;background:repeating-radial-gradient(#8883 0 .4px,transparent 1px 1.8px),conic-gradient(#c3c5c7,#fff 14%,#acb0b1 25%,#ddd 39%,#b2b5b7,#fff 67%,#b1b5b8 80%,#f7f7f7 91%,#c3c5c7);border:1px solid #efefef;box-shadow:0 0 .15cqw 1px #000a}
 .pointer{position:absolute;inset:0;transform:rotate(var(--position,0deg))}
 .pointer:before{content:'';width:3.5%;height:19%;position:absolute;left:48.25%;top:3%;background:#fc4f15;box-shadow:inset 0 1px 1px #913307;border-radius:.25em}
-.tools{padding:2.25cqw .5cqw 0;gap:2vw}
+.tools{padding:2.8cqw .5cqw 0;position:relative;gap:2vw}
 .tools button{min-height:44px;color:#eee;font-size:clamp(.94rem,1.25vw,1.15rem)}
 .tools button[aria-pressed=true]{color:#ffad89}
 .tools .right{gap:2em}
 .tools .save{background:#ff6437;color:#1c100b;font-weight:600;padding:.65em 1.2em;border-radius:6px}
 .tools .save:hover{background:#ff8862;color:#181818}
 h1,p{margin:0}
-.copy{margin:4.6cqw auto 0;display:flex;justify-content:space-between;gap:4vw;align-items:start;padding-bottom:2em}
-h1{font-size:clamp(42px,5.8cqw,88px);letter-spacing:-.075em;line-height:1.02;font-weight:490}
-.copy p{font-size:clamp(16px,1.5cqw,21px);max-width:38ch;color:#d2d3d4}
 #status{font-size:1rem;color:#ffbe99;max-width:56ch}
 #status:empty{display:none}
-footer{color:#b7baba;font-size:.87rem;display:flex;gap:1.4em;justify-content:space-between}
+footer{max-width:1320px;margin:2.15em auto 0;color:#b7baba;font-size:.87rem;display:flex;gap:1.4em;justify-content:space-between}
+.tools button:disabled{color:#a8acae;cursor:default}
+.adjust{display:grid;justify-items:center}
+.hint{color:#404246;font-size:clamp(12px,1.12cqw,16px);font-weight:530;letter-spacing:-.03em}
+.film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1cqw}
+.look{position:relative;display:grid;grid-template-rows:5.4cqw auto;gap:.54cqw;color:#d1d2d4;font-size:clamp(.81rem,1.12cqw,1.03rem);font-weight:490;line-height:1.1;min-width:0}
+.look canvas{width:100%;height:100%;object-fit:cover;border-radius:.55cqw;opacity:.85}
+.look:hover canvas,.look[aria-pressed=true] canvas{opacity:1}
+.look[aria-pressed=true] canvas{outline:2px solid #ff7548;outline-offset:1px}
+.look[aria-pressed=true] span{color:#ff956e}
+.key{font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;padding-inline:1cqw;gap:.4em;font-size:clamp(.82rem,1.17cqw,1.05rem)}
+.key:before{position:static;width:.44cqw;height:.44cqw;border-radius:1px}
+.key:after{content:attr(data-value);margin-left:auto;color:#c3c5c7;font-size:.86em;letter-spacing:-.02em;font-weight:430}
+.key[data-edited]:after{color:#ffac85}
+body.drop .screen{outline:4px solid var(--heat)}
+.tools .right{gap:clamp(1rem,2.2vw,2.3rem)}
+:root{font-family:Inter,sans-serif}
 @media(max-width:940px) and (min-width:761px){.panel{padding:.2cqw .5cqw .5cqw 0}.trim{width:88%;margin-inline:auto}.key{min-height:40px}.label{font-size:1.45cqw}}
 @media(max-width:760px){
-body{padding:0 4.2vw 1.5rem}main{margin-top:.8rem;min-width:0;width:100%;max-width:510px}
-header{height:76px}nav button{padding:0 .7em}nav a,nav button{font-size:.86rem}.identity{font-size:clamp(25px,7vw,32px)}
+body{padding:0 4.2vw 1.5rem}main{margin-top:.38rem;min-width:0;width:100%;max-width:510px}
+header{height:64px}nav button{padding:0 .7em}nav a,nav button{font-size:.86rem}.identity{font-size:clamp(25px,7vw,32px)}
 .console{padding:3.5%;border-radius:6cqw;display:block;box-shadow:0 1cqw 0 #adadad,0 1.8cqw .2cqw #282828,0 4cqw 5cqw #0007}
-.screen{border-radius:3.5cqw;padding:2.4cqw}.image{border-radius:2cqw}
+.screen{border-radius:3.5cqw;padding:2.8cqw;gap:2.45cqw}
+#exhibit{height:58.3cqw}.film{gap:2.1cqw}.look{grid-template-rows:10cqw auto;gap:1.45cqw;font-size:clamp(.74rem,3.3cqw,1rem)}.look canvas{border-radius:1.25cqw}.hint{font-size:clamp(.7rem,3.2cqw,.86rem)}.adjust{gap:1.3cqw}
+.image{border-radius:2cqw}
 .panel{grid-template-columns:49% 47%;gap:2.7cqw 4%;padding:3cqw 1cqw 1cqw;grid-template-areas:'label label' 'keys readout' 'keys dial';align-items:center}
 .label{grid-area:label;justify-content:start;font-size:clamp(.89rem,3.85cqw,18px)}.label strong{font-size:6.8cqw}.lamp{width:7px;height:7px;margin-right:7px}.label .grille{margin-left:auto;width:28%;height:3.6cqw;background-size:1.24cqw 1.24cqw}
 .monitor{grid-area:readout;height:12cqw;border-radius:1.5cqw;padding:1.6cqw 2.4cqw}.readout{font-size:clamp(11px,2.85cqw,15px)}
-#level{font-size:5cqw}.trim{grid-area:dial;grid-template-columns:1fr 2.8fr 1fr}.trim button{font-size:1.46rem}.turner{width:100%}.trim button{position:relative;z-index:1}.readout{flex-shrink:0}#hist{min-width:0;flex:1}.label .grille{margin-right:9px}.dial{box-shadow:0 1cqw 2cqw #0009,0 0 0 .42cqw #141414}
+#level{font-size:5cqw}.adjust{grid-area:dial;}.trim{grid-template-columns:1fr 2.8fr 1fr}.trim button{font-size:1.46rem}.turner{width:100%}.trim button{position:relative;z-index:1}.readout{flex-shrink:0}#hist{min-width:0;flex:1}.label .grille{margin-right:9px}.dial{box-shadow:0 1cqw 2cqw #0009,0 0 0 .42cqw #141414}
 .rack{grid-area:keys;grid-template-columns:1fr;gap:1.45cqw}
-.key{display:flex;justify-content:start;align-items:center;gap:2.4cqw;padding-left:3.2cqw;min-height:clamp(37px,10.6cqw,51px);font-size:clamp(.87rem,3.7cqw,1.12rem);border-radius:1.45cqw;box-shadow:0 0 0 .28cqw #1d1d1d,0 .68cqw .2cqw #101213,0 1cqw 1.2cqw #0005,inset 1px 1px .48cqw #868787}
-.key:before{position:static;width:2.5cqw;height:.85cqw}
+.key{display:flex;justify-content:start;align-items:center;gap:1.7cqw;padding-inline:2.35cqw;min-height:clamp(41px,11.6cqw,56px);font-size:clamp(.87rem,3.7cqw,1.12rem);border-radius:1.45cqw;box-shadow:0 0 0 .28cqw #1d1d1d,0 .68cqw .2cqw #101213,0 1cqw 1.2cqw #0005,inset 1px 1px .48cqw #868787}
+.key:before{position:static;width:1.4cqw;height:1.4cqw}.key:after{font-size:.82em}.trim{grid-template-columns:1fr 2.25fr 1fr}
 .tools{padding-top:5cqw}.tools .right{gap:4vw}.tools button{font-size:.9rem}.tools .save{padding:.65em .72em}
-.copy{display:block;margin-top:2rem}.copy h1{margin-bottom:1rem}.copy p{font-size:1.05rem}footer{display:block;max-width:510px;margin:auto}footer p+p{margin-top:.45rem}
+header,footer{max-width:510px;margin:auto}footer{display:block;margin-top:1.5em;font-size:.8rem}footer p+p{margin-top:.45rem}
 }
+@media(max-width:365px){.key{font-size:.795rem;gap:1.2cqw;padding-inline:1.65cqw}.identity{font-size:22px}.look{grid-template-rows:10.5cqw auto}.tools .right{gap:.8em}header{height:56px}}
 @media(max-width:375px){nav{gap:10px}nav button,nav a{font-size:13px}.identity{font-size:23px}.tools button{font-size:.82rem}}
 @media(prefers-reduced-motion:no-preference){.console{animation:arrive .58s cubic-bezier(.15,.72,.2,1)}@keyframes arrive{from{opacity:.4;transform:translateY(12px)}}}
+#replace{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;color:#fff;background:#191b1b;padding:1rem;border-radius:8px}
+#replace p{margin-right:auto}
+#replace button{color:#fafafa;border:1px solid #b5b8b8;border-radius:5px;padding:.7em 1em;font-size:.96rem}
+#replace button:hover,#replace #keep{color:#171817;background:white}
+#replace #accept:hover{background:#ff8967;color:#171817}
+#status{margin:.6em 0}
+#exhibit{height:auto;aspect-ratio:1.5}
+@media(max-height:600px) and (max-width:370px){.tools{padding-top:3.5cqw}.key{min-height:38px}.panel{row-gap:1.6cqw}.screen{gap:2cqw}}
+@media(max-width:360px){#replace{gap:.55rem;padding:.85rem}#replace button{font-size:.84rem}}
 </style>
 </head>
 <body>
 <header>
-<div class="identity"><svg viewBox="0 0 49 38" fill="#ff6234" aria-hidden="true"><path d="M0 3 8 0v23l-8 4zm10 0 8-3v28l-8 4zm10 5 8-4v30l-8 4zm10 3 8-4v26l-8 4zm10 0 8-4v21l-8 4z"/></svg>Raster</div>
-<nav aria-label="Studio"><a href="/services/websites-and-branding/#raster">Dudley portfolio</a><button id="open">Open photo</button></nav>
+<h1 class="identity"><svg viewBox="0 0 49 38" fill="#ff6234" aria-hidden="true"><path d="M0 3 8 0v23l-8 4zm10 0 8-3v28l-8 4zm10 5 8-4v30l-8 4zm10 3 8-4v26l-8 4zm10 0 8-4v21l-8 4z"/></svg>Raster</h1>
+<nav aria-label="Studio"><a href="/services/websites-and-branding/#raster">Back to Dudley</a><button id="open">Open photo</button></nav>
 <input type="file" hidden id="file" accept="image/jpeg,image/png,image/webp">
 </header>
+<p id="status" role="status"></p>
+<div id="replace" hidden role="group" aria-label="Replace photo"><p>Opening a new photo will discard these edits.</p>
+<button id="keep">Keep editing</button><button id="accept">Replace photo</button></div>
 <main>
 <div class="console">
 <div class="screen"><div class="image">
-<canvas id="exhibit" width="1536" height="1024" aria-label="Photo preview. A red coupe on an alpine road."></canvas><span id="original" hidden>Original</span>
+<canvas role="img" id="exhibit" width="1536" height="1024" aria-label="Photo preview. A red coupe on an alpine road."></canvas><span id="original" hidden>Original</span>
+</div>
+<div class="film" aria-label="Photo looks" role="group">
+<button class="look" type="button" aria-pressed="true"><canvas width="256" height="108" aria-hidden="true"></canvas><span>Original</span></button><button class="look" type="button" aria-pressed="false"><canvas width="256" height="108" aria-hidden="true"></canvas><span>Amber</span></button><button class="look" type="button" aria-pressed="false"><canvas width="256" height="108" aria-hidden="true"></canvas><span>Cool</span></button><button class="look" type="button" aria-pressed="false"><canvas width="256" height="108" aria-hidden="true"></canvas><span>Mono</span></button>
 </div></div>
 <div class="panel">
 <div class="label"><span><strong>R1</strong> Color console</span><span class="grille"></span><span class="lamp"></span></div>
-<div class="monitor"><div class="readout"><span id="channel">Exposure</span><output id="level">0.0</output></div><canvas id="hist" width="240" height="74" aria-label="Brightness histogram"></canvas></div>
-<div class="trim"><button aria-label="Decrease" id="down">−</button>
-<div class="turner"><div class="dial"><div class="pointer"></div></div><input type="range" min="-100" max="100" step="1" value="0" aria-label="Exposure" id="dial"></div>
-<button aria-label="Increase" id="up">+</button></div>
+<div class="monitor"><div class="readout"><span id="channel">Exposure</span><output id="level">0.0</output></div><canvas role="img" id="hist" width="240" height="74" aria-label="Brightness histogram"></canvas></div>
+<div class="adjust"><div class="trim"><button aria-label="Decrease" id="down">−</button>
+<div class="turner"><div class="dial"><div class="pointer"></div></div><input type="range" min="-100" max="100" step="1" value="0" aria-label="Exposure" id="dial" aria-describedby="hint"></div>
+<button aria-label="Increase" id="up">+</button></div><span class="hint" id="hint">Drag to adjust</span></div>
 <div class="rack" role="group" aria-label="Adjustment">
 <button class="key" aria-pressed="true">Exposure</button>
 <button class="key" aria-pressed="false">Contrast</button>
@@ -116,11 +147,10 @@ header{height:76px}nav button{padding:0 .7em}nav a,nav button{font-size:.86rem}.
 </div>
 </div>
 </div>
-<div class="tools"><button id="compare" aria-pressed="false">Show original</button><div class="right"><button id="reset">Reset</button><button class="save" id="save">Save JPEG</button></div></div>
-<p id="status" role="status"></p>
+<div class="tools"><button disabled id="compare" aria-pressed="false">Show original</button><div class="right"><button id="undo" disabled>Undo</button><button class="save" disabled id="save">Save JPEG</button></div></div>
+
 <noscript>Turn on JavaScript to edit and save photos.</noscript>
-<div class="copy"><h1>Color by feel.</h1><p>Choose a control and drag the dial up or down. The R1 works with the sample or your own photo. Every edit stays on your device.</p></div>
 </main>
-<footer><p>A fictional product by Dudley Development.</p><p>JPEG, PNG or WebP input. Exports up to 2,048 pixels.</p></footer>
+<footer><p>R1 by Dudley Development. A working design concept.</p><p>Photos stay on this device. JPEG export up to 2,048 pixels.</p></footer>
 <script src="console.js"></script>
 </body></html>

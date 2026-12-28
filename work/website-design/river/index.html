@@ -51,7 +51,7 @@ h1 span{display:block}
 #plan:after,.ribbon:after,#impact:after{content:"";position:absolute;inset:0;background:url(grain.svg);opacity:.14;mix-blend-mode:multiply;pointer-events:none}
 .ribbon,#impact{position:relative;isolation:isolate}
 .spread{display:grid;grid-template-columns:56% 44%;align-items:center;max-width:1900px;margin:auto}
-#field{position:relative;z-index:1;padding:5vw clamp(34px,6vw,120px) 5vw 1.5vw}
+#field{position:relative;z-index:1;padding:4vw clamp(34px,6vw,120px) 3vw 1.5vw}
 #field h2,#impact h2{font-size:clamp(43px,4.55vw,86px);line-height:.98}
 #field>p,#impact p,.packing p{margin-top:1em}
 figure{position:relative;align-self:stretch}
@@ -67,21 +67,21 @@ figure{position:relative;align-self:stretch}
 #map .call{stroke:var(--ink);fill:none;stroke-width:2}
 #map .route{stroke-dasharray:13 13;stroke-linecap:round}
 #field .time{margin-top:1.35em;font-weight:650}
-#dates{display:flex;margin:.78em 0 1.55em;max-width:30em;gap:.38em}
+#dates{display:flex;margin:.34em 0 1.15em;max-width:30em;gap:.38em}
 #dates button{position:relative;flex:1;min-width:0;padding:.6em 0 .56em;line-height:1.2}
 #dates button:hover{color:var(--pencil)}
 #dates b{display:block;font:550 clamp(23px,2.15vw,42px)/1.15 var(--display);letter-spacing:-.04em}
-#dates small{display:block;font-size:.87em;margin-top:.22em;font-weight:600}
-#dates svg{position:absolute;width:108%;height:114%;left:-4%;top:-7%;color:var(--pencil);opacity:0;pointer-events:none}
+
+#dates svg{position:absolute;width:108%;height:119%;left:-4%;top:-9%;color:var(--pencil);opacity:0;pointer-events:none}
 #dates [aria-pressed=true] svg{opacity:1}
 #dates [aria-pressed=true]{color:var(--pencil)}
 #dates [aria-pressed=false]:hover svg{opacity:.38}
 #field .note{font-size:.82em;line-height:1.35;color:#405344;margin-top:1em}
-.packing{display:flex;align-items:center;gap:5vw;padding-block:3.3vw 4.4vw;border-top:2px solid #163e342f;position:relative}
+.packing{display:flex;align-items:center;gap:5vw;padding-block:3vw 6vw;position:relative}
 .packing>div{flex:1}
 .packing h3{font-size:clamp(29px,2.65vw,47px)}
 .packing p{margin-top:.5em}
-.packing svg{width:16%;max-width:245px;flex:none}
+.packing svg{width:23%;max-width:345px;flex:none}
 #impact{background:#123f39;color:var(--paper);display:grid;grid-template-columns:48% 52%;align-items:center}
 #impact img{width:100%;height:100%;object-fit:cover;object-position:55% 40%}
 .story{padding:5.5vw 5vw 5.5vw max(6vw,calc(50vw - 780px))}
@@ -93,13 +93,45 @@ footer a{display:flex;align-items:center;min-height:44px}
 footer a:last-child{color:var(--sun)}
 footer a:last-child:hover{color:white}
 .printonly,[hidden]{display:none!important}
+/* The opening and the guide share the rough edge of the printed sheet. */
+.flyover{position:absolute;width:18%;left:52%;top:4%;pointer-events:none}
+.ribbon{z-index:1}
+.ribbon:before{content:"";position:absolute;inset:-8px 0;background:var(--sun);z-index:-1;clip-path:polygon(0 0,8% 4%,12% 3%,18% 6%,27% 3%,34% 5%,38% 2%,52% 5%,66% 3%,77% 5%,84% 4%,97% 1%,100% 2%,100% 96%,89% 97%,82% 95%,71% 100%,61% 96%,55% 98%,39% 97%,24% 94%,17% 97%,11% 96%,6% 100%,0 98%)}
+.ribbon:after{inset:-3px 0}
+#jobs{display:flex;align-items:center;gap:7%;margin-top:1em}
+#jobs button{display:flex;align-items:center;gap:.4em;min-height:48px;font-weight:650;line-height:1.15;text-align:left;flex:0 1 auto}
+#jobs svg{width:1.65em;flex:none}
+#jobs [aria-pressed="false"] .tick{display:none}
+#jobs button:hover,#jobs [aria-pressed="true"]{color:var(--pencil)}
+#field #job{margin-top:.16em}
+#field .time{margin-top:1.1em}
+#plan:focus,#packing:focus,#impact:focus{outline-offset:-4px}
+#impact:focus{outline-color:var(--sun)}
+/* A stand of firs crosses the fold into the water. */
+#impact{background:#0e302c;grid-template-columns:39% 61%}
+#impact img{clip-path:polygon(3% 0,5% 20%,3% 34%,2% 59%,8% 100%,100% 100%,100% 0);object-position:61% 45%}
+.story{padding:4vw 0 4vw max(6vw,calc(50vw - 780px));z-index:1}
+#impact p{max-width:40ch}
+#impact h2{line-height:.95}
+.fringe{position:absolute;width:100%;height:min(6.3vw,92px);left:0;bottom:calc(100% - 1px);pointer-events:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .flyover{animation:cross 3s ease-out}
+ @keyframes cross{from{transform:translate(20%,28%)}to{transform:none}}
+ #bank-route:not([hidden]) path:first-child+path{animation:track 1.8s ease-out}
+ #plan:target .route{animation:track 2s ease-out}
+ @keyframes track{from{stroke-dashoffset:78}to{stroke-dashoffset:0}}
+ #dates [aria-pressed=true] path{animation:draw .38s ease-out}
+ @keyframes draw{from{stroke-dasharray:0 480}to{stroke-dasharray:480 0}}
+}
 @media screen and (max-width:1090px){
+ .next{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+ .next .action{grid-column:2;grid-row:1/3}
  .mast{min-height:72px}.brand{font-size:30px}.brand svg{width:52px}.brand small{font-size:10px}
  .next{min-height:96px}.action{padding:.75em 1em;min-height:48px}
  #field{padding:40px 5vw 40px 0}
  #field h2{font-size:4.6vw}
  .packing{gap:3.5vw}
- .story{padding:5vw}
+ .story{padding:5vw 0 5vw 5vw}
  footer .wrap{gap:1em}
 }
 @media screen and (max-width:870px){
@@ -114,9 +146,11 @@ footer a:last-child:hover{color:white}
  #dates b{font-size:clamp(24px,5vw,32px)}
  #dates{max-width:100%}
  .packing{padding-block:40px}
- .packing svg{width:14%}
+ .packing svg{width:19%}
+ .stand{display:none}
  #impact{grid-template-columns:100%}
- #impact img{max-height:55vw;object-position:50% 22%}
+ .fringe{height:min(9vw,64px)}
+ #impact img{clip-path:none;max-height:65vw;object-position:50% 22%}
  .story{padding:48px 6%;width:min(100%,670px);margin:auto}
  footer .wrap{flex-wrap:wrap;gap:3px 16px}
  footer span{order:3;width:100%;padding-bottom:12px}
@@ -128,6 +162,8 @@ footer a:last-child:hover{color:white}
  nav{gap:4vw}nav a:first-child{display:none}
  .poster{height:82vw}
  .poster img{object-position:88% 50%}
+ .flyover{width:28%;left:25%;top:4%}
+ #jobs{gap:4%}
  .poster .wrap{padding-top:4vw}
  h1{font-size:9.5vw;line-height:.98}
  :lang(es) h1{font-size:8.4vw;max-width:51vw}
@@ -136,37 +172,52 @@ footer a:last-child:hover{color:white}
  .next h2{font-size:clamp(26px,7.3vw,38px)}
  .next p{margin:6px 0 16px}
  .action{width:100%}
- .packing{display:grid;grid-template-columns:1fr 23%;gap:22px 2%;width:88%;padding:28px 0 36px}
+ .packing{display:grid;grid-template-columns:1fr 32%;gap:22px 2%;width:88%;padding:28px 0 36px}
  .packing>div:last-child{grid-column:1/-1}
  .packing svg{width:100%}
  #map text{font-size:31px}
  #map text.water{font-size:27px}
  #map text.comp{font-size:27px}
  #field{padding:22px 0 28px}
- #dates small{font-size:14px}
+ 
  #dates b{font-size:clamp(21px,6vw,30px)}
  footer .wrap{display:block;padding:22px 0 15px}
  footer span{display:block;font-size:14px;padding:4px 0}
  .story{padding:36px 6%}
  #impact img{max-height:none}
+ .packing{padding-bottom:46px}
+ .fringe{height:44px}
 }
 @media screen and (max-width:380px){
  .mast{gap:3vw;font-size:14px}
  .brand{font-size:22px;gap:3px}.brand svg{width:38px}.brand small{font-size:7px}
 }
 @page{size:auto;margin:12mm}
+@media screen{
+ .imprint{background:#163f3a;color:#fff0d1}
+ .imprint .wrap{display:flex;justify-content:space-between;align-items:center;font-size:clamp(.82rem,1vw,1rem);line-height:1.1}
+ .imprint a{display:flex;align-items:center;min-height:36px;color:#ffd27a;font-weight:640}
+ .imprint a:hover{color:white}
+ #guide-lang{margin:-.6rem 0 .6rem;display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:#8c3118;font-size:clamp(15px,1vw,18px)}
+ #guide-lang:hover{color:var(--ink)}
+ .poster{height:clamp(38vw,calc(100svh - 232px),50vw)}
+}
+@media screen and (max-width:675px){.poster{height:82vw}}
 @media print{
+ #guide-lang{display:none}
  body{background:white;font-size:12pt;line-height:1.35;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .skip,header,.opening,.time,#dates,#print,#impact,footer,#plan:after,.note{display:none!important}
+ .skip,header,.opening,.time,#jobs,#dates,#print,#impact,footer,#plan:after,.note{display:none!important}
  .printonly{display:flex!important;justify-content:space-between;align-items:center}
  .printhead{font:560 19pt/1.2 var(--display);padding-bottom:8pt}
+ .printhead span{display:flex;align-items:center;gap:10pt}
+ .printhead svg{width:27pt}
  .printhead small{font:600 11pt var(--text)}
  .spread{display:block;background:var(--map)}
  figure{height:116mm;overflow:hidden}
- #map{width:138mm;position:relative;margin:auto}
- #field{padding:5mm 7mm}
+ #map{width:132mm;position:relative;margin:auto}
+ #field{padding:6mm 7mm}
  #field h2{font-size:23pt}
- #field>p{margin-top:3mm}
+ #field>p,#field #job{margin-top:2mm}
  .packing{width:100%;gap:7mm;padding-block:6mm;border:none;align-items:start}
  .packing h3{font-size:18pt}
  .packing svg{display:none}
@@ -177,18 +228,19 @@ footer a:last-child:hover{color:white}
 <body id="top">
 <a class="skip" href="#plan" data-es="Ir al mapa">Skip to map</a>
 <header>
+<div class="imprint"><div class="wrap"><span data-es="Organización ficticia">Fictional river trust</span><a href="/services/websites-and-branding/#river" data-es="Volver a Dudley">Back to Dudley</a></div></div>
 <div class="wrap mast">
 <a class="brand" href="#top" aria-label="Alder Reach River Trust">
-<svg viewBox="0 0 94 84" aria-hidden="true">
+<svg viewBox="0 0 94 84" aria-hidden="true"><g id="birdmark">
 <path fill="currentColor" d="M1 29L27 17Q40-1 60 9C70 13 74 20 93 18Q84 23 70 20L87 27Q79 28 68 25C70 38 58 44 45 50Q34 55 33 61C47 55 53 57 69 62Q77 64 88 60C78 71 64 69 51 65Q33 61 20 68C17 52 29 44 43 38C54 33 60 28 54 23Q51 20 39 22Z"/>
 <path fill="var(--ink)" d="M23 19Q48-1 67 19Q59 16 54 17Q47 12 39 17L28 20M31 56C40 44 66 41 65 26Q64 39 44 45Z"/>
 <path fill="var(--sun)" d="M0 29L28 16L34 21L0 29M8 78Q27 64 53 71Q71 76 84 71Q73 82 51 77T8 78"/>
-<circle cx="42" cy="15.6" r="5" fill="var(--sun)"/><circle cx="42" cy="15.6" r="2.8" fill="var(--ink)"/>
+<circle cx="42" cy="15.6" r="5" fill="var(--sun)"/><circle cx="42" cy="15.6" r="2.8" fill="var(--ink)"/></g>
 </svg>
 <span>Alder Reach<small>River Trust</small></span>
 </a>
 <nav aria-label="Main" data-aria="Navegación principal">
-<a href="#plan" data-es="Voluntariado">Volunteer</a>
+<a href="#packing" data-es="Qué llevar">What to bring</a>
 <a href="#impact" data-es="El río">The river</a>
 </nav>
 <button id="lang" lang="es" type="button">Español</button>
@@ -198,12 +250,16 @@ footer a:last-child:hover{color:white}
 <section class="opening">
 <div class="poster">
 <img src="bend.webp" width="1774" height="887" alt="" fetchpriority="high">
+<svg class="flyover" viewBox="0 0 278 96" aria-hidden="true">
+<defs><path id="inflight" d="M0 19Q14 20 28 28L34 26Q46 10 77 6Q55 14 45 29L43 32L59 36L42 36L51 40L32 36L27 34L17 33L13 34L-2 33L5 31Q10 27 16 30L23 30Q17 24 0 19Z"/></defs>
+<g fill="#0c3631"><use href="#inflight" transform="translate(68 8) rotate(-12)"/><use href="#inflight" transform="translate(158 35) rotate(12) scale(.78)"/><use href="#inflight" transform="translate(209 10) rotate(6) scale(.51)"/></g>
+</svg>
 <div class="wrap"><h1><span data-es="Regálale">Give the river</span> <span data-es="una mañana al río.">a morning.</span></h1></div>
 </div>
 <div class="ribbon">
 <div class="wrap next">
 <h2 data-es="Limpieza en Otter Bend">Otter Bend cleanup</h2>
-<p data-es="Sábados de 9 a 11 de la mañana">Saturdays from 9 to 11 am</p>
+<p data-es="Sábados alternos de 9 a 11 de la mañana">Every other Saturday, 9 to 11 am</p>
 <a href="#plan" class="action">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2 5L9 2L16 5L22 2V19L16 22L9 19L2 22ZM9 2V19M16 5V22"/></svg>
 <span data-es="Ver mapa y fechas">See map and dates</span></a>
@@ -211,11 +267,11 @@ footer a:last-child:hover{color:white}
 </div>
 </section>
 <section id="plan" tabindex="-1" aria-labelledby="meet">
-<div class="printonly printhead">Alder Reach River Trust <small data-es="Limpieza en Otter Bend">Otter Bend cleanup</small></div>
+<div class="printonly printhead"><span><svg aria-hidden="true" viewBox="0 0 94 84"><use href="#birdmark"/></svg>Alder Reach River Trust</span> <small data-es="Limpieza en Otter Bend">Otter Bend cleanup</small></div>
 <div class="spread">
 <figure>
 <svg viewBox="0 0 760 670" id="map" role="img" aria-labelledby="route-title" xmlns="http://www.w3.org/2000/svg">
-<title id="route-title" data-es="Desde el estacionamiento norte de Otter Bend, sigue el camino de puntos hasta la mesa amarilla antes del puente.">From the Otter Bend north lot, follow the dotted path to the yellow table before the footbridge.</title>
+<title id="route-title">From the north lot, follow the dotted path to the yellow table before the footbridge.</title>
 <defs>
 <path id="fir" d="M-1 0L-2-10L-14-7L-9-13L-17-10L-10-19L-14-18L-8-24L-13-22L-5-35L-9-32L-4-42L-7-40L-2-51L-4-50L0-63L5-47L3-48L9-36L5-38L12-26L7-28L16-16L10-19L18-10L11-12L16-7L2-10L2 0Z"/>
 <g id="pine">
@@ -284,6 +340,30 @@ footer a:last-child:hover{color:white}
 <use href="#walk" fill="none" stroke="#938b61" stroke-width="27"/>
 <use href="#walk" fill="none" stroke="#fff7d2" stroke-width="23"/>
 <use href="#walk" fill="none" stroke="#b43916" stroke-width="7" class="route"/>
+<!-- The gate notice faces the road into the north lot. -->
+<g transform="translate(73 201) rotate(-4)" stroke="#123b33" stroke-width="4">
+<path fill="#a86430" d="M-17 0H-10V32H-17ZM13 0H20V32H13Z"/>
+<path fill="#c68e44" d="M-22-22H24V9H-22Z"/>
+<path fill="#efb552" d="M-31-22L2-36L34-22Z"/>
+<path fill="#fff1c9" stroke="none" d="M-13-16H14V3H-13Z"/><path d="M-9-10H9M-9-3H4" stroke-width="2.6"/>
+</g>
+<text x="25" y="273" data-es="Aviso">Notice</text>
+<path d="M75 250L76 234" class="call"/>
+<g id="bank-route">
+<path d="M394 352Q329 376 276 381Q221 386 181 420" fill="none" stroke="#fff8d2" stroke-width="16" stroke-linecap="round"/>
+<path d="M394 352Q329 376 276 381Q221 386 181 420" fill="none" stroke="#ae3817" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round"/>
+<path d="M161 403L188 428M188 399L161 429" stroke="#fff8d2" stroke-width="15" fill="none" stroke-linecap="round"/>
+<path d="M161 403L188 428M188 399L161 429" stroke="#aa3419" stroke-width="7" fill="none" stroke-linecap="round"/>
+<text x="94" y="380" data-es="Orilla">Bank</text>
+</g>
+<g id="chairs" hidden>
+<g id="chair" transform="translate(512 284) rotate(6)" stroke="#092e2c" stroke-width="4" stroke-linejoin="round">
+<path d="M-13-10L11 17M-11 18L9-11M-11-10L-13-32M11-10L10-32" fill="none"/>
+<path d="M-16-36H13V-22H-16ZM-12-11H10L17-4H-17Z" fill="#f1bd39"/>
+</g>
+<use href="#chair" transform="translate(32 9)"/>
+<text x="483" y="335" data-es="Sillas">Chairs</text>
+</g>
 <g transform="translate(174 158) rotate(-8)">
 <rect x="-30" y="-28" width="60" height="56" rx="4" fill="var(--ink)" stroke="#fff3d2" stroke-width="4"/>
 <path fill="#fff4d3" fill-rule="evenodd" d="M-11-17H2C22-17 21 7 3 7H-4V18H-11ZM-4-11V1H3C10 1 11-11 2-11Z"/>
@@ -302,7 +382,7 @@ footer a:last-child:hover{color:white}
 <path fill="#ffdd43" d="M-32-5L-24-16H27L32-5Z"/>
 <path fill="#b43719" d="M-21-19V-66L15-57L-17-46L-18-19Z"/>
 </g>
-<g fill="#a33517"><path d="M207 173l27-8-3 4zM204 162l22-14-4 6zM196 153l10-19 3-1zM469 293l9-19 5 1zM475 299l18-13 2 4zM482 308l20-6 4 4z"/></g>
+<g fill="#a33517"><path d="M207 173l27-8-3 4zM204 162l22-14-4 6zM196 153l10-19 3-1zM464 293l3-15 5 1zM469 299l15-12 1 4zM476 306l15-5 2 4z"/></g>
 <path d="M336 280Q368 272 405 304" class="call"/>
 <path d="M551 493L534 498L501 484" class="call"/>
 <g transform="translate(68 114)">
@@ -318,28 +398,50 @@ footer a:last-child:hover{color:white}
 </svg>
 </figure>
 <div id="field">
+<button id="guide-lang" lang="es" type="button">Guía en español</button>
 <h2 id="meet" data-es="Nos vemos en la mesa amarilla.">Meet at the yellow table.</h2>
-<p><strong data-es="Llega a las 8:45 de la mañana.">Arrive at 8:45 am.</strong> <span data-es="Desde el estacionamiento norte, sigue el camino pavimentado hasta la mesa, justo antes del puente. No hay escalones.">Take the paved path from the north lot to the table just before the footbridge. It’s step-free all the way.</span></p>
-<p class="time" data-es="Limpiezas los sábados de 9 a 11 de la mañana">Saturday cleanups from 9 to 11 am</p>
+<p><strong data-es="Llega a las 8:45 de la mañana.">Arrive at 8:45 am.</strong> <span data-es="Desde el estacionamiento norte, sigue el camino pavimentado hasta la mesa, justo antes del puente. No hay escalones.">From the north lot, follow the paved path to the table just before the footbridge. There are no steps.</span></p>
 <p id="printed" class="printonly" style="font-weight:650"></p>
-<p class="printonly" data-es="Recoge sedales y basura en pareja o ayuda a separar lo recogido en la mesa.">Work in pairs to pick up fishing line and litter, or sort what comes back to the table.</p>
-<div id="dates" role="group" aria-label="Saturday openings. Choose a date for the printed guide." data-aria="Plazas para los sábados. Elige la fecha para imprimir la guía."></div>
+<div id="jobs" role="group" aria-label="Choose a job for your guide" data-aria="Elige una tarea para tu guía">
+<button id="walk-bank" type="button" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path id="box" fill="none" stroke="currentColor" stroke-width="2.5" d="M4 9L30 7L31 35L5 36L4 8Z"/><path class="tick" d="M5 19L15 24Q29 7 39 2Q24 19 16 32Z" fill="currentColor"/></svg><span data-es="Recorrer la orilla">Walk the bank</span></button>
+<button id="sort" type="button" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#box"/><path class="tick" d="M5 19L15 24Q29 7 39 2Q24 19 16 32Z" fill="currentColor"/></svg><span data-es="Separar en la mesa">Sort at the table</span></button>
+</div>
+<p id="job" aria-live="polite">Pick up line and litter in pairs along the muddy bank west of the table. Wear boots.</p>
+<p class="time" data-es="Elige un sábado de 9 a 11 de la mañana">Choose a Saturday, 9 to 11 am</p>
+<div id="dates" role="group" aria-label="Choose a date for your guide" data-aria="Elige la fecha de tu guía"></div>
 <button type="button" class="action" id="print">
 <svg viewBox="0 0 26 26" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"><path d="M6 8V2H20V8M6 19H2V8H24V19H20M6 14H20V24H6ZM9 18H17M9 21H17M19 11H22"/></svg>
 <span id="print-label" aria-live="polite">Print the field guide</span></button>
-<p class="note" data-es="Fechas ficticias. No se reservan plazas.">Sample dates only. No spots are reserved.</p>
+<p class="note" data-es="Fechas ficticias. No se reservan plazas.">Fictional dates. This guide doesn’t reserve a spot.</p>
 </div>
 </div>
-<div class="wrap packing">
+<div class="wrap packing" id="packing" tabindex="-1">
 <div>
 <h3 data-es="Qué llevar">What to pack</h3>
-<p data-es="Trae agua, calzado cerrado y un impermeable. Te damos guantes, pinzas y bolsas.">Bring water, closed shoes and a raincoat. We’ll bring the gloves, grabbers and bags.</p>
+<p data-es="Trae agua, un impermeable y calzado cerrado. Te damos guantes, pinzas y bolsas.">Bring water, a raincoat and closed shoes. We’ll bring gloves, grabbers and bags.</p>
 </div>
-<svg viewBox="0 0 240 182" aria-hidden="true">
+<svg viewBox="0 0 336 252" aria-hidden="true">
+<g transform="translate(56 142) rotate(-12)" fill="#3c8278" stroke="#143c35" stroke-width="5" stroke-linejoin="round">
+<path fill="none" d="M-17-82C-74-108-39-147-15-106L0-95" stroke-width="9"/>
+<path d="M-23-93H23V-75L34-56Q39-47 39-25V70Q39 83 26 83H-26Q-39 83-39 70V-25Q-39-47-34-56L-23-75Z"/>
+<path fill="#77b698" stroke="none" d="M-18-80H-9L-14-58L-17-32V59L-31 61V-33Q-29-53-18-73Z"/>
+<path d="M-38-36H38V35H-38Z" fill="#f8db97"/>
+<path fill="#c3441e" stroke="none" d="M-21 1A21 21 0 1 1 21 1L0 11Z"/>
+<path fill="#154437" stroke="none" d="M-35 8L-25-8L-23 0L-14-4L-1 9L16-8L35 2V26H-35Z"/>
+<path stroke="#f8db97" stroke-width="2.5" d="M-8 17L14 16M-16 21L4 20"/>
+<rect x="-27" y="-104" rx="3" width="54" height="27" fill="#ce5022"/>
+<path d="M-17-100V-84M-9-100V-85M0-100V-84M9-100V-85M17-100V-84" stroke-width="2"/>
+</g>
+<g transform="translate(219 135) rotate(36)" stroke="#143c35" stroke-width="4" fill="#c6cfaa" stroke-linejoin="round">
+<path d="M-6-82V84H6V-82Z"/><path d="M-14-64H14L29-97L20-121L18-99L2-80L-16-96L-21-122L-29-95Z" fill="#dd9d32"/>
+<path d="M-13 58H12V88L-31 106L-43 94L-11 76Z" fill="#d65732"/>
+<path d="M-36 85L-30 67L-10 77L-20 87Z" fill="#2d6449"/>
+</g>
+<g transform="translate(86 54) rotate(-7 120 93)">
 <defs>
 <g id="glove" stroke="#143c35" stroke-width="4" stroke-linejoin="round">
-<path fill="#dda042" d="M-41 14L-52-21Q-54-34-45-32Q-38-33-33-18L-30-7L-38-56Q-38-71-29-68Q-20-69-17-52L-13-27L-20-76Q-22-91-9-90Q-3-90-1-78L5-30L3-86C4-102 22-101 23-86L24-32L30-76Q34-90 44-83Q49-80 46-63L41-12Q57-47 71-36Q77-30 62-8Q53 6 48 26L35 45L-14 51Q-36 34-41 14Z"/>
-<path fill="#f1c96a" stroke="none" d="M-28-58L-16-21L-19-3L-31-54ZM-13-82L2-20L-7-34ZM12-89L19-44L11-39ZM38-78L37-35L31-47ZM-24-3L25-9L2 32Z"/>
+<path fill="#dda042" d="M-37 14L-43-46Q-44-59-34-59Q-25-59-24-49L-17-21L-20-76Q-22-91-9-90Q-3-90-1-78L5-30L3-86C4-102 22-101 23-86L24-32L30-76Q34-90 44-83Q49-80 46-63L41-12Q57-47 71-36Q77-30 62-8Q53 6 48 26L35 45L-14 51Q-36 34-41 14Z"/>
+<path fill="#f1c96a" stroke="none" d="M-35-52L-24-21L-28-9L-38-48ZM-13-82L2-20L-7-34ZM12-89L19-44L11-39ZM38-78L37-35L31-47ZM-24-3L25-9L2 32Z"/>
 <path fill="#1c5544" d="M-27 43L40 34L47 67L-25 78Z"/>
 <path stroke-width="2.7" fill="none" d="M-26-4L-6 3L4-5L26 1L33-10M34-2L19 8L9 31M-26 18L-18 37M-18 24L-12 37M52-13L32 14L22 34M-22 10L-5 16"/>
 <path stroke="#f0c367" stroke-width="2" d="M-19 48L-16 71M-12 47L-9 70M-5 47L-2 69M2 45L5 68M9 44L12 67M16 43L19 66M23 42L26 65M30 41L33 64M37 40L40 63"/>
@@ -347,19 +449,38 @@ footer a:last-child:hover{color:white}
 </defs>
 <use href="#glove" transform="translate(91 90) rotate(-50) scale(-.78 .78)"/>
 <use href="#glove" transform="translate(141 104) rotate(32) scale(.85)"/>
-</svg>
+</g></svg>
 <div>
 <h3 data-es="Si llueve">If it rains</h3>
-<p data-es="Seguimos si llovizna. Si hay tormenta o crecida, cancelamos. Consulta el aviso en la entrada norte.">Light rain is fine. High water or thunderstorms cancel the cleanup. Check the notice at the north gate.</p>
+<p data-es="Seguimos si llovizna. Si hay tormenta o crecida, cancelamos. Lee el aviso al entrar al estacionamiento norte.">Check the notice as you enter the north lot. We work in drizzle. We call it off for high water or thunder.</p>
 </div>
 </div>
-<div class="printonly printfoot"><span data-es="Puedes separar la basura en una silla.">Seated sorting is available.</span><span data-es="Evento ficticio. Sin reservas.">Fictional event. No reservations.</span></div>
+<div class="printonly printfoot"><span data-es="Trae esta guía a la mesa amarilla.">Bring this guide to the yellow table.</span><span data-es="Evento ficticio. Sin reservas.">Fictional event. No reservations.</span></div>
 </section>
 <section id="impact" tabindex="-1">
+<svg viewBox="0 0 1400 180" preserveAspectRatio="none" aria-hidden="true" class="fringe">
+<defs><path id="spruce" d="M-3 0V-33L-34-21L-21-36L-27-33L-17-46L-24-43L-12-62L-17-59L-9-73L-13-70L-6-87L-9-85L-1-111L7-87L5-89L11-72L8-74L18-57L12-59L26-42L18-46L30-32L23-34L35-21L2-31L3 0Z"/></defs>
+<g fill="#708054">
+<use href="#spruce" transform="translate(550 191) scale(1)"/><use href="#spruce" transform="translate(580 178) scale(1.34)"/><use href="#spruce" transform="translate(637 169) scale(1.06)"/><use href="#spruce" transform="translate(669 157) scale(.89)"/><use href="#spruce" transform="translate(709 181) scale(1.08)"/>
+</g>
+<g fill="#0e302c"><path d="M0 180Q173 161 346 169Q460 168 554 131Q620 105 754 180Z"/>
+<use href="#spruce" transform="translate(402 185) scale(.39)"/><use href="#spruce" transform="translate(428 178) scale(.52)"/><use href="#spruce" transform="translate(449 179) scale(.75)"/><use href="#spruce" transform="translate(477 174) scale(.67)"/><use href="#spruce" transform="translate(501 174) scale(1.22)"/><use href="#spruce" transform="translate(539 170) scale(.8)"/><use href="#spruce" transform="translate(608 170) scale(1.47)"/><use href="#spruce" transform="translate(661 170) scale(.61)"/>
+</g></svg>
+<svg class="stand" aria-hidden="true" viewBox="0 0 160 500" preserveAspectRatio="none" style="position:absolute;left:39%;top:0;width:12%;height:100%;z-index:1">
+<path fill="#0e302c" d="M0 0H42L49 165L33 193L61 334L96 447L133 500H0Z"/>
+<g fill="#0e302c">
+<use href="#spruce" transform="translate(40 144) scale(1.5)"/>
+<use href="#spruce" transform="translate(49 217) scale(1.6)"/>
+<use href="#spruce" transform="translate(38 303) scale(1.75)"/>
+<use href="#spruce" transform="translate(72 390) scale(1.35 2.05)"/>
+<use href="#spruce" transform="translate(47 441) scale(1.87 2.6)"/>
+<use href="#spruce" transform="translate(109 512) scale(1.28 1.76)"/>
+<use href="#spruce" transform="translate(87 502) scale(1.25 1.8)"/></g>
+</svg>
 <div class="story">
 <h2 data-es="Donde pescan las garzas.">Where the herons fish.</h2>
 <p data-es="El río deja sedales entre las raíces. Una sola lazada puede atrapar la pata de una garza. Por eso revisamos la misma orilla después de cada crecida.">The river leaves fishing line tangled in the roots. A single loop can catch a heron’s leg. That’s why we walk the same stretch of bank after every rise in the water.</p>
-<p data-es="De 9 a 11 de la mañana, recogemos sedales y basura en pareja. También puedes ayudar a separar lo recogido desde una silla en la mesa amarilla.">From 9 to 11 am we work in pairs, picking up line and litter. Prefer to sit? You can sort what comes back to the yellow table.</p>
+<p data-es="Al llegar, mira entre las piedras del puente. Tal vez veas una garza inmóvil, con el pico a un dedo del agua.">When you get here, look between the rocks by the bridge. You might catch one standing stock-still, its bill an inch above the water.</p>
 </div>
 <img src="shallows.svg" alt="" width="1110" height="728">
 </section>
@@ -394,48 +515,71 @@ grove(444,195,16,55,25,.86);
 grove(647,588,35,104,44,1.2);
 grove(695,135,9,47,37,.85);
 grove(545,599,7,27,28,.85);
-let spanish=false,slot=0;
+let spanish=false,slot=0,seated=false;
 const tr=(en,es)=>spanish?es:en;
 const today=new Date();
-const saturdays=[2,6,4].map((spots,i)=>{
+const saturdays=Array.from({length:3},(_,i)=>{
   const day=new Date(today.getFullYear(),today.getMonth(),today.getDate(),12);
   day.setDate(day.getDate()+7-(day.getDay()+1)%7+14*i);
-  return {day,spots};
+  return {day};
 });
 const strings=[...document.querySelectorAll('[data-es]')].map(n=>[n,n.textContent]);
 const labels=[...document.querySelectorAll('[data-aria]')].map(n=>[n,n.getAttribute('aria-label')]);
-const dates=saturdays.map(({day,spots},i)=>{
+const dates=saturdays.map(({day},i)=>{
   const b=document.createElement('button');
   b.type='button';
-  b.innerHTML='<svg viewBox="0 0 170 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor"><path d="M117 8C58-4 3 20 6 54S78 103 130 84C183 66 172 14 103 9" stroke-width="3.3"/><path d="M132 14C69-9 13 22 9 46C3 90 105 109 151 72" stroke-width="1.6"/></svg><b></b><small></small>';
+  b.innerHTML='<svg viewBox="0 0 170 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor"><path d="M117 8C58-4 3 20 6 54S78 103 130 84C183 66 172 14 103 9" stroke-width="3.3"/><path d="M132 14C69-9 13 22 9 46C3 90 105 109 151 72" stroke-width="1.6"/></svg><b></b>';
   b.addEventListener('click',()=>{slot=i;refresh()});
   $('dates').append(b);
   return b;
 });
+function selectJob(isSeated){
+  seated=isSeated;
+  $('walk-bank').setAttribute('aria-pressed',String(!seated));
+  $('sort').setAttribute('aria-pressed',String(seated));
+  $('bank-route').toggleAttribute('hidden',seated);
+  $('chairs').toggleAttribute('hidden',!seated);
+  $('job').textContent=seated
+    ? tr('Sit at the yellow table. Separate cans from litter and wind loose line onto spools.', 'Siéntate en la mesa amarilla. Separa las latas de la basura y enrolla los sedales en carretes.')
+    : tr('Work in pairs west of the table. Wear boots for the muddy bank and use a grabber to pick up line and litter.', 'En pareja, recojan sedales y basura al oeste de la mesa. Lleven botas para el barro y usen las pinzas.');
+  $('route-title').textContent=tr('From the north lot follow the paved path to the yellow table before the bridge. ', 'Desde el estacionamiento norte, sigue el camino pavimentado hasta la mesa amarilla antes del puente. ')+
+    (seated ? tr('The chairs are beside the table.','Las sillas están junto a la mesa.') : tr('Walk west from the table along the bank.','Camina hacia el oeste por la orilla.'));
+}
+$('walk-bank').addEventListener('click',()=>{selectJob(false); refresh()});
+$('sort').addEventListener('click',()=>{selectJob(true); refresh()});
 function refresh(){
   const fmt=(i,long=false)=>saturdays[i].day.toLocaleDateString(tr('en-US','es-US'),long?{weekday:'long',month:'long',day:'numeric',year:'numeric'}:{day:'numeric',month:'short'}).replace(/\.$/,'');
   dates.forEach((b,i)=>{
-    const spots=saturdays[i].spots, caption=spots+tr(' spots',' plazas');
+
     b.querySelector('b').textContent=fmt(i);
-    b.querySelector('small').textContent=caption;
-    b.setAttribute('aria-label',fmt(i,true)+', '+caption);
+
+    b.setAttribute('aria-label',fmt(i,true));
     b.setAttribute('aria-pressed',String(slot===i));
   });
   $('print-label').textContent=tr('Print guide for ','Imprimir guía del ')+fmt(slot);
   const full=fmt(slot,true);
-  $('printed').textContent=full[0].toUpperCase()+full.slice(1)+tr(', 9 to 11 am',', de 9 a 11 de la mañana');
+  $('printed').textContent=full[0].toUpperCase()+full.slice(1)+tr(', 9 to 11 am',', de 9 a 11 de la mañana')+'. '+$(seated?'sort':'walk-bank').textContent;
 }
 $('print').addEventListener('click',()=>window.print());
-$('lang').addEventListener('click',()=>{
+function setLanguage(event){
+  const btn=event.currentTarget, top=btn.getBoundingClientRect().top;
   spanish=!spanish;
   document.documentElement.lang=tr('en','es');
   document.title='Alder Reach River Trust | '+tr('Otter Bend cleanup','Limpieza en Otter Bend');
   $('lang').lang=tr('es','en');
   $('lang').textContent=tr('Español','English');
+  $('guide-lang').lang=tr('es','en');
+  $('guide-lang').textContent=tr('Guía en español','Guide in English');
   for(const [node,en] of strings)node.textContent=tr(en,node.dataset.es);
   for(const [node,en] of labels)node.setAttribute('aria-label',tr(en,node.dataset.aria));
+  selectJob(seated);
   refresh();
-});
+  if(btn.id==='guide-lang')window.scrollBy(0,btn.getBoundingClientRect().top-top);
+  else if(location.hash==='#plan')$('plan').scrollIntoView({block:'start'});
+}
+$('lang').addEventListener('click',setLanguage);
+$('guide-lang').addEventListener('click',setLanguage);
+selectJob(false);
 refresh();
 </script>
 </body>
