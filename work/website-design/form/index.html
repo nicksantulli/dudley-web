@@ -4,209 +4,248 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<meta name="description" content="Explore three fictional homes and prepare a private project brief with Form & Firth, an architecture website concept by Dudley.">
+<meta name="description" content="Three residential studies in photographs and drawings. Form &amp; Firth is a fictional architecture practice by Dudley.">
 <title>Form &amp; Firth | Residential architecture</title>
 <link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="hanken.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:News;src:url(newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--paper:#fff;--ink:#141a18;--slate:#46514d;--night:#101613;--mist:#e8ecea;--g:clamp(20px,5vw,110px);--space:clamp(64px,8.5vw,168px);--display:News,Georgia,serif}
+:root{--ink:#18201e;--paper:#fafaf7;--dark:#18221f;--white:#fff;--g:clamp(22px,4.45vw,120px);--air:clamp(68px,9vw,204px);--type:News,Georgia,serif;--small:clamp(15px,1.19vw,24px)}
 *{box-sizing:border-box}
-body,h1,h2,h3,p,figure,fieldset,legend{margin:0;padding:0}
-body{font:450 clamp(16px,1.3vw,22px)/1.45 Hanken,sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3{font-family:var(--display);font-weight:410;line-height:1;letter-spacing:-.037em;text-wrap:balance}
-h2{font-size:clamp(3.3rem,6.8vw,10rem)}
-h3{font-size:clamp(2.5rem,4vw,6rem)}
-a,button{display:inline-flex;min-height:44px;align-items:center;color:inherit;font:inherit;cursor:pointer;text-decoration:none;background:transparent;border:0;padding:0}
-a:hover,button:hover,.line{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.line:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid currentColor;outline-offset:5px}
-[tabindex="-1"]:focus{outline:none}
-img,svg{display:block;max-width:100%}
-img{object-fit:cover;width:100%;height:100%}
-.mark{width:54px;height:42px;fill:currentColor}
-.skip{position:absolute;z-index:1;top:-90px;background:var(--paper);color:var(--ink);padding:8px}
-.skip:focus{top:1rem;left:1rem}
-.cover{background:var(--night);color:#fff;position:relative;isolation:isolate;min-height:max(660px,100svh);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3.2vh,50px) var(--g) clamp(20px,4vh,60px)}
-.cover>img,.cover::after{position:absolute;inset:0;z-index:-2;object-position:48% 69%;filter:saturate(.67)}
-.cover::after{content:"";z-index:-1;background:linear-gradient(180deg,#08100ec9,transparent 24%,transparent 70%,#08100ef5),linear-gradient(90deg,#08100e62,transparent 62%)}
-.top,.foot,.brand,nav,.actions,.meta,.views,.summary header{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2.7vw,60px)}
-.brand{gap:clamp(18px,2vw,44px)}
-.brand .line{font-size:max(.78em,14px);text-underline-offset:4px}
-nav{font-size:clamp(16px,1.4vw,22px)}
-.title{margin:clamp(66px,8svh,160px) 0 auto}
-h1{font-size:min(12vw,20.8svh);line-height:.795;letter-spacing:-.043em;font-weight:445;margin-left:-.04em}
+body,h1,h2,p,figure,dialog{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:430 var(--small)/1.4 Hanken,Arial,sans-serif}
+a,button{appearance:none;border:none;border-radius:0;color:inherit;cursor:pointer;font:inherit;background:none;padding:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.62em}
+button:disabled{cursor:default}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[tabindex="-1"]:focus{outline:0}
+svg,img{display:block}
+[hidden]{display:none!important}
+svg{fill:none;stroke:currentColor}
+img{width:100%;height:100%;object-fit:cover}
+h1,h2,.name{font-family:var(--type);font-weight:380;line-height:.99;letter-spacing:-.048em}
+h2{font-size:clamp(3.7rem,6vw,11rem);margin-left:-.025em}
+p{text-wrap:pretty}
+.skip{position:absolute;top:0;left:4vw;z-index:5;background:var(--paper);padding:8px 18px;transform:translateY(-130%)}
+.skip:focus{transform:translateY(0)}
+.cover{isolation:isolate;position:relative;overflow:hidden;background:var(--dark);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3svh,50px) var(--g) clamp(22px,4.2svh,72px);min-height:max(530px,100svh)}
+.cover>img,.cover:after{position:absolute;inset:0;z-index:-2}
+.cover>img{object-position:50% 64%;filter:saturate(.69)}
+.cover:after{content:"";z-index:-1;background:linear-gradient(180deg,#08100da6,transparent 25%,transparent 73%,#09130ded),linear-gradient(90deg,#0812107d,transparent 63%)}
+.top,.foot,.views,.bar,.controls,.credit{display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,2.75vw,68px)}
+.top>a{margin-left:-.2em}
+.top nav{display:flex;gap:clamp(16px,2.65vw,62px)}
+.symbol{width:1.07em;height:1.07em;flex-shrink:0;stroke-width:1.4}
+.back .symbol{width:.8em}
+.title{margin:clamp(45px,10svh,180px) 0 auto}
+h1{font-size:min(12.4vw,21.4svh);line-height:.8;letter-spacing:-.053em;margin-left:-.041em;white-space:nowrap}
 h1 span{display:block}
-.title p{margin-top:clamp(12px,1vw,24px);letter-spacing:-.02em;font-size:clamp(18px,1.7vw,30px)}
-.foot{margin-top:50px;align-items:end}
-.foot>a{font:410 clamp(30px,2.7vw,52px)/1 var(--display);letter-spacing:-.035em}
-.index{display:flex;align-items:center;gap:clamp(16px,2.2vw,42px)}
-.index a{display:flex;gap:12px;line-height:1.2}
-.index img{width:clamp(64px,7vw,130px);height:auto;aspect-ratio:1.6;filter:saturate(.65)}
-.index a:hover img{filter:none}
-.section{padding:var(--space) var(--g)}
-.intro{display:flex;align-items:start;justify-content:space-between;gap:24px;margin-bottom:clamp(30px,4vw,88px)}
-.intro p{max-width:31em;text-wrap:pretty}
-.house{display:grid;grid-template-columns:1.83fr 1fr;align-items:center;gap:var(--g);margin-bottom:var(--space);scroll-margin-top:4vh}
-.house.flip{grid-template-columns:1fr 1.83fr}
-.flip figure{order:2}
-.house:last-child{margin-bottom:0}
-.house .frame{height:clamp(400px,42vw,820px);background:var(--slate);overflow:hidden}
-.house .frame img{filter:saturate(.55)}
-.house .frame .lodge{object-position:50% 80%}
-.house .frame .ridgeClose{object-position:77% 75%;transform:scale(1.63);transform-origin:80% 65%}
-.house .frame .ridgeWide{object-fit:contain;object-position:center;background:var(--night)}
-.meta{min-height:60px;font-size:clamp(14px,1.05vw,18px);line-height:1.25;gap:12px}
-.views{gap:18px;flex:none}
-.views button{font-weight:600;min-width:44px;justify-content:center;text-decoration:underline;text-underline-offset:4px}
-.views button:hover{text-decoration-thickness:2px}
-.story p{margin-top:16px;color:var(--slate);max-width:33em;text-wrap:pretty}
-.story a{margin-top:14px}
-.drawing{width:100%;max-width:450px;height:auto;color:currentColor;margin:0 auto clamp(22px,3vw,60px);stroke:currentColor;stroke-width:1.15;fill:none;stroke-linejoin:miter}
-.studio{background:var(--night);color:white;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:start}
-.studio h2{max-width:9em}
-.studio p{max-width:30em;text-wrap:pretty}
-.studio div>p{margin-top:1.25em}
-.studio .line{margin-top:26px}
-ol{list-style:decimal-leading-zero;margin:0;padding:0 0 0 2.5em}
-li{padding-left:1em}
-li+li{margin-top:2.2em}
-li h3{font-size:clamp(29px,2.8vw,52px);letter-spacing:-.035em;margin-bottom:.4em}
-li p{color:#d8dfdb}
-.brief{background:var(--mist)}
-.composer{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:start}
-fieldset{border:none;min-width:0}
-fieldset+fieldset{margin-top:1.4em}
-legend{margin-bottom:.42em;font-size:1.23em;font-weight:600;letter-spacing:-.025em}
-.options{display:flex;flex-wrap:wrap;gap:0 1.4em}
-label{display:flex;gap:.52em;align-items:center;min-height:44px;cursor:pointer}
-input{margin:0;width:18px;height:18px;accent-color:var(--ink)}
-.summary{background:var(--paper);padding:clamp(22px,3.4vw,70px);box-shadow:0 18px 44px #1016130a}
-.summary header{gap:16px;justify-content:start;margin-bottom:1.6em}
-.summary .mark{width:43px}
-.summary h3{font-size:clamp(30px,3vw,56px)}
-.summary p{max-width:32em;text-wrap:pretty}
-.printDrawing{display:none}
-.summary h4{font-size:1em;margin:1.4em 0 .3em;font-weight:650}
-.actions{margin-top:2em;gap:20px;flex-wrap:wrap;justify-content:start}
-.solid{background:var(--ink);color:#fff;padding:12px 24px;border-radius:4px}
-.solid:focus-visible{outline-color:var(--ink)}
-.solid:hover{text-decoration:none;background:var(--slate)}
-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:34px var(--g);background:var(--night);color:white;font-size:clamp(14px,1.05vw,18px)}
-footer p{max-width:47em}
-@media(min-aspect-ratio:19/10){.cover>img{object-position:center 70%}}
-@media(max-width:1000px){
- .house{grid-template-columns:1.45fr 1fr}
- .house.flip{grid-template-columns:1fr 1.45fr}
- .intro p{max-width:26em}
- .index a{flex-direction:column;align-items:start;font-size:15px}
- .index img{width:90px}
- .actions{gap:14px}
- .title{margin-top:13vh}
- h1{font-size:min(13vw,20svh)}
+h1 i{font-size:.85em;font-style:normal;letter-spacing:-.08em}
+.title p{font-size:clamp(18px,1.65vw,32px);margin-top:clamp(12px,1.5vw,38px);letter-spacing:-.018em}
+.foot{margin-top:44px}
+.foot>a{font:405 clamp(28px,2.65vw,58px)/1 var(--type);letter-spacing:-.032em;gap:.45em}
+.foot>a svg{width:.6em;height:.6em;margin-top:-.16em;stroke-width:1.4}
+.views img{width:clamp(64px,6.2vw,136px);height:auto;aspect-ratio:1.5;filter:saturate(.68)}
+.views a{gap:1em}
+.spread{padding:var(--air) var(--g);display:grid;grid-template-columns:repeat(12,1fr);column-gap:2.1vw;align-items:center}
+.text p,.studio p{font-size:clamp(18px,1.46vw,34px);line-height:1.46;max-width:29em;margin-top:1.05em;letter-spacing:-.009em}
+.drawing{width:100%;height:auto;max-width:30vw;stroke-width:1;stroke-linejoin:miter}
+.text .drawing{margin-top:clamp(30px,4vw,80px);width:86%}
+#ridge .text{grid-column:2/6}
+#ridge figure{grid-column:7/-1}
+.photo{display:block;position:relative;overflow:hidden;background:#35423c;width:100%;cursor:zoom-in}
+.photo:focus-visible{outline:2px solid white;outline-offset:-8px;box-shadow:0 0 0 2px var(--ink)}
+.photo img{position:absolute;inset:-9% 0;height:118%;filter:saturate(.78)}
+.photo .symbol{position:absolute;bottom:0;right:0;margin:clamp(14px,1.8vw,42px);width:25px;height:25px;color:white;filter:drop-shadow(0 1px 2px #000)}
+.photo:disabled .symbol{display:none}
+.photo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 145px 114px at 100% 100%,#07120ea6,transparent);z-index:0}
+.photo .symbol{z-index:1}
+#ridge .photo{aspect-ratio:5/6}
+#ridge img{object-position:50% 80%}
+figcaption{margin-top:.75em;font-size:clamp(14px,1.06vw,22px);line-height:1.4}
+#cove>.photo{aspect-ratio:2.08;max-height:94svh}
+#cove>.photo img{object-position:55% 57%}
+#cove .spread{padding-block:calc(var(--air)*.74)}
+#cove .text{grid-column:2/7}
+#cove .drawing{grid-column:8/12}
+.twin{display:grid;grid-template-columns:35fr 58fr;gap:6vw;align-items:start;margin:0 var(--g) var(--air)}
+.twin figure:first-child{margin-top:6vw}
+.twin figure:first-child .photo{aspect-ratio:1}
+.twin figure:last-child .photo{aspect-ratio:1.46}
+.twin img{object-position:50% 62%}
+#court{background:var(--dark);color:var(--paper);padding-bottom:var(--g)}
+#court .spread{padding-bottom:calc(var(--air)*.67)}
+#court .text{grid-column:8/13;max-width:36vw}
+#court .text p{max-width:23em}
+#court .spread figure{grid-row:1;grid-column:1/7}
+#court .spread .photo{aspect-ratio:1.04}
+#court .spread img{object-position:70% 50%}
+#court .garden{margin-inline:var(--g)}
+#court .garden .photo{aspect-ratio:2.14}
+#court .garden img{object-position:42% 51%;filter:saturate(.55)}
+.studio{align-items:start}
+.studio h2{grid-column:2/6}
+.studio>div{grid-column:7/-1}
+.studio p{margin:0;max-width:26em}
+.studio p+p{margin-top:1em}
+.studio button{margin-top:1.6em;gap:.85em;padding:11px 20px;background:var(--ink);color:var(--paper);border-radius:3px}
+.studio button:focus-visible{outline-color:var(--ink)}
+footer{padding:var(--g);background:#e2e6df;color:#19221c}
+footer .name{font-size:15.6vw;text-align:center;padding:.15em 0 .18em;line-height:1;letter-spacing:-.058em;white-space:nowrap}
+.credit{font-size:clamp(14px,1.07vw,22px)}
+.credit p{max-width:40em}
+.credit a{white-space:nowrap}
+dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;background:#101412;color:#f9faf7;border:none}
+dialog::backdrop{background:#101412}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,2.2vh,30px);padding:clamp(12px,2.5svh,44px) var(--g)}
+html:has(dialog[open]){overflow:hidden}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.bar button{justify-self:end}
+.bar .name{font-size:clamp(26px,2.2vw,50px);padding-top:.18em}
+.bar button{min-width:44px}
+.plate{min-height:0;position:relative;touch-action:pan-y pinch-zoom}
+.plate img{object-fit:contain;position:absolute;inset:0}
+.plate-info{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-bottom:.65em}
+.plate-info p:last-child{font-size:.91em;color:#c3cac3}
+.thumbs{display:flex;align-items:center;gap:8px}
+.thumbs button{display:block;min-width:44px;padding:4px}
+.thumbs img{width:clamp(40px,4.6vw,100px);height:clamp(40px,3.3vw,76px);opacity:.51}
+.thumbs [aria-current]{outline:1px solid;outline-offset:-1px}
+.thumbs [aria-current] img{opacity:1}
+.controls>button{min-width:44px}
+.controls>button:last-child .symbol{transform:rotate(180deg)}
+@media(hover:hover){
+ a:hover,.top button:hover,.controls>button:hover,.bar button:hover{color:#d9dfcc}
+ .credit a:hover{color:#566445}
+ .views a:hover img,.thumbs button:hover img{filter:none;opacity:1}
+ .photo:hover .symbol{scale:1.14}
+ .studio button:hover{background:#354937}
 }
-@media(max-width:800px){
- .house,.house.flip,.studio,.composer{display:flex;flex-direction:column;gap:28px;align-items:stretch;direction:ltr}
- .flip figure{order:0}
- .intro{flex-direction:column;gap:16px}
- .house .frame{height:auto;aspect-ratio:1.3}
- .story{display:grid;grid-template-columns:1fr 2fr;column-gap:26px;align-items:center}
- .drawing{margin:0;grid-row:1/4}
- .story a{justify-self:start}
- .intro p,.studio p,.summary p{max-width:36em}
- .studio h2{max-width:100%}
- .summary header{margin-bottom:18px}
- .studio{gap:44px}
- footer{flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ a,button,.symbol,.views img,.thumbs img{transition:color .26s,scale .32s,filter .26s,opacity .3s,background .22s}
+ .foot>a:hover svg{translate:0 4px}
+ .foot>a svg{transition:translate .25s}
+ .plate img{animation:develop .32s ease-out}
+ @keyframes develop{from{opacity:.46}to{opacity:1}}
 }
-@media(max-width:650px){
- .top{align-items:flex-start;gap:10px;position:relative}
- .brand{display:block}
- .brand .line{font-size:13px}
- .brand .line{position:absolute;top:46px;left:0;min-height:44px}
- .mark{width:43px}
- nav{gap:clamp(14px,5vw,28px);font-size:16px}
- .cover{min-height:max(680px,100svh);padding-top:17px;padding-bottom:20px}
- .title{margin-top:clamp(80px,11svh,140px)}
- h1{font-size:min(23vw,14svh)}
- .cover>img{object-position:64% 68%}
- .cover::after{background:linear-gradient(180deg,#09110d85,#09110d27 35%,transparent 56%,transparent 66%,#09110df7)}
- .foot{align-items:start;gap:12px;flex-direction:column}
- .index{width:100%;justify-content:space-between;gap:18px}
- .index a{flex-direction:row;gap:10px;align-items:center}
- .index img{width:clamp(52px,15vw,84px);height:44px;object-fit:cover}
- .story{display:flex;flex-direction:column;align-items:start}
- .story h3{order:-1}
- .story p{order:-1}
- .drawing{width:85%;max-width:350px;margin:26px auto 0}
- .house,.house.flip{gap:16px}
- .house .frame{aspect-ratio:1.1;margin:0 calc(-1 * var(--g))}
- .meta{min-height:64px}
- .intro{gap:10px}
- .views{gap:12px}
- .section{padding-top:56px;padding-bottom:56px}
- .studio h2,h2{font-size:clamp(44px,12vw,68px)}
- ol{padding-left:26px}
- li+li{margin-top:26px}
- .summary{margin-inline:calc(-1 * var(--g));padding:32px var(--g)}
- .brief{padding-bottom:0}
- footer{gap:10px}
+@media(max-width:1080px){
+ #ridge .text,#cove .text,.studio h2{grid-column:1/6}
+ #court .text{max-width:none}
+ #cove .drawing{grid-column:8/13;max-width:none}
+ h2{font-size:5.95vw}
+ .text p,.studio p{font-size:clamp(17px,1.75vw,20px)}
+}
+@media(max-width:760px){
+ .cover{min-height:max(580px,100svh);padding-top:14px;padding-bottom:18px}
+ .cover>img{object-position:60% 65%}
+ .cover:after{background:linear-gradient(180deg,#060e0bae,#0e151338 38%,transparent 58%,transparent 71%,#071209ea)}
+ .title{margin-top:clamp(56px,9svh,135px)}
+ h1{font-size:min(26vw,14.4svh)}
+ .foot{align-items:start;flex-direction:column;gap:12px}
+ .views{width:100%;gap:10px}
+ .views a{gap:.6em}
+ .views img{width:clamp(52px,14vw,84px);height:44px}
+ .spread{display:flex;flex-direction:column;align-items:stretch;gap:32px}
+ h2{font-size:clamp(48px,12.8vw,72px)}
+ .drawing,.text .drawing{max-width:335px;width:86%;margin:30px auto 0}
+ .text p,.studio p{margin-top:12px;font-size:clamp(17px,4.65vw,21px)}
+ #ridge .photo{aspect-ratio:1.02}
+ #cove>.photo{aspect-ratio:1.06}
+ #cove>.photo img{object-position:62% 55%}
+ #cove .drawing{max-width:324px;margin-top:0}
+ .twin{display:flex;flex-direction:column;gap:38px}
+ .twin figure:first-child{width:84%;margin:0}
+ .twin figure:first-child .photo{aspect-ratio:1.1}
+ .twin figure:last-child{align-self:end;width:93%}
+ .twin figure:last-child .photo{aspect-ratio:1.14}
+ #court .spread .photo{aspect-ratio:1.15}
+ #court .garden .photo{aspect-ratio:1.33}
+ #court .garden{margin:0}
+ #court .garden figcaption{margin-inline:var(--g)}
+ #court{padding-bottom:36px}
+ .studio{gap:0}
+ .studio p+p{margin-top:14px}
+ footer{padding-block:42px 17px}
+ .credit{display:grid;grid-template-columns:auto auto;row-gap:14px}
+ .credit p{grid-area:1/1/2/3}
+ .credit a{justify-self:start}
+ .credit a:last-child{justify-self:end}
+ .controls{gap:5px}
+ .controls>button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .thumbs{gap:3px;justify-content:center}
+ .thumbs button{min-width:0;padding:3px}
+ .thumbs img{width:clamp(20px,calc((100vw - 188px)/6),56px);height:39px}
+ .plate-info{flex-direction:column;align-items:start;gap:4px}
+ dialog[open]{padding:12px 14px max(18px,env(safe-area-inset-bottom))}
+ .bar,.plate-info{padding-inline:6px}
+ .bar .name{font-size:clamp(21px,6.66vw,32px)}
+ .plate{margin-inline:-14px}
+ .plate-info{margin-bottom:1.5em}
+ .plate-info p:first-child{font-size:1.23em}
 }
 @media(max-width:370px){
- .index img{width:48px}
- nav{font-size:15px;gap:14px}
- .foot>a{font-size:27px}
- .views{gap:6px}
+ :root{--g:17px;--small:14px}
+ .views img{width:43px;height:38px}
+ .top nav{gap:13px}
+ .top,.views{gap:6px}
+ .title{margin-top:46px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .cover{min-height:max(351px,100svh);padding-block:10px}
+ .title{margin-top:30px}
+ h1{font-size:80px}
+ .foot{flex-direction:row;align-items:center;margin-top:20px}
+ .views{width:auto;gap:18px}
+ .views img,.thumbs,.plate-info p:last-child{display:none}
+ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:5px var(--g)}
+ dialog>div:last-child{display:grid;align-items:center}
+ .plate-info,.controls{grid-area:1/1;margin:0}
+ .plate-info{justify-self:center;pointer-events:none;font-size:14px}
+ .controls>button span{display:none}
 }
 @media(prefers-color-scheme:dark){
- :root{--paper:#19211e;--mist:#0b110e;--ink:#fff;--slate:#c4cecb;color-scheme:dark}
- .solid{color:var(--night)}
- .solid:hover{background:#d5dcd9}
-}
-@media(prefers-reduced-motion:no-preference){.index img{transition:filter .25s}.fresh{animation:appear .32s ease-out}@keyframes appear{from{opacity:.67}to{opacity:1}}}
-@media print{
- :root{--paper:white;--ink:black;color-scheme:light}
- .cover,.skip,footer,main>*:not(.brief),.brief>.intro,.composer>form,.actions{display:none!important}
- body{font-size:13pt}
- .composer{display:block}
- .brief,.summary{margin:0;padding:0;background:white;box-shadow:none}
- .printDrawing{display:block;margin:2.5em 0;break-inside:avoid;text-align:center}
- .printDrawing .drawing{margin:0 auto 10px;width:270pt}
- .printDrawing figcaption{font-size:11pt}
- .summary::after{content:"Form & Firth is a fictional architecture practice by Dudley. This private brief has not been sent.";display:block;margin-top:3em;font-size:11pt}
+ :root{--paper:#202924;--ink:#f6f7f2;--dark:#0f1613}
+ #court{color:var(--ink)}
+ footer{background:#121b16;color:var(--ink)}
+ .studio button:hover{color:white}
+ .credit a:hover{color:#d9dfcc}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#houses">Skip to houses</a>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-<symbol id="ff" viewBox="0 0 56 45"><path d="M0 1h55v11h-1c-1-6-4-9-10-9H10v17h10c5 0 6-3 7-6h1v15h-1c-1-4-2-7-7-7H10v15c0 4 2 5 6 5v1H0v-1c2 0 3-1 3-5V7C3 4 2 2 0 2Z"/><path d="M26 7h21v2H36v15h9c5 0 6-2 7-6h1v15h-1c-1-4-2-7-7-7h-9v11c0 4 2 5 6 5v1H26v-1c2 0 3-1 3-5V13c0-3-1-4-3-5Z"/></symbol>
 <g id="tree"><path d="M0 0v-86M0-89l-9 23 6-2-10 24 8-4-11 25 10-4-10 17 16-6 16 6-10-17 10 4-11-25 8 4-10-24 6 2z" stroke-width=".8"/></g>
 <g id="person"><circle cx="0" cy="-27" r="2.1"/><path d="M-2 0l2-14 3 14M0-14v-10m-4 11 3-10h2l3 10"/></g>
+
+<symbol id="prev" viewBox="0 0 20 20"><path d="M13 2 5 10l8 8"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></symbol>
+<symbol id="grid" viewBox="0 0 22 22"><path d="M2 2h7v7H2zM13 2h7v7h-7zM2 13h7v7H2zM13 13h7v7h-7z"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="m2 7 8 8 8-8"/></symbol>
+<symbol id="cross" viewBox="0 0 20 20"><path d="M3 3 17 17M17 3 3 17"/></symbol>
 </defs></svg>
+
 <header class="cover" id="home">
-<img src="ridge-m.jpg" srcset="ridge-s.jpg 1000w, ridge-m.jpg 1560w, ridge.jpg 2300w" sizes="100vw" alt="A timber lodge below a steep stand of fir trees" fetchpriority="high">
+<img src="ridge-m.jpg" srcset="ridge-s.jpg 1000w, ridge-m.jpg 1560w, ridge.jpg 2300w" sizes="100vw" alt="A timber lodge in a meadow at the foot of a wooded slope" fetchpriority="high">
 <div class="top">
- <div class="brand"><svg class="mark" aria-hidden="true"><use href="#ff"/></svg><a class="line" href="/services/websites-and-branding/#form">Dudley design concept</a></div>
- <nav aria-label="Main"><a href="#houses">Houses</a><a href="#studio">Studio</a><a class="line" href="#brief">Project brief</a></nav>
+ <a href="/services/websites-and-branding/#form" class="back"><svg class="symbol" aria-hidden="true"><use href="#prev"/></svg>Back to Dudley</a>
+ <nav aria-label="Main"><a href="#studio">Studio</a><button class="show" hidden aria-haspopup="dialog"><svg class="symbol" aria-hidden="true"><use href="#grid"/></svg>Photographs</button></nav>
 </div>
-<div class="title"><h1>Form &amp; <span>Firth</span></h1><p>Residential architecture</p></div>
-<div class="foot">
-<a class="line" href="#ridge">Explore Ridge Lodge</a>
-<div class="index"><a href="#cove"><img src="cove.jpg" alt="">Cove Cabin</a><a href="#court"><img src="court.jpg" alt="">Garden Court</a></div>
-</div>
+<div class="title"><h1>Form <i>&amp;</i> <span>Firth</span></h1><p>Residential architecture</p></div>
+<nav class="foot" aria-label="Houses">
+ <a href="#ridge">Ridge Lodge<svg class="symbol" aria-hidden="true"><use href="#down"/></svg></a>
+ <div class="views">
+ <a href="#cove"><img src="cove.jpg" alt="">Cove Cabin</a>
+ <a href="#court"><img src="court.jpg" alt="">Garden Court</a>
+ </div>
+</nav>
 </header>
-<main>
-<section class="section" id="houses" tabindex="-1">
-<div class="intro"><h2>Three houses</h2><p>A steep slope, a narrow clearing and a private garden. Each of these fictional homes starts with a question about the land.</p></div>
-<article class="house" id="ridge" tabindex="-1">
-<figure>
-<div class="frame"><img class="lodge" src="ridge-m.jpg" loading="lazy" alt="A broad roof shelters the glass front of a mountain lodge"></div>
-<figcaption class="meta"><span aria-live="polite">The meadow</span><div class="views" aria-label="Ridge Lodge views"></div></figcaption>
-</figure>
-<div class="story">
-<svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Section showing a low canopy projecting over a terrace where the hill meets the meadow">
+<main id="houses" tabindex="-1">
+<article id="ridge" class="spread" tabindex="-1">
+ <div class="text"><h2>Ridge Lodge</h2>
+ <p>Rain comes over the ridge with little warning. The roof reaches well past the glass so the table can stay outside all summer.</p>
+ <svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Section showing a low canopy projecting over a terrace where the hill meets the meadow">
 <path d="M4 135H219l34-16 17-4 42-27 33-24" stroke-width="1.9"/>
 <use href="#tree" transform="translate(312 88) scale(.85)"/><use href="#tree" transform="translate(282 107) scale(1.1)"/>
 <path d="M68 135V94h150v41M27 94l17-7h193v7H27zm99-7V23l45 11v53m7 0V29l39 11v47M126 58h45m7 0h39m-91 20h45m7 0h39" stroke-width="2"/>
@@ -214,18 +253,15 @@ footer p{max-width:47em}
 <path d="M26 96v50m42-8v8m-48-4h55m-52 3 6-6m36 6 6-6" stroke-width=".8"/>
 <use href="#person" transform="translate(49 135)"/>
 </svg>
-<h3>Ridge Lodge</h3>
-<p>Where can a family sit outside when rain comes over the ridge? The upper rooms follow the slope. Below them, a single roof reaches out past the glass, far enough to cover a long table.</p>
-<a href="#brief" class="line" data-idea="roof">Plan a sheltered terrace</a>
-</div>
+ </div>
+ <figure><button type="button" class="photo" data-house="Ridge Lodge" data-title="The terrace" data-by="Matteo Milan" aria-label="Enlarge Ridge Lodge, The terrace" aria-haspopup="dialog" disabled><img src="ridge-m.jpg" srcset="ridge-s.jpg 1000w, ridge-m.jpg 1560w, ridge.jpg 2300w" sizes="(max-width:760px) 100vw, 48vw" alt="A long copper-colored eave stretches across the glass front of a lodge below a forest." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The terrace, seen from the meadow</figcaption></figure>
 </article>
-<article class="house flip" id="cove" tabindex="-1">
-<figure>
-<div class="frame"><img src="cove.jpg" loading="lazy" alt="A steep metal roof frames the glass end of a timber cabin"></div>
-<figcaption class="meta"><span aria-live="polite">The gable</span><div class="views" aria-label="Cove Cabin views"></div></figcaption>
-</figure>
-<div class="story">
-<svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Cabin section with tall glazing in the gable and a bench under the low eaves">
+<article id="cove" tabindex="-1">
+ <button type="button" class="photo" data-house="Cove Cabin" data-title="The gable" data-by="Andrea Davis" aria-label="Enlarge Cove Cabin, The gable" aria-haspopup="dialog" disabled><img src="cove.jpg" alt="A steep metal roof folds around the glazed end of a cabin in the pines." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button>
+ <div class="spread">
+ <div class="text"><h2>Cove Cabin</h2>
+ <p>The clearing between the pines is barely wider than the cabin. A window fills the tall end of the room, bringing daylight all the way back to the kitchen.</p></div>
+ <svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Cabin section with tall glazing in the gable and a bench under the low eaves">
 <use href="#tree" transform="translate(37 138) scale(1.45)"/><use href="#tree" transform="translate(72 138) scale(1.05)"/>
 <use href="#tree" transform="translate(297 138) scale(1.28)"/>
 <path d="M5 138h338M93 138 175 12l82 126h-8L175 24l-74 114ZM120 138V109m110 29V109M101 134h148" stroke-width="2"/>
@@ -233,160 +269,152 @@ footer p{max-width:47em}
 <use href="#person" transform="translate(192 134)"/>
 <path d="M93 145h164m-164-4v8m164-8v8m-166 0 5-8m159 8 5-8" stroke-width=".8"/>
 </svg>
-<h3>Cove Cabin</h3>
-<p>How do you keep the pines and still seat eight for dinner? A steep roof makes room for a tall window at the end of a narrow plan. Bench seats tuck under the eaves, leaving the middle free for the table.</p>
-<a href="#brief" class="line" data-idea="light">Bring light into a narrow room</a>
-</div>
+ </div>
+ <div class="twin">
+ <figure><button type="button" class="photo" data-house="Cove Cabin" data-title="The entrance" data-by="Andrea Davis" aria-label="Enlarge Cove Cabin, The entrance" aria-haspopup="dialog" disabled><img src="entry.jpg" alt="A timber-lined recess shelters the door on the low side of the roof." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The front door sits a step back from the rain.</figcaption></figure>
+ <figure><button type="button" class="photo" data-house="Cove Cabin" data-title="The kitchen" data-by="Andrea Davis" aria-label="Enlarge Cove Cabin, The kitchen" aria-haspopup="dialog" disabled><img src="pine.jpg" alt="Tall windows light a kitchen under a sloping wood ceiling." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>A row of windows follows the pitch of the roof.</figcaption></figure>
+ </div>
 </article>
-<article class="house" id="court" tabindex="-1">
-<figure>
-<div class="frame"><img src="court.jpg" loading="lazy" alt="Slender roof beams cast shadows across a timber dining deck"></div>
-<figcaption class="meta"><span aria-live="polite">The dining deck</span><div class="views" aria-label="Garden Court views"></div></figcaption>
-</figure>
-<div class="story">
-<svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Section through a single level room opening onto a deck with beams overhead">
+<article id="court" tabindex="-1">
+ <div class="spread">
+ <div class="text"><h2>Garden Court</h2>
+ <p>Two short wings shelter the table from the wind. The beams between them mark the edge of the dining room without closing off the sky.</p>
+ <svg viewBox="0 0 350 155" class="drawing" role="img" aria-label="Section through a single level room opening onto a deck with beams overhead">
 <use href="#tree" transform="translate(318 134) scale(1.35)"/>
 <path d="M6 135h338M36 132V61h120v71M36 68h120M30 132h246M267 68v64M156 68h120v-4H156" stroke-width="2.1"/>
 <path d="M60 69v63m45-63v63m-29-63v63m55-63v63M42 74h85m42-11v-5h5v5m17 0v-5h5v5m17 0v-5h5v5m17 0v-5h5v5m17 0v-5h5v5M201 132v-13h40v13m-48-19v11h6m-6 0v8m56-19v11h-6m6 0v8M44 127h75"/>
 <path stroke-dasharray="4 3" stroke-width=".75" d="M198 31l-49 98m72-98-49 98m72-98-49 98m72-98-49 98m72-98-49 98"/>
 <use href="#person" transform="translate(97 132)"/>
 </svg>
-<h3>Garden Court</h3>
-<p>Can the kitchen borrow a little space from the garden? The floor carries on outside at the same height. Open beams mark the edge of the dining area and cast moving bands of shade across the deck.</p>
-<a href="#brief" class="line" data-idea="level">Connect a room to the garden</a>
-</div>
+ </div>
+ <figure><button type="button" class="photo" data-house="Garden Court" data-title="The dining deck" data-by="Max Vakhtbovych" aria-label="Enlarge Garden Court, The dining deck" aria-haspopup="dialog" disabled><img src="court.jpg" alt="A table and chairs sit under a row of open beams between two charcoal walls." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The dining deck</figcaption></figure>
+ </div>
+ <figure class="garden"><button type="button" class="photo" data-house="Garden Court" data-title="The lawn" data-by="Max Vakhtbovych" aria-label="Enlarge Garden Court, The lawn" aria-haspopup="dialog" disabled><img src="garden.jpg" alt="The dining deck opens onto a lawn between a long hedge and a single-story house." loading="lazy"><svg class="symbol" aria-hidden="true"><use href="#expand"/></svg></button><figcaption>The long side of the house faces the garden.</figcaption></figure>
 </article>
-</section>
-<section class="section studio" id="studio" tabindex="-1">
-<div><h2>Our studio</h2><p>Form &amp; Firth designs houses, additions and renovations. We start by walking the site with you. Show us the view you want at breakfast and where the boots pile up after a wet walk.</p><a class="line" href="#brief">Prepare a project brief</a></div>
-<ol>
-<li><h3>Read the site</h3><p>We mark trees, slopes, neighboring windows and the path of the sun on a site plan. Together we choose what to protect and where to build.</p></li>
-<li><h3>Compare two plans</h3><p>Walk through each plan from the front door. We draw a section through the room you care about most, then ask a builder to check costs before you choose.</p></li>
-<li><h3>Draw and build</h3><p>We prepare the drawings for permits and pricing, compare bids with you and visit during construction. At handover we walk the house together and record any work left to finish.</p></li>
-</ol>
-</section>
-<section class="section brief" id="brief" tabindex="-1">
-<div class="intro"><h2>Project brief</h2><p>Choose a starting point for a first meeting with an architect. You can save or print the brief. Nothing is sent to the studio.</p></div>
-<div class="composer">
-<form autocomplete="off">
-<fieldset><legend>What are you planning?</legend><div class="options">
-<label><input type="radio" name="scope" value="new" checked>A new house</label>
-<label><input type="radio" name="scope" value="add">An addition</label>
-<label><input type="radio" name="scope" value="reuse">A renovation</label>
-</div></fieldset>
-<fieldset><legend>Where are you in the process?</legend><div class="options">
-<label><input type="radio" name="stage" value="look" checked>Exploring a property</label>
-<label><input type="radio" name="stage" value="own">Already own it</label>
-</div></fieldset>
-<fieldset><legend>What matters most?</legend><div class="options">
-<label><input type="radio" name="idea" value="roof" checked>A sheltered terrace</label>
-<label><input type="radio" name="idea" value="light">More daylight</label>
-<label><input type="radio" name="idea" value="level">A level garden entrance</label>
-</div></fieldset>
-</form>
-<div class="summary">
-<header><svg class="mark" aria-hidden="true"><use href="#ff"/></svg><h3>Your brief</h3></header>
-<div aria-live="polite" aria-atomic="true" id="draft">
-<p id="wish"></p><h4>First question</h4><p id="ask"></p><h4>What to bring</h4><p id="bring"></p>
-</div>
-<figure class="printDrawing"><figcaption id="sectionName"></figcaption></figure>
-<div class="actions"><button class="solid" id="save" type="button">Save as text</button><button class="line" id="print" type="button">Print brief</button></div>
-<noscript>Enable JavaScript to prepare and save the brief.</noscript>
-</div>
-</div>
+<section id="studio" class="spread studio" tabindex="-1">
+ <h2>The studio</h2>
+ <div><p>Form &amp; Firth designs houses, additions and renovations. On our first walk through a site, we look for the places where you already like to sit.</p>
+ <p>Then we draw a cut through the house from that spot. A line on the page shows where the roof meets the trees and how much sky you’ll see from your chair.</p>
+ <button type="button" hidden class="show" aria-haspopup="dialog"><svg class="symbol" aria-hidden="true"><use href="#grid"/></svg>View all photographs</button></div>
 </section>
 </main>
-<footer><a class="line" href="#home">Back to top</a><p>Form &amp; Firth is a fictional practice. The photos by Matteo Milan, Andrea Davis and Max Vakhtbovych illustrate design ideas.</p><a class="line" href="/services/websites-and-branding/#form">Back to Dudley</a></footer>
+<footer>
+ <div class="name" aria-hidden="true">Form &amp; Firth</div>
+ <div class="credit">
+ <a href="/services/websites-and-branding/#form" class="back"><svg class="symbol" aria-hidden="true"><use href="#prev"/></svg>Back to Dudley</a>
+ <p>Form &amp; Firth is a fictional studio by Dudley. The three studies use reference photographs by Matteo Milan, Andrea Davis and Max Vakhtbovych.</p>
+ <a href="#home">Back to top</a>
+ </div>
+</footer>
+<dialog aria-label="House photographs">
+ <div class="bar"><span class="name">Form &amp; Firth</span><span id="count"></span><button type="button" id="close" autofocus>Close<svg class="symbol" aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <div class="plate"></div>
+ <div>
+ <div class="plate-info" aria-live="polite" aria-atomic="true"><p id="caption"></p><p id="credit"></p></div>
+ <div class="controls">
+ <button type="button" id="previous" aria-label="Previous photograph"><svg class="symbol" aria-hidden="true"><use href="#prev"/></svg><span>Previous</span></button>
+ <div class="thumbs" role="group" aria-label="Choose photograph"></div>
+ <button type="button" id="next" aria-label="Next photograph"><span>Next</span><svg class="symbol" aria-hidden="true"><use href="#prev"/></svg></button>
+ </div>
+ </div>
+</dialog>
+
 <script>
-const get=id=>document.getElementById(id);
-const galleries={
- ridge:[
-  ['ridge-m','The meadow','A broad roof shelters the glass front of a mountain lodge','lodge'],
-  ['ridge','The overhang','Timber screens rise above the deep eave and glazed dining room','ridgeClose'],
-  ['ridge-m','The hillside','The full height of the forest behind the lodge','ridgeWide']
- ],
- cove:[
-  ['cove','The gable','A steep metal roof frames the glass end of a timber cabin'],
-  ['entry','The entrance','A sheltered front door cuts into the metal roof'],
-  ['pine','The kitchen','Natural light reaches a timber ceiling and kitchen island']
- ],
- court:[
-  ['court','The dining deck','Slender roof beams cast shadows across a timber dining deck'],
-  ['garden','The garden','A low charcoal house and deck face the lawn']
- ]
-};
-for(const [id,frames] of Object.entries(galleries)){
- const figure=get(id).querySelector('figure');
- const caption=figure.querySelector('figcaption span');
- const image=figure.querySelector('img');
- const title=get(id).querySelector('h3').textContent;
- let at=0;
- function show(delta){
-  at=(at+delta+frames.length)%frames.length;
-  const [file,label,alt,style='']=frames[at];
-  image.src=file+'.jpg';
-  image.alt=alt;
-  image.className=style;
-  image.getBoundingClientRect();
-  if(delta) image.classList.add('fresh');
-  caption.textContent=label+' ('+(at+1)+' of '+frames.length+')';
- }
- for(const [delta,verb] of [[-1,'Previous'],[1,'Next']]){
-  const b=document.createElement('button');
-  b.type='button';b.textContent=verb;b.setAttribute('aria-label',verb+' view of '+title);
-  b.addEventListener('click',()=>show(delta));
-  figure.querySelector('.views').append(b);
- }
- let touch;
- image.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
- image.addEventListener('touchend',e=>{
-  if(!touch)return;
-  const x=e.changedTouches[0].clientX-touch.clientX;
-  const y=e.changedTouches[0].clientY-touch.clientY;
-  if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)show(x<0?1:-1);
-  touch=null;
+const select=s=>document.querySelector(s);
+const photos=[...document.querySelectorAll('.photo')];
+const modal=select('dialog');
+const plate=select('.plate');
+const thumbs=select('.thumbs');
+let active=0, opener;
+function show(n){
+ active=(n+photos.length)%photos.length;
+ const button=photos[active];
+ const source=button.querySelector('img');
+ const {house,title,by}=button.dataset;
+ const picture=source.cloneNode();
+ picture.loading='eager';
+ picture.sizes='100vw';
+ plate.replaceChildren(picture);
+ select('#caption').textContent=house+', '+title[0].toLowerCase()+title.slice(1);
+ select('#credit').textContent='Photograph by '+by;
+ select('#count').textContent=(active+1)+' of '+photos.length;
+ [...thumbs.children].forEach((thumb,i)=>{
+  if(active===i)thumb.setAttribute('aria-current','true');
+  else thumb.removeAttribute('aria-current');
+ });
+}
+function openPlate(i,target){
+ opener=target;
+ show(i);
+ modal.showModal();
+}
+if(typeof modal.showModal==='function'){
+ photos.forEach((button,i)=>{
+  button.disabled=false;
+  button.addEventListener('click',()=>openPlate(i,button));
+  const thumb=document.createElement('button');
+  thumb.type='button';
+  thumb.setAttribute('aria-label',button.dataset.house+', '+button.dataset.title);
+  const small=button.querySelector('img').cloneNode();
+  small.sizes='70px';
+  small.alt='';
+  thumb.append(small);
+  thumbs.append(thumb);
+  thumb.addEventListener('click',()=>show(i));
+ });
+ document.querySelectorAll('.show').forEach(button=>{
+  button.hidden=false;
+  button.addEventListener('click',()=>openPlate(0,button));
+ });
+ select('#close').onclick=()=>modal.close();
+ modal.addEventListener('close',()=>opener.focus({preventScroll:true}));
+ select('#previous').onclick=()=>show(active-1);
+ select('#next').onclick=()=>show(active+1);
+ modal.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  show({ArrowRight:active+1,ArrowLeft:active-1,Home:0,End:photos.length-1}[e.key]);
+  if(thumbs.contains(e.target))thumbs.children[active].focus();
+ });
+ let start;
+ plate.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ plate.addEventListener('touchcancel',()=>{start=null});
+ plate.addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX;
+  const dy=e.changedTouches[0].clientY-start.clientY;
+  if(Math.abs(dx)>45&&Math.abs(dx)>1.6*Math.abs(dy))show(active+(dx<0?1:-1));
+  start=null;
  },{passive:true});
- show(0);
 }
-const form=document.querySelector('form');
-const wishes={
- roof:['a covered dining terrace like the one at Ridge Lodge','How deep can the roof go before the dining room loses the afternoon light?','Measure the table with the chairs pulled out.'],
- light:['daylight at the far end of a room, as in Cove Cabin','Where could a high window bring in light without looking into a neighbor’s home?','Take photos from the darkest corner in the morning and afternoon.'],
- level:['a level route from the kitchen to the garden, as in Garden Court','How would the threshold meet the deck and keep rainwater outside?','Photograph the slope from inside and outside.']
-};
-const scopes={
- new:['a new home','A sketch of where the house might sit will help.'],
- add:['an addition','Mark where the new room should join the house on a floor plan.'],
- reuse:['a renovation','Mark the walls and fittings you hope to keep on a floor plan.']
-};
-function update(){
- const {scope,stage,idea}=Object.fromEntries(new FormData(form));
- const looking=stage==='look';
- const [goal,question,prepare]=wishes[idea];
- const source=document.querySelector('[data-idea="'+idea+'"]').closest('article');
- const drawing=document.querySelector('.printDrawing');
- drawing.querySelector('svg')?.remove();
- drawing.prepend(source.querySelector('svg').cloneNode(true));
- get('sectionName').textContent=source.querySelector('h3').textContent+', concept section. Not to scale.';
- get('wish').textContent='I’m planning '+scopes[scope][0]+' on a property I '+(looking?'am considering':'already own')+'. I’d like '+goal+'.';
- get('ask').textContent=question;
- get('bring').textContent=(looking?'Bring the listing and any available site plan. ':'Bring a site survey if you have one. ')+scopes[scope][1]+' '+(looking?'On a visit, check '+({roof:'how much space the trees leave for a terrace.',light:'which side gets direct sun.',level:'where the ground falls away.'})[idea]:prepare);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const frames=[select('.cover'),...photos];
+const planes=frames.map(frame=>frame.querySelector('img'));
+let pending=false;
+function paint(){
+ pending=false;
+ if(reduce.matches){
+  planes.forEach(el=>el.style.removeProperty('transform'));
+  return;
+ }
+ const h=window.innerHeight;
+ const bounds=frames.map(frame=>frame.getBoundingClientRect());
+ bounds.forEach((r,i)=>{
+  if(r.top>h+20||r.bottom< -20)return;
+  const progress=Math.min(1,Math.max(-1,(h-2*r.top-r.height)/(h+r.height)));
+  const delta=i===0?Math.max(0,-r.top*.29):progress*r.height*.08;
+  planes[i].style.transform='translate3d(0,'+delta.toFixed(2)+'px,0)';
+ });
 }
-form.addEventListener('change',update);
-form.addEventListener('submit',e=>e.preventDefault());
-document.querySelectorAll('[data-idea]').forEach(link=>link.addEventListener('click',()=>{
- form.elements.idea.value=link.dataset.idea;
- update();
-}));
-window.addEventListener('pageshow',update);
-get('save').addEventListener('click',()=>{
- const text=['Form & Firth','Project brief',...Array.from(get('draft').children,el=>el.textContent),'Private brief prepared with a fictional practice by Dudley. Nothing was sent.'].join('\n\n');
- const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download='Form-and-Firth-brief.txt';
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-});
-get('print').addEventListener('click',()=>window.print());
-update();
+function schedule(){
+ if(!pending&&!reduce.matches){pending=true;requestAnimationFrame(paint)}
+}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('pageshow',schedule);
+reduce.addEventListener('change',paint);
+paint();
 </script>
 </body>
 </html>

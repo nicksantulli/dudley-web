@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 510 338" fill="#ffc2cc" stroke="#1036ae" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<title>Crumb's pickup window</title>
+<path d="M31 318H496M86 310V76H419V310M75 22H432V77H75ZM102 307V151H202V307M233 152H398V259H233ZM119 171H185V252H119ZM79 308H429V318H79Z" fill="#fff7ed"/>
+<path d="M114 165H190V257H114ZM229 153H399V267H229Z"/>
+<path d="M76 74L48 118H452L431 73Z" fill="#fff7ed"/>
+<defs><g id="val"><path d="M0 118C0 147 40 147 40 118" fill="#1036ae"/><path d="M40 118C40 147 80 147 80 118" fill="#fff7ed"/></g>
+<g id="bun"><path d="M0 0C-8 -42 51 -46 48 0Z" fill="#ffd660"/><path d="M8 -16L12 -23M19 -16L23 -28M30 -16L34 -24"/></g></defs>
+<path fill="#1036ae" d="M48 118L76 76H110L88 118ZM128 118L147 76H179L168 118ZM208 118L214 76H249L248 118ZM288 118L284 76H320L328 118ZM368 118L354 76H389L408 118Z"/>
+<use xlink:href="#val" x="48"/><use xlink:href="#val" x="128"/><use xlink:href="#val" x="208"/><use xlink:href="#val" x="288"/><use xlink:href="#val" x="368"/>
+<path d="M220 258H407V272H220ZM275 152V258H336V152" fill="#fff7ed"/>
+<use xlink:href="#bun" x="236" y="256"/><use xlink:href="#bun" x="290" y="256"/><use xlink:href="#bun" x="344" y="256"/>
+<path d="M177 268V274M124 205L151 177M127 219L138 208M347 201L386 161M371 198L391 178" stroke="#fff7ed"/>
+<path d="M54 308C25 310 5 274 38 274C13 249 47 222 63 247Q81 224 87 254V307ZM430 308V251Q444 218 463 245C465 209 502 234 484 265C518 264 494 308 471 308Z"/>
+<path d="M147 48H182M327 48H357M174 269V278M111 294H190" />
+<path d="M223 42C225 18 193 33 195 52C197 69 218 61 218 54M231 46L229 59M231 50Q240 38 243 44M249 45Q244 71 261 53L264 45L262 59M272 47L269 59Q278 31 280 58Q291 28 292 59M304 32L299 59Q311 33 314 51Q313 61 299 59" fill="none" stroke-width="6"/>
+</svg>

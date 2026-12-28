@@ -10,3 +10,9 @@
 }
 .table-talk-gallery a { flex: 1 0 min(60%, 10rem); scroll-snap-align: start; }
 .table-talk-gallery img { display: block; width: 100%; height: auto; }
+
+/* Shared studio links, including hover and focus. */
+html body a:any-link,html body a:any-link:hover,html body a:any-link:focus{text-decoration-line:none!important}
+html body :is(.prose,.page,article) p a:any-link{font-weight:650}
+html body a:any-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(hover:hover){html body :is(.prose,.page,article) p a:any-link:hover{filter:brightness(1.25)}}

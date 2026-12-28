@@ -5,302 +5,396 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#092e2c">
-<meta name="description" content="Plan a Saturday cleanup at Otter Bend with Alder Reach River Trust. A fictional nonprofit design concept by Dudley.">
-<title>Alder Reach River Trust | Saturday cleanups</title>
+<meta name="description" content="Find the Saturday river cleanup at Otter Bend. A fictional volunteer guide by Dudley.">
+<title>Alder Reach River Trust | Otter Bend cleanup</title>
 <style>
-@font-face{font-family:Reach;font-style:normal;font-weight:100 900;src:url(fraunces.ttf) format("truetype");font-display:swap}
-:root{--pine:#092e2c;--ink:#0c3835;--sun:#f4bf55;--paper:#fff0d1;--line:#97a997;--text:Arial,"Helvetica Neue",sans-serif;--serif:Reach,Georgia,serif;--bar:84px}
-#plan,#field,#impact,main button,main input,main a{scroll-margin-top:var(--bar)}
+@font-face{font-family:Reach;font-weight:100 900;src:url(fraunces.ttf) format("truetype");font-display:swap}
+:root{--ink:#092e2c;--paper:#fff0d1;--sun:#f4bf55;--map:#f8edce;--pencil:#ac3b17;--display:Reach,Georgia,serif;--text:"Avenir Next","Gill Sans",Arial,sans-serif}
 *{box-sizing:border-box}
-body,h1,h2,h3,p,dd,dl,fieldset,legend{margin:0;padding:0;border:none}
-body{overflow-anchor:none;color:var(--ink);background:#fbfffa;font:400 18px/1.5 var(--text);letter-spacing:-.015em}
-.wrap{width:min(87.5%,1450px);margin-inline:auto}
-img{display:block;width:100%;height:auto}
+body,h1,h2,h3,p,figure{margin:0}
+body{color:var(--ink);background:var(--map);font:500 clamp(17px,1.35vw,21px)/1.48 var(--text);letter-spacing:-.018em}
+.wrap{width:min(88%,1560px);margin-inline:auto}
+img,svg{display:block;width:100%;height:auto}
 a,button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
 button{background:none;border:0;padding:0;cursor:pointer}
-a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
-:focus-visible{outline:3px solid #ce471b;outline-offset:4px}
+a:hover,button:hover{color:var(--sun)}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:5px}
 header :focus-visible,footer :focus-visible{outline-color:var(--sun)}
-[hidden],.printonly{display:none!important}
-h1,h2,.brand,.signature,dd{font-family:var(--serif);font-weight:540;line-height:1;letter-spacing:-.037em;text-wrap:balance}
-h2{font-size:clamp(2.4rem,4.1vw,4.1rem)}
-h3,legend{font-size:1.1em;font-weight:700;letter-spacing:-.03em;line-height:1.25}
-.skip{position:absolute;left:1em;top:-90px;padding:.6em;background:white;z-index:9}
+.skip{position:absolute;top:-180px;left:10px;background:var(--ink);color:white;padding:12px;z-index:4}
 .skip:focus{top:12px}
-header{position:sticky;top:0;z-index:5;background:var(--pine);color:var(--paper)}
-.mast,.mast nav,.mast a,.mast button{display:flex;align-items:center}
+h1,h2,h3,.brand,.signature{font:520 1em/1 var(--display);letter-spacing:-.04em;font-variation-settings:'opsz' 75,'SOFT' 24,'WONK' 1;text-wrap:balance}
+p{text-wrap:pretty}
+header,footer{background:var(--ink);color:var(--paper)}
+.mast,nav,.brand,.mast a,.mast button,footer .wrap{display:flex;align-items:center}
+.mast{min-height:82px;gap:4vw;font-size:18px;font-weight:600}
 .mast a,.mast button{min-height:44px}
-.mast{min-height:var(--bar);gap:3vw;font-weight:600}
-.mast nav{gap:3vw;margin-left:auto}
-.brand{gap:5px;font-size:31px;line-height:.78;font-variation-settings:'SOFT' 16,'opsz' 85}
-.brand:hover{text-decoration:none;color:var(--sun)}
-.brand svg{width:46px}
-.concept{font-weight:400;font-size:.86em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-#lang{color:var(--sun);font-weight:bold;font-size:.97em}
-.poster{height:clamp(39vw,calc(100svh - 212px),50vw);position:relative;color:var(--paper);background:var(--pine)}
+nav{gap:3.3vw;margin-left:auto}
+.brand{gap:10px;font-size:34px;line-height:.95;font-weight:585;white-space:nowrap}
+.brand svg{width:62px}
+.brand small{display:block;font:600 11px/1 var(--text);margin:6px 0 0 .18em;letter-spacing:.51em;text-transform:uppercase}
+#lang{color:var(--sun)}
+#lang:hover{color:white}
+.poster{height:clamp(40vw,calc(100svh - 196px),50vw);position:relative;background:var(--ink);color:var(--paper)}
 .poster img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 20%}
-.headline{position:relative;height:100%;display:flex;align-items:center;padding-top:clamp(3.5vw,calc(46vw - 100svh + 245px),10.7vw)}
-h1{font-size:8.8vw;line-height:.86;letter-spacing:-.04em;word-spacing:.035em;font-weight:500;font-variation-settings:'opsz' 80,'SOFT' 24,'WONK' 1;max-width:64vw;text-shadow:0 2px 9px #0a2827}
+.poster .wrap{position:relative;height:100%;display:flex;align-items:center;padding-top:clamp(3vw,calc(46vw - 100svh + 224px),9vw)}
+h1{font-size:min(8.65vw,154px);line-height:.89;word-spacing:.02em;text-shadow:0 2px 9px var(--ink)}
 h1 span{display:block}
-:lang(es) h1{font-size:7vw}
+:lang(es) h1{font-size:min(6.8vw,124px)}
 .ribbon{background:var(--sun)}
-.next{padding-block:27px;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:128px}
-.next h2{font-size:clamp(1.8rem,3.05vw,3.3rem)}
-.next p{font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.42}
-.next p span{display:block}
-.action{display:inline-flex;min-height:54px;align-items:center;justify-content:center;text-align:center;padding:14px 26px;line-height:1.22;border-radius:6px;background:var(--pine);color:white;font-weight:600}
-.action:hover{background:#125248;text-decoration:none}
-.planning{background:#edf5ed}
-.columns,.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:min(9%,120px);padding-block:clamp(56px,7vw,116px);align-items:start}
-.columns{grid-template-columns:1fr 1.05fr}
-.controls{padding-block:12px;min-width:0}
-.controls>p:first-of-type,.impact-grid p{margin-top:20px;text-wrap:pretty;max-width:48ch}
-fieldset{margin-top:34px;min-width:0}
-legend{margin-bottom:12px}
-#party{display:grid;grid-template-columns:repeat(6,1fr)}
-label{cursor:pointer;position:relative}
-label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-#party label{border:1px solid #718f80;margin-left:-1px;display:grid;place-items:center;min-height:52px;font-weight:600}
-#party label:first-of-type{border-radius:5px 0 0 5px}
-#party label:last-of-type{border-radius:0 5px 5px 0}
-#party label:has(:checked){color:white;background:var(--ink)}
-#party label:hover:not(:has(:checked)),#dates label:hover{background:#dceadb}
-label:has(:focus-visible){outline:3px solid #b74619;outline-offset:3px;z-index:1}
-#dates label{display:flex;gap:12px;min-height:64px;align-items:center;border-top:1px solid var(--line);line-height:1.2;padding:10px 5px}
-#dates label:last-child{border-bottom:1px solid var(--line)}
-#dates label:before{content:"";width:22px;height:22px;box-sizing:border-box;flex:none;border:2px solid #587962;border-radius:50%}
-#dates label:has(:checked):before{box-shadow:inset 0 0 0 4px #edf5ed;background:var(--ink);border-color:var(--ink)}
-#dates label:has(:checked){font-weight:bold}
-#dates small{margin-left:auto;font-size:.9em;text-align:right;font-weight:400}
-#feedback{margin:18px 0 23px;font-size:.96em}
-.note{font-size:.87em;margin-top:14px;color:#456455}
-#field{background:var(--paper);color:var(--pine)}
-.details{padding:clamp(22px,2.7vw,46px)}
-.details h2{font-size:clamp(2rem,3vw,3rem)}
-#summary{margin-top:8px;line-height:1.4}
-#summary span{display:block}
-.print{aspect-ratio:2.85;object-fit:cover;object-position:50% 7%;height:auto}
-#guide h3:not(:first-child){margin-top:20px}
-#guide p{font-size:.95em;margin-top:6px;line-height:1.45}
-#print{margin-top:25px}
-#impact{background:#113f3d;color:var(--paper)}
-.impact-grid{align-items:center}
-.impact-grid p{color:#f7f6e6}
-dl>div{display:flex;flex-direction:row-reverse;align-items:center;padding:18px 0;gap:24px;justify-content:flex-end}
-dl>div+div{border-top:1px solid #779287}
-dd{font-size:clamp(2.8rem,4.2vw,4.5rem);min-width:1.9em;color:var(--sun);font-variant-numeric:lining-nums}
-dt{line-height:1.25}
-footer{background:var(--pine);color:var(--paper)}
-footer>div{display:flex;align-items:center;justify-content:space-between;padding-block:20px;gap:15px;font-size:.9em}
-.signature{display:flex;align-items:center;min-height:44px;font-size:1.5em;letter-spacing:-.04em}
-@media(min-width:1660px){.headline{width:87.5%}}
-@media(max-width:1020px){
-  body{font-size:17px}
-  .wrap{width:90%}
-  .columns,.impact-grid{gap:5%}
-  .next h2{max-width:10em}
-  .next{min-height:112px}
-  .next .action{padding:13px 18px}
+.next{min-height:114px;padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.next h2{font-size:clamp(32px,3.2vw,56px)}
+.next p{font-weight:600;font-size:clamp(16px,1.5vw,24px)}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:.65em;background:var(--ink);border-radius:6px;min-height:53px;padding:14px 24px;color:var(--paper);font-weight:600;line-height:1.25;text-align:center}
+.action svg{width:1.26em;flex:none}
+.action:hover{color:white;background:#1e5650}
+#plan{position:relative;isolation:isolate;overflow:hidden}
+#plan:after,.ribbon:after,#impact:after{content:"";position:absolute;inset:0;background:url(grain.svg);opacity:.14;mix-blend-mode:multiply;pointer-events:none}
+.ribbon,#impact{position:relative;isolation:isolate}
+.spread{display:grid;grid-template-columns:56% 44%;align-items:center;max-width:1900px;margin:auto}
+#field{position:relative;z-index:1;padding:5vw clamp(34px,6vw,120px) 5vw 1.5vw}
+#field h2,#impact h2{font-size:clamp(43px,4.55vw,86px);line-height:.98}
+#field>p,#impact p,.packing p{margin-top:1em}
+figure{position:relative;align-self:stretch}
+@media screen and (min-width:871px){
+ figure{clip-path:inset(0 -18% 0 -12%)}
+ #map{mask-image:linear-gradient(to right,black 87%,transparent 118%);mask-size:120% 100%}
+ .spread{min-height:min(46vw,874px)}
 }
-@media(max-width:820px){
-  .columns,.impact-grid{grid-template-columns:100%;gap:40px}
-  .columns{width:min(90%,590px)}
-  .mast{font-size:.95em}
-  .next{display:grid;grid-template-columns:1fr auto;gap:5px 18px}
-  .next h2{max-width:none}
-  .next p{font-size:16px}
-  .next p span{display:inline;margin-left:12px}
-  .next .action{grid-column:2;grid-row:1/3}
-  .controls{padding:0}
-  .controls>p:first-of-type{max-width:none}
-  .impact-grid{gap:15px}
-  .impact-grid h2{max-width:15em}
-  .impact-grid p{max-width:59ch}
-  .details{padding:28px}
-  .print{aspect-ratio:2.5}
+#map{width:100%;height:100%;position:absolute;left:0;top:0;overflow:visible}
+#map text{font:620 27px var(--display);fill:var(--ink);paint-order:stroke;stroke:var(--map);stroke-width:8px;stroke-linejoin:round;letter-spacing:-.03em}
+#map text.water{font:500 23px var(--display);fill:#fff3ce;stroke:none;letter-spacing:.08em}
+#map text.comp{font-size:22px}
+#map .call{stroke:var(--ink);fill:none;stroke-width:2}
+#map .route{stroke-dasharray:13 13;stroke-linecap:round}
+#field .time{margin-top:1.35em;font-weight:650}
+#dates{display:flex;margin:.78em 0 1.55em;max-width:30em;gap:.38em}
+#dates button{position:relative;flex:1;min-width:0;padding:.6em 0 .56em;line-height:1.2}
+#dates button:hover{color:var(--pencil)}
+#dates b{display:block;font:550 clamp(23px,2.15vw,42px)/1.15 var(--display);letter-spacing:-.04em}
+#dates small{display:block;font-size:.87em;margin-top:.22em;font-weight:600}
+#dates svg{position:absolute;width:108%;height:114%;left:-4%;top:-7%;color:var(--pencil);opacity:0;pointer-events:none}
+#dates [aria-pressed=true] svg{opacity:1}
+#dates [aria-pressed=true]{color:var(--pencil)}
+#dates [aria-pressed=false]:hover svg{opacity:.38}
+#field .note{font-size:.82em;line-height:1.35;color:#405344;margin-top:1em}
+.packing{display:flex;align-items:center;gap:5vw;padding-block:3.3vw 4.4vw;border-top:2px solid #163e342f;position:relative}
+.packing>div{flex:1}
+.packing h3{font-size:clamp(29px,2.65vw,47px)}
+.packing p{margin-top:.5em}
+.packing svg{width:16%;max-width:245px;flex:none}
+#impact{background:#123f39;color:var(--paper);display:grid;grid-template-columns:48% 52%;align-items:center}
+#impact img{width:100%;height:100%;object-fit:cover;object-position:55% 40%}
+.story{padding:5.5vw 5vw 5.5vw max(6vw,calc(50vw - 780px))}
+#impact h2{font-size:clamp(38px,4.25vw,78px)}
+#impact p{max-width:41ch}
+footer .wrap{min-height:106px;gap:2em;justify-content:space-between;font-size:16px;padding:1em 0}
+footer a{display:flex;align-items:center;min-height:44px}
+.signature{font-size:25px}
+footer a:last-child{color:var(--sun)}
+footer a:last-child:hover{color:white}
+.printonly,[hidden]{display:none!important}
+@media screen and (max-width:1090px){
+ .mast{min-height:72px}.brand{font-size:30px}.brand svg{width:52px}.brand small{font-size:10px}
+ .next{min-height:96px}.action{padding:.75em 1em;min-height:48px}
+ #field{padding:40px 5vw 40px 0}
+ #field h2{font-size:4.6vw}
+ .packing{gap:3.5vw}
+ .story{padding:5vw}
+ footer .wrap{gap:1em}
 }
-@media(max-width:680px){
-  :root{--bar:104px}
-  .mast{display:grid;grid-template-columns:1fr auto;grid-template-rows:56px auto;gap:0 10px;padding-top:4px}
-  .mast nav{margin:0;gap:20px;grid-column:1;grid-row:2;font-size:15px}
-  .brand{font-size:25px;width:max-content}
-  .brand svg{width:37px}
-  #lang{grid-column:2;grid-row:1;justify-self:end}
-  .concept{grid-column:2;grid-row:2;justify-self:end;font-size:13px}
-  .poster{height:71vw}
-  .poster img{object-position:90% 50%}
-  h1{font-size:10.1vw;line-height:.93;max-width:61vw;text-wrap:initial}
-  .headline{padding-top:3.5vw}
-  h1 span{display:block}
-  :lang(es) h1{font-size:9.1vw;max-width:52vw}
-  :lang(es) h1 span:last-child{text-wrap:balance}
-  .next{display:block;padding-block:24px}
-  .next h2{font-size:clamp(1.68rem,7.2vw,2.3rem)}
-  .next p{margin:8px 0 16px}
-  .next .action,.controls .action,#print{width:100%;min-height:49px}
-  .columns{padding-block:44px}
-  .controls h2,.impact-grid h2{font-size:clamp(2rem,8.6vw,2.6rem)}
-  .details{padding:23px}
-  #dates label{gap:8px;font-size:16px}
-  #dates small{font-size:14px}
-  .print{aspect-ratio:2.1}
-  footer>div{display:block}
-  .impact-grid{padding-block:48px}
+@media screen and (max-width:870px){
+ .wrap{width:90%}
+ .next{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+ .next .action{grid-column:2;grid-row:1/3}
+ .spread{display:flex;flex-direction:column}
+ figure{width:100%;aspect-ratio:760/597;overflow:hidden}
+ #map{height:auto;top:-7%}
+ #field{padding:5vw 0 42px;width:min(88%,580px);margin:auto}
+ #field h2,#impact h2{font-size:clamp(36px,7.7vw,56px)}
+ #dates b{font-size:clamp(24px,5vw,32px)}
+ #dates{max-width:100%}
+ .packing{padding-block:40px}
+ .packing svg{width:14%}
+ #impact{grid-template-columns:100%}
+ #impact img{max-height:55vw;object-position:50% 22%}
+ .story{padding:48px 6%;width:min(100%,670px);margin:auto}
+ footer .wrap{flex-wrap:wrap;gap:3px 16px}
+ footer span{order:3;width:100%;padding-bottom:12px}
 }
-@media(max-width:365px){
-  .mast nav{gap:12px;font-size:14px}
-  .mast{column-gap:6px}
-  .concept{font-size:12px}
-  .next p span{display:block;margin-left:0}
-  .details{padding:18px}
+@media screen and (max-width:650px){
+ .mast{min-height:66px;font-size:15px;gap:5vw}
+ .brand{font-size:25px;gap:5px}
+ .brand svg{width:43px}.brand small{font-size:8px;margin-top:4px}
+ nav{gap:4vw}nav a:first-child{display:none}
+ .poster{height:82vw}
+ .poster img{object-position:88% 50%}
+ .poster .wrap{padding-top:4vw}
+ h1{font-size:9.5vw;line-height:.98}
+ :lang(es) h1{font-size:8.4vw;max-width:51vw}
+ :lang(es) h1 span:last-child{text-wrap:balance}
+ .next{display:block;padding:21px 0 24px}
+ .next h2{font-size:clamp(26px,7.3vw,38px)}
+ .next p{margin:6px 0 16px}
+ .action{width:100%}
+ .packing{display:grid;grid-template-columns:1fr 23%;gap:22px 2%;width:88%;padding:28px 0 36px}
+ .packing>div:last-child{grid-column:1/-1}
+ .packing svg{width:100%}
+ #map text{font-size:31px}
+ #map text.water{font-size:27px}
+ #map text.comp{font-size:27px}
+ #field{padding:22px 0 28px}
+ #dates small{font-size:14px}
+ #dates b{font-size:clamp(21px,6vw,30px)}
+ footer .wrap{display:block;padding:22px 0 15px}
+ footer span{display:block;font-size:14px;padding:4px 0}
+ .story{padding:36px 6%}
+ #impact img{max-height:none}
 }
-@media(prefers-color-scheme:dark){
-  .planning{background:#082624;color:#f6f8ea}
-  #dates label:before{border-color:#a5c5bc}
-  #party label:has(:checked){background:var(--sun);color:var(--pine)}
-  #party label:hover:not(:has(:checked)),#dates label:hover{background:#224843}
-  #dates label:has(:checked):before{box-shadow:inset 0 0 0 4px var(--pine);background:var(--sun);border-color:var(--sun)}
-  .controls .action{background:var(--sun);color:var(--pine)}
-  .note{color:#dce6d3}
+@media screen and (max-width:380px){
+ .mast{gap:3vw;font-size:14px}
+ .brand{font-size:22px;gap:3px}.brand svg{width:38px}.brand small{font-size:7px}
 }
+@page{size:auto;margin:12mm}
 @media print{
-  header,.opening,.controls,#impact,footer,#print,.skip{display:none!important}
-  .columns{display:block;width:100%;padding:0}
-  .planning,#field{background:white;color:black}
-  body{font-size:13pt;line-height:1.3;background:white}
-  .details{padding:18px 0}
-  .print{height:3.6cm;object-position:50% 10%}
-  .printonly{display:flex!important;justify-content:space-between;font-size:10pt;border-top:1px solid black;padding-top:12px}
-  #field{outline:none}
+ body{background:white;font-size:12pt;line-height:1.35;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .skip,header,.opening,.time,#dates,#print,#impact,footer,#plan:after,.note{display:none!important}
+ .printonly{display:flex!important;justify-content:space-between;align-items:center}
+ .printhead{font:560 19pt/1.2 var(--display);padding-bottom:8pt}
+ .printhead small{font:600 11pt var(--text)}
+ .spread{display:block;background:var(--map)}
+ figure{height:116mm;overflow:hidden}
+ #map{width:138mm;position:relative;margin:auto}
+ #field{padding:5mm 7mm}
+ #field h2{font-size:23pt}
+ #field>p{margin-top:3mm}
+ .packing{width:100%;gap:7mm;padding-block:6mm;border:none;align-items:start}
+ .packing h3{font-size:18pt}
+ .packing svg{display:none}
+ .printfoot{border-top:1pt solid var(--ink);font-size:10pt;padding-top:3mm}
 }
-@media screen and (min-width:821px){
-  .planning{background:linear-gradient(to right,#edf5ed 50%,white 50%)}
-  .columns{padding-block:clamp(54px,5.5vw,94px);grid-template-columns:1fr 1fr;gap:min(12%,170px)}
-  .controls{padding:0}
-  #field{background:white}
-  .details{padding:0}
-  #field .print{margin-block:26px}
-  .details h2{font-size:clamp(2.4rem,4.1vw,4.1rem)}
-  #summary{margin-top:19px}
-  .controls>p:first-of-type{margin-bottom:40px}
-  .controls fieldset{margin-top:44px}
-  #dates label{min-height:70px}
-}
-@media screen and (min-width:821px) and (prefers-color-scheme:dark){
-  .planning{background:linear-gradient(to right,#082624 50%,#f8f1dc 50%)}
-  #field{background:#f8f1dc}
-}
-@media screen and (max-width:820px){
-  .planning{overflow:hidden}
-  .columns{padding-bottom:0}
-  #field{background:white;box-shadow:0 0 0 100vw white;clip-path:inset(0 -100vw)}
-  .details{padding:28px 0}
-  .print{aspect-ratio:2.35}
-}
-
 </style>
 </head>
 <body id="top">
-<a class="skip" href="#plan" data-es="Ir al plan de voluntariado">Skip to volunteer planning</a>
+<a class="skip" href="#plan" data-es="Ir al mapa">Skip to map</a>
 <header>
-  <div class="wrap mast">
-    <a href="#top" class="brand" aria-label="Alder Reach River Trust">
-      <span>Alder<br>Reach</span>
-      <svg viewBox="0 0 64 86" aria-hidden="true">
-        <path fill="#e7af47" d="M29 61L28 82H25L26 61M37 62L38 83H35L34 62M0 15L20 8L25 13Z"/>
-        <path fill="currentColor" d="M17 10C19 4 26 3 31 4C48 8 41 23 31 29Q23 34 26 41C37 27 55 43 62 73L49 66C27 70 12 52 16 37C19 26 33 24 32 18Q32 14 17 14L22 11Z"/>
-        <path fill="#092e2c" d="M21 10Q30 3 40 12L47 14L35 12Q29 9 21 10M28 44Q25 56 44 62Q32 55 28 44M34 43Q42 58 55 65Q44 55 34 43M40 42Q48 47 55 60ZM18 41Q21 55 29 59Q19 56 18 41"/>
-        <circle cx="24" cy="10" r="2.9" fill="#efbd55"/><circle cx="24" cy="10" r="1.55" fill="#092e2c"/>
-      </svg>
-    </a>
-    <nav aria-label="Main" data-aria="Navegación principal">
-      <a href="#plan" data-es="Voluntariado">Volunteer</a>
-      <a href="#impact" data-es="Nuestra labor">Our work</a>
-    </nav>
-    <a class="concept" href="/services/websites-and-branding/#river" data-es="Diseño de Dudley">Dudley design concept</a>
-    <button type="button" id="lang" lang="es">Español</button>
-  </div>
+<div class="wrap mast">
+<a class="brand" href="#top" aria-label="Alder Reach River Trust">
+<svg viewBox="0 0 94 84" aria-hidden="true">
+<path fill="currentColor" d="M1 29L27 17Q40-1 60 9C70 13 74 20 93 18Q84 23 70 20L87 27Q79 28 68 25C70 38 58 44 45 50Q34 55 33 61C47 55 53 57 69 62Q77 64 88 60C78 71 64 69 51 65Q33 61 20 68C17 52 29 44 43 38C54 33 60 28 54 23Q51 20 39 22Z"/>
+<path fill="var(--ink)" d="M23 19Q48-1 67 19Q59 16 54 17Q47 12 39 17L28 20M31 56C40 44 66 41 65 26Q64 39 44 45Z"/>
+<path fill="var(--sun)" d="M0 29L28 16L34 21L0 29M8 78Q27 64 53 71Q71 76 84 71Q73 82 51 77T8 78"/>
+<circle cx="42" cy="15.6" r="5" fill="var(--sun)"/><circle cx="42" cy="15.6" r="2.8" fill="var(--ink)"/>
+</svg>
+<span>Alder Reach<small>River Trust</small></span>
+</a>
+<nav aria-label="Main" data-aria="Navegación principal">
+<a href="#plan" data-es="Voluntariado">Volunteer</a>
+<a href="#impact" data-es="El río">The river</a>
+</nav>
+<button id="lang" lang="es" type="button">Español</button>
+</div>
 </header>
 <main>
-  <section class="opening">
-    <div class="poster">
-      <img src="bend.webp" width="1774" height="887" alt="" fetchpriority="high">
-      <div class="wrap headline">
-        <h1><span data-es="Regálale">Give the river</span> <span data-es="una mañana al río.">a morning.</span></h1>
-      </div>
-    </div>
-    <div class="ribbon">
-      <div class="wrap next">
-        <h2 data-es="Limpieza en Otter Bend">Otter Bend cleanup</h2>
-        <p><strong id="when">Saturday</strong><span data-es="De 9 a 11 de la mañana">9 to 11 am</span></p>
-        <a class="action" href="#plan" data-es="Planear mi visita">Plan my visit</a>
-      </div>
-    </div>
-  </section>
-  <section id="plan" class="planning">
-    <div class="wrap columns">
-      <div class="controls">
-        <h2 data-es="Elige un sábado.">Pick a Saturday.</h2>
-        <p data-es="Retiramos sedales y basura de la orilla antes de que el río los arrastre. Si es tu primera vez, te acompañamos.">Help us clear fishing line and litter from the bank before the river carries it downstream. First time? We’ll pair you with a regular.</p>
-        <fieldset class="sizes">
-          <legend data-es="¿Cuántas personas vienen?">How many are coming?</legend>
-          <div id="party"></div>
-        </fieldset>
-        <fieldset>
-          <legend data-es="Fechas de limpieza">Cleanup dates</legend>
-          <div id="dates"></div>
-        </fieldset>
-        <p id="feedback" role="status"></p>
-        <a href="#field" class="action" id="show" data-es="Ver mi plan">View my field plan</a>
-        <button type="button" class="action" id="alternate" hidden></button>
-        <p class="note" data-es="Ejemplo ficticio. No se reservan plazas.">Fictional event. This planner does not reserve spots.</p>
-      </div>
-      <article id="field" tabindex="-1" aria-labelledby="fieldtitle">
-        <div class="details">
-          <h2 id="fieldtitle" data-es="Plan de la visita">Your field plan</h2>
-          <p id="summary"></p>
-        </div>
-        <img class="print" src="shallows.svg" alt="" width="1110" height="728">
-        <div class="details">
-          <div id="guide">
-            <h3 data-es="A las 8:45 en el puente">8:45 am at the footbridge</h3>
-            <p data-es="Desde el estacionamiento norte de Otter Bend, sigue el sendero pavimentado hasta la mesa amarilla antes del puente. Puedes trabajar en la mesa sin subir escalones.">From the north lot at Otter Bend, take the paved path to the yellow table just before the bridge. A seated sorting station is available here with step-free access.</p>
-            <h3 data-es="Equipo para el grupo">Gear for your group</h3>
-            <p id="gear"></p>
-            <h3 data-es="En caso de lluvia">If it rains</h3>
-            <p data-es="Si llovizna, seguimos adelante. Si hay tormenta o crece el río, se cancela la jornada. Consulta el aviso de la entrada norte antes de bajar al río.">We work in light rain. We cancel for high water or thunderstorms. Check the notice at the north gate before heading down to the river.</p>
-            <button type="button" class="action" id="print" data-es="Imprimir mi plan">Print my plan</button>
-          </div>
-          <p id="conflict" hidden></p>
-        </div>
-        <div class="printonly">Alder Reach River Trust <span data-es="Evento ficticio. Diseño de Dudley.">Fictional event. Dudley design concept.</span></div>
-      </article>
-    </div>
-  </section>
-  <section id="impact">
-    <div class="wrap impact-grid">
-      <div>
-        <h2 data-es="Una orilla más segura para las garzas.">Safer shallows for herons.</h2>
-        <p data-es="Los sedales enredados en las raíces pueden atrapar a las garzas que pescan aquí. En 2026, los equipos de Alder Reach volvieron a las mismas dos millas de orilla después de cada crecida.">Fishing line snags on exposed roots and can trap the legs of wading birds. In 2026, Alder Reach crews returned to the same two miles of bank after each surge of high water.</p>
-      </div>
-      <dl>
-        <div><dt data-es="jornadas de limpieza en 2026">cleanup mornings in 2026</dt><dd>24</dd></div>
-        <div><dt data-es="libras de basura retiradas en Otter Bend">pounds of litter removed at Otter Bend</dt><dd>860</dd></div>
-        <div><dt data-es="yardas de sedal recuperadas">yards of fishing line collected</dt><dd>410</dd></div>
-      </dl>
-    </div>
-  </section>
+<section class="opening">
+<div class="poster">
+<img src="bend.webp" width="1774" height="887" alt="" fetchpriority="high">
+<div class="wrap"><h1><span data-es="Regálale">Give the river</span> <span data-es="una mañana al río.">a morning.</span></h1></div>
+</div>
+<div class="ribbon">
+<div class="wrap next">
+<h2 data-es="Limpieza en Otter Bend">Otter Bend cleanup</h2>
+<p data-es="Sábados de 9 a 11 de la mañana">Saturdays from 9 to 11 am</p>
+<a href="#plan" class="action">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2 5L9 2L16 5L22 2V19L16 22L9 19L2 22ZM9 2V19M16 5V22"/></svg>
+<span data-es="Ver mapa y fechas">See map and dates</span></a>
+</div>
+</div>
+</section>
+<section id="plan" tabindex="-1" aria-labelledby="meet">
+<div class="printonly printhead">Alder Reach River Trust <small data-es="Limpieza en Otter Bend">Otter Bend cleanup</small></div>
+<div class="spread">
+<figure>
+<svg viewBox="0 0 760 670" id="map" role="img" aria-labelledby="route-title" xmlns="http://www.w3.org/2000/svg">
+<title id="route-title" data-es="Desde el estacionamiento norte de Otter Bend, sigue el camino de puntos hasta la mesa amarilla antes del puente.">From the Otter Bend north lot, follow the dotted path to the yellow table before the footbridge.</title>
+<defs>
+<path id="fir" d="M-1 0L-2-10L-14-7L-9-13L-17-10L-10-19L-14-18L-8-24L-13-22L-5-35L-9-32L-4-42L-7-40L-2-51L-4-50L0-63L5-47L3-48L9-36L5-38L12-26L7-28L16-16L10-19L18-10L11-12L16-7L2-10L2 0Z"/>
+<g id="pine">
+<use href="#fir"/>
+<path fill="#eed693" opacity=".64" d="M0-52L-5-39L-1-44L-7-32L-1-38L-9-25L-2-31L-12-17L-2-24L-10-12L0-18L1-42Z"/>
+<path fill="#092e2c" d="M0-37L1-11L12-10L2-15L10-15L1-21L7-19L1-27L6-25Z"/>
+</g>
+<g id="reeds" fill="#66783d"><path d="M-1 0Q-2-23-18-33Q-4-27 2-7Q2-28-5-43Q6-31 5-12Q9-28 19-31Q9-22 9-10Q14-21 28-20Q13-14 10 0ZM-6 0Q-12-14-23-18Q-8-17-3-4Z"/></g>
+<g id="crag">
+<path fill="#153e36" d="M-24 2L-13-13L8-18L24-2L8 2Z"/>
+<path fill="#dcbd75" d="M-22 0L-13-12L8-17L3-13L15-10L12-6L-2-9L-15-6L-9-5Z"/>
+<path fill="#7a905a" d="M-8-2L-3-6L13-4L1 0Z"/>
+</g>
+<path id="course" d="M395-300C386-25 463 31 568 126C669 217 672 303 584 375C491 451 362 402 221 460C102 510 169 613-68 615L-400 633"/>
+<path id="bluff" d="M801-20C633 65 798 191 742 358C685 528 530 527 491 559C431 607 400 705 170 699"/>
+<path id="bank" d="M38 405C76 315 169 402 227 342C283 281 353 364 381 305"/>
+<path id="walk" d="M177 172C194 219 279 197 286 240S267 313 318 332S391 299 434 332"/>
+<path id="stream" d="M520 96Q571 137 582 149C630 198 636 255 612 294"/>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V7" stroke="#4d713f" stroke-width="2"/></pattern>
+<pattern id="freckle" width="15" height="15" patternUnits="userSpaceOnUse"><path fill="#506b42" d="M4 3l2-2 1 3ZM10 11l3 1-3 1Z"/></pattern>
+<pattern id="plank" width="8" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="#d69346"/><path d="M0 0H8M1 5L8 6" stroke="#492f21" stroke-width="2"/></pattern>
+</defs>
+<!-- The meadow and wooded terraces -->
+<path d="M-325-115L204-106C301 131 416 26 485 162S600 247 552 326Q475 412 396 326C478 210 211 265 158 186S43 202-30 198Z" fill="#e4deaa"/>
+<path d="M252 29C324 94 418 68 472 154C530 238 440 268 393 238S301 161 228 174Q194 189 158 105Z" fill="#bdc786"/>
+<path fill="#92aa6a" d="M432 85C427 147 509 208 425 224Q391 199 355 187Q283 174 300 117Z"/>
+<path fill="url(#freckle)" d="M406 78C438 136 542 198 443 245Q397 228 373 194Q307 208 262 142Z"/>
+<path fill="#e5dcaa" d="M-325 303Q52 230 117 313Q184 388 274 344T434 422L246 716L-325 812"/>
+<path fill="#b6c584" d="M-325 354C24 268 86 275 111 308C208 407 253 345 305 355Q346 442 450 440L200 660H-325Z"/>
+<path fill="url(#hatch)" opacity=".32" d="M-325 326Q66 271 120 327Q163 378 300 365L165 550H-325Z"/>
+<path fill="#bcc982" d="M704-50C592 69 761 183 703 329C655 453 568 471 532 525C478 619 389 624 327 664L193 708L396 309L512-14Z"/>
+<path fill="#d9d9a2" d="M792 456Q723 403 640 493C541 591 482 562 462 691Q648 736 699 605T792 456Z"/>
+<path fill="url(#freckle)" opacity=".8" d="M781 459Q723 430 640 479C541 591 462 582 444 691Q629 736 699 605T781 459Z"/>
+<g fill="none" stroke="#859362" stroke-width="1.6" opacity=".44">
+<use href="#bluff"/><use href="#bluff" transform="translate(14 16)"/><use href="#bluff" transform="translate(26 37)"/><use href="#bluff" transform="translate(49 48)"/><use href="#bluff" transform="translate(66 60)"/><use href="#bluff" transform="translate(92 74)"/><use href="#bluff" transform="translate(118 85)"/><use href="#bluff" transform="translate(134 109)"/><use href="#bluff" transform="translate(163 125)"/><use href="#bluff" transform="translate(193 153)"/>
+<use href="#bank"/><use href="#bank" transform="translate(-11 -11)"/><use href="#bank" transform="translate(-21 -21)"/><use href="#bank" transform="translate(-32 -32)"/>
+</g>
+<!-- Current, eddies, and gravel bars -->
+<g fill="none">
+<use href="#course" stroke="#8c9e61" stroke-width="157"/>
+<use href="#course" stroke="#596e3d" stroke-width="134"/>
+<use href="#course" stroke="#f1d58f" stroke-width="126"/>
+<use href="#course" stroke="#0e4440" stroke-width="111"/>
+<use href="#course" stroke="#31817c" stroke-width="104"/>
+<use href="#course" stroke="#64a49b" stroke-width="101" stroke-dasharray="55 13 97 6 54 9 114 14"/>
+<use href="#course" stroke="#1c605f" stroke-width="87"/>
+<use href="#course" stroke="#287173" stroke-width="69"/>
+<use href="#course" stroke="#1c5759" stroke-width="50"/>
+<use href="#course" stroke="#2e7576" stroke-width="31" stroke-dasharray="183 26 60 31 160 20"/>
+<use href="#course" stroke="#fff1bd" stroke-width="3" stroke-dasharray="12 9 66 10 203 24 55 9 7 10 39 88" transform="translate(-27 -23)"/>
+<use href="#course" stroke="#cae1bc" stroke-width="2.4" stroke-dasharray="40 11 5 13 40 7 30 16 40" transform="translate(23 26)"/>
+<use href="#course" stroke="#a0c9ad" stroke-width="1.8" stroke-dasharray="20 18 59 12 80 28" transform="translate(-17 -12)"/>
+</g>
+<path fill="#fff4c4" d="M214 510Q242 458 348 453Q274 462 214 510M149 489Q151 482 205 438Q155 486 149 489M431 27Q501 109 561 147Q462 68 431 27M523 54L570 91L540 71M537 442Q639 403 664 352Q607 420 537 442M66 602Q151 569 168 542Q143 576 66 602M57 648Q132 618 141 607Q108 627 57 648M305 412L381 408L329 413Z"/>
+<use href="#crag" transform="translate(376 387) scale(.76)"/><use href="#crag" transform="translate(350 397) scale(.50)"/><use href="#crag" transform="translate(37 558) scale(1.6)"/>
+<use href="#crag" transform="translate(69 549) scale(.6)"/><use href="#crag" transform="translate(728 298) scale(.75)"/><use href="#crag" transform="translate(715 313) scale(.5)"/><use href="#crag" transform="translate(605 351) scale(.78)"/>
+<use href="#crag" transform="translate(586 360) scale(.45)"/>
+<use href="#reeds" transform="translate(410 379) scale(.7)"/><use href="#reeds" transform="translate(192 557) scale(.5)"/><use href="#reeds" transform="translate(225 537) scale(.7)"/><use href="#reeds" transform="translate(209 550) scale(.65)"/>
+<use href="#reeds" transform="translate(50 547) scale(.96)"/><use href="#reeds" transform="translate(714 344) scale(.6)"/>
+<!-- Fir stands -->
+<g id="trees"></g>
+<!-- North lot, walking path, folding table and footbridge -->
+<path d="M-325 261C105 281 39 155 148 158" stroke="#9c9d75" stroke-width="32" fill="none"/>
+<path d="M-325 261C105 281 39 155 148 158" stroke="#fff6d9" stroke-width="26" fill="none"/>
+<path d="M-325 261C105 281 39 155 148 158" stroke="#9c9d75" stroke-width="2" stroke-dasharray="18 12" fill="none"/>
+<use href="#walk" fill="none" stroke="#938b61" stroke-width="27"/>
+<use href="#walk" fill="none" stroke="#fff7d2" stroke-width="23"/>
+<use href="#walk" fill="none" stroke="#b43916" stroke-width="7" class="route"/>
+<g transform="translate(174 158) rotate(-8)">
+<rect x="-30" y="-28" width="60" height="56" rx="4" fill="var(--ink)" stroke="#fff3d2" stroke-width="4"/>
+<path fill="#fff4d3" fill-rule="evenodd" d="M-11-17H2C22-17 21 7 3 7H-4V18H-11ZM-4-11V1H3C10 1 11-11 2-11Z"/>
+</g>
+<g transform="translate(455 362) rotate(-16)">
+<path d="M0 0V193Q2 229-87 289T-163 445" stroke="#9a935f" stroke-width="23" fill="none"/>
+<path d="M0 0V193Q2 229-87 289T-163 445" stroke="#ffedb6" stroke-width="18" fill="none"/>
+<rect x="-19" y="6" width="38" height="160" fill="url(#plank)" stroke="#153831" stroke-width="3"/>
+<path d="M-18 2V166M18 2V166" stroke="#143830" stroke-width="9" stroke-dasharray="8 22"/>
+<path d="M-15 0V164M15 0V164" stroke="#fff2ba" stroke-width="3"/>
+</g>
+<g transform="translate(443 330) rotate(-12)">
+<path fill="#293b28" d="M-28 22L18 22L47 11L1 6Z"/>
+<path fill="none" stroke="#193f34" stroke-width="5" d="M-21-1L-28 22M22 2L28 22M14-7L18 12M-15-10L-11 9"/>
+<path fill="#eca51c" stroke="#193f34" stroke-width="3.8" d="M-36 3V-4L-25-18H29L36-3V3Z"/>
+<path fill="#ffdd43" d="M-32-5L-24-16H27L32-5Z"/>
+<path fill="#b43719" d="M-21-19V-66L15-57L-17-46L-18-19Z"/>
+</g>
+<g fill="#a33517"><path d="M207 173l27-8-3 4zM204 162l22-14-4 6zM196 153l10-19 3-1zM469 293l9-19 5 1zM475 299l18-13 2 4zM482 308l20-6 4 4z"/></g>
+<path d="M336 280Q368 272 405 304" class="call"/>
+<path d="M551 493L534 498L501 484" class="call"/>
+<g transform="translate(68 114)">
+<path d="M0-23L12 0L42 6L11 13L0 43L-10 13L-40 6L-12 1Z" fill="#113830"/>
+<path d="M0-23V6L11 0M0 6L11 13L0 43M0 6L-10 13L-40 6M0 6L-12 1L0-23Z" fill="#d99544"/>
+<text text-anchor="middle" class="comp" y="-32">N</text>
+</g>
+<text x="144" y="110" data-es="Lote norte">North lot</text>
+<text x="310" y="258" data-es="Mesa amarilla">Yellow table</text>
+<text x="550" y="503" data-es="Puente">Footbridge</text>
+<text x="284" y="600" text-anchor="middle" style="font-size:42px;letter-spacing:-.05em">Otter Bend</text>
+<text class="water" style="paint-order:stroke;stroke:#1c5759;stroke-width:6px"><textPath href="#stream" startOffset="52%" text-anchor="middle" data-es="Río Alder">Alder River</textPath></text>
+</svg>
+</figure>
+<div id="field">
+<h2 id="meet" data-es="Nos vemos en la mesa amarilla.">Meet at the yellow table.</h2>
+<p><strong data-es="Llega a las 8:45 de la mañana.">Arrive at 8:45 am.</strong> <span data-es="Desde el estacionamiento norte, sigue el camino pavimentado hasta la mesa, justo antes del puente. No hay escalones.">Take the paved path from the north lot to the table just before the footbridge. It’s step-free all the way.</span></p>
+<p class="time" data-es="Limpiezas los sábados de 9 a 11 de la mañana">Saturday cleanups from 9 to 11 am</p>
+<p id="printed" class="printonly" style="font-weight:650"></p>
+<p class="printonly" data-es="Recoge sedales y basura en pareja o ayuda a separar lo recogido en la mesa.">Work in pairs to pick up fishing line and litter, or sort what comes back to the table.</p>
+<div id="dates" role="group" aria-label="Saturday openings. Choose a date for the printed guide." data-aria="Plazas para los sábados. Elige la fecha para imprimir la guía."></div>
+<button type="button" class="action" id="print">
+<svg viewBox="0 0 26 26" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"><path d="M6 8V2H20V8M6 19H2V8H24V19H20M6 14H20V24H6ZM9 18H17M9 21H17M19 11H22"/></svg>
+<span id="print-label" aria-live="polite">Print the field guide</span></button>
+<p class="note" data-es="Fechas ficticias. No se reservan plazas.">Sample dates only. No spots are reserved.</p>
+</div>
+</div>
+<div class="wrap packing">
+<div>
+<h3 data-es="Qué llevar">What to pack</h3>
+<p data-es="Trae agua, calzado cerrado y un impermeable. Te damos guantes, pinzas y bolsas.">Bring water, closed shoes and a raincoat. We’ll bring the gloves, grabbers and bags.</p>
+</div>
+<svg viewBox="0 0 240 182" aria-hidden="true">
+<defs>
+<g id="glove" stroke="#143c35" stroke-width="4" stroke-linejoin="round">
+<path fill="#dda042" d="M-41 14L-52-21Q-54-34-45-32Q-38-33-33-18L-30-7L-38-56Q-38-71-29-68Q-20-69-17-52L-13-27L-20-76Q-22-91-9-90Q-3-90-1-78L5-30L3-86C4-102 22-101 23-86L24-32L30-76Q34-90 44-83Q49-80 46-63L41-12Q57-47 71-36Q77-30 62-8Q53 6 48 26L35 45L-14 51Q-36 34-41 14Z"/>
+<path fill="#f1c96a" stroke="none" d="M-28-58L-16-21L-19-3L-31-54ZM-13-82L2-20L-7-34ZM12-89L19-44L11-39ZM38-78L37-35L31-47ZM-24-3L25-9L2 32Z"/>
+<path fill="#1c5544" d="M-27 43L40 34L47 67L-25 78Z"/>
+<path stroke-width="2.7" fill="none" d="M-26-4L-6 3L4-5L26 1L33-10M34-2L19 8L9 31M-26 18L-18 37M-18 24L-12 37M52-13L32 14L22 34M-22 10L-5 16"/>
+<path stroke="#f0c367" stroke-width="2" d="M-19 48L-16 71M-12 47L-9 70M-5 47L-2 69M2 45L5 68M9 44L12 67M16 43L19 66M23 42L26 65M30 41L33 64M37 40L40 63"/>
+</g>
+</defs>
+<use href="#glove" transform="translate(91 90) rotate(-50) scale(-.78 .78)"/>
+<use href="#glove" transform="translate(141 104) rotate(32) scale(.85)"/>
+</svg>
+<div>
+<h3 data-es="Si llueve">If it rains</h3>
+<p data-es="Seguimos si llovizna. Si hay tormenta o crecida, cancelamos. Consulta el aviso en la entrada norte.">Light rain is fine. High water or thunderstorms cancel the cleanup. Check the notice at the north gate.</p>
+</div>
+</div>
+<div class="printonly printfoot"><span data-es="Puedes separar la basura en una silla.">Seated sorting is available.</span><span data-es="Evento ficticio. Sin reservas.">Fictional event. No reservations.</span></div>
+</section>
+<section id="impact" tabindex="-1">
+<div class="story">
+<h2 data-es="Donde pescan las garzas.">Where the herons fish.</h2>
+<p data-es="El río deja sedales entre las raíces. Una sola lazada puede atrapar la pata de una garza. Por eso revisamos la misma orilla después de cada crecida.">The river leaves fishing line tangled in the roots. A single loop can catch a heron’s leg. That’s why we walk the same stretch of bank after every rise in the water.</p>
+<p data-es="De 9 a 11 de la mañana, recogemos sedales y basura en pareja. También puedes ayudar a separar lo recogido desde una silla en la mesa amarilla.">From 9 to 11 am we work in pairs, picking up line and litter. Prefer to sit? You can sort what comes back to the yellow table.</p>
+</div>
+<img src="shallows.svg" alt="" width="1110" height="728">
+</section>
 </main>
-<footer>
-  <div class="wrap">
-    <a class="signature" href="#top">Alder Reach River Trust</a>
-    <span data-es="Organización, fechas y resultados ficticios.">Fictional nonprofit, events and results.</span>
-  </div>
-</footer>
+<footer><div class="wrap">
+<a href="#top" class="signature">Alder Reach River Trust</a>
+<span data-es="La organización, el mapa y los eventos son ficticios.">Fictional nonprofit, map and events.</span>
+<a href="/services/websites-and-branding/#river" data-es="Volver a Dudley">Back to Dudley</a>
+</div></footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let spanish=false, size=1, slot=0;
+const ns='http://www.w3.org/2000/svg';
+function grove(x,y,count,width,height,scale){
+  const trees=[];
+  for(let i=0;i<count;i++){
+    const px=x+Math.cos(i*17.1)*width*(.6+Math.sin(i)*.4);
+    const py=y+Math.sin(i*13.73)*height;
+    const tree=document.createElementNS(ns,'use');
+    tree.setAttribute('href',i%3?'#pine':'#fir');
+    tree.setAttribute('fill',['#305943','#587742','#456a40','#193f34','#79914c'][i%5]);
+    tree.setAttribute('transform','translate('+px.toFixed(1)+' '+py.toFixed(1)+') rotate('+Math.round(5*Math.sin(i*6.7))+') scale('+(scale*(.78+Math.cos(i*47)*.3)).toFixed(2)+')');
+    trees.push({tree,py});
+  }
+  trees.sort((a,b)=>a.py-b.py).forEach(t=>$('trees').append(t.tree));
+}
+grove(34,420,55,116,85,1.3);
+grove(140,397,20,57,29,1);
+grove(209,409,10,28,14,.8);
+grove(364,140,20,88,33,.88);
+grove(444,195,16,55,25,.86);
+grove(647,588,35,104,44,1.2);
+grove(695,135,9,47,37,.85);
+grove(545,599,7,27,28,.85);
+let spanish=false,slot=0;
 const tr=(en,es)=>spanish?es:en;
 const today=new Date();
 const saturdays=[2,6,4].map((spots,i)=>{
@@ -308,78 +402,39 @@ const saturdays=[2,6,4].map((spots,i)=>{
   day.setDate(day.getDate()+7-(day.getDay()+1)%7+14*i);
   return {day,spots};
 });
-const date=(i,year=false)=>{
-  const formatted=saturdays[i].day.toLocaleDateString(tr('en-US','es-US'),{
-    weekday:'long',day:'numeric',month:'long',year:year?'numeric':undefined
-  });
-  return formatted[0].toUpperCase()+formatted.slice(1);
-};
-const strings=[...document.querySelectorAll('[data-es]')].map(node=>[node,node.textContent]);
-function choice(group,value,init,update){
-  const label=document.createElement('label'),input=document.createElement('input');
-  input.type='radio';
-  input.name=group;
-  input.value=String(value);
-  input.checked=init;
-  input.addEventListener('change',()=>{update(value);refresh()});
-  label.append(input);
-  $(group).append(label);
-  return label;
-}
-for(let i=1;i<=6;i++)choice('party',i,i===1,n=>size=n).append(String(i));
-const rows=saturdays.map((s,i)=>{
-  const row=choice('dates',i,i===0,n=>slot=n);
-  const day=document.createElement('span'),left=document.createElement('small');
-  row.append(day,left);
-  return {day,left,radio:row.firstChild};
+const strings=[...document.querySelectorAll('[data-es]')].map(n=>[n,n.textContent]);
+const labels=[...document.querySelectorAll('[data-aria]')].map(n=>[n,n.getAttribute('aria-label')]);
+const dates=saturdays.map(({day,spots},i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.innerHTML='<svg viewBox="0 0 170 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor"><path d="M117 8C58-4 3 20 6 54S78 103 130 84C183 66 172 14 103 9" stroke-width="3.3"/><path d="M132 14C69-9 13 22 9 46C3 90 105 109 151 72" stroke-width="1.6"/></svg><b></b><small></small>';
+  b.addEventListener('click',()=>{slot=i;refresh()});
+  $('dates').append(b);
+  return b;
 });
 function refresh(){
-  $('when').textContent=date(0);
-  rows.forEach(({day,left},i)=>{
-    day.textContent=date(i);
-    const spaces=saturdays[i].spots;
-    left.textContent=tr(spaces+' spots',spaces+' plazas');
+  const fmt=(i,long=false)=>saturdays[i].day.toLocaleDateString(tr('en-US','es-US'),long?{weekday:'long',month:'long',day:'numeric',year:'numeric'}:{day:'numeric',month:'short'}).replace(/\.$/,'');
+  dates.forEach((b,i)=>{
+    const spots=saturdays[i].spots, caption=spots+tr(' spots',' plazas');
+    b.querySelector('b').textContent=fmt(i);
+    b.querySelector('small').textContent=caption;
+    b.setAttribute('aria-label',fmt(i,true)+', '+caption);
+    b.setAttribute('aria-pressed',String(slot===i));
   });
-  const open=saturdays[slot].spots;
-  const fits=open>=size;
-  const backup=saturdays.findIndex(d=>d.spots>=size);
-  const people=size===1?tr('1 person','1 persona'):tr(size+' people',size+' personas');
-  const problem=tr('Your group needs '+size+' spots. Only '+open+' are open.','Tu grupo necesita '+size+' plazas. Solo quedan '+open+' plazas.');
-  $('feedback').textContent=fits?tr(date(slot)+' has space for '+people+'.','Hay espacio para '+people+' el '+date(slot).toLowerCase()+'.'):problem;
-  $('show').hidden=!fits;
-  $('alternate').hidden=fits;
-  $('alternate').textContent=tr('Switch to '+date(backup),'Cambiar al '+date(backup).toLowerCase());
-  $('guide').hidden=!fits;
-  $('conflict').hidden=fits;
-  $('conflict').textContent=problem+tr(' Choose '+date(backup)+' to stay together.',' Elige el '+date(backup).toLowerCase()+' para ir en grupo.');
-  const info=document.createElement('span');
-  info.textContent=tr('Otter Bend, 9 to 11 am, ','Otter Bend, de 9 a 11 a. m., ')+people;
-  $('summary').replaceChildren(date(slot,true),info);
-  $('gear').textContent=tr((size===1?'Bring a water bottle.':'Pack '+size+' water bottles for the group.')+' Wear closed shoes and bring a rain layer. We supply gloves, grabbers and bags.',(size===1?'Trae una botella de agua.':'El grupo necesita '+size+' botellas de agua en total.')+' Cada persona debe llevar calzado cerrado e impermeable. Tenemos guantes, pinzas y bolsas.');
+  $('print-label').textContent=tr('Print guide for ','Imprimir guía del ')+fmt(slot);
+  const full=fmt(slot,true);
+  $('printed').textContent=full[0].toUpperCase()+full.slice(1)+tr(', 9 to 11 am',', de 9 a 11 de la mañana');
 }
-$('alternate').addEventListener('click',()=>{
-  slot=saturdays.findIndex(d=>d.spots>=size);
-  rows[slot].radio.checked=true;
-  refresh();
-  $('show').focus();
-});
 $('print').addEventListener('click',()=>window.print());
 $('lang').addEventListener('click',()=>{
-  const anchors=[...document.querySelectorAll('.poster,.ribbon,.controls,fieldset,#feedback,#field,#guide h3,#impact,footer')];
-  const atTop=window.scrollY<2;
-  const before=document.querySelector('header').getBoundingClientRect().bottom-3;
-  const anchor=anchors.find(node=>node.getClientRects().length&&node.getBoundingClientRect().top>=before)||anchors.at(-1);
-  const y=anchor.getBoundingClientRect().top;
   spanish=!spanish;
   document.documentElement.lang=tr('en','es');
-  document.title='Alder Reach River Trust | '+tr('Saturday cleanups','Limpiezas de los sábados');
+  document.title='Alder Reach River Trust | '+tr('Otter Bend cleanup','Limpieza en Otter Bend');
   $('lang').lang=tr('es','en');
   $('lang').textContent=tr('Español','English');
   for(const [node,en] of strings)node.textContent=tr(en,node.dataset.es);
-  const nav=document.querySelector('nav');
-  nav.setAttribute('aria-label',tr('Main',nav.dataset.aria));
+  for(const [node,en] of labels)node.setAttribute('aria-label',tr(en,node.dataset.aria));
   refresh();
-  if(!atTop)window.scrollBy(0,anchor.getBoundingClientRect().top-y);
 });
 refresh();
 </script>
