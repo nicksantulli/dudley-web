@@ -704,6 +704,24 @@ main .split.regional{background:var(--sun)}
 .concept-note{margin:0;padding:5px var(--p);max-width:none;font-size:12.5px;line-height:1.4;color:#103e39;background:#e0f2ea;font-weight:485;text-align:center;text-wrap:balance}
 .concept-note a{font-weight:625;color:inherit;margin-inline-start:1em}
 @media(max-width:540px){.concept-note{font-size:12px;padding:5px 8px}.concept-note a{margin-inline-start:.5em}}
+
+.school.first .applications{display:grid;grid-template-columns:1fr}
+.school .refs{margin-top:10px;display:grid;grid-template-columns:1fr}
+.school .applications a,.school .refs a:first-child{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:white;background:#093c36;border:1px solid transparent;border-radius:10px;
+  font-weight:600;padding:.85em 1em;text-decoration:none;min-height:49px;line-height:1.3;
+}
+.school .applications a:nth-child(2){background:#a23b1c}
+.school .refs a:first-child{color:#092f2b;background:#ffcb71;width:100%}
+.school .applications a:first-child:hover{background:#0b584b}
+.school .applications a:nth-child(2):hover{background:#822b10}
+.school .refs a:first-child:hover{background:#ffb850;color:#092f2b}
+.school :is(.applications,.refs) a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.school :is(.applications,.refs) a:focus-visible{outline:3px solid #093c36;outline-offset:3px}
+@media(max-width:670px){
+ .school .applications a,.school .refs a:first-child{min-height:46px;padding:11px 9px}
+}
 /*
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
