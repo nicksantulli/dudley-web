@@ -134,7 +134,7 @@
   });
   let lastForm,needsInfo=false;
   const contactVisits=new WeakMap();
-  const surface=form=>form?.closest('#audit-contact')?'Audit contact':'Contact form';
+  const surface=form=>form?.closest('#audit-contact[data-kind="project"]')?'Project form':form?.closest('#audit-contact')?'Audit contact':'Contact form';
   let submittedFrom;
   function begin(form){
     if(!form||lastForm===form)return;
@@ -178,7 +178,7 @@
   if(waiting){
     let interested=false;
     const interest=()=>{
-      if(waiting.open && !interested)record('audit_interest');
+      if(waiting.open && !interested && waiting.dataset.kind!=='project')record('audit_interest');
       interested=waiting.open;
     };
     new MutationObserver(interest).observe(waiting,{attributes:true,attributeFilter:['open']});
