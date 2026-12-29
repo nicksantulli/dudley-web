@@ -1,0 +1,1 @@
+import{n as e}from"./inquiry.M1rqqGVg.js";e();
