@@ -1,3 +1,3 @@
-﻿Proyecto,Plazo (hora de la Montaña),Fuente del plazo,Visita obligatoria,Fecha de visita,Inicio,Fin,Entrada,Fuente de la visita,Conflicto,Tarea,Responsable,Confirmado por
-NF-14,2027-01-22 14:00,Adenda 1 punto 3,Sí,2027-01-12,09:00,10:00,Sur,Adenda 2 punto 1,Inspección de 08:00 a 12:00,Confirmar un suplente que cumpla los requisitos,Dirección,
-SC-08,2027-01-21 14:00,Convocatoria sección 2,Sí,,,,,Adenda 1 punto 1,Fecha sin confirmar,Revisar el próximo aviso,Encargado del presupuesto,
+﻿Proyecto,Plazo (hora de la Montaña),Fuente del plazo,Visita obligatoria,Fecha de visita,Inicio,Fin,Entrada,Fuente de la visita,Conflicto,Tarea,Responsable,Confirmado por,Cita de la adenda,Próxima revisión interna (hora de la Montaña),Dónde revisar
+NF-14,2027-01-22 14:00,Adenda 1 punto 3,Sí,2027-01-12,09:00,10:00,Sur,Adenda 2 punto 1,Inspección de 08:00 a 12:00,Confirmar un suplente que cumpla los requisitos,Dirección,,"Adenda 1, punto 3. El nuevo plazo para presentar ofertas vence el viernes 22 de enero a las 2 p. m. Las demás condiciones siguen vigentes. Adenda 2, punto 1. La visita obligatoria se adelanta al martes 12 de enero de 9 a 10 a. m. El punto de encuentro será la entrada sur. Las demás condiciones siguen vigentes.",2027-01-05 08:00,Portal de la entidad
+SC-08,,,,,,,,,,,,,,,

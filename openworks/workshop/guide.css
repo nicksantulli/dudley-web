@@ -35,3 +35,6 @@ p,.entries p,.outcomes p{font-size:11pt}
 header nav a:first-child{display:block}
 footer a{min-height:44px;display:flex;align-items:center}
 @media print{.source span:after{content:"     dudleyapps.com/openworks/workshop/";margin-left:1em}html[lang=es] .source span:after{content:"     dudleyapps.com/openworks/workshop/es/"}}
+
+@media screen{.cases{padding:var(--space) var(--edge);background:#e3f0fa;color:#10263b}.cases h2{font-size:clamp(33px,3.4vw,52px)}.cases p{max-width:54ch}}
+@media print{article{display:contents}main{display:flex;flex-direction:column}.source{order:2}.cases{order:1}.source span{margin-top:6px}.prompt{padding:20px;margin:22px 0}.outcomes p,.entries p{font-size:10.5pt}.entries{margin-top:22px}}
