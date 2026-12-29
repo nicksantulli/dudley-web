@@ -1,0 +1,37 @@
+.title{background:#122740;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:clamp(42px,5vw,70px) var(--edge)}
+.title h1{font-size:clamp(43px,5vw,78px)}
+.title p{margin-top:16px}
+.title nav{gap:9px;display:grid;grid-template-columns:1fr;min-width:275px}
+.title a,.title button{text-align:center}
+.file{background:#e3f0fa;color:#122740}
+.title button{background:none;color:#ffce97}
+.title button:hover{background:#08111e}
+article{background:white;color:#08111e;padding:var(--space) var(--edge) 36px}
+.entries,.outcomes{display:grid;gap:4vw;grid-template-columns:repeat(3,1fr)}
+.entries h3,.outcomes h3{font-size:clamp(21px,1.8vw,28px)}
+.entries p,.outcomes p{font-size:.95em}
+article h2,.original h2{font-size:clamp(35px,3.5vw,52px)}
+.prompt{background:#e3f0fa;border-radius:14px;padding:clamp(22px,3.5vw,46px);margin:clamp(31px,4vw,57px) auto}
+.prompt p{max-width:86ch}
+.source{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#3d566d;margin-top:38px;font-size:15px;max-width:none}
+.outcomes{grid-template-columns:repeat(2,1fr);margin-top:25px}
+.original{padding:var(--space) var(--edge);display:grid;grid-template-columns:1fr 1.65fr;gap:6vw;background:#10263b}
+.packet{white-space:pre-line;line-height:1.58}
+@media(max-width:840px){.title{display:block}.title nav{margin-top:24px;max-width:380px;min-width:0}.original,.entries,.outcomes{grid-template-columns:1fr;gap:25px}.source{display:block}.source span{display:block;margin-top:10px}}
+@media print{
+@page{size:letter;margin:.55in}
+body{font:425 11pt/1.36 Inter,Arial,sans-serif;background:white;color:#112741;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,footer,.title nav,.original{display:none}
+.title,article{display:block;padding:0;background:white}
+.title h1{font-size:32pt}.title p{margin-top:10px;max-width:100%;font-size:12.5pt}
+.entries,.outcomes{display:grid;gap:24px;grid-template-columns:1fr 1fr}.entries{grid-template-columns:1fr 1fr 1fr;margin-top:32px}
+article h2{font-size:23pt}
+.entries h3,.outcomes h3{font-size:13pt}
+p,.entries p,.outcomes p{font-size:11pt}
+.prompt{padding:26px;margin:29px 0;border-radius:10px}
+.prompt p{margin-top:10px}
+.outcomes{margin-top:15px}.source,.source span{display:block;margin:16px 0 0;font-size:10pt}
+}
+header nav a:first-child{display:block}
+footer a{min-height:44px;display:flex;align-items:center}
+@media print{.source span:after{content:"     dudleyapps.com/openworks/workshop/";margin-left:1em}html[lang=es] .source span:after{content:"     dudleyapps.com/openworks/workshop/es/"}}

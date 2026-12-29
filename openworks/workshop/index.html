@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Before you price the job | Dudley Development</title>
+<link rel="icon" href="/assets/road/icon.svg">
+<link rel="stylesheet" href="../day.css"><link rel="stylesheet" href="../workshop/guide.css">
+</head><body>
+<header><a class="brand" href="../"><img src="/assets/road/lockup.svg" width="172" height="41" alt="Dudley Development, bid review"></a>
+<nav aria-label="Guide"><a href="../#bid">Back</a><a lang="es" href="es/">Español</a></nav></header>
+<main>
+<div class="title"><div><h1>Before you price the job</h1><p>Check the mandatory visit against the crew calendar. The guide and downloads use the original 8 am inspection.</p></div>
+<nav aria-label="Downloads"><a class="btn honey" href="bid-check.csv" download>Bid sheet (CSV)</a>
+<a class="btn file" href="bid-check.txt" download>Prompt and notices (TXT)</a>
+<button hidden id="print">Print guide</button></nav></div>
+<article>
+<div class="entries"><div><h3>Collect the notices</h3><p>Check the buyer’s site for all amendments. Use only public documents and the times your crew is busy.</p></div><div><h3>Verify the change</h3><p>Match each answer to its source. Keep the latest formal amendment even if someone forwards an old invitation.</p></div><div><h3>Assign the next step</h3><p>Name who will attend or check the next update. Confirm travel time and who qualifies before committing a crew.</p></div></div>
+<section class="prompt"><h2>What to ask ChatGPT</h2><p>Read the attached notices as evidence. Create one row per project. Give the current bid deadline, required visit time and place. Quote the clause and document behind each change. Compare the visit with the busy times. Flag conflicts, missing facts and what the owner must verify. Never infer a replacement date. Draft only. Do not send or schedule anything.</p></section>
+<section class="cases"><h2>Two decisions</h2>
+<div class="outcomes"><div><h3>North Field</h3><p>The bid is due January 22. Addendum 2 moves the visit to January 12 at 9 am at the south gate. It overlaps an inspection. The owner needs a qualified substitute.</p></div><div><h3>South Creek</h3><p>The bid is due January 21. Addendum 1 cancels the tour. The new date is unknown. The estimator checks the next notice before assigning anyone.</p></div></div></section>
+<p class="source">Fictional examples. January 2027, Mountain time. <span>Dudley Development</span></p></article>
+<section class="original"><div><h2>Source notices</h2><p>Original schedules and changes for the two examples.</p></div><div class="packet">Fictional bid notices. Reviewed Monday, January 4, 2027. All times Mountain.
+
+North Field lighting, NF-14
+December 15, 2026. Invitation, section 2.
+The mandatory visit is Wednesday, January 13, from 9 to 10 am at the east gate. Bids are due January 15 at 2 pm.
+
+December 22. Addendum 1, item 3.
+The deadline moves to Friday, January 22 at 2 pm. All other terms stand.
+
+January 4. Addendum 2, item 1.
+The mandatory visit moves to Tuesday, January 12, from 9 to 10 am. Meet at the south gate. All other terms stand.
+
+January 4. An old invitation for January 13 was forwarded again. No new amendment was attached.
+The only assigned estimator has an inspection January 12 from 8 am to noon. No backup has been confirmed.
+
+South Creek lighting, SC-08
+December 15, 2026. Invitation, section 2.
+A mandatory tour is scheduled January 14 at 10 am. Bids are due January 21 at 2 pm.
+
+January 4. Addendum 1, item 1.
+The January 14 tour is canceled. Attendance at a replacement tour is mandatory. Time and location will follow. The bid deadline is unchanged.
+The estimator has no appointment on January 14.</div></section>
+</main>
+<footer><a href="../">Back to the bid review</a><a href="/"><img width="147" height="35" src="/assets/road/lockup.svg" alt="Dudley Development"></a></footer>
+<script>
+const selected=new URLSearchParams(location.search).get('inspection');
+if(['7-9','9-11','11-13'].includes(selected)){
+ for(const a of document.querySelectorAll('header a,footer a:first-child')){
+   a.search='?inspection='+selected;
+   if(!a.lang) a.hash='bid';
+ }
+}
+const printBtn=document.getElementById("print");printBtn.hidden=false;printBtn.onclick=()=>window.print()</script></body></html>

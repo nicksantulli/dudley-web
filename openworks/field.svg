@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -6 520 285" role="img" aria-label="Fictional North Field plan. The mandatory walk now starts at the south gate.">
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#9bd9d7" stroke-opacity=".13"/></pattern><g id="lights" fill="#c1e8e6"><rect width="4" height="41" x="-2"/><path d="M-18 0h36v9h-36z"/><path d="m-12 12 5 3 5-3m4 0 5 3 5-3" fill="none" stroke="#c1e8e6" stroke-width="2"/></g></defs>
+<path fill="url(#g)" d="M0 0h520v277H0z"/>
+<g fill="none" stroke="#9ac5e5" stroke-width="2"><path d="M18 201 199 267 495 107 313 41Z"/><path d="m43 192 151 55 274-146-151-55Z M178 120l152 55"/><ellipse cx="255" cy="148" rx="44" ry="20" transform="rotate(-6 255 148)"/><path d="m75 175 52 19-40 21M430 122l-46-18 34-21"/></g>
+<g><use href="#lights" x="42" y="138"/><use href="#lights" x="169" y="71"/><use href="#lights" x="307" y="0"/><use href="#lights" x="486" y="72"/><use href="#lights" x="342" y="151"/><use href="#lights" x="204" y="220"/></g>
+<path fill="none" stroke="#ffc587" stroke-width="3" d="m272 228 44 17h75"/><path fill="#ffc587" d="m260 227 13-7 14 5-12 8z"/><text x="335" y="235" fill="#ffc587" font-family="Arial, sans-serif" font-size="23" font-weight="600">South gate</text>
+</svg>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#08111e">
+<title>Nick Santulli’s first OpenWorks day | Dudley Development</title>
+<meta name="description" content="A proposed workshop in Colorado Springs and Denver. An electrical contractor checks a revised bid against the crew calendar before committing to the work.">
+<link rel="icon" href="/assets/road/icon.svg">
+<link rel="preload" href="/assets/road/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="day.css">
+<script defer src="hours.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a href="/" class="brand"><img width="184" height="44" src="/assets/road/lockup.svg" alt="Dudley Development home"></a>
+<nav aria-label="Page"><a href="#bid">Bid review</a><a href="#workshop">Workshop</a><a href="#nick">My work</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+<img src="/assets/road/divide.webp" alt="" fetchpriority="high">
+<div>
+<h1>More time to bid.<br><em>Less time to get there.</em></h1>
+<p>I’m Nick Santulli. I can work in person in Colorado Springs and Denver. On my first OpenWorks day, I’d help a contractor use ChatGPT to catch a change that could cost them the job.</p>
+<a class="btn honey" href="#bid">See what changed</a>
+</div>
+</section>
+<section class="case pair" id="bid">
+<div class="story">
+<h2>Friday’s bid depends on Tuesday’s visit.</h2>
+<p>Divide Electric has another week to bid on the lights at North Field. A second amendment moves the mandatory walkthrough up a day. The old calendar invite still says Wednesday.</p>
+<p><strong>Tuesday, January 12, 9 to 10 am</strong><br>Meet at the south gate. Attendance is required.</p>
+<p class="small">Fictional example with a prepared comparison. All times are Mountain time.</p>
+</div>
+<div class="calendar">
+<h3>Tuesday, January 12, 2027</h3>
+<div class="chart" aria-hidden="true">
+<div class="scale"><span>7 am</span><span>9 am</span><span>11 am</span><span>1 pm</span></div>
+<div class="graph"><div id="job">Inspection</div><div class="walk">Visit</div></div>
+</div>
+<div id="decision" role="status">
+<h3>Find someone to cover the visit.</h3>
+<p>Morgan, the only assigned estimator, has an inspection from 8 am to noon. The owner needs a qualified substitute before the team starts pricing.</p>
+</div>
+<form id="times" hidden>
+<label for="time">Morgan’s inspection</label>
+<select id="time"><option value="8-12">8 am to noon</option><option value="7-9">7 to 9 am</option><option value="9-11">9 to 11 am</option><option value="11-13">11 am to 1 pm</option></select>
+</form>
+</div>
+</section>
+<section class="field pair">
+<figure><img src="field.svg" alt="North Field lighting plan with the new meeting point at the south gate." width="520" height="285"><figcaption>North Field lighting, project NF-14</figcaption></figure>
+<div><h2>Which date counts?</h2>
+<dl class="notices">
+<div><dt>December 15<small>Invitation, §2</small></dt><dd>Walkthrough on January 13 at the east gate. Bid due January 15.</dd></div>
+<div><dt>December 22<small>Addendum 1, item 3</small></dt><dd>Bid due <strong>January 22 at 2 pm.</strong> The visit hasn’t changed yet.</dd></div>
+<div><dt>January 4<small>Addendum 2, item 1</small></dt><dd>Walkthrough moved to <strong>January 12 at the south gate.</strong> The January 22 bid deadline stands.</dd></div>
+</dl>
+<p class="explain">The forwarded invitation arrived last. It still carries the original date and gate.</p>
+</div>
+</section>
+<section id="workshop" class="learn pair">
+<div><h2>What the estimator keeps</h2>
+<p>I’d start with the last job the owner spent time pricing but couldn’t bid on. If a missed change was the cause, we’d add a morning check to their bid sheet.</p>
+<p>We’d give ChatGPT the public notices and only the busy times from the calendar. It would quote the controlling clause for each change. The estimator would check the source and the owner would decide who can go.</p>
+</div>
+<div class="take">
+<h3>A second job, without my help</h3>
+<p>South Creek cancels its January 14 tour. The replacement is mandatory, but the notice gives no date. The estimator keeps the January 21 bid deadline, leaves the tour date open and takes responsibility for checking the next notice.</p>
+<p>For a workshop with other trades, I’d use these two fictional jobs. Each team leaves with the prompt, the source documents and a bid sheet they can reuse.</p>
+<nav aria-label="Workshop materials"><a class="btn" href="workshop/">Open the field guide</a><a class="text" href="workshop/es/" lang="es">Guía en español</a></nav>
+</div>
+</section>
+<section id="nick" class="pair bio">
+<div><h2>Nick Santulli</h2><p>I run Dudley Development in Colorado Springs. I came to software through sales and revenue operations. Today I use Codex agents to scope bids, test working sites and check what I can deliver each week. I set the price and decide what goes to the buyer.</p>
+<nav aria-label="My profiles"><a href="https://www.linkedin.com/in/nick-santulli/">LinkedIn</a><a href="https://x.com/NickFromDudley">X @NickFromDudley</a></nav></div>
+<div class="examples">
+<h3>Selected work</h3>
+<div><a href="/case-studies/morning-desk/#example">A sales team’s morning list</a><p>My team and I gave reps one place to edit a draft, follow up or call in a colleague. I tuned the follow-up check to distinguish “Got it” from an answer.</p></div>
+<div><a href="/case-studies/team-reporting/">Checking an AI report</a><p>I tested an assistant against managers’ reports after teams changed names. A correct regional total can be the wrong answer for a branch manager.</p></div>
+<div><a href="/work/website-design/river/">A bilingual volunteer site</a><p>In this design example, volunteers can switch between English and Spanish without losing their date or assignment, then print directions for their route.</p></div>
+</div>
+</section>
+</main>
+<footer><a href="/"><img src="/assets/road/lockup.svg" alt="Dudley Development" width="153" height="37"></a><span>My proposed OpenWorks community day</span></footer>
+</body></html>

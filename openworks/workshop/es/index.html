@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Antes de cotizar | Dudley Development</title>
+<link rel="icon" href="/assets/road/icon.svg">
+<link rel="stylesheet" href="../../day.css"><link rel="stylesheet" href="../../workshop/guide.css">
+</head><body>
+<header><a class="brand" href="../../"><img src="/assets/road/lockup.svg" width="172" height="41" alt="Dudley Development, ejemplo de licitación"></a>
+<nav aria-label="Guía"><a href="../../#bid">Volver</a><a lang="en" href="../">English</a></nav></header>
+<main>
+<div class="title"><div><h1>Antes de cotizar</h1><p>Compare la visita obligatoria con el calendario del equipo. La guía y los archivos usan el horario original de la inspección, a las 8 de la mañana.</p></div>
+<nav aria-label="Descargas"><a class="btn honey" href="ofertas.csv" download>Hoja de control (CSV)</a>
+<a class="btn file" href="ofertas.txt" download>Instrucciones y avisos (TXT)</a>
+<button hidden id="print">Imprimir guía</button></nav></div>
+<article>
+<div class="entries"><div><h3>Reúna los avisos</h3><p>Busque las adendas en el sitio de la entidad. Use solo documentos públicos y las horas en que el equipo está ocupado.</p></div><div><h3>Verifique los cambios</h3><p>Compare cada respuesta con la fuente. Use la última adenda oficial aunque le reenvíen una invitación anterior.</p></div><div><h3>Asigne la tarea</h3><p>Decida quién irá o revisará el próximo aviso. Confirme los requisitos de asistencia y el tiempo de traslado.</p></div></div>
+<section class="prompt"><h2>Qué pedirle a ChatGPT</h2><p>Usa los avisos adjuntos como fuentes. Crea una fila por proyecto. Indica el plazo vigente para presentar ofertas y la fecha, hora y lugar de la visita obligatoria. Cita la cláusula y el documento de cada cambio. Compara los horarios con las horas ocupadas. Señala los conflictos, los datos que faltan y lo que debe verificar la empresa. No inventes fechas. Prepara un borrador sin enviar ni programar nada.</p></section>
+<section class="cases"><h2>Dos decisiones</h2>
+<div class="outcomes"><div><h3>North Field</h3><p>La oferta vence el 22 de enero. La adenda 2 adelanta la visita al 12 de enero a las 9 a. m. en la entrada sur. Coincide con una inspección. La empresa debe confirmar un suplente que cumpla los requisitos.</p></div><div><h3>South Creek</h3><p>La oferta vence el 21 de enero. La adenda 1 cancela la visita. La persona a cargo del presupuesto revisará el próximo aviso para confirmar la nueva fecha.</p></div></div></section>
+<p class="source">Ejemplos ficticios. Enero de 2027, hora de la Montaña. <span>Dudley Development</span></p></article>
+<section class="original"><div><h2>Avisos originales</h2><p>Fechas originales y cambios de los dos ejemplos.</p></div><div class="packet">Avisos de licitación ficticios. Revisión del lunes 4 de enero de 2027. Hora de la Montaña.
+
+Iluminación de North Field, NF-14
+15 de diciembre de 2026. Convocatoria, sección 2.
+La visita obligatoria será el miércoles 13 de enero de 9 a 10 a. m. en la entrada este. Las ofertas se reciben hasta el 15 de enero a las 2 p. m.
+
+22 de diciembre. Adenda 1, punto 3.
+El nuevo plazo para presentar ofertas vence el viernes 22 de enero a las 2 p. m. Las demás condiciones siguen vigentes.
+
+4 de enero. Adenda 2, punto 1.
+La visita obligatoria se adelanta al martes 12 de enero de 9 a 10 a. m. El punto de encuentro será la entrada sur. Las demás condiciones siguen vigentes.
+
+4 de enero. Se reenvió la invitación anterior para el 13 de enero sin una nueva adenda.
+La única persona asignada al presupuesto tiene una inspección el 12 de enero de 8 a. m. a mediodía. Aún no se ha confirmado un suplente.
+
+Iluminación de South Creek, SC-08
+15 de diciembre de 2026. Convocatoria, sección 2.
+La visita obligatoria será el 14 de enero a las 10 a. m. El plazo para presentar ofertas vence el 21 de enero a las 2 p. m.
+
+4 de enero. Adenda 1, punto 1.
+Se cancela la visita del 14 de enero. Será obligatorio asistir a la nueva visita. Se anunciarán la fecha, la hora y el lugar. El plazo para presentar ofertas no cambia.
+La persona encargada del presupuesto tiene el 14 de enero libre.</div></section>
+</main>
+<footer><a href="../../">Volver al ejemplo</a><a href="/"><img width="147" height="35" src="/assets/road/lockup.svg" alt="Dudley Development"></a></footer>
+<script>
+const selected=new URLSearchParams(location.search).get('inspection');
+if(['7-9','9-11','11-13'].includes(selected)){
+ for(const a of document.querySelectorAll('header a,footer a:first-child')){
+   a.search='?inspection='+selected;
+   if(!a.lang) a.hash='bid';
+ }
+}
+const printBtn=document.getElementById("print");printBtn.hidden=false;printBtn.onclick=()=>window.print()</script></body></html>
