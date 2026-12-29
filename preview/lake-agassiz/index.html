@@ -258,6 +258,46 @@ main p,main h1,main h3{overflow-wrap:anywhere}main section{min-width:0}
  .location-filters .tick{font-size:14px;gap:6px}
  .location-filters .alt{padding:9px}
 }
+
+/* Keep the controls in their own list. The next section releases them. */
+.filter-row {
+  position:sticky;top:0;z-index:3;background:white;
+  padding-block:14px;margin-top:-14px;border-bottom:1px solid var(--rule);
+}
+.schedule .event-filters{margin-bottom:22px}
+.directory .dayline{padding-top:20px}
+.kiosk-filters{margin:8px 0 4px}
+#main .filter-row::before {
+  content:"";position:absolute;inset:0;box-shadow:0 0 0 100vmax white;
+  clip-path:inset(0 -100vmax);background:white;z-index:-1;pointer-events:none
+}
+:where(.directory,.schedule,.kiosk-list) :is(.listing,.library,.month button,.listings button),
+.schedule #eventTitle,.directory .dayline{scroll-margin-top:calc(var(--pin-height,0px) + 18px)}
+@media(min-width:841px){
+  .program .calendar{position:sticky;top:calc(var(--pin-height,105px) + 20px);align-self:start}
+  .calendar .month button,.calendar .month span{min-height:clamp(42px,min(4.1vw,7vh),65px)}
+}
+@media(min-width:841px) and (max-height:785px){
+  .schedule .calendar{padding:19px clamp(20px,2vw,30px)}
+  .calendar .month{margin-block:12px;row-gap:6px}
+  .calendar .month button,.calendar .month span{min-height:clamp(35px,6.4vh,47px)}
+}
+@media(max-width:925px){
+  .filter-row{padding-block:10px;margin-top:-10px;row-gap:9px}
+  .filter-row label{gap:3px}
+  .filter-row :is(input[type=search],select,.alt){min-height:44px;padding-block:8px}
+  .schedule .event-filters{margin-bottom:18px}
+}
+@media(max-width:695px){
+  .filter-row label{font-size:15px}
+  .filter-row select{font-size:16px}
+  .filter-row .tick{align-self:center;min-height:40px}
+  .filter-row.location-filters label:first-child{grid-column:1/-1}
+}
+@media(max-width:370px){.location-filters .tick{font-size:14px}}
+@media print{.filter-row,.program .calendar{position:static!important}}
+.filter-row.flow,.program .calendar.flow{position:static}
+
 .review .wrap{gap:12px}.review .plain{color:#054f7c;font-weight:650}
 @media(max-width:410px){.review .wrap{gap:5px}.review span:nth-child(2){display:none}.review{font-size:12px}}
 </style></head><body>
@@ -426,7 +466,7 @@ function cards(){
  return heading+(alert?`<p class=hours-alert>${esc(alert)}</p>`:'')+group('Library','Public libraries')+group('LINK','LINK pickup sites');
 }
 function directory(){
- return banner('Hours & locations','Find a library or a community pickup site in northwest Minnesota.',go('news','January hours','btn')+url(web+'closures/','Holiday schedule'))+`<div class="wrap pad directory"><div class="filters location-filters"><label>City or ZIP code<input id=city type=search value="${esc(filter)}" placeholder="Search locations"></label>${dayChoice()}<label>Site type<select id=type>${options([["all","All locations"],["Library","Libraries"],["LINK","LINK sites"]],range)}</select></label><label class=tick><input type=checkbox id=open ${hideClosed?'checked':''}>Open that day</label>${ctl('clear','Clear filters','alt')}</div><div id=list>${cards()}</div></div>`;
+ return banner('Hours & locations','Find a library or a community pickup site in northwest Minnesota.',go('news','January hours','btn')+url(web+'closures/','Holiday schedule'))+`<div class="wrap pad directory"><div class="filters location-filters filter-row"><label>City or ZIP code<input id=city type=search value="${esc(filter)}" placeholder="Search locations"></label>${dayChoice()}<label>Site type<select id=type>${options([["all","All locations"],["Library","Libraries"],["LINK","LINK sites"]],range)}</select></label><label class=tick><input type=checkbox id=open ${hideClosed?'checked':''}>Open that day</label>${ctl('clear','Clear filters','alt')}</div><div id=list>${cards()}</div></div>`;
 }
 const call=l=>l.phone&&l.phone.replace(/\D/g,'').length===10?`<a class=btn href="tel:+1${l.phone.replace(/\D/g,'')}">Call ${esc(l.phone)}</a>`:url(l.url,'Contact this location','btn');
 function office(l){
@@ -512,6 +552,45 @@ function read(){
  
  return ref;
 }
+// Account for wrapped labels, text zoom and the virtual keyboard.
+function fitListTools(){
+ const controls=$('.filter-row');
+ if(!controls)return;
+ const height=controls.offsetHeight;
+ const pinned=height<=innerHeight*.4;
+ controls.classList.toggle('flow',!pinned);
+ controls.parentElement.style.setProperty('--pin-height',(pinned?height:0)+'px');
+ const month=$('.program .calendar');
+ if(month)month.classList.toggle('flow',month.offsetHeight+(pinned?height:0)+36>innerHeight);
+}
+const toolSizes=window.ResizeObserver?new ResizeObserver(fitListTools):null;
+function measureListTools(){
+ toolSizes?.disconnect();
+ const controls=$('.filter-row');
+ if(!controls)return;
+ toolSizes?.observe(controls);
+ const month=$('.program .calendar');
+ if(month)toolSizes?.observe(month);
+ fitListTools();
+}
+window.addEventListener('resize',fitListTools);
+root.addEventListener('focusin',e=>{
+ const row=e.target.closest('.listing,.library,.month button,.listings button,.month-head button');
+ if(!row)return;
+ const bar=$('.filter-row:not(.flow)');
+ if(!bar||bar.getBoundingClientRect().top>1)return;
+ if(row.getBoundingClientRect().top<bar.getBoundingClientRect().bottom+5)row.scrollIntoView({block:'center'});
+});
+// A narrower filter can remove the items someone has already scrolled past.
+function revealFirstMatch(){
+ const controls=$('.filter-row');
+ const top=$('#eventTitle')||$('.directory .dayline');
+ if(!top||!controls||controls.classList.contains('flow'))return;
+ if(top.getBoundingClientRect().top<controls.getBoundingClientRect().bottom+8){
+  top.scrollIntoView({block:'start'});
+ }
+}
+
 function render(keep='',scroll=false){
  if(location.hash==='#main'&&document.querySelector('main')){document.querySelector('main').focus();return}
  const y=scrollY, ref=read();
@@ -522,6 +601,7 @@ function render(keep='',scroll=false){
  const material=page(section,ref);
  root.innerHTML=masthead()+`<main id=main tabindex="-1">${material}</main><footer><div class="wrap"><div>${go('home','Lake Agassiz Regional Library','footmark')}${go('newsroom','News','plain')}${go('hours','Hours','plain')}${go('policy','Policies','plain')}${url(web+'contact/','Contact','plain')}</div><p>Design concept by Dudley Development. Sample catalog and events. Sample visits use January 2027 hours. Check the official site before traveling. External links open library services in a new tab.</p></div></footer>`;
  document.title=($('h1')?.textContent||'Library')+' | Lake Agassiz design concept';
+ measureListTools();
  if(scroll){window.scrollTo(0,y);if(keep)$(keep)?.focus({preventScroll:true})}else{window.scrollTo(0,0);if(!firstLoad)$('#main').focus({preventScroll:true})}firstLoad=false;
 }
 function route(s){if('#'+s===location.hash)render();else location.hash=s}
@@ -543,11 +623,11 @@ root.addEventListener('click',async e=>{
  }
  if(cmd==='scope'){temp=$('#q').value;scope=k;if(section==='search'||temp.trim()){find()}else{document.querySelectorAll('[data-do^="scope:"]').forEach(b=>b.setAttribute('aria-pressed',b===el));$('#q').placeholder={website:'Service, branch or question',events:'Event, location or interest',catalog:'Title, author or subject'}[k];$('#q').setAttribute('aria-label','Search '+scopes[k]);$('#q').focus()}return}
  if(cmd==='shelf'){offset=(offset+2)%6;$('#rotation').innerHTML=shelf([0,1,2,3].map(i=>(i+offset)%6),true);return}
- if(cmd==='clear'){filter='';hideClosed=false;range='all';render('#city',true);return}
+ if(cmd==='clear'){filter='';hideClosed=false;range='all';render('#city',true);revealFirstMatch();return}
  if(cmd==='retry'){down=false;render();return}
 });
 root.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='find'){temp=$('#q').value;find()}else if(e.target.id==='wish'){const title=$('#wishname');if(!title.value.trim()){title.setCustomValidity('Enter a title.');title.reportValidity();return}wishName=title.value.trim();wishAuthor=$('#wishauthor').value.trim();route('ticket')}});
-root.addEventListener('input',e=>{if(e.target.id==='wishname')e.target.setCustomValidity('');if(e.target.id==='q')temp=e.target.value;if(e.target.id==='city'){filter=e.target.value;$('#list').innerHTML=cards()}});
+root.addEventListener('input',e=>{if(e.target.id==='wishname')e.target.setCustomValidity('');if(e.target.id==='q')temp=e.target.value;if(e.target.id==='city'){filter=e.target.value;$('#list').innerHTML=cards();revealFirstMatch()}});
 root.addEventListener('change',e=>{
  let {id,value,checked}=e.target;
  if(['printer','outreach'].includes(id)){branch=value;history.replaceState(null,'','#'+carry(section));render('#'+id,true);return}
@@ -560,6 +640,7 @@ root.addEventListener('change',e=>{
  if(id==='open')hideClosed=checked;
  if(id==='type')range=value;
  render('#'+id,true)
+ if(section==='hours'&&id!=='visit')revealFirstMatch();
 });
 
 const homeDefault={title:'Five libraries have new hours',text:'Breckenridge, Fertile, Fosston, Mahnomen and McIntosh now close on Saturdays. Check the new weekday schedules before leaving home.',eventsFirst:false,version:1,canUndo:false}
@@ -584,7 +665,7 @@ function access(l=places.find(l=>l.city==='Moorhead')){
 }
 function legal(){
  return banner('Legal kiosks','Find a computer for legal research or a civil legal aid application. Call ahead to check availability.',url(web+'legalkiosks/','About the kiosks','btn')+url(web+'research/legal-resources/','Legal resources'))+
- `<section class="wrap pad"><h2>Participating libraries</h2><div class=filters>${dayChoice()}</div>${places.filter(l=>kiosks.includes(l.city)).map(l=>go(branchURL(l)+'?day='+day,`<div><strong>${l.name}</strong><small>${l.phone}</small></div>${times(l)}`,'library')).join('')}${info('Branch hours only. Ask about privacy, appointments and video access before visiting.')}</section>`
+ `<section class="wrap pad kiosk-list"><h2>Participating libraries</h2><div class="filters filter-row kiosk-filters">${dayChoice()}</div>${places.filter(l=>kiosks.includes(l.city)).map(l=>go(branchURL(l)+'?day='+day,`<div><strong>${l.name}</strong><small>${l.phone}</small></div>${times(l)}`,'library')).join('')}${info('Branch hours only. Ask about privacy, appointments and video access before visiting.')}</section>`
 }
 function printPage(l){
  const code=codes[l.city],open=hours(l,day).val.includes(' to '),app=!!code
@@ -607,6 +688,7 @@ function refreshEvents(focus){
  if(activeDay)params.set('day',activeDay)
  history.replaceState(null,'','#events'+(params.size?'?'+params:''))
  render(focus,true)
+ revealFirstMatch();
  requestAnimationFrame(()=>{if($('#eventCount'))$('#eventLive').textContent=$('#eventTitle').textContent+', '+$('#eventCount').textContent})
 }
 function calendarGrid(){
@@ -620,7 +702,7 @@ function calendarGrid(){
  const head=banner('Events in January','Find a storytime, class or book group. These events are examples.',url(calendar,'Official calendar','btn')+go('past','Past events','alt'))
  if(down)return head+`<div class="wrap pad schedule">${outage()}</div>`
  return head+`<div class="wrap pad schedule">
- <div class="event-filters" role=group aria-label="Filter events">
+ <div class="event-filters filter-row" role=group aria-label="Filter events">
  <label>Location<select id=meet>${options([['all','All locations'],...eventChoices()],picked)}</select></label>
  <label>Audience<select id=audience>${options([['all','All audiences'],...[...new Set(events.map(e=>e[4]))].map(s=>[s,s])],age)}</select></label>
  <label>January date<select id=dateFilter>${options([[0,'All dates'],...days.map(n=>[n,when(n)])],activeDay)}</select></label>
