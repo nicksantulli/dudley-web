@@ -2558,6 +2558,12 @@ function list(saved,explicit){
  cache=resultSet(saved);const filtered=!!(q||grade||subject||kind),mobile=smallScreen();
  $('[data-act="resetfilters"]').disabled=!(grade||subject||kind);
  $('#editions').innerHTML=saved?pins():'';
+ // A filtered Saved link can change ownership between a saved bundle and
+ // an independently saved standard. Only follow that same standard.
+ if(saved&&explicit&&picked&&q&&!cache.some(x=>x.uid===picked)){
+  const same=cache.filter(x=>x.exact&&(x.b.id===picked||'skill-'+x.exact.id===picked));
+  if(same.length===1){picked=same[0].uid;history.replaceState(null,'','#'+address(true,picked))}
+ }
  const wanted=cache.find(x=>x.uid===picked);
  if(explicit&&picked&&!wanted){
   const id=picked,exists=by(all(),id),skill=id.startsWith('skill-')&&std(id.slice(6));
@@ -2953,7 +2959,10 @@ app.addEventListener('click',e=>{
  if(!rec)break;
  const key=rec.exact?'standardsSaved':'saved',target=key==='saved'?rec.b.id:rec.exact.id;
  state[key]=state[key].includes(target)?state[key].filter(x=>x!==target):[...state[key],target];save();
- if(saved&&rec.exact&&q&&state.saved.includes(rec.b.id)){picked=rec.b.id;history.replaceState(null,'','#'+address(true,picked));list(true,true);$('[data-act="save"]')?.focus({preventScroll:true});break}
+ if(saved&&rec.exact&&q&&state.saved.includes(rec.b.id)){
+ const match=resultSet(true).find(x=>x.b.id===rec.b.id&&x.exact?.id===rec.exact.id);
+ picked=match?.uid||'';
+ history.replaceState(null,'','#'+address(true,picked));list(true,!!picked);$('[data-act="save"]')?.focus({preventScroll:true});break}
  if(saved){picked='';history.replaceState(null,'','#'+address(true));list(true,false);$('#listhead').focus();break}
  list(saved,true);$('[data-act="save"]')?.focus({preventScroll:true});break}
  case 'pin':{
