@@ -2569,8 +2569,9 @@ function details(a,back,moved,after=''){
  }else if(a.id==='A08'){
  task='<div class="task"><h3>Received on time</h3><p>The receipt shows June 15, the deadline. The family signed and submitted the release that day. The employer replied and staff verified it June 16. The denial was for a different reason.</p><button class="secondary" data-do="documents">Export document log</button></div>';
  }else if(f.board){
- const after=f.closing?'Purchase closed '+date(f.closing):'Waiting for closing confirmation';
- task=`<div class="task"><h3>${after}</h3><p><strong>${purchase(a)}</strong> was the ${matched(a)===1?'second':'first'} choice. ${f.closing&&!buyerCheck(a).date?'Stop survey contact. Keep the closing record.':f.closing?'The closing record confirms the unit. Plan a check-in for '+dated(anniversary(f.closing))+' with the owner’s permission. Keep later replies tied to this purchase.':'The signed agreement identifies the unit. Verify financing and the closing record before scheduling a homeowner survey.'}</p></div>`;
+ // Application records stay independent of survey replies and contact preferences.
+ const after=f.closing?'Closing confirmed '+date(f.closing):'Waiting for closing confirmation';
+ task=`<div class="task"><h3>${after}</h3><p><strong>${purchase(a)}</strong> was the ${matched(a)===1?'second':'first'} choice. ${f.closing?'The closing record matches the unit on the signed agreement.':'The signed agreement identifies the unit. Verify financing and the closing record.'}</p></div>`;
  }
  let history=`<h3>Application history</h3><ol class="history">${hist.slice().reverse().map(([d,t])=>`<li><time datetime="${d}">${date(d)}</time>${t}</li>`).join('')}</ol>`;
  let props=`<div class="visits"><h3>${a.p.length>1?'Ranked homes':'Property tour'}</h3><p>${routeName(a)} completed ${date(f.intake)}</p>${a.p.map((p,i)=>propertyRow(a,i)).join('')}</div>`;
@@ -2717,8 +2718,10 @@ function assignments(){
  function add(id,team,due,task,evidence,url,action='Open file',kind='Staff check',icon='inspect',place='',familyDue='',group='work'){
   jobs.push({id,team,due,task,evidence,url,action,kind,icon,place,familyDue,group});
  }
- const missing=outcomes().find(o=>o.h==='O07');
- if(missing?.now===miss)add('O07','family',cut,'Check for an owner reply','Confirm permission and match the original respondent.','#impact/collect','Check reply','Owner check','inspect','O07','','owner');
+ for(const owner of outcomes()){
+  if(owner.now!==miss)continue;
+  add(owner.h,'family',cut,'Check for an owner reply','Confirm permission and match the original respondent.',owner.h==='O07'?'#impact/collect':'#impact/'+owner.h,'Check reply','Owner check','inspect',owner.h,'','owner');
+ }
  if(!data.baseline.length)add('H02','family',cut,'Start the closing record','Match the Fir Street closing to the first survey.','#impact/start','Start record','Owner check','inspect','H02','','owner');
  add('O02','records','2027-07-01','Verify continued occupancy','Check for newer proof. The last record is from June 2026.','#impact/O02','Review file','Record check','inspect','O02','','owner');
  if(data.call!=='declined'){
@@ -2892,14 +2895,15 @@ function followUp(){
  <table><thead><tr><th>Purchase</th><th>Closing</th><th>Proposed check-in</th></tr></thead><tbody>${list.map(a=>`<tr><th scope="row"><a class="link" href="${caseLink(a,'purchases')}">${a.h}</a><small class="propertyName">${purchase(a)}</small></th><td>${dated(file(a).closing)}</td><td>${buyerCheck(a).date?dated(buyerCheck(a).date):buyerCheck(a).action}</td></tr>`).join('')}</tbody></table>
  <div class="controls"><button class="secondary" data-do="schedule">Export check-in dates</button><a class="link" href="#applications/waiting">Review approvals without closings</a></div></section>`;
 }
+// Fictional assessment dates are independent of installation and follow-up.
 const repairs=[
- ['R01','05-05','Yes','06-04','Close the check'],
- ['R02','05-18','No','06-17','Check the referral'],
- ['R03','05-31','','','Check for a reply'],
- ['R04','06-12','','','Wait until July 12']
-].map(([id,finished,answer,reply,next])=>{
+ ['R01','05-03','05-05','Yes','06-04','Close the check'],
+ ['R02','05-12','05-18','No','06-17','Check the referral'],
+ ['R03','05-24','05-31','','','Check for a reply'],
+ ['R04','06-08','06-12','','','Wait until July 12']
+].map(([id,assessed,finished,answer,reply,next])=>{
  const install=full(finished);
- return {id,install,household:'RH'+id.slice(1),respondent:'S'+id.slice(1),prior:'No',due:new Date(Date.parse(install)+30*86400000).toISOString().slice(0,10),answer,reply:full(reply),next};
+ return {id,assessed:full(assessed),install,household:'RH'+id.slice(1),respondent:'S'+id.slice(1),prior:'No',due:new Date(Date.parse(install)+30*86400000).toISOString().slice(0,10),answer,reply:full(reply),next};
 });
 const repairOutcomes={
  planned:['Return visit planned','On July 2, check whether the visit took place before contacting the resident'],
@@ -2926,7 +2930,7 @@ function callReview(){
  <div class="repairRequest"><h2><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v4c0 1-1 1.5-2 1.5C10 21 3 14 2.5 5 2.5 4 3 3 4 3Z"/></svg>R02 requested a call</h2>
  <p>The resident still needs help getting into the shower.</p>
  <dl><div><dt>Grab bars installed</dt><dd>${date(job.install)}</dd></div>
- <div><dt>Safe before the repair?</dt><dd>${job.prior}</dd></div>
+ <div><dt>Safe on ${date(job.assessed)}?</dt><dd>${job.prior}</dd></div>
  <div><dt>Safe on ${date(job.reply)}?</dt><dd>${job.answer}</dd></div></dl>
  <p class="note">Survey answers stay on file.</p></div>
  <div id="repairPanel">${repairCallPanel()}</div></section>`;
@@ -3006,7 +3010,7 @@ function r03View(edit=false){
  <section class="repairDesk" aria-label="Resident survey">
  <div class="repairRequest"><h2>Shower grab bars</h2>
  <p>Record only resident ${r.respondent}’s own reply.</p>
- <dl><div><dt>First answer</dt><dd>${r.prior}</dd></div>
+ <dl><div><dt>First answer, ${date(r.assessed)}</dt><dd>${r.prior}</dd></div>
  <div><dt>Installed</dt><dd>${date(r.install)}</dd></div></dl>
  <p class="note">Saving sends no messages.</p></div>
  <div id="r03Panel">${saved&&!edit?`<div class="repairSaved">
@@ -3057,8 +3061,8 @@ document.addEventListener('click',e=>{
  }
 });
 function repairRows(){
- return [['repair','work_completed','measure','assessment','due','follow_up','answered','staff_action','as_of','household_id','assessment_respondent_id','follow_up_respondent_id','call_result','call_date'],
- ...repairRecords().map(r=>[r.id,r.install,'shower_access_v1',r.prior,r.due,r.followUp,r.reply,r.next,cut,r.household,r.respondent,r.answer?r.respondent:'',r.id==='R02'?callLabel():'',r.id==='R02'&&data.call?cut:''])];
+ return [['repair','work_completed','measure','assessment','due','follow_up','answered','staff_action','as_of','household_id','assessment_respondent_id','follow_up_respondent_id','assessment_date','call_result','call_date'],
+ ...repairRecords().map(r=>[r.id,r.install,'shower_access_v1',r.prior,r.due,r.followUp,r.reply,r.next,cut,r.household,r.respondent,r.answer?r.respondent:'',r.assessed,r.id==='R02'?callLabel():'',r.id==='R02'&&data.call?cut:''])];
 }
 function repairView(id){
  if(id==='R03')return r03View();
@@ -3072,7 +3076,7 @@ function repairView(id){
  <section class="timing"><h2>June 30 review</h2><p>${current.answer?'The resident in R03 answered “'+current.answer+'” on June 30.':data.repair03.at(-1)==='declined'?'The resident in R03 declined further contact.':'R03 has no reply on file.'} ${current.next} The next 30-day check is due July 12.</p>
  <p class="r03Open"><a href="#repairs/R03" class="secondary">${data.repair03.length?'Review R03 check':'Record R03 check'}</a></p>
  <table><thead><tr><th>Repair</th><th>Installed</th><th>Check due</th><th>At assessment</th><th>At 30 days</th><th>Next step</th></tr></thead><tbody>
- ${rows.map(r=>`<tr id="repair-${r.id}" tabindex="-1"${r.id==='R02'?' class="repairCurrent"':''}><th scope="row">${r.id}</th><td data-title="Installed">${date(r.install)}</td><td data-title="Check due">${date(r.due)}</td><td data-title="At assessment">${r.prior}</td><td data-title="At 30 days"><strong>${r.followUp}</strong></td><td data-title="Next step">${r.next}</td></tr>`).join('')}</tbody></table>
+ ${rows.map(r=>`<tr id="repair-${r.id}" tabindex="-1"${r.id==='R02'?' class="repairCurrent"':''}><th scope="row">${r.id}</th><td data-title="Installed">${date(r.install)}</td><td data-title="Check due">${date(r.due)}</td><td data-title="At assessment">${r.prior}, ${date(r.assessed)}</td><td data-title="At 30 days"><strong>${r.followUp}</strong></td><td data-title="Next step">${r.next}</td></tr>`).join('')}</tbody></table>
  <p class="note">Count repairs separately from purchases. DC Safe at Home serves eligible renters and homeowners. Check program and location before referring a resident.</p></section>
  <div class="controls"><button class="secondary" data-do="repairs">Export repair checks</button><a class="secondary" href="#guide">Staff guide</a></div></div>`;
 }
@@ -3086,7 +3090,7 @@ function support(a){
 const appColumns=['household_id','application_id','received','recorded_status','original_reason_or_issue','notice_date','reply_by','closed_or_decided','support_action','item_confirmed','next_step','as_of','help_offered_on','item_received_on','packet_verified','adverse_action_letter','committee_approved','board_approved','agreement','purchase_closed','session_or_intake','intake_path','follow_up_source','internal_check_by','tour_confirmed_on','matched_unit_id','matched_home','unit_source'];
 function exportRows(){return apps.map(a=>{
  const f=file(a);
- return [a.h,a.id,a.r,a.status,a.reason,a.notice,a.due,a.end,support(a),itemReceipt(a,f),f.closing?'Schedule check-in':f.board?'Confirm closing':open(a)?taskName(a):badge(a),cut,f.offer,f.item,f.complete,f.adverse,f.committee,f.board,f.agreement,f.closing,f.intake,routeName(a),a.issue||a.notice?evidence(a):'',a.issue==='Tour'?dueForWork(a):'',a.issue==='Tour'&&solved(a)?cut:'',matches[a.id]||'',f.agreement?purchase(a):'',f.closing?'Closing record':f.agreement?'Signed agreement':'']
+ return [a.h,a.id,a.r,a.status,a.reason,a.notice,a.due,a.end,support(a),itemReceipt(a,f),f.closing?'Closing confirmed':f.board?'Confirm closing':open(a)?taskName(a):badge(a),cut,f.offer,f.item,f.complete,f.adverse,f.committee,f.board,f.agreement,f.closing,f.intake,routeName(a),a.issue||a.notice?evidence(a):'',a.issue==='Tour'?dueForWork(a):'',a.issue==='Tour'&&solved(a)?cut:'',matches[a.id]||'',f.agreement?purchase(a):'',f.closing?'Closing record':f.agreement?'Signed agreement':'']
 })}
 function downloadLog(){
  const rows=apps.flatMap(a=>log(a).map((s,i)=>[a.id,s==='Print received'?'Paper copy received':s,cut,i+1]));
@@ -3420,7 +3424,7 @@ function impactBands(){
  const diff=v.answeredPrior&&v.answeredNow?v.current/v.answeredNow-v.prev/v.answeredPrior:null;
  const first=diff==null?'Incomplete survey':diff===0?'The same share answered yes':diff>0?'More owners said yes as a share of replies':'Fewer owners said yes as a share of replies';
  const second=!v.n?'No comparable replies':v.then===v.now?'The same share said yes both years':v.then>v.now?'A smaller share said yes this year':'A larger share said yes this year';
- return `<div class="ibands"><div><h3>Everyone who replied</h3>
+ return `<div class="ibands"><div><h3>Owners who answered this question</h3>
  ${impactRow(2026,v.prev,v.answeredPrior,'iall')}${impactRow(2027,v.current,v.answeredNow,'iall')}
  <p>${v.prev===v.current&&v.answeredNow<v.answeredPrior?'The same number said yes. Fewer households answered in 2027.':first+'.'}</p></div>
  <div><h3>Same households both years</h3>
@@ -3565,7 +3569,7 @@ function impactReport(){
 function impactView(parts){
  const page=parts[1];
  if(page==='transfer')return transferView();
- if(page==='grant')return grantView();
+ if(page==='grant')return grantView(parts[2]==='example');
  if(page==='history')return impactHistory();
  if(page==='report')return impactReport();
  if(['collect','start'].includes(page))return impactForm(page==='start',parts[2]==='edit');
@@ -3638,7 +3642,7 @@ function grantPilot(){
  <p class="grantNote">Each step has its own count. Decisions include all applications, even from families who never asked to reschedule.</p>
  </section><div class="grantRead">
  <section><h2>Check the showing log</h2>
- <p>${may.n-june.known} of ${may.n} May requests has no offer date. In June, staff documented a same-day offer for ${june.june} of ${june.rows.length} requests. Wait until July 30 to compare visits over 30 days for both full months.</p>
+ <p>Staff documented same-day offers for ${june.may} of ${may.n} May requests and ${june.june} of ${june.rows.length} June requests. ${june.known<may.n?'One May offer date is unknown.':'All May offer dates are on file.'} Wait until July 30 to compare visits over 30 days for both full months.</p>
  <a href="#access" class="secondary">Showing requests</a></section>
  <section><h2>Reasons for decisions</h2>
  <p>${nHouse} households submitted ${apps.length} applications. All ${accepted} approvals met program criteria. The ${denied} denials cited income, housing need and missing paperwork, one each.</p>
@@ -3673,7 +3677,7 @@ function grantExample(){
  <h2>Who asked to reschedule?</h2>
  <p>Of 200 households in 2023 through 2025, 160 agreed to link their race answers. Another 24 declined and 16 left the question blank.</p>
  ${rates}
- <p class="grantNote">One response per household. Black includes people who also selected another race. Peers selected other races only. Follow the first application filed within 30 days. Check deadlines and decisions 90 days after the request.</p>
+ <p class="grantNote">In this example one adult per household self-reported. Black includes people who also selected another race. Peers selected other races only. Follow the first application filed within 30 days. Check deadlines and decisions 90 days after the request.</p>
  </section><div class="grantRead">
  <section><h2>Who reached a decision?</h2>
  <p>Of ${black.applied} applications from Black households, ${black.withdrawn} were withdrawn and ${black.pending} were pending. For peers, ${peers.withdrawn} of ${peers.applied} were withdrawn and ${peers.pending} were pending. Exclude both statuses from approval and denial rates.</p>
@@ -3686,15 +3690,15 @@ function grantExample(){
  </div></div>`;
 }
 
-function grantView(){
+function grantView(example=false){
  return `<div class="wrap page grantReview">
  <div class="heading"><h1>Advancing Black Homeownership</h1>
  <div class="grantActions"><a href="#impact" class="secondary">Household outcomes</a><button type="button" class="secondary" data-do="print">Print review</button></div></div>
  <div role="group" aria-label="Fictional records to review" class="grantSwitch">
- <button type="button" data-grant-set="pilot" aria-controls="grantResult" aria-pressed="true">May and June 2027</button>
- <button type="button" data-grant-set="example" aria-controls="grantResult" aria-pressed="false">Larger example</button></div>
- <div id="grantResult">${grantPilot()}</div>
- <section class="grantGuard"><h2>Before sharing</h2><p>Agree on rules for joint applications and multiple identities. Keep race answers voluntary and private. Withhold them and survey replies from selection staff. Get separate permission to link a reply or arrange help. Hide small groups and any totals that reveal them.</p>
+ <button type="button" data-grant-set="pilot" aria-controls="grantResult" aria-pressed="${!example}">May and June 2027</button>
+ <button type="button" data-grant-set="example" aria-controls="grantResult" aria-pressed="${example}">Larger example</button></div>
+ <div id="grantResult">${example?grantExample():grantPilot()}</div>
+ <section class="grantGuard"><h2>Before sharing</h2><p>Agree on rules for joint applications and multiple identities. Preserve each applicant’s voluntary answers, including multiple selections. Exclude staff observations from self-reports. Withhold them and survey replies from selection staff. Get separate permission to link a reply or arrange help. Hide small groups and any totals that reveal them.</p>
  <a class="secondary" href="#guide">Staff guide</a></section>
  </div>`;
 }
@@ -3706,6 +3710,7 @@ document.addEventListener('click',event=>{
  root.querySelectorAll('[data-grant-set]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===choice)));
  const target=root.querySelector('#grantResult');
  target.innerHTML=choice.dataset.grantSet==='example'?grantExample():grantPilot();
+ history.replaceState(null,'',choice.dataset.grantSet==='example'?'#impact/grant/example':'#impact/grant');
  announce(choice.textContent+'. '+target.querySelector('h2').textContent);
 });
 
